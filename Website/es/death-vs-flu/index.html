@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muertes por gripe estacional en EE. UU., de la temporada 2010-11 a la 2024-25. Las estimaciones de carga del CDC muestran que una temporada típica mata entre 12 000 y 52 000 estadounidenses. La gripe supera en silencio al homicidio casi todos los años y recibe una fracción de la cobertura." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-flu/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-flu/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-flu/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-flu/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Gripe: 15 temporadas de muertes silenciosas en EE. UU. — MortalityIndex" />
+<meta property="og:description" content="El CDC calcula que la gripe mata entre 12 000 y 52 000 estadounidenses en una temporada típica. Supera al homicidio casi todos los años, y casi nadie la cubre." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-flu/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Gripe: 15 temporadas de muertes silenciosas en EE. UU. — MortalityIndex" />
+<meta name="twitter:description" content="El CDC calcula que la gripe mata entre 12 000 y 52 000 estadounidenses en una temporada típica. Supera al homicidio casi todos los años." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Gripe: 15 temporadas de muertes silenciosas en EE. UU. — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .flu-chart-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 8px 10px;
+    margin-top: 10px;
+  }
+  .flu-chart-wrap svg { display: block; width: 100%; height: auto; }
+  .flu-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .flu-chart-wrap .axis path,
+  .flu-chart-wrap .axis line { stroke: #E4DED2; }
+  .flu-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .flu-chart-wrap .grid path { stroke: transparent; }
+  .flu-bar { fill: #60A5FA; transition: fill 0.15s; }
+  .flu-bar.peak { fill: #F59E0B; }
+  .flu-bar.trough { fill: #34D399; }
+  .flu-bar.preliminary { fill: #A78BFA; }
+  .flu-bar.suppressed { fill: #E4DED2; stroke: #3a3e47; stroke-dasharray: 3,2; }
+  .flu-bar:hover { fill: #1E1B18; }
+  .flu-value-label { fill: #3A342D; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+  .flu-season-label { fill: #8C8478; font-size: 10px; }
+  .flu-avg-line { stroke: #C33A34; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
+  .flu-avg-label { fill: #C33A34; font-size: 11px; font-weight: 700; }
+  .flu-callout {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 14px;
+  }
+  .flu-callout .card {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .flu-callout .card.peak { border-left: 3px solid #F59E0B; }
+  .flu-callout .card.trough { border-left: 3px solid #34D399; }
+  .flu-callout .card.prelim { border-left: 3px solid #A78BFA; }
+  .flu-callout .card .label { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-callout .card .value { color: #1E1B18; font-weight: 800; font-size: 22px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .flu-callout .card .season { color: #3A342D; font-size: 13px; font-weight: 600; }
+  .flu-callout .card .body { color: #3A342D; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+
+  .flu-comp-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .flu-comp-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 90px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #15171e;
+    font-size: 13px;
+  }
+  .flu-comp-row:last-child { border-bottom: none; }
+  .flu-comp-row .n { color: #f3f4f6; font-weight: 600; }
+  .flu-comp-row .bar-wrap {
+    height: 22px; background: #15171e; border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .flu-comp-row .bar {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, #4b5563, #6b7280);
+  }
+  .flu-comp-row.flu .bar { background: linear-gradient(90deg, #60A5FA, #3B82F6); }
+  .flu-comp-row .v {
+    color: #3A342D; font-variant-numeric: tabular-nums;
+    font-weight: 700; text-align: right;
+  }
+  .flu-comp-row.flu .v { color: #60A5FA; }
+
+  .flu-history-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 12px;
+  }
+  .flu-history-grid .h-card {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 16px;
+    position: relative;
+  }
+  .flu-history-grid .h-year { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-history-grid .h-event { color: #1E1B18; font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
+  .flu-history-grid .h-deaths { color: #C33A34; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .flu-history-grid .h-body { color: #3A342D; font-size: 12.5px; line-height: 1.55; }
+
+  @media (max-width: 740px) {
+    .flu-callout { grid-template-columns: 1fr; }
+    .flu-history-grid { grid-template-columns: 1fr; }
+    .flu-comp-row { grid-template-columns: 110px 1fr 70px; font-size: 12px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-flu/#article",
+      "headline": "Muerte vs Gripe: 15 temporadas de muertes silenciosas en EE. UU.",
+      "description": "Muertes por gripe estacional en EE. UU., de la temporada 2010-11 a la 2024-25. Las estimaciones de carga del CDC muestran que una temporada típica mata entre 12 000 y 52 000 estadounidenses. La gripe supera en silencio al homicidio casi todos los años y recibe una fracción de la cobertura.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-flu/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-flu/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Gripe: 15 temporadas de muertes silenciosas en EE. UU.",
+          "item": "https://mortalityindex.com/es/death-vs-flu/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Gripe</div>
+    <h1>Una temporada típica mata a más de <span class="mark">30 000</span> estadounidenses. Casi nadie lo cubre.</h1>
+    <p class="lede">El CDC calcula que la gripe mata entre 12 000 y 52 000 estadounidenses en una temporada cualquiera.</p>
+    <p class="lede small">
+      Datos: CDC Estimated Flu Disease Burden, temporadas 2010-11 a 2024-25 (2024-25 es preliminar, sujeta a revisión en 2027). No se publicó una estimación para la temporada 2020-21 porque las medidas de mitigación de la pandemia redujeron la hospitalización por debajo del umbral que usa el CDC para modelar la carga estacional. Cifras históricas: página conmemorativa del CDC sobre 1918, resumen del CDC sobre la pandemia de H1N1 de 2009.
+    </p>
+  </header>
+
+  <!-- HERO: Year-by-year bar chart -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes por gripe en EE. UU., últimas 15 temporadas</h2>
+      <div class="sub">Cada barra es una temporada de gripe completa (octubre&ndash;mayo), según la estimación de carga del CDC. La línea discontinua es el promedio de 14 temporadas, sin contar la 2020-21, que no tiene estimación porque las medidas de mitigación de la COVID-19 redujeron la hospitalización por debajo del umbral del modelo.</div>
+    </div>
+    <div class="flu-chart-wrap">
+      <svg id="fluYearChart" aria-label="Muertes por gripe en EE. UU. por temporada"></svg>
+    </div>
+
+    <div class="flu-callout">
+      <div class="card peak">
+        <div class="label">La peor temporada del conjunto</div>
+        <div class="value">52 000</div>
+        <div class="season">2017-18</div>
+        <div class="body">Una temporada de alta severidad dominada por H3N2. Revisada a la baja desde una estimación inicial del CDC de 79 400. Las tasas de hospitalización fueron las más altas desde que el CDC empezó a medir la carga en 2010.</div>
+      </div>
+      <div class="card trough">
+        <div class="label">La temporada más tranquila registrada</div>
+        <div class="value">6300</div>
+        <div class="season">2021-22</div>
+        <div class="body">El uso de mascarillas, el cierre de escuelas y la circulación de la COVID-19 hicieron colapsar la transmisión de la gripe. La temporada 2020-21 no tiene ninguna estimación publicada: la hospitalización cayó por debajo del piso que el modelo del CDC necesita para producir una cifra.</div>
+      </div>
+      <div class="card prelim">
+        <div class="label">Más reciente (preliminar)</div>
+        <div class="value">45 000</div>
+        <div class="season">2024-25</div>
+        <div class="body">Temporada de alta severidad, según la clasificación del CDC. 790 muertes pediátricas, el número más alto en niños desde la pandemia de H1N1 de 2009. Las cifras son preliminares y se cerrarán en 2027.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lede small">En las últimas 15 temporadas medidas por el CDC, el promedio es de unas 31 000 muertes al año. Eso es cerca de 1,6 veces el homicidio en EE. UU., y unos dos tercios de las muertes por armas de fuego en EE. UU. Un mal año de gripe mata a más personas que las que cubre un año típico de sobredosis de drogas; uno leve apenas se asoma a un titular.</p>
+
+  <!-- COMPARISON: flu vs other US annual death tolls -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Una temporada típica de gripe, frente a otras causas de muerte en EE. UU. (por año)</h2>
+      <div class="sub">La temporada de gripe promedio se ubica entre el homicidio y las muertes por armas de fuego. Una temporada de gripe severa (2017-18, 2024-25) supera las muertes por vehículos de motor en EE. UU. y se acerca al 50 % de las muertes por armas de fuego.</div>
+    </div>
+    <div class="flu-comp-wrap" id="fluCompare"></div>
+  </div>
+
+  <!-- HISTORICAL -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Las tres pandemias que el CDC realmente modela</h2>
+      <div class="sub">Durante 15 temporadas, la gripe mata en silencio a decenas de miles. Una vez en la vida, hace lo que hizo la COVID-19.</div>
+    </div>
+    <div class="flu-history-grid">
+      <div class="h-card">
+        <div class="h-year">1918-19</div>
+        <div class="h-event">H1N1, la &laquo;gripe española&raquo;</div>
+        <div class="h-deaths">~675 000</div>
+        <div class="h-body">
+          Muertes en EE. UU., según el CDC. Las muertes mundiales se estiman en 50 millones. La población de EE. UU. era de ~103 millones, así que murió cerca del 0,65 % de los estadounidenses; la escala equivalente hoy serían unos 2,2 millones de muertes en un solo año.
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-year">2009-10</div>
+        <div class="h-event">Pandemia de H1N1, la &laquo;gripe porcina&raquo;</div>
+        <div class="h-deaths">~12 500</div>
+        <div class="h-body">
+          La estimación final del CDC de muertes en EE. UU. por la pandemia de H1N1pdm09 de 2009 fue de 12 469 (IC del 95&nbsp;%: 8868-18 306) en el primer año. En comparación, esa cifra fue menor que las muertes en EE. UU. de la temporada de gripe ordinaria del año siguiente.
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-year">2020-24</div>
+        <div class="h-event">COVID-19, para referencia de escala</div>
+        <div class="h-deaths">~1 200 000</div>
+        <div class="h-body">
+          Muertes acumuladas por COVID-19 en EE. UU., de 2020 a 2024, según el CDC NCHS. Cerca de 2 veces el número de muertes de la gripe de 1918 en cifras absolutas, aunque menos de la mitad ajustado por población. Se incluye aquí como el único evento pandémico moderno capaz de recalibrar la escala del gráfico de arriba.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE: anomalies / framing -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué la gripe es un asesino silencioso</h2>
+      <div class="sub">Cuatro razones estructurales por las que la proporción de cobertura frente a muertes se mantiene baja</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Crónica, estacional, no es una novedad</div><div class="ratio">La misma historia, cada invierno</div></div>
+        <div class="body">
+          La gripe no es noticia de la misma forma que lo es un brote. Llega con calendario fijo, alcanza su pico a fines de diciembre o en enero, y se apaga hacia abril. Las redacciones reservan la cobertura de nivel pandémico para la historia que no se repite, lo que significa que un año de gripe con 40 000 muertes le suena a un editor igual que le sonó el mismo año de gripe con 40 000 muertes el invierno pasado.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las víctimas son, en su mayoría, personas mayores</div><div class="ratio">~70-90 % mayores de 65</div></div>
+        <div class="body">
+          En una temporada típica, entre el 70 y el 90 por ciento de las muertes por gripe en EE. UU. ocurren entre personas de 65 años o más. El mismo sesgo demográfico que reduce la cobertura de las enfermedades del corazón reduce la cobertura de la gripe: tanto los medios como los lectores tratan la mortalidad entre personas mayores como algo más cercano a lo esperable que la mortalidad entre víctimas más jóvenes.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los recuentos son estimaciones, no cuerpos</div><div class="ratio">Modelo, no morgue</div></div>
+        <div class="body">
+          El CDC no cuenta directamente las muertes por gripe en EE. UU. Las modela a partir de datos de hospitalización, porque la gran mayoría de las muertes por gripe nunca se confirman en laboratorio: se registran como neumonía, insuficiencia respiratoria o eventos cardíacos en pacientes mayores. Eso produce rangos creíbles en lugar de cifras exactas, y eso no funciona bien en un titular.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Es tratable, así que se siente opcional</div><div class="ratio">La vacunación está por debajo del 50 %</div></div>
+        <div class="body">
+          La cobertura de vacunación antigripal estacional en adultos de EE. UU. ha rondado entre el 45 y el 50 por ciento. El CDC calcula que la vacuna contra la gripe evita varios miles de muertes al año incluso con esos niveles de cobertura. Como existe una vacuna y una gran parte de las muertes son, en principio, prevenibles, las muertes restantes no se leen como un fracaso de salud pública sino como el resultado de una decisión personal.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pandemic asymmetry narrative -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La asimetría pandémica</h2>
+      <div class="sub">Lo que las medidas de la era COVID le hicieron a la gripe estacional</div>
+    </div>
+    <p style="color:#3A342D; font-size:14px; line-height:1.65; margin:8px 0 0;">
+      La temporada 2020-21 es la única, desde que el CDC empezó a publicar estimaciones de carga, en la que no se publicó ninguna estimación. El uso de mascarillas, el distanciamiento, el cierre de escuelas, las restricciones de viaje y, posiblemente, la interferencia viral del SARS-CoV-2 redujeron la hospitalización por gripe por debajo del umbral que exige el modelo del CDC. La temporada siguiente, 2021-22, cerró con 6300 muertes estimadas, casi un orden de magnitud por debajo de un año típico. Cualquiera que haya sido la combinación de medidas que produjo ese patrón, el efecto observable es que las muertes por gripe habituales no son inevitables. Son lo que ocurre con la política actual como referencia.
+    </p>
+    <p style="color:#3A342D; font-size:14px; line-height:1.65; margin:10px 0 0;">
+      La cifra preliminar de 45 000 para la temporada 2024-25 vuelve a estar en línea con una temporada de severidad normal a alta, lo que sugiere que la supresión temporal de la gripe durante la era COVID ya se disipó por completo. Las muertes pediátricas (790 según el modelo, 290 reportadas al CDC al 14 de febrero de 2026) son las más altas desde 2009. Nada de esto es tampoco un titular.
+    </p>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:flu");
+renderFooter();
+renderLateralNav("lateralNav", "flu");
+
+// ------------------------------------------------------------------
+// Data: CDC burden estimates, 2010-11 through 2024-25
+// Source: CDC Estimated Flu Disease Burden, data-vis hub
+// ------------------------------------------------------------------
+const fluSeasons = [
+  { season: "2010-11", deaths: 37000 },
+  { season: "2011-12", deaths: 12000 },
+  { season: "2012-13", deaths: 43000 },
+  { season: "2013-14", deaths: 38000 },
+  { season: "2014-15", deaths: 51000 },
+  { season: "2015-16", deaths: 23000 },
+  { season: "2016-17", deaths: 38000 },
+  { season: "2017-18", deaths: 52000, kind: "peak" },
+  { season: "2018-19", deaths: 28000 },
+  { season: "2019-20", deaths: 20000 },
+  { season: "2020-21", deaths: null, kind: "suppressed" },
+  { season: "2021-22", deaths: 6300, kind: "trough" },
+  { season: "2022-23", deaths: 21000 },
+  { season: "2023-24", deaths: 28000 },
+  { season: "2024-25", deaths: 45000, kind: "preliminary" }
+];
+
+// Average of seasons with an estimate, treat 2021-22 as a valid (not excluded) point,
+// but annotate the line as a 14-season average.
+const known = fluSeasons.filter(s => s.deaths != null);
+const avg = Math.round(d3.mean(known, d => d.deaths));
+
+// ------------------------------------------------------------------
+// Year-by-year bar chart
+// ------------------------------------------------------------------
+function drawFluYearChart() {
+  const svg = d3.select("#fluYearChart");
+  svg.selectAll("*").remove();
+
+  const wrap = svg.node().parentElement;
+  const W = wrap.clientWidth || 800;
+  const H = 380;
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet");
+
+  const margin = { top: 28, right: 20, bottom: 52, left: 56 };
+  const iw = W - margin.left - margin.right;
+  const ih = H - margin.top - margin.bottom;
+
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleBand()
+    .domain(fluSeasons.map(d => d.season))
+    .range([0, iw])
+    .padding(0.22);
+
+  const maxY = 60000; // fixed so pandemic-year comparison reads cleanly
+  const y = d3.scaleLinear().domain([0, maxY]).range([ih, 0]);
+
+  // Grid
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).ticks(6).tickSize(-iw).tickFormat(""));
+
+  // Avg line
+  g.append("line")
+    .attr("class", "flu-avg-line")
+    .attr("x1", 0).attr("x2", iw)
+    .attr("y1", y(avg)).attr("y2", y(avg));
+  g.append("text")
+    .attr("class", "flu-avg-label")
+    .attr("x", iw - 4).attr("y", y(avg) - 6)
+    .attr("text-anchor", "end")
+    .text(`Promedio de 14 temporadas ≈ ${(avg / 1000).toFixed(0)},000`);
+
+  // Bars
+  g.selectAll(".flu-bar")
+    .data(fluSeasons)
+    .join("rect")
+    .attr("class", d => `flu-bar ${d.kind || ""}`)
+    .attr("x", d => x(d.season))
+    .attr("width", x.bandwidth())
+    .attr("y", d => d.deaths == null ? y(2000) : y(d.deaths))
+    .attr("height", d => d.deaths == null ? (ih - y(2000)) : (ih - y(d.deaths)))
+    .on("mousemove", (event, d) => {
+      const t = d.deaths == null
+        ? `<b>${d.season}</b><br>No hay estimación publicada del CDC<br><span style="color:#8C8478">hospitalización por debajo del umbral del modelo</span>`
+        : `<b>${d.season}</b><br>${d3.format(",")(d.deaths)} muertes por gripe en EE. UU.${d.kind === "preliminary" ? "<br><span style='color:#A78BFA'>preliminar</span>" : ""}`;
+      tooltip.innerHTML = t;
+      tooltip.style.display = "block";
+      tooltip.style.left = (event.pageX + 12) + "px";
+      tooltip.style.top = (event.pageY + 12) + "px";
+    })
+    .on("mouseleave", () => { tooltip.style.display = "none"; });
+
+  // Value labels above bars (only for actual estimates)
+  g.selectAll(".flu-value-label")
+    .data(fluSeasons.filter(d => d.deaths != null))
+    .join("text")
+    .attr("class", "flu-value-label")
+    .attr("x", d => x(d.season) + x.bandwidth() / 2)
+    .attr("y", d => y(d.deaths) - 6)
+    .text(d => `${(d.deaths / 1000).toFixed(d.deaths < 10000 ? 1 : 0)}k`);
+
+  // "s/d" for 2020-21
+  g.append("text")
+    .attr("class", "flu-value-label")
+    .attr("x", x("2020-21") + x.bandwidth() / 2)
+    .attr("y", y(2000) - 6)
+    .style("fill", "#8C8478")
+    .text("s/d");
+
+  // X axis
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x))
+    .selectAll("text")
+    .attr("transform", "rotate(-30)")
+    .attr("text-anchor", "end")
+    .attr("dx", "-0.6em")
+    .attr("dy", "0.3em")
+    .attr("class", "flu-season-label");
+
+  // Y axis
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(6).tickFormat(d => d === 0 ? "0" : `${d / 1000}k`));
+
+  // Y label
+  svg.append("text")
+    .attr("x", -(H / 2)).attr("y", 14)
+    .attr("transform", "rotate(-90)")
+    .attr("text-anchor", "middle")
+    .style("fill", "#8C8478")
+    .style("font-size", "11px")
+    .text("Muertes en EE. UU. (estimación de carga del CDC)");
+}
+drawFluYearChart();
+window.addEventListener("resize", drawFluYearChart);
+
+// ------------------------------------------------------------------
+// Comparison chart: flu vs other causes of death (per year)
+// ------------------------------------------------------------------
+const compareData = [
+  { name: "Enfermedades del corazón",   deaths: 702000, note: "2023, CDC NCHS" },
+  { name: "Cáncer",                     deaths: 609000, note: "2023, CDC NCHS" },
+  { name: "COVID-19",                   deaths:  76000, note: "2023, CDC NCHS" },
+  { name: "Sobredosis de drogas",       deaths: 105000, note: "2023, CDC NCHS" },
+  { name: "Muertes por armas de fuego", deaths:  47000, note: "2023, CDC WISQARS" },
+  { name: "Vehículos de motor",         deaths:  43000, note: "2023, CDC WISQARS" },
+  { name: "Gripe (temporada severa)",   deaths:  52000, note: "2017-18, est. CDC", flu: true },
+  { name: "Gripe (temporada típica)",   deaths:  31000, note: "prom. de 14 temporadas", flu: true },
+  { name: "Homicidio",                  deaths:  19800, note: "2023, CDC NCHS" }
+];
+
+function drawComparison() {
+  const wrap = document.getElementById("fluCompare");
+  const maxV = d3.max(compareData, d => d.deaths);
+  wrap.innerHTML = compareData
+    .sort((a, b) => b.deaths - a.deaths)
+    .map(d => {
+      const pct = Math.max(2, (d.deaths / maxV) * 100);
+      return `
+        <div class="flu-comp-row ${d.flu ? "flu" : ""}">
+          <div class="n">${d.name}</div>
+          <div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div>
+          <div class="v">${d3.format(",")(d.deaths)}</div>
+        </div>
+      `;
+    }).join("");
+}
+drawComparison();
+</script>
+
+</body>
+</html>

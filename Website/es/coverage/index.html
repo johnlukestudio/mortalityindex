@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Cobertura de datos de MortalityIndex: cada fuente que usa el sitio, cada laguna que reconoce con honestidad, y por qué. Sin cifras sintetizadas." />
+<link rel="canonical" href="https://mortalityindex.com/es/coverage/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/coverage/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/coverage/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/coverage/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Cobertura de datos y lagunas conocidas — MortalityIndex" />
+<meta property="og:description" content="Cada fuente, cada laguna. Dónde MortalityIndex tiene datos, dónde no, y por qué dejamos espacios en blanco en vez de llenarlos." />
+<meta property="og:url" content="https://mortalityindex.com/es/coverage/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cobertura de datos y lagunas conocidas — MortalityIndex" />
+<meta name="twitter:description" content="Cada fuente, cada laguna. Dónde MortalityIndex tiene datos, dónde no, y por qué." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Cobertura de datos y lagunas conocidas — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .cov-rule {
+    background: rgba(220, 38, 38, 0.08);
+    border: 1px solid rgba(220, 38, 38, 0.22);
+    border-left: 3px solid #DC2626;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 18px 0 28px;
+    max-width: 820px;
+  }
+  .cov-rule strong { color: #1E1B18; }
+  .cov-section-label {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    margin: 40px 0 12px;
+  }
+  .cov-section-label:first-of-type { margin-top: 20px; }
+  .cov-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+    margin: 0 0 12px;
+  }
+  .cov-table th {
+    text-align: left; color: var(--muted); font-weight: 600; font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cov-table td {
+    padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top;
+    line-height: 1.55; color: #3A342D;
+  }
+  .cov-table td.col-source { color: var(--ink); font-weight: 600; width: 26%; }
+  .cov-table td.col-status { width: 12%; font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; }
+  .cov-table td.col-status.ok   { color: #10B981; }
+  .cov-table td.col-status.gap  { color: #F59E0B; }
+  .cov-table td.col-status.skip { color: #9CA3AF; }
+  .cov-gap-card {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 22px; margin: 0 0 12px;
+    background: rgba(255,255,255,0.02);
+  }
+  .cov-gap-card h3 {
+    margin: 0 0 6px; font-size: 16px; color: var(--ink);
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .cov-gap-card .gap-affects {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px;
+  }
+  .cov-gap-card p { margin: 6px 0; color: #3A342D; font-size: 14px; line-height: 1.6; }
+  .cov-gap-card .gap-resolution {
+    margin-top: 10px; font-size: 13px; color: var(--muted);
+  }
+  .cov-gap-card .gap-resolution strong { color: var(--ink); }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/coverage/#article",
+      "headline": "Cobertura de datos y lagunas conocidas",
+      "description": "Cobertura de datos de MortalityIndex: cada fuente que usa el sitio, cada laguna que reconoce con honestidad, y por qué. Sin cifras sintetizadas.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/coverage/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/coverage/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cobertura de datos y lagunas conocidas",
+          "item": "https://mortalityindex.com/es/coverage/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page">
+    <div class="kicker">MortalityIndex · Cobertura de datos</div>
+    <h1>Cada fuente. Cada laguna. <span class="mark">Sin síntesis.</span></h1>
+    <p class="lede">MortalityIndex se rige por una sola regla: si la cifra no se puede citar a una fuente primaria, la cifra no aparece.</p>
+
+    <div class="cov-rule">
+      <strong>La regla de integridad de los datos.</strong> Toda estadística de este sitio debe poder rastrearse hasta una fuente primaria citable: CDC, FBI UCR, BJS, NIH, ONU, UNODC, World Prison Brief, SEER, IHME, o literatura revisada por pares. Cuando una cifra no está disponible, el espacio queda vacío, con una nota visible que explica por qué, en lugar de llenarse con una estimación sintetizada o «aproximadamente correcta».
+    </div>
+  </header>
+
+  <!-- SOURCES -->
+  <div class="cov-section-label">Fuentes primarias en uso</div>
+
+  <div class="chart-card" style="padding: 0; overflow: hidden;">
+    <table class="cov-table">
+      <thead>
+        <tr>
+          <th style="padding-left: 22px;">Fuente</th>
+          <th>Alcance</th>
+          <th>Uso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">CDC NVSS / WONDER</td>
+          <td>EE. UU.</td>
+          <td>Todos los recuentos de causa de muerte (enfermedades del corazón, cáncer, derrame cerebral, alzhéimer, sobredosis de drogas, suicidio, muertes por arma de fuego, muertes en vehículo de motor, EPOC (enfermedad pulmonar), diabetes, etc.) para 2023.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">FBI Uniform Crime Reporting</td>
+          <td>EE. UU. · estatal y nacional</td>
+          <td>Cifras de homicidio, agresión con agravantes, robo con violencia, violación y arrestos por drogas (Parte II). Tasas estatales de crimen violento de 2024.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">BJS Prisoners report</td>
+          <td>EE. UU. · estatal</td>
+          <td>Tasas de encarcelamiento por estado. BJS Prisoners 2023.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">UNODC</td>
+          <td>Mundial</td>
+          <td>Homicidio intencional entre países. También la fuente que evitamos para violación, agresión y delitos de drogas porque las definiciones divergen demasiado entre países para una comparación honesta.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">World Prison Brief</td>
+          <td>Mundial</td>
+          <td>Tasas de encarcelamiento entre países. Institute for Crime &amp; Justice Policy Research.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">NIH RCDC + ProPublica 990s</td>
+          <td>EE. UU.</td>
+          <td>Financiamiento de investigación de enfermedades. NIH categórico del año fiscal 2024 + investigación benéfica vía declaraciones Form 990.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">SEER (NCI)</td>
+          <td>EE. UU.</td>
+          <td>Muertes e incidencia por subtipo de cáncer. Estimaciones de 2023.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">IHME GBD</td>
+          <td>Mundial</td>
+          <td>Comparaciones mundiales de causa de muerte y carga de enfermedad donde los datos del CDC no son transnacionales.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">ONU WPP 2024</td>
+          <td>Mundial</td>
+          <td>Los contadores de muertes en vivo, global y por continente, en la página de inicio. Distribuidos de forma pareja a lo largo de los segundos, no es una transmisión en vivo.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">Shen et al. 2018 + OWiD</td>
+          <td>EE. UU.</td>
+          <td>Porcentaje de cobertura mediática por causa. <em>Death: Reality vs. Reported</em>, tal como lo resume Our World in Data. Las categorías posteriores a 2018 son estimaciones y están señaladas como tales.</td>
+        </tr>
+        <tr>
+          <td class="col-source" style="padding-left: 22px;">US DOT VSL 2024</td>
+          <td>EE. UU.</td>
+          <td>Valor de la vida estadística: $13,2 millones. Se usa en la página Muerte vs. El valor de una vida.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="lede small">Esta página es el comprobante: un inventario honesto de dónde el sitio tiene datos, dónde no los tiene, y qué falta. Una página que deja un espacio en blanco es mejor que una página que inventa la respuesta.</p>
+
+  <!-- GAPS -->
+  <div class="cov-section-label">Lagunas conocidas: lo que el sitio deja en blanco a propósito</div>
+
+  <div class="cov-gap-card">
+    <h3>Datos estatales 2024 del FBI UCR para robo a domicilio, robo de vehículos y delitos de drogas <span class="gap-affects">3 páginas</span></h3>
+    <p>El FBI Crime Data Explorer guarda las tablas estatales de 2024 para estas tres categorías detrás de un portal web interactivo que no devuelve datos legibles por máquina vía HTTP estático, y los PDF de resumen nacional publicados públicamente no incluyen desgloses por estado. Wikipedia tiene tablas estatales para crimen violento (usadas para agresión, robo con violencia, violación) pero no para estas categorías de propiedad y drogas.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> <a href="/es/burglary/">burglary.html</a>, <a href="/es/motor-vehicle-theft/">motor-vehicle-theft.html</a> y <a href="/es/drug-offenses/">drug-offenses.html</a> funcionan como páginas de <em>narrativa nacional</em>, con una franja de estadísticas y una narrativa de cuatro paneles, sin mapa coroplético por estado. Cada página lleva una nota de metodología al inicio que explica la ausencia. Se añadirán mapas estatales cuando existan tablas legibles por máquina que se puedan citar.</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Mapas coropléticos mundiales para agresión con agravantes, robo con violencia, violación <span class="gap-affects">3 páginas</span></h3>
+    <p>UNODC recopila estos datos de los sistemas policiales nacionales, pero las definiciones divergen tanto entre países (qué cuenta como «agravante», si se distingue una violación por desconocido de una por conocido, qué umbral convierte un robo en «robo con violencia») que un mapa mundial de un solo color mostraría más la práctica de reporte que la tasa real de crimen.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> páginas solo para EE. UU. Cada una abre con una nota de metodología sobre por qué no existe una vista mundial. La página de homicidio <em>sí</em> tiene un mapa mundial, porque las definiciones de homicidio intencional son consistentes a nivel global.</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Mapa coroplético mundial de delitos de drogas <span class="gap-affects">1 página</span></h3>
+    <p>Los datos de drogas de UNODC mezclan volúmenes de decomisos, número de arrestos y consumo autorreportado, ninguno comparable entre países. Los regímenes legales van de la despenalización (Portugal) a la pena de muerte (Singapur), lo que rompe cualquier métrica única.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> <a href="/es/drug-offenses/">drug-offenses.html</a> explica el problema en forma narrativa y remite a los lectores a <a href="/es/drug-overdose/">drug-overdose.html</a> para una comparación entre países más limpia (la clasificación de causa de muerte es más consistente que la aplicación de la ley).</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Desglose estatal de sobredosis de drogas por sustancia específica <span class="gap-affects">1 página</span></h3>
+    <p>La página <a href="/es/drug-overdose/">drug-overdose</a> muestra la mortalidad total T36–T50 por estado, pero no separa fentanilo, estimulantes y opioides recetados a nivel estatal. El CDC publica estos desgloses a nivel nacional y en tablas estatales seleccionadas, pero la combinatoria (50 estados × ~6 clases de sustancias × múltiples años) exige un proceso de datos más estructurado del que el sitio tiene actualmente.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> los desgloses por sustancia a nivel nacional aparecen en la narrativa de la página. Una matriz estado-por-sustancia es una mejora futura planeada.</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Datos estatales por subtipo de cáncer <span class="gap-affects">1 página</span></h3>
+    <p><a href="/es/cancer-subtypes/">cancer-subtypes.html</a> muestra muertes, financiamiento y porcentaje de cobertura mediática a nivel nacional por tipo de cáncer (pulmón, mama, páncreas, etc.), pero no desglosa esos datos por estado. SEER publica incidencia y mortalidad a nivel estatal por tipo, pero integrar 18 subtipos × 51 jurisdicciones exige un proceso de datos dedicado.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> solo cifras nacionales. La <a href="/es/cancer/">página principal de cáncer</a> sí tiene un mapa coroplético estatal para la mortalidad por cáncer en general.</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Porcentajes de cobertura mediática después de 2018 <span class="gap-affects">todo el sitio</span></h3>
+    <p>Las cifras fundacionales de cobertura mediática provienen de Shen et al. 2018, que abarca 2014–2017. Los porcentajes de cobertura posteriores a 2018 (para causas que cambiaron de forma sustancial: COVID, fentanilo, muertes por arma de fuego) se estiman a partir de actualizaciones posteriores de Our World in Data, y se señalan como tales donde aparecen.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> cada estadística que depende de estimaciones posteriores a 2018 lleva una nota al pie. Una réplica sistemática de la metodología de Shen sobre los archivos de 2020–2024 es una tarea futura conocida y pendiente.</p>
+  </div>
+
+  <div class="cov-gap-card">
+    <h3>Contadores de muertes en tiempo real <span class="gap-affects">página de inicio</span></h3>
+    <p>Los contadores global y por continente en la página de inicio no son una transmisión en vivo: ningún registro nacional de muertes publica datos en tiempo real. Distribuyen los totales anuales de ONU WPP 2024 de forma pareja a lo largo de los segundos.</p>
+    <p class="gap-resolution"><strong>Cómo lo manejamos:</strong> queda revelado en la sección de metodología de la página de inicio y aquí. Los contadores son exactos respecto a la tasa anual, pero no reflejan la realidad segundo a segundo.</p>
+  </div>
+
+  <!-- WHAT COUNTS AS "GOOD" -->
+  <div class="cov-section-label">Lo que sí haremos, y lo que no</div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La frontera entre lo honesto y lo sintetizado</h2>
+      <div class="sub">La regla de trabajo para cualquier cifra nueva en cualquier página</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Sí haremos</div><div class="ratio">OK</div></div>
+        <div class="body">
+          Citar una fuente primaria. Redondear a la precisión que la fuente permite. Usar la estimación puntual del año más reciente cuando una encuesta es anual. Combinar dos fuentes primarias con una fórmula transparente (por ejemplo, «datos de NIH RCDC + Form 990» para el financiamiento de enfermedades). Etiquetar cualquier estimación como tal.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Sí haremos</div><div class="ratio">OK</div></div>
+        <div class="body">
+          Dejar un mapa, gráfico o tarjeta en blanco cuando los datos de origen no están disponibles, con una nota visible que explique la laguna. Publicar una página solo como narrativa si la visualización requeriría inventar datos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">No haremos</div><div class="ratio">NO</div></div>
+        <div class="body">
+          Interpolar, extrapolar o «estimar de forma aproximada» valores para llenar un estado o país que de otro modo quedaría vacío en un mapa coroplético. Promediar entre fuentes incompatibles para producir una sola cifra. Redondear a una precisión que los datos de base no respaldan.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">No haremos</div><div class="ratio">NO</div></div>
+        <div class="body">
+          Usar un LLM para generar tasas estatales «plausibles». Tomar cifras de una fuente que no muestra su metodología. Copiar un valor de un agregador secundario sin rastrearlo hasta el productor primario.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="page" style="margin-top: 48px; max-width: 780px;">
+    <h2 style="margin-bottom: 10px;">¿Encontraste un error?</h2>
+    <p class="sub" style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+      Si una cifra aquí no coincide con una fuente primaria citable, queremos saberlo. La meta no es acertar en la primera publicación, es poder corregirse. Cada página de este sitio debería poder defenderse ante un experto en la materia con cinco minutos y un enlace a los datos de base.
+    </p>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+  renderNav("deep-dives:coverage");
+  renderFooter();
+</script>
+</body>
+</html>

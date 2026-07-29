@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Con el valor estadístico de una vida del DOT de EE. UU. (13,2 millones de dólares), multiplicamos el costo económico de cada causa principal de muerte y lo comparamos con lo que el gobierno gasta en prevenirla." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-value-of-life/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-value-of-life/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-value-of-life/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-value-of-life/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs El valor de una vida: si cada estadounidense vale 13,2 millones de dólares… — MortalityIndex" />
+<meta property="og:description" content="Con el valor estadístico de una vida del DOT de EE. UU. (13,2 millones de dólares), multiplicamos el costo económico de cada causa principal de muerte y lo comparamos con lo que el gobierno gasta en prevenirla." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-value-of-life/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs El valor de una vida — MortalityIndex" />
+<meta name="twitter:description" content="El valor estadístico de una vida del DOT de EE. UU. frente al financiamiento real de prevención, causa por causa." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs El valor de una vida: si cada estadounidense vale 13,2 millones de dólares… — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-value-of-life/#article",
+      "headline": "Muerte vs El valor de una vida: si cada estadounidense vale 13,2 millones de dólares…",
+      "description": "Con el valor estadístico de una vida del DOT de EE. UU. (13,2 millones de dólares), multiplicamos el costo económico de cada causa principal de muerte y lo comparamos con lo que el gobierno gasta en prevenirla.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-value-of-life/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-value-of-life/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs El valor de una vida: si cada estadounidense vale 13,2 millones de dólares…",
+          "item": "https://mortalityindex.com/es/death-vs-value-of-life/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · El valor de una vida</div>
+    <h1>Si cada vida estadounidense valiera <span class="mark">13,2 millones de dólares</span>…</h1>
+    <p class="lede">El Departamento de Transporte de EE. UU. (DOT) usa una cifra llamada valor estadístico de una vida (VSL), actualmente
+      13,2 millones de dólares, para decidir si vale la pena implementar una norma de seguridad.</p>
+    <p class="lede small">
+      El VSL no es filosofía moral, es matemática regulatoria. Cada agencia federal usa una versión propia. La cifra en dólares aquí
+      sigue la guía de 2024 del DOT. El financiamiento es la misma cifra de NIH + caridad usada en todo el sitio. La proporción es
+      qué parte de la pérdida económica realmente invertimos en prevenirla.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Costo económico de las muertes vs. financiamiento de investigación</h2>
+      <div class="sub">Cada punto es una causa. Horizontal: costo económico ponderado por VSL de las muertes al año (log). Vertical: financiamiento anual de investigación (log). Tamaño del círculo: muertes. Diagonal: proporción de equilibrio.</div>
+    </div>
+    <svg class="scatter" id="vslScatter"></svg>
+  </div>
+
+  <p class="lede small">Es el precio que el gobierno paga implícitamente por salvar a un estadounidense.
+      Multiplica las muertes anuales de cada causa por 13,2 millones de dólares y obtienes su verdadero costo económico. Luego
+      compara esa cifra con lo que realmente gastamos en prevenirla.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Financiamiento como proporción del costo de las vidas perdidas</h2>
+      <div class="sub">Cuánto de la pérdida económica anual reinvertimos en prevenir esas mismas muertes. Más alto es mejor.</div>
+    </div>
+    <div id="vslBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Ponerle precio honesto a las vidas reordena las prioridades</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Enfermedades del corazón · la mayor brecha</div><div class="ratio">0.028%</div></div>
+        <div class="body">
+          683 000 estadounidenses mueren de enfermedades del corazón cada año. Según la propia valoración del DOT, eso equivale a
+          9 billones de dólares en valor económico perdido, cada año. Frente a eso gastamos cerca de 2500 millones de dólares en
+          financiamiento de investigación, menos de tres centésimas del uno por ciento de la pérdida. Si financiáramos las
+          enfermedades del corazón con la misma proporción que el terrorismo, el presupuesto superaría los 100 000 millones de
+          dólares al año.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">EPOC (enfermedad pulmonar) · la vida más barata</div><div class="ratio">0.006%</div></div>
+        <div class="body">
+          145 000 muertes al año × 13,2 millones de dólares = cerca de 1,9 billones de dólares en valor estadístico perdido. El
+          financiamiento de investigación en EE. UU. frente a eso: alrededor de 120 millones de dólares. Eso es seis milésimas del
+          uno por ciento, la proporción más baja de cualquier causa de muerte importante en el país.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Terrorismo · sobrevalorado</div><div class="ratio">240%</div></div>
+        <div class="body">
+          16 muertes en EE. UU. en 2023 × 13,2 millones de dólares = 211 millones de dólares en valor estadístico. Solo la
+          investigación federal antiterrorista ronda los 500 millones de dólares, y las operaciones antiterroristas totales llegan
+          a decenas de miles de millones. Gastamos múltiplos del valor estadístico de las vidas perdidas. Para cualquier otra
+          causa de muerte, gastamos una fracción mínima.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">VIH/sida · la excepción heredada</div><div class="ratio">5.3%</div></div>
+        <div class="body">
+          Cerca de 5000 muertes al año × 13,2 millones de dólares = 66 000 millones de dólares en costo económico. Frente a eso:
+          3500 millones de dólares en financiamiento de investigación. Eso es 5,3 % de la pérdida económica reinvertida, por mucho
+          la proporción más alta de cualquier enfermedad. Compáralo con el 0,03 % de las enfermedades del corazón y el
+          desequilibrio es evidente.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:value-of-life");
+renderFooter();
+renderLateralNav("lateralNav", "value-of-life");
+
+function renderVSLScatter() {
+  const svgEl = document.getElementById("vslScatter");
+  const svg = d3.select(svgEl);
+  svg.selectAll("*").remove();
+  const W = svgEl.clientWidth || 1100;
+  const H = svgEl.clientHeight || 560;
+  const margin = { top: 30, right: 30, bottom: 60, left: 90 };
+
+  const x = d3.scaleLog()
+    .domain([d3.min(causes, c => c.vslCost) * 0.6, d3.max(causes, c => c.vslCost) * 1.4])
+    .range([margin.left, W - margin.right]);
+  const y = d3.scaleLog()
+    .domain([d3.min(causes, c => c.funding * 1_000_000) * 0.5, d3.max(causes, c => c.funding * 1_000_000) * 2])
+    .range([H - margin.bottom, margin.top]);
+  const r = d3.scaleSqrt()
+    .domain([d3.min(causes, c => c.deaths), d3.max(causes, c => c.deaths)])
+    .range([5, 34]);
+
+  const grid = svg.append("g").attr("class", "sc-grid");
+  // Grid only at whole decades (10^n). A log scale's minor ticks (2..9 within each
+  // decade) are unevenly spaced and clutter the background, so we skip them.
+  const decadeTicks = (d) => d3.range(Math.ceil(Math.log10(d[0])), Math.floor(Math.log10(d[1])) + 1).map(e => Math.pow(10, e));
+  decadeTicks(x.domain()).forEach(t => grid.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", margin.top).attr("y2", H - margin.bottom));
+  decadeTicks(y.domain()).forEach(t => grid.append("line").attr("y1", y(t)).attr("y2", y(t)).attr("x1", margin.left).attr("x2", W - margin.right));
+
+  // 1:1 diagonal (funding = economic cost)
+  const diag = svg.append("g");
+  const range = d3.range(Math.log10(x.domain()[0]), Math.log10(x.domain()[1]) + 0.05, 0.05);
+  const pts = range.map(e => { const v = Math.pow(10, e); return { x: x(v), y: y(v) }; }).filter(p => p.y >= margin.top && p.y <= H - margin.bottom);
+  if (pts.length > 1) {
+    diag.append("path").attr("d", d3.line().x(p => p.x).y(p => p.y)(pts)).attr("stroke", "#3c4150").attr("stroke-dasharray", "4 4").attr("fill", "none");
+    diag.append("text").attr("x", pts[pts.length - 1].x - 6).attr("y", pts[pts.length - 1].y - 6).attr("text-anchor", "end").attr("class", "sc-label").text("Financiamiento = costo VSL (punto de equilibrio)");
+  }
+
+  const xAxis = d3.axisBottom(x).tickValues([1_000_000, 1e8, 1e10, 1e12, 1e13]).tickFormat(d => "$" + d3.format(".1s")(d).replace("G", "B").replace("T", "T"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(0, ${H - margin.bottom})`).call(xAxis);
+  const yAxis = d3.axisLeft(y).tickValues([1e6, 1e8, 1e9, 1e10]).tickFormat(d => "$" + d3.format(".1s")(d).replace("G", "B"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(${margin.left}, 0)`).call(yAxis);
+
+  svg.append("text").attr("class", "sc-label").attr("x", W / 2).attr("y", H - 18).attr("text-anchor", "middle").text("→ Costo económico de las muertes (VSL × muertes, log)");
+  svg.append("text").attr("class", "sc-label").attr("transform", `rotate(-90)`).attr("x", -H / 2).attr("y", 22).attr("text-anchor", "middle").text("→ Financiamiento anual de investigación (log)");
+
+  const dotG = svg.append("g");
+  causes.forEach(c => {
+    const g = dotG.append("g").attr("class", "sc-dot").attr("transform", `translate(${x(c.vslCost)}, ${y(c.funding * 1_000_000)})`)
+      .on("mouseenter", (ev) => showVSLTip(ev, c))
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+    g.append("circle").attr("r", r(c.deaths)).attr("fill", c.color).attr("fill-opacity", 0.82).attr("stroke", "#fff").attr("stroke-opacity", 0.2);
+    g.append("text").attr("class", "sc-name").attr("text-anchor", "middle").attr("y", -r(c.deaths) - 4).text(esCause(c.id, c.name));
+  });
+}
+
+function showVSLTip(ev, c) {
+  const fundingPct = (c.fundingPerVSLDollar * 100);
+  tooltip.innerHTML = `
+    <h4 style="color:${c.color}">${esCause(c.id, c.name)}</h4>
+    <div class="row"><span>Muertes anuales</span><span>${d3.format(",")(c.deaths)}</span></div>
+    <div class="row"><span>Costo económico (VSL × muertes)</span><span>$${d3.format(",.2s")(c.vslCost).replace("G","B").replace("T","T")}</span></div>
+    <div class="row"><span>Financiamiento anual</span><span>${fmt$(c.funding)}</span></div>
+    <div class="row muted"><span>Financiamiento / costo VSL</span><span>${fundingPct < 0.01 ? fundingPct.toFixed(4) : fundingPct.toFixed(2)}%</span></div>
+    <div class="mismatch" style="color:${c.fundingPerVSLDollar >= 1 ? '#c62828' : '#2e7d32'}">
+      ${c.fundingPerVSLDollar >= 1 ? "Sobrefinanciado frente a las vidas perdidas" : "Subfinanciado por " + (1 / c.fundingPerVSLDollar).toFixed(0) + "×"}
+    </div>
+  `;
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+function renderVSLBars() {
+  const container = document.getElementById("vslBars");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.fundingPerVSLDollar - a.fundingPerVSLDollar);
+  const maxLog = Math.log10(d3.max(sorted, d => d.fundingPerVSLDollar));
+  const minLog = Math.log10(d3.min(sorted, d => d.fundingPerVSLDollar));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.fundingPerVSLDollar) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const pct = d.fundingPerVSLDollar * 100;
+    const label = pct >= 10 ? pct.toFixed(0) + "%"
+                : pct >= 1  ? pct.toFixed(1) + "%"
+                : pct >= 0.01 ? pct.toFixed(2) + "%"
+                : pct.toFixed(4) + "%";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${fmt$(d.funding)} / $${d3.format(".2s")(d.vslCost).replace("G","B").replace("T","T")} costo VSL</span>
+        </div>
+      </div>
+      <div class="score">${label}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderVSLScatter();
+renderVSLBars();
+window.addEventListener("resize", renderVSLScatter);
+</script>
+
+</body>
+</html>

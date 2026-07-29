@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Per-crime deep dives: homicide, incarceration rate, robbery, aggravated assault, burglary, motor-vehicle theft, rape, and drug trafficking. Each page maps how the crime lands in the US and compares it to the rest of the world." />
+<link rel="canonical" href="https://mortalityindex.com/crime.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Crime, per-crime rate maps for the US and the world | MortalityIndex" />
+<meta property="og:description" content="Homicide, incarceration, robbery, assault, burglary, auto theft, rape, drug offenses. State maps and country maps, sourced to FBI UCR, BJS, UNODC, and World Prison Brief." />
+<meta property="og:url" content="https://mortalityindex.com/crime.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Crime, per-crime rate maps for the US and the world | MortalityIndex" />
+<meta name="twitter:description" content="State maps and country maps, sourced to FBI UCR, BJS, UNODC, and World Prison Brief." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Crime, per-crime rate maps | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .diseases-hero { margin: 0 0 32px; }
+  .diseases-hero h1 { letter-spacing: -0.02em; }
+  .diseases-hero .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 740px; margin-top: 10px; }
+  .diseases-group-label { color: var(--muted); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin: 32px 0 8px; }
+  .diseases-group-label:first-of-type { margin-top: 18px; }
+  .dv-meta { display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 11px; letter-spacing: 0.03em; position: relative; z-index: 1; }
+  .dv-meta .chip { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-family: var(--font-mono, ui-monospace, monospace); }
+  .dv-deaths { font-size: 12px; color: var(--muted); position: relative; z-index: 1; margin-top: 2px; }
+  .dv-deaths strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dv-card.pending { opacity: 0.55; cursor: default; pointer-events: none; }
+  .dv-card.pending .dv-arrow { color: var(--muted); letter-spacing: 0.05em; }
+  .crime-roadmap-note {
+    margin-top: 22px; padding: 16px 20px; border: 1px dashed var(--line); border-radius: 12px;
+    color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 780px;
+  }
+  .crime-roadmap-note strong { color: var(--ink); }
+  .dv-crosslink-chip {
+    display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+    margin-left: 6px; font-family: var(--font-mono, ui-monospace, monospace);
+  }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page diseases-hero">
+    <h1>Crime in America and the world.</h1>
+    <p class="sub">
+      Eight crimes, each with its own page: a US state choropleth, a global country choropleth, a stat strip, and a four-panel narrative.
+      Rates are per 100,000 residents. Data comes from the <strong>FBI Uniform Crime Reporting</strong> program and the
+      <strong>Bureau of Justice Statistics</strong> for the US, and from <strong>UNODC</strong> and the <strong>World Prison Brief</strong> for world comparisons.
+      No synthesized numbers; when cross-country comparison isn't meaningful (rape, drug offenses), the page says so.
+    </p>
+  </header>
+
+  <div class="diseases-group-label">Violent crime</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="homicide.html" style="--dv-accent:#DC2626;">
+      <div class="dv-kicker">intentional homicide</div>
+      <div class="dv-title">Homicide</div>
+      <div class="dv-meta">
+        <span class="chip">UCR + BJS</span>
+        <span class="chip">UNODC 2025</span>
+      </div>
+      <div class="dv-deaths"><strong>19,800</strong> US victims / yr (2023) · <strong>5.9</strong> per 100k</div>
+      <div class="dv-thesis">The US rate is 4-8&times; peer wealthy countries. DC leads the states; Utah and Massachusetts are lowest. Globally, the Americas dominate the top ten.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="firearm-deaths.html" style="--dv-accent:#EF4444;">
+      <div class="dv-kicker">gun mortality <span class="dv-crosslink-chip">cross-listed</span></div>
+      <div class="dv-title">Firearm deaths</div>
+      <div class="dv-meta">
+        <span class="chip">CDC WONDER</span>
+        <span class="chip">also in Diseases</span>
+      </div>
+      <div class="dv-deaths"><strong>47,000</strong> US deaths / yr · ~42% homicide, ~55% suicide</div>
+      <div class="dv-thesis">Roughly 80% of US homicides involve a gun. The firearm-deaths page bundles homicide, suicide, and accidents, the US is the only wealthy country where this adds up to a top-15 cause of death.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="aggravated-assault.html" style="--dv-accent:#B91C1C;">
+      <div class="dv-kicker">attack with weapon / serious injury</div>
+      <div class="dv-title">Aggravated assault</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">US-only</span></div>
+      <div class="dv-deaths"><strong>NM 587</strong> vs <strong>ME 55</strong> · <strong>10.7&times;</strong> state gap</div>
+      <div class="dv-thesis">Non-lethal violent crime. New Mexico, Alaska, Tennessee, DC, and Arkansas lead; New England is lowest. No world map, UNODC assault definitions diverge too widely for comparison.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="robbery.html" style="--dv-accent:#DB2777;">
+      <div class="dv-kicker">theft by force or threat</div>
+      <div class="dv-title">Robbery</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">US-only</span></div>
+      <div class="dv-deaths"><strong>DC 481</strong> vs <strong>ID 7</strong> · <strong>69&times;</strong> state gap, most urban crime on the site</div>
+      <div class="dv-thesis">Almost entirely a function of urban density. DC, Maryland, California, New York, Illinois lead; rural states are orders of magnitude lower. US rate has fallen ~76% from its 1991 peak.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="rape.html" style="--dv-accent:#7C3AED;">
+      <div class="dv-kicker">sexual violence</div>
+      <div class="dv-title">Rape / sexual assault</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">revised definition</span><span class="chip">US-only</span></div>
+      <div class="dv-deaths"><strong>AK 122</strong> vs <strong>DE 15.7</strong> · reported to police</div>
+      <div class="dv-thesis">Reported rates; NCVS/NISVS surveys find 2-4&times; higher. Alaska is the genuine outlier. Page carries heavy caveats on reporting, definition, and why no world map.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">Property crime</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="burglary.html" style="--dv-accent:#4F46E5;">
+      <div class="dv-kicker">unlawful entry</div>
+      <div class="dv-title">Burglary</div>
+      <div class="dv-meta"><span class="chip">FBI UCR</span><span class="chip">national narrative</span></div>
+      <div class="dv-deaths"><strong>~270</strong> per 100k (2023) · down <strong>~84%</strong> from 1980 peak</div>
+      <div class="dv-thesis">The largest US crime decline of the last 40 years. Security technology, demographic aging, and the cashless society all contributed; state-level 2024 UCR data wasn't sourceable at build time, so this page runs narrative-only.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="motor-vehicle-theft.html" style="--dv-accent:#0891B2;">
+      <div class="dv-kicker">vehicle theft</div>
+      <div class="dv-title">Motor-vehicle theft</div>
+      <div class="dv-meta"><span class="chip">FBI UCR</span><span class="chip">national narrative</span></div>
+      <div class="dv-deaths"><strong>~283</strong> per 100k (2022) · <strong>+29%</strong> from 2019, the one reversal</div>
+      <div class="dv-thesis">Fell for 25 years as immobilizers spread, then surged after 2019, driven almost entirely by Hyundai-Kia models sold without immobilizers and viral TikTok theft tutorials.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">System &amp; enforcement</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="incarceration.html" style="--dv-accent:#D97706;">
+      <div class="dv-kicker">persons in prison</div>
+      <div class="dv-title">Incarceration rate</div>
+      <div class="dv-meta"><span class="chip">BJS 2023</span><span class="chip">World Prison Brief</span></div>
+      <div class="dv-deaths"><strong>1.9M</strong> US prisoners · <strong>542</strong> per 100k · MS 652 vs MA 96</div>
+      <div class="dv-thesis">The biggest US-vs-world anomaly on the site. The US locks up more people per capita than any major democracy, 5&times; Canada, 8&times; Germany, 16&times; Japan. El Salvador is now #1 globally after Bukele's mega-prison.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="drug-offenses.html" style="--dv-accent:#9333EA;">
+      <div class="dv-kicker">drug arrests</div>
+      <div class="dv-title">Drug offenses</div>
+      <div class="dv-meta"><span class="chip">FBI UCR Part II</span><span class="chip">enforcement index</span></div>
+      <div class="dv-deaths"><strong>~1.5M</strong> US drug arrests/yr · <strong>~85%</strong> possession, not sale</div>
+      <div class="dv-thesis">The UCR counts arrests, not offenses, so state-level numbers measure enforcement priority more than drug activity. Marijuana's share of arrests has halved since 2010 as states legalize.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="drug-overdose.html" style="--dv-accent:#A855F7;">
+      <div class="dv-kicker">fatal overdose <span class="dv-crosslink-chip">cross-listed</span></div>
+      <div class="dv-title">Drug overdose</div>
+      <div class="dv-meta">
+        <span class="chip">CDC WONDER</span>
+        <span class="chip">also in Diseases</span>
+      </div>
+      <div class="dv-deaths"><strong>105,000</strong> US deaths / yr · fentanyl era</div>
+      <div class="dv-thesis">The mortality side of the US drug picture. Arrests tell you about enforcement priorities; overdose deaths tell you what the drugs are actually doing to people.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="crime-roadmap-note">
+    <strong>On data integrity:</strong> each crime page waits until we have citable, primary-source data for both the US (FBI UCR / BJS) and, where meaningful, the world (UNODC / World Prison Brief).
+    Burglary, motor-vehicle theft, and drug offenses currently run as <em>national-level narrative pages</em> with no state choropleth, because state-level 2024 FBI UCR figures for these three categories were not accessible through a citable primary source at build time. The national numbers themselves are well sourced and live on each page. The violent-crime pages (aggravated assault, robbery, rape) are US-only because UNODC's country-level definitions for those offences diverge too widely to make a world choropleth honest; each page explains why in a note at the top.
+  </div>
+
+  <section class="page" style="margin-top: 48px; max-width: 780px;">
+    <h2 style="margin-bottom: 10px;">How Crime relates to Diseases on this site</h2>
+    <p class="sub" style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+      The <a href="diseases.html">Diseases</a> section treats <a href="firearm-deaths.html">firearm deaths</a>,
+      <a href="drug-overdose.html">drug overdose</a>, and <a href="suicide.html">suicide</a> as mortality, cause-of-death
+      framings using CDC data. The Crime section treats homicide, assault, robbery, etc. as incidents, victimization
+      framings using FBI UCR and UNODC data.
+      Pages tagged <span class="dv-crosslink-chip" style="margin-left:0;">cross-listed</span> above are the same page
+      surfaced under both sections, because the subject has a meaningful framing in each one, firearm deaths count
+      homicides, suicides, and accidents together; the Homicide page counts only intentional killings regardless of weapon.
+    </p>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="viz.js"></script>
+<script>
+  renderNav("crime");
+  renderFooter();
+</script>
+</body>
+</html>

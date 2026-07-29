@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Mortalidad, contaminación, riqueza, crimen en más de 100 países. Grafica la tasa de mortalidad frente al factor que te importe, mapéala o mira 34 años de cambio. Datos reales, sin activismo." />
+<link rel="canonical" href="https://mortalityindex.com/es/atlas/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/atlas/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/atlas/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/atlas/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean — MortalityIndex" />
+<meta property="og:description" content="Tres vistas de la mortalidad global: un diagrama de dispersión de la tasa de mortalidad frente a cualquier factor, un mapa coroplético y 34 años de cambio en un solo gráfico de líneas." />
+<meta property="og:url" content="https://mortalityindex.com/es/atlas/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-atlas-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean — MortalityIndex" />
+<meta name="twitter:description" content="Tres vistas de la mortalidad global: un diagrama de dispersión de la tasa de mortalidad frente a cualquier factor, un mapa coroplético y 34 años de cambio en un solo gráfico de líneas." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-atlas-es.png?v=1" />
+<title>El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* View tabs (Over time / Around the world) */
+  .atlas-tabs {
+    display: inline-flex; align-items: center; gap: 0;
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 4px; margin: 0 0 18px;
+  }
+  .atlas-tabs button {
+    background: transparent; color: #3A342D;
+    border: 0; border-radius: 7px;
+    padding: 9px 18px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+    font-family: var(--font-sans);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .atlas-tabs button:hover { color: #1E1B18; }
+  .atlas-tabs button.active { background: #C33A34; color: #1E1B18; }
+  .atlas-tabs button .ic { font-size: 14px; }
+
+  /* Scope switch (Global / US) */
+  .atlas-scope {
+    display: inline-flex; align-items: center; gap: 0;
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 999px; padding: 4px; margin: 0 0 14px;
+  }
+  .atlas-scope button {
+    background: transparent; color: #3A342D;
+    border: 0; border-radius: 999px;
+    padding: 7px 16px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .atlas-scope button:hover { color: #1E1B18; }
+  .atlas-scope button.active { background: #C33A34; color: #1E1B18; }
+  /* (icon rule removed, labels stand alone) */
+
+  /* Checkbox legend */
+  .atlas-legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 10px 0 18px;
+  }
+  .atlas-legend-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 8px; padding: 8px 12px;
+    cursor: pointer; user-select: none;
+    font-size: 13px; font-weight: 600;
+    color: #3A342D; transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .atlas-legend-item:hover { border-color: #4a515f; color: #1E1B18; }
+  .atlas-legend-item.on { color: #1E1B18; border-color: #3a414e; background: #F4EFE6; }
+  .atlas-legend-item .swatch { width: 14px; height: 3px; border-radius: 2px; background: #E4DED2; }
+  .atlas-legend-item input { display: none; }
+
+  /* Map chips */
+  .atlas-chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 8px 0 16px;
+  }
+  .atlas-chip {
+    background: #F4EFE6; color: #3A342D;
+    border: 1px solid #E4DED2; border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .atlas-chip:hover { border-color: #4a515f; color: #1E1B18; }
+  .atlas-chip.active { background: #C33A34; color: #1E1B18; border-color: #C33A34; }
+  .atlas-chip small { opacity: 0.7; font-weight: 400; margin-left: 4px; }
+
+  /* Chart surface */
+  .atlas-chart-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 12px 6px 8px;
+  }
+  .atlas-chart-wrap svg { display: block; width: 100%; }
+  .atlas-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .atlas-chart-wrap .axis path,
+  .atlas-chart-wrap .axis line { stroke: #E4DED2; }
+  .atlas-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .atlas-chart-wrap .grid path { stroke: transparent; }
+  .atlas-chart-wrap .baseline { stroke: #3a414e; stroke-dasharray: 3,3; }
+  .atlas-chart-wrap .baseline-label { fill: #6a7080; font-size: 11px; }
+  .atlas-chart-wrap .series-line { fill: none; stroke-width: 2.2; }
+  .atlas-chart-wrap .series-line.dim { opacity: 0.12; }
+  .atlas-chart-wrap .hover-line { stroke: #4a515f; stroke-width: 1; stroke-dasharray: 3,3; }
+  .atlas-chart-wrap .hover-dot { stroke: #E4DED2; stroke-width: 2; }
+
+  .atlas-caption {
+    color: #8C8478; font-size: 12px;
+    margin: 6px 6px 0; line-height: 1.5;
+  }
+  .atlas-commentary {
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+    color: #3A342D; font-size: 14px; line-height: 1.55;
+    margin: 16px 0 0;
+  }
+  .atlas-commentary strong { color: #1E1B18; }
+
+  .atlas-tables {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 720px) { .atlas-tables { grid-template-columns: 1fr; } }
+  .atlas-table-title {
+    font-family: var(--font-serif); font-size: 15px; color: #1E1B18; margin: 0 0 8px;
+  }
+
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* Scatter view */
+  .atlas-scatter-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 12px 6px 8px;
+  }
+  .atlas-scatter-wrap svg { display: block; width: 100%; }
+  .atlas-scatter-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .atlas-scatter-wrap .axis path,
+  .atlas-scatter-wrap .axis line { stroke: #E4DED2; }
+  .atlas-scatter-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .atlas-scatter-wrap .grid path { stroke: transparent; }
+  .atlas-scatter-wrap .axis-label {
+    fill: #3A342D; font-size: 12px; font-weight: 600;
+  }
+  .atlas-scatter-wrap circle.country-dot {
+    stroke: #E4DED2; stroke-width: 1.2;
+    cursor: pointer; transition: r 0.12s ease, stroke-width 0.12s ease;
+  }
+  .atlas-scatter-wrap circle.country-dot:hover {
+    stroke: #1E1B18; stroke-width: 2;
+  }
+  .atlas-scatter-wrap circle.country-dot.dim { opacity: 0.22; }
+
+  .region-legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 8px 0 14px;
+  }
+  .region-chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 12px; font-weight: 600; color: #3A342D;
+    cursor: pointer; user-select: none;
+    transition: all 0.15s ease;
+    font-family: var(--font-sans);
+  }
+  .region-chip:hover { border-color: #4a515f; color: #1E1B18; }
+  .region-chip.off { opacity: 0.38; }
+  .region-chip .swatch {
+    width: 10px; height: 10px; border-radius: 50%;
+  }
+
+  /* Y-axis metric picker (re-use chip styling from .atlas-chips) */
+  .scatter-y-picker-label {
+    color: #8C8478; font-size: 12px; font-weight: 600;
+    margin: 0 8px 0 0; text-transform: uppercase; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; height: 34px;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/atlas/#article",
+      "headline": "El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean",
+      "description": "Mortalidad, contaminación, riqueza, crimen en más de 100 países. Grafica la tasa de mortalidad frente al factor que te importe, mapéala o mira 34 años de cambio. Datos reales, sin activismo.",
+      "image": "https://mortalityindex.com/og/og-atlas-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/atlas/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/atlas/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean",
+          "item": "https://mortalityindex.com/es/atlas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Tres vistas, un lienzo</div>
+    <h1>El <span class="mark">Atlas</span>: cómo la muerte se mueve con todo lo demás.</h1>
+    <p class="lede">
+      Tres formas de mirar las mismas fuerzas que moldean la vida humana. <strong>Por factor</strong>: grafica cada país como un punto,
+      la tasa de mortalidad en un eje, cualquier otro factor en el otro, y ve si la correlación se sostiene. <strong>Por el mundo</strong>:
+      colorea cada país con una capa a la vez. <strong>En el tiempo</strong>: 34 años de cambio en un gráfico de líneas, indexado a 1990 = 100,
+      para que una caída del 60 % en la contaminación del aire quepa en el mismo lienzo que un aumento de 5× en las muertes por calor.
+    </p>
+    <p class="lede small">
+      Fuentes: WHO Global Health Observatory, Banco Mundial, IHME State of Global Air, Lancet Countdown 2024, UNODC, OCDE, OIT.
+      Las series de tiempo de EE. UU. provienen de CDC NVSS, EPA, FBI UCR.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2 id="atlasTitle">Siete fuerzas, 1990 → 2023</h2>
+      <div class="sub" id="atlasSub">Indexado a 1990 = 100. Activa o desactiva cualquier serie.</div>
+    </div>
+
+    <div class="atlas-tabs" id="atlasTabs" role="tablist">
+      <button role="tab" class="active" data-view="scatter">
+        <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="1.5"/><circle cx="10" cy="12" r="1.5"/><circle cx="14" cy="15" r="1.5"/><circle cx="18" cy="7" r="1.5"/><circle cx="8" cy="8" r="1.5"/><path d="M3 21V3"/><path d="M3 21h18"/></svg>
+        Por factor
+      </button>
+      <button role="tab" data-view="map">
+        <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+        Por el mundo
+      </button>
+      <button role="tab" data-view="time">
+        <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        En el tiempo
+      </button>
+    </div>
+
+    <!-- ===== Scatter view (default) ===== -->
+    <div class="view-panel active" id="viewScatter">
+      <div class="atlas-chips" id="scatterYChips">
+        <span class="scatter-y-picker-label">Eje Y</span>
+      </div>
+      <div class="atlas-commentary" id="scatterCommentary"></div>
+      <div class="region-legend" id="scatterRegions"></div>
+      <div class="atlas-scatter-wrap">
+        <svg id="scatterChart" aria-label="Gráfico de dispersión del Atlas"></svg>
+      </div>
+      <p class="atlas-caption">Cada punto es un país. La X es siempre la tasa bruta de mortalidad; el eje Y es lo que elijas arriba. Pasa el cursor sobre un punto para ver el panel completo, o haz clic en la etiqueta de una región para aislarla.</p>
+    </div>
+
+    <!-- ===== Time-series view ===== -->
+    <div class="view-panel" id="viewTime">
+      <div class="atlas-scope" id="atlasScope" role="tablist"></div>
+      <div class="atlas-legend" id="atlasLegend"></div>
+      <div class="atlas-chart-wrap">
+        <svg id="atlasChart" aria-label="Gráfico de series de tiempo del Atlas"></svg>
+      </div>
+      <p class="atlas-caption">Pasa el cursor sobre el gráfico para ver el año exacto y cada serie activa. Haz clic en los elementos de la leyenda para mostrar u ocultar líneas.</p>
+      <div class="atlas-commentary" id="atlasCommentary"></div>
+    </div>
+
+    <!-- ===== Map view ===== -->
+    <div class="view-panel" id="viewMap">
+      <div class="atlas-chips" id="mapChips"></div>
+      <div class="atlas-commentary" id="mapCommentary"></div>
+      <div class="map-legend" id="mapLegend"></div>
+      <div class="map-container">
+        <svg class="world-map" id="worldMap"></svg>
+      </div>
+      <p class="atlas-caption">Pasa el cursor sobre cualquier país para ver las siete métricas lado a lado.</p>
+    </div>
+  </div>
+
+  <!-- Map rank tables (only shown in map view) -->
+  <div class="chart-card" id="mapTablesCard" style="display:none">
+    <div class="chart-title">
+      <h2>Los diez de arriba y de abajo</h2>
+      <div class="sub" id="tablesSub">Países ordenados por la capa actual.</div>
+    </div>
+    <div class="atlas-tables">
+      <div>
+        <div class="atlas-table-title" id="topTitle">Más alto</div>
+        <div id="topTable"></div>
+      </div>
+      <div>
+        <div class="atlas-table-title" id="botTitle">Más bajo</div>
+        <div id="botTable"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que dice el Atlas, una vez que lo miras fijo</h2>
+      <div class="sub">Cuatro patrones que ambas vistas revelan</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">El calor es la línea más empinada</div><div class="ratio" id="heatMultiplier">, </div></div>
+        <div class="body">
+          En la serie de tiempo, las muertes por calor son la línea que más sube por amplio margen, a nivel mundial arriba en cerca de <span id="heatMultBody">, </span>,
+          en EE. UU. casi 6×. En el mapa, el Golfo y el sur de Asia muestran de 50 a 85 muertes relacionadas con el calor por millón al año.
+          Ninguna otra capa de este sitio se mueve tan rápido.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La esperanza de vida se estancó en EE. UU.</div><div class="ratio" id="leDelta">, </div></div>
+        <div class="body">
+          La serie de tiempo muestra la esperanza de vida de EE. UU. aplanándose alrededor de 2014 y cayendo con fuerza en 2020. A nivel mundial sube casi de forma continua
+          salvo por una única baja por COVID. Incluso en 2023, la esperanza de vida de EE. UU. sigue <span id="leBody">, </span> su pico de 2019, algo inusual para un
+          país rico.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">El PM2.5 es el hemisferio silencioso</div><div class="ratio" id="pmDelta">, </div></div>
+        <div class="body">
+          El PM2.5 de EE. UU. bajó cerca del 60 % desde 1990, uno de los mayores triunfos de salud ambiental en cualquier gráfico. Pero activa la capa del mapa
+          y Bangladés, Chad, Pakistán, India quedan en 50 a 90 μg/m³, de 10 a 18× la pauta de la WHO. Los países que respiran el peor aire casi nunca son
+          los que menciona la televisión por cable.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">El PIB es la única línea monótona</div><div class="ratio" id="gdpDelta">, </div></div>
+        <div class="body">
+          Todo lo demás baja al menos una vez: el COVID, la ola de crimen de la era del crack, 2008-09, la inflexión del calor de 2017. El PIB per cápita
+          sube a través de todo eso. En el mapa, la capa se ve como el mapa de horas de trabajo puesto de cabeza: los países más ricos trabajan menos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/atlas-data.js"></script>
+<script src="/country-metrics.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCountry = window.esCountry || ((n,f)=>f);
+const esCountryName = window.esCountryName || ((n,f)=>f!=null?f:n);
+
+renderNav("deep-dives:atlas");
+renderFooter();
+renderLateralNav("lateralNav", null);
+
+// =================================================================
+// SPANISH OVERLAYS
+// Local, page-only translation maps for the shared ATLAS_METRICS /
+// ATLAS_SCOPES data structures (loaded from atlas-data.js / country-metrics.js,
+// which are NOT modified). Underlying .key values are untouched, only the
+// display strings (label/short/unit/note/format) are overridden.
+// =================================================================
+const ATLAS_METRIC_ES = {
+  deathRate: {
+    label: "Tasa de mortalidad", short: "muertes por 1000", unit: "por 1000/año",
+    note: "Muertes brutas por cada 1000 personas al año. La guerra (Ucrania), la demografía de expatriados del Golfo (EAU, Catar) y la estructura de edad de Europa del Este distorsionan esto: léelo junto a la demografía de cada país.",
+    format: v => v.toFixed(1) + " / 1000"
+  },
+  pm25: {
+    label: "Contaminación del aire (PM2.5)", short: "μg/m³ media anual", unit: "μg/m³",
+    note: "Exposición media anual a partículas finas (WHO Ambient Air 2024). La pauta de calidad del aire de la WHO es 5 μg/m³. Bangladés, Chad, India, Pakistán están todos entre 10 y 15× esa cifra.",
+    format: v => v + " μg/m³"
+  },
+  heatDeathsPerM: {
+    label: "Muertes por calor", short: "por millón al año", unit: "por millón/año",
+    note: "Muertes relacionadas con el calor por millón de personas al año (Lancet Countdown 2024). Los estados del Golfo y el sur de Asia lideran. El calor es uno de los factores de mortalidad de más rápido crecimiento del siglo XXI.",
+    format: v => v + " / millón"
+  },
+  gdpPerCapita: {
+    label: "PIB per cápita", short: "USD, invertido", unit: "USD",
+    note: "USD corrientes, Banco Mundial 2023. Una capa donde más alto es mejor, así que oscuro significa pobre, claro significa rico. La pobreza es el correlato más fuerte con la mortalidad infantil y por enfermedades infecciosas.",
+    format: v => "$" + v.toLocaleString()
+  },
+  homicideRate: {
+    label: "Tasa de homicidio", short: "por 100 000", unit: "por 100 mil",
+    note: "Homicidios intencionales por cada 100 000 personas (UNODC). América Latina, el Caribe y partes del África subsahariana dominan. Japón, Singapur y la mayor parte de Europa son errores de redondeo.",
+    format: v => v.toFixed(1) + " / 100 mil"
+  },
+  workHoursYear: {
+    label: "Horas de trabajo anuales", short: "horas/trabajador/año", unit: "horas",
+    note: "Promedio de horas trabajadas por persona empleada al año (OCDE + OIT). Alemania y los Países Bajos rondan las 1350; Camboya y Myanmar están cerca de 2450. Karoshi no es solo una palabra japonesa.",
+    format: v => v.toLocaleString() + " h"
+  },
+  lifeExpectancy: {
+    label: "Esperanza de vida", short: "años al nacer", unit: "años",
+    note: "Banco Mundial / Perspectivas de la Población Mundial de la ONU 2022, esperanza de vida al nacer, ambos sexos. Japón y Suiza rondan los 84; Chad y Nigeria rondan los 53. Más alto es mejor: Japón y Suiza pintan lo más oscuro, Chad y Nigeria lo más claro.",
+    format: v => v.toFixed(1) + " años"
+  }
+};
+const ATLAS_METRICS_ES = ATLAS_METRICS.map(m => Object.assign({}, m, ATLAS_METRIC_ES[m.key]));
+
+const ATLAS_SERIES_LABEL_ES = {
+  deathRate:      { label: "Tasa de mortalidad por todas las causas", unit: "por 1000" },
+  lifeExpectancy: { label: "Esperanza de vida al nacer",              unit: "años" },
+  pm25:           { label: "Contaminación del aire (PM2.5)",         unit: "μg/m³" },
+  heatDeaths:     { label: "Muertes relacionadas con el calor",       unit: "muertes/año" },
+  gdpPerCapita:   { label: "PIB per cápita",                          unit: "USD (nominal)" },
+  homicideRate:   { label: "Tasa de homicidio",                       unit: "por 100 000" },
+  workHours:      { label: "Horas de trabajo anuales",                unit: "horas/trabajador" }
+};
+const ATLAS_SCOPES_ES = {};
+Object.entries(ATLAS_SCOPES).forEach(([k, scope]) => {
+  ATLAS_SCOPES_ES[k] = {
+    label: k === "us" ? "Estados Unidos" : "Global",
+    series: scope.series.map(s => Object.assign({}, s, ATLAS_SERIES_LABEL_ES[s.key]))
+  };
+});
+
+// Region labels are keyed on the English strings used by countryMetrics / REGION_COLORS;
+// this map only controls what's displayed.
+const REGION_ES = {
+  "East Asia":          "Asia Oriental",
+  "Southeast Asia":     "Sudeste Asiático",
+  "South Asia":         "Asia del Sur",
+  "Middle East":        "Medio Oriente",
+  "North Africa":       "Norte de África",
+  "Sub-Saharan Africa": "África Subsahariana",
+  "Europe":             "Europa",
+  "Americas":           "América",
+  "Oceania":            "Oceanía"
+};
+const esRegion = r => REGION_ES[r] || r;
+
+// =================================================================
+// SHARED STATE
+// =================================================================
+let currentView = "scatter";       // "scatter" | "map" | "time"  (scatter = "By factor" default)
+let scopeKey = "global";           // "global" | "us"  (time-series scope)
+const activeKeys = new Set(["deathRate", "heatDeaths", "pm25", "gdpPerCapita"]);
+let currentMetric = ATLAS_METRICS_ES[0]; // map metric
+
+// Scatter view state. X axis is always deathRate; Y axis is any other ATLAS_METRIC.
+// Default to PM2.5 because it's the overlay with the clearest pro-mortality signal.
+let scatterYKey = "pm25";
+const REGION_COLORS = {
+  "East Asia":          "#60A5FA",
+  "Southeast Asia":     "#22D3EE",
+  "South Asia":         "#F59E0B",
+  "Middle East":        "#D946EF",
+  "North Africa":       "#FBBF24",
+  "Sub-Saharan Africa": "#FB923C",
+  "Europe":             "#A78BFA",
+  "Americas":           "#F472B6",
+  "Oceania":            "#34D399"
+};
+const activeRegions = new Set(Object.keys(REGION_COLORS)); // all on by default
+
+// =================================================================
+// VIEW TABS
+// =================================================================
+function renderViewTabs() {
+  document.querySelectorAll(".atlas-tabs button").forEach(b => {
+    const isActive = b.dataset.view === currentView;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", isActive ? "true" : "false");
+  });
+  document.getElementById("viewScatter").classList.toggle("active", currentView === "scatter");
+  document.getElementById("viewTime").classList.toggle("active", currentView === "time");
+  document.getElementById("viewMap").classList.toggle("active", currentView === "map");
+  document.getElementById("mapTablesCard").style.display = currentView === "map" ? "" : "none";
+
+  if (currentView === "scatter") {
+    const ym = ATLAS_METRICS_ES.find(m => m.key === scatterYKey);
+    document.getElementById("atlasTitle").textContent = `Tasa de mortalidad vs ${ym.label.toLowerCase()}`;
+    document.getElementById("atlasSub").textContent = `Cada punto es un país. ${ym.short}.`;
+  } else if (currentView === "time") {
+    document.getElementById("atlasTitle").textContent = `${ATLAS_SCOPES_ES[scopeKey].label}: siete fuerzas, 1990 → 2023`;
+    document.getElementById("atlasSub").textContent = `Indexado a 1990 = 100. Haz clic en los elementos de la leyenda para activar o desactivar líneas.`;
+  } else {
+    document.getElementById("atlasTitle").textContent = `${currentMetric.label}, por el mundo`;
+    document.getElementById("atlasSub").textContent = `${currentMetric.short}. Pasa el cursor sobre cualquier país para ver el panel completo.`;
+  }
+}
+document.querySelectorAll(".atlas-tabs button").forEach(b => {
+  b.addEventListener("click", () => {
+    const v = b.dataset.view;
+    if (v === currentView) return;
+    currentView = v;
+    renderViewTabs();
+    if (v === "map" && !mapInitialized) initMap();
+    if (v === "map") { drawMap(); }
+    if (v === "scatter") { drawScatter(); }
+    if (typeof gtag === "function") gtag("event", "atlas_view", { view: v });
+  });
+});
+
+// =================================================================
+// TIME-SERIES VIEW
+// =================================================================
+function fmtValue(s, v) {
+  if (v == null || isNaN(v)) return "n/d";
+  if (s.key === "gdpPerCapita") return "$" + d3.format(",.0f")(v);
+  if (s.key === "heatDeaths") return d3.format(",")(v);
+  if (s.key === "homicideRate") return v.toFixed(1);
+  if (s.key === "pm25") return v.toFixed(1);
+  if (s.key === "deathRate") return v.toFixed(2);
+  if (s.key === "lifeExpectancy") return v.toFixed(1);
+  if (s.key === "workHours") return d3.format(",.0f")(v);
+  return String(v);
+}
+
+function renderScope() {
+  const root = document.getElementById("atlasScope");
+  root.innerHTML = Object.entries(ATLAS_SCOPES_ES).map(([k, s]) => `
+    <button role="tab" class="${k === scopeKey ? "active" : ""}" data-scope="${k}" aria-selected="${k === scopeKey}">
+      ${s.label}
+    </button>
+  `).join("");
+  root.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      const k = b.dataset.scope;
+      if (k !== scopeKey) {
+        scopeKey = k;
+        renderScope();
+        renderLegend();
+        drawChart();
+        updateCommentary();
+        if (typeof gtag === "function") gtag("event", "atlas_scope", { scope: k });
+      }
+    });
+  });
+}
+
+function renderLegend() {
+  const root = document.getElementById("atlasLegend");
+  const scope = ATLAS_SCOPES_ES[scopeKey];
+  root.innerHTML = scope.series.map(s => `
+    <label class="atlas-legend-item ${activeKeys.has(s.key) ? "on" : ""}" data-key="${s.key}">
+      <input type="checkbox" ${activeKeys.has(s.key) ? "checked" : ""}/>
+      <span class="swatch" style="background:${activeKeys.has(s.key) ? s.color : "#E4DED2"}"></span>
+      ${s.label}
+    </label>
+  `).join("");
+  root.querySelectorAll(".atlas-legend-item").forEach(item => {
+    item.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      const key = item.dataset.key;
+      if (activeKeys.has(key)) activeKeys.delete(key);
+      else activeKeys.add(key);
+      renderLegend();
+      drawChart();
+      if (typeof gtag === "function") gtag("event", "atlas_toggle", { series: key });
+    });
+  });
+}
+
+const chartEl = document.getElementById("atlasChart");
+const chartSvg = d3.select(chartEl);
+
+function drawChart() {
+  chartSvg.selectAll("*").remove();
+  const scope = ATLAS_SCOPES_ES[scopeKey];
+  const series = scope.series;
+
+  const containerW = chartEl.parentNode.clientWidth || 900;
+  const W = Math.max(560, containerW - 12);
+  const H = Math.min(520, Math.max(360, Math.round(W * 0.5)));
+  const margin = { top: 18, right: 22, bottom: 40, left: 50 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  chartSvg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = chartSvg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleLinear().domain([ATLAS_YEARS[0], ATLAS_YEARS[ATLAS_YEARS.length - 1]]).range([0, innerW]);
+  const activeSeries = series.filter(s => activeKeys.has(s.key));
+  let yLo = 60, yHi = 140;
+  if (activeSeries.length > 0) {
+    const allVals = activeSeries.flatMap(s => s.indexed);
+    yLo = Math.min(60, d3.min(allVals) - 5);
+    yHi = Math.max(140, d3.max(allVals) + 10);
+  }
+  const y = d3.scaleLinear().domain([yLo, yHi]).range([innerH, 0]).nice();
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("line").attr("class", "baseline")
+    .attr("x1", 0).attr("x2", innerW)
+    .attr("y1", y(100)).attr("y2", y(100));
+  g.append("text").attr("class", "baseline-label")
+    .attr("x", 2).attr("y", y(100) - 4).text("1990 = 100");
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).ticks(Math.min(8, ATLAS_YEARS.length)).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(6));
+
+  const line = d3.line()
+    .x((_, i) => x(ATLAS_YEARS[i]))
+    .y(d => y(d))
+    .curve(d3.curveMonotoneX);
+
+  series.forEach(s => {
+    const isOn = activeKeys.has(s.key);
+    g.append("path").attr("class", "series-line" + (isOn ? "" : " dim"))
+      .attr("d", line(s.indexed)).attr("stroke", s.color)
+      .attr("opacity", isOn ? 1 : 0);
+  });
+
+  const focus = g.append("g").style("display", "none");
+  focus.append("line").attr("class", "hover-line").attr("y1", 0).attr("y2", innerH);
+  const dotsG = focus.append("g");
+
+  const overlay = g.append("rect").attr("width", innerW).attr("height", innerH).attr("fill", "transparent");
+  const tooltip = document.getElementById("tooltip");
+  overlay.on("mouseenter", () => { focus.style("display", null); tooltip.style.opacity = 1; });
+  overlay.on("mouseleave", () => { focus.style("display", "none"); tooltip.style.opacity = 0; });
+  overlay.on("mousemove", (ev) => {
+    const [mx] = d3.pointer(ev, g.node());
+    const year = Math.round(x.invert(mx));
+    const clamped = Math.max(ATLAS_YEARS[0], Math.min(ATLAS_YEARS[ATLAS_YEARS.length - 1], year));
+    const idx = clamped - ATLAS_YEARS[0];
+    focus.select(".hover-line").attr("x1", x(clamped)).attr("x2", x(clamped));
+
+    const data = activeSeries.map(s => ({
+      key: s.key, label: s.label, color: s.color,
+      indexed: s.indexed[idx], raw: s.values[idx], unit: s.unit
+    }));
+    const dotSel = dotsG.selectAll("circle").data(data, d => d.key);
+    dotSel.enter().append("circle").attr("class", "hover-dot").attr("r", 4.5)
+      .merge(dotSel)
+      .attr("cx", x(clamped)).attr("cy", d => y(d.indexed))
+      .attr("fill", d => d.color);
+    dotSel.exit().remove();
+
+    const rows = data
+      .sort((a, b) => b.indexed - a.indexed)
+      .map(d => `
+        <div class="row" style="color:${d.color}">
+          <span>${d.label}</span>
+          <span>${fmtValue({ key: d.key }, d.raw)} ${d.unit} · ${d.indexed.toFixed(0)}</span>
+        </div>
+      `).join("");
+    tooltip.innerHTML = `
+      <h4 style="color:#1E1B18">${ATLAS_SCOPES_ES[scopeKey].label} · ${clamped}</h4>
+      ${rows || '<div class="muted" style="font-size:11px">Elige una o más series para ver los valores.</div>'}
+      <div class="muted" style="margin-top:6px; font-size:11px;">El segundo número es el valor indexado (1990 = 100).</div>
+    `;
+    const pad = 14;
+    let tx = ev.clientX + pad, ty = ev.clientY + pad;
+    const rect = tooltip.getBoundingClientRect();
+    if (tx + rect.width > window.innerWidth) tx = ev.clientX - rect.width - pad;
+    if (ty + rect.height > window.innerHeight) ty = ev.clientY - rect.height - pad;
+    tooltip.style.left = (tx + window.scrollX) + "px";
+    tooltip.style.top = (ty + window.scrollY) + "px";
+  });
+}
+
+function updateCommentary() {
+  const scope = ATLAS_SCOPES_ES[scopeKey];
+  const get = (key) => scope.series.find(s => s.key === key);
+  const heat = get("heatDeaths");
+  const le = get("lifeExpectancy");
+  const pm = get("pm25");
+  const gdp = get("gdpPerCapita");
+
+  const heatMult = heat.values[heat.values.length - 1] / heat.values[0];
+  const leGain = le.values[le.values.length - 1] - le.values[0];
+  const pmPct = Math.round((1 - (pm.values[pm.values.length - 1] / pm.values[0])) * 100);
+  const gdpX = gdp.values[gdp.values.length - 1] / gdp.values[0];
+
+  document.getElementById("atlasCommentary").innerHTML =
+    scopeKey === "global"
+      ? `<strong>Vista global.</strong> La esperanza de vida subió cerca de ${leGain.toFixed(1)} años en 34 años, una de las tendencias de mejora más constantes de la historia humana. El PM2.5 bajó cerca de ${pmPct}% ponderado por población. Las muertes por calor subieron cerca de ${heatMult.toFixed(1)}× en la misma ventana. El PIB per cápita subió ${gdpX.toFixed(1)}× nominal.`
+      : `<strong>Vista de EE. UU.</strong> La esperanza de vida ganó ${leGain.toFixed(1)} años, luego perdió casi todo eso en 2020-21 y solo se recuperó en parte. El PM2.5 bajó ${pmPct}%, uno de los mayores triunfos ambientales de cualquier gráfico. Las muertes por calor subieron cerca de ${heatMult.toFixed(1)}× y siguen acelerando. El PIB per cápita subió ${gdpX.toFixed(1)}× nominal.`;
+
+  document.getElementById("heatMultiplier").textContent = heatMult.toFixed(1) + "×";
+  document.getElementById("heatMultBody").textContent = heatMult.toFixed(1) + "× más alto";
+  document.getElementById("leDelta").textContent = (leGain >= 0 ? "+" : "") + leGain.toFixed(1) + " años";
+  document.getElementById("leBody").textContent = scopeKey === "us" ? "por debajo de" : "por encima de";
+  document.getElementById("pmDelta").textContent = "−" + pmPct + "%";
+  document.getElementById("gdpDelta").textContent = gdpX.toFixed(1) + "×";
+}
+
+// =================================================================
+// SCATTER VIEW (default)
+// X axis = death rate (locked). Y axis = any other Atlas metric.
+// =================================================================
+const scatterEl = document.getElementById("scatterChart");
+const scatterSvg = d3.select(scatterEl);
+
+function renderScatterYChips() {
+  const root = document.getElementById("scatterYChips");
+  // Preserve the "Eje Y" label; rebuild chips after it.
+  root.querySelectorAll(".atlas-chip").forEach(n => n.remove());
+  // Death rate is the X axis, so exclude it from Y options.
+  const yOptions = ATLAS_METRICS_ES.filter(m => m.key !== "deathRate");
+  yOptions.forEach(m => {
+    const btn = document.createElement("button");
+    btn.className = "atlas-chip" + (m.key === scatterYKey ? " active" : "");
+    btn.dataset.ykey = m.key;
+    btn.innerHTML = `${m.label}<small>${m.short}</small>`;
+    btn.addEventListener("click", () => {
+      if (scatterYKey === m.key) return;
+      scatterYKey = m.key;
+      renderScatterYChips();
+      renderScatterCommentary();
+      drawScatter();
+      renderViewTabs();
+      if (typeof gtag === "function") gtag("event", "atlas_scatter_y", { metric: m.key });
+    });
+    root.appendChild(btn);
+  });
+}
+
+function renderScatterRegions() {
+  const root = document.getElementById("scatterRegions");
+  root.innerHTML = Object.entries(REGION_COLORS).map(([r, c]) => `
+    <button class="region-chip ${activeRegions.has(r) ? "" : "off"}" data-region="${r}">
+      <span class="swatch" style="background:${c}"></span>${esRegion(r)}
+    </button>
+  `).join("");
+  root.querySelectorAll(".region-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const r = chip.dataset.region;
+      if (activeRegions.has(r)) activeRegions.delete(r);
+      else activeRegions.add(r);
+      // If user turned everything off, turn it all back on to avoid empty charts.
+      if (activeRegions.size === 0) Object.keys(REGION_COLORS).forEach(k => activeRegions.add(k));
+      renderScatterRegions();
+      drawScatter();
+    });
+  });
+}
+
+function renderScatterCommentary() {
+  const ym = ATLAS_METRICS_ES.find(m => m.key === scatterYKey);
+  // Explain the axes + what a flat-to-rising pattern means.
+  const direction = ym.invert
+    ? `Los puntos en la <strong>esquina inferior derecha</strong> son países con una tasa de mortalidad alta y un valor bajo de ${ym.label.toLowerCase()}, la combinación más dura. Los puntos en la <strong>esquina superior izquierda</strong> son países con un valor alto de ${ym.label.toLowerCase()} y una tasa de mortalidad baja.`
+    : `Los puntos en la <strong>esquina superior derecha</strong> son países con una tasa de mortalidad alta y un valor alto de ${ym.label.toLowerCase()}. Los puntos en la <strong>esquina inferior izquierda</strong> tienen valores bajos en ambos.`;
+  document.getElementById("scatterCommentary").innerHTML =
+    `<strong>X:</strong> tasa bruta de mortalidad por cada 1000 personas (WHO / UN DESA). <strong>Y:</strong> ${ym.label.toLowerCase()} (${ym.unit}). ${direction}`;
+}
+
+function drawScatter() {
+  scatterSvg.selectAll("*").remove();
+  const ym = ATLAS_METRICS_ES.find(m => m.key === scatterYKey);
+  if (!ym) return;
+
+  const containerW = scatterEl.parentNode.clientWidth || 900;
+  const W = Math.max(560, containerW - 12);
+  const H = Math.min(560, Math.max(380, Math.round(W * 0.6)));
+  const margin = { top: 18, right: 24, bottom: 52, left: 66 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  scatterSvg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = scatterSvg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  // Data: every country with both metrics present.
+  const data = atlasCountryList.filter(c => c.deathRate != null && c[ym.key] != null);
+  if (data.length === 0) {
+    g.append("text").attr("x", innerW / 2).attr("y", innerH / 2)
+      .attr("text-anchor", "middle").attr("fill", "#8C8478")
+      .text("Ningún país tiene ambas métricas para esta capa.");
+    return;
+  }
+
+  const xExtent = d3.extent(data, d => d.deathRate);
+  const yExtent = d3.extent(data, d => d[ym.key]);
+  const xPad = (xExtent[1] - xExtent[0]) * 0.06;
+  const yPad = (yExtent[1] - yExtent[0]) * 0.06;
+  const x = d3.scaleLinear().domain([Math.max(0, xExtent[0] - xPad), xExtent[1] + xPad]).range([0, innerW]).nice();
+  const y = d3.scaleLinear().domain([Math.max(0, yExtent[0] - yPad), yExtent[1] + yPad]).range([innerH, 0]).nice();
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+  g.append("g").attr("class", "grid")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).tickSize(-innerH).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(v => v + " / mil"));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(6).tickFormat(v => {
+      if (ym.key === "gdpPerCapita") return "$" + d3.format(",.0f")(v);
+      if (ym.key === "workHoursYear") return d3.format(",.0f")(v);
+      if (v >= 1000) return d3.format(",.0f")(v);
+      return v;
+    }));
+
+  // Axis labels
+  g.append("text").attr("class", "axis-label")
+    .attr("x", innerW / 2).attr("y", innerH + 42)
+    .attr("text-anchor", "middle")
+    .text("Tasa bruta de mortalidad (por 1000 / año)");
+  g.append("text").attr("class", "axis-label")
+    .attr("transform", `translate(-52,${innerH / 2}) rotate(-90)`)
+    .attr("text-anchor", "middle")
+    .text(`${ym.label} (${ym.unit})`);
+
+  const tooltip = document.getElementById("tooltip");
+
+  const dotG = g.append("g");
+  dotG.selectAll("circle.country-dot")
+    .data(data, d => d.iso)
+    .join("circle")
+    .attr("class", d => "country-dot" + (activeRegions.has(d.region) ? "" : " dim"))
+    .attr("cx", d => x(d.deathRate))
+    .attr("cy", d => y(d[ym.key]))
+    .attr("r", 6)
+    .attr("fill", d => REGION_COLORS[d.region] || "#8C8478")
+    .on("mouseenter", (ev, d) => {
+      const rows = ATLAS_METRICS_ES.map(m => {
+        const v = d[m.key];
+        const active = m.key === "deathRate" || m.key === scatterYKey;
+        return `<div class="row" style="${active ? "color:#1E1B18;font-weight:600;" : ""}">
+          <span>${m.label}</span><span>${v == null ? ", " : m.format(v)}</span>
+        </div>`;
+      }).join("");
+      tooltip.innerHTML = `
+        <h4 style="color:#1E1B18">${esCountry(d.iso, d.name)}</h4>
+        ${rows}
+        <div class="muted" style="margin-top:6px; font-size:11px;">${esRegion(d.region)}</div>
+      `;
+      tooltip.style.opacity = 1;
+      moveTip(ev);
+    })
+    .on("mousemove", (ev) => moveTip(ev))
+    .on("mouseleave", () => hideTip());
+}
+
+// =================================================================
+// MAP VIEW
+// =================================================================
+const mapEl = document.getElementById("worldMap");
+const mapSvg = d3.select(mapEl);
+let cachedTopo = null;
+let mapInitialized = false;
+
+function initMap() {
+  mapInitialized = true;
+  renderMapChips();
+  document.getElementById("mapCommentary").innerHTML = currentMetric.note;
+  renderMapLegend();
+  drawMap();
+  renderRankTables();
+}
+
+function renderMapChips() {
+  const root = document.getElementById("mapChips");
+  root.innerHTML = ATLAS_METRICS_ES.map(m => `
+    <button class="atlas-chip ${m.key === currentMetric.key ? "active" : ""}" data-metric="${m.key}">
+      ${m.label}<small>${m.short}</small>
+    </button>
+  `).join("");
+  root.querySelectorAll(".atlas-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = ATLAS_METRICS_ES.find(m => m.key === btn.dataset.metric);
+      if (next) setMapMetric(next);
+    });
+  });
+}
+
+function setMapMetric(m) {
+  currentMetric = m;
+  document.getElementById("atlasTitle").textContent = `${m.label}, por el mundo`;
+  document.getElementById("atlasSub").textContent = `${m.short}. Pasa el cursor sobre cualquier país para ver el panel completo.`;
+  document.getElementById("mapCommentary").innerHTML = m.note;
+  renderMapChips();
+  renderMapLegend();
+  drawMap();
+  renderRankTables();
+  if (typeof gtag === "function") gtag("event", "atlas_map_metric", { metric: m.key });
+}
+
+function metricColor(value, m) {
+  if (value == null || isNaN(value)) return "#F4EFE6";
+  const vals = atlasCountryList.map(c => c[m.key]).filter(v => v != null);
+  const lo = d3.min(vals), hi = d3.max(vals);
+  let t = (value - lo) / (hi - lo);
+  if (m.invert) t = 1 - t;
+  t = Math.max(0, Math.min(1, t));
+  return d3.interpolateRgb(m.color[0], m.color[1])(t);
+}
+
+function renderMapLegend() {
+  const m = currentMetric;
+  const vals = atlasCountryList.map(c => c[m.key]).filter(v => v != null).sort((a, b) => a - b);
+  const stops = [0, 0.2, 0.4, 0.6, 0.8, 1].map(q => vals[Math.floor(q * (vals.length - 1))]);
+  const root = document.getElementById("mapLegend");
+  const hi = m.invert ? "pobre" : "alto";
+  const lo = m.invert ? "rico" : "bajo";
+  root.innerHTML = `
+    <span class="legend-label">${m.label} (${m.unit})</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${metricColor(v, m)};" title="${m.format(v)}"><span>${m.format(v)}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">${lo} → ${hi}</span>
+  `;
+}
+
+function drawMap() {
+  mapSvg.selectAll("*").remove();
+  const W = Math.max(600, mapEl.clientWidth || 1100);
+  const H = Math.round(W * 0.52);
+  mapSvg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const projection = d3.geoNaturalEarth1().translate([W / 2, H / 2]).scale(W / 6);
+  const path = d3.geoPath(projection);
+
+  const render = (topo) => {
+    const countries = topojson.feature(topo, topo.objects.countries).features;
+    mapSvg.append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", H)
+       .attr("fill", "#E4DED2").attr("stroke", "none");
+    const g = mapSvg.append("g");
+    g.selectAll("path.country")
+      .data(countries)
+      .join("path")
+      .attr("class", "country")
+      .attr("d", path)
+      .attr("fill", d => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryMetrics[iso];
+        return metricColor(c ? c[currentMetric.key] : null, currentMetric);
+      })
+      .attr("stroke", "#F4EFE6").attr("stroke-width", 0.5)
+      .on("mouseenter", (ev, d) => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryMetrics[iso];
+        const fallback = esCountry(iso, d.properties && d.properties.name);
+        showCountryTip(ev, c, fallback);
+      })
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+  };
+
+  if (cachedTopo) { render(cachedTopo); }
+  else {
+    d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+      cachedTopo = topo;
+      render(topo);
+    }).catch(err => {
+      mapSvg.append("text").attr("x", W / 2).attr("y", H / 2).attr("text-anchor", "middle")
+         .attr("fill", "#3A342D").text("No se pudo cargar la topología del mapa mundial.");
+      console.error(err);
+    });
+  }
+}
+
+function showCountryTip(ev, c, fallbackName) {
+  const tooltip = document.getElementById("tooltip");
+  if (!c) {
+    tooltip.innerHTML = `
+      <h4 style="color:#3A342D">${fallbackName || "Desconocido"}</h4>
+      <div class="muted" style="font-size:11px">No hay datos del Atlas cargados para este país.</div>
+    `;
+  } else {
+    const rows = ATLAS_METRICS_ES.map(m => {
+      const v = c[m.key];
+      const active = m.key === currentMetric.key;
+      return `<div class="row" style="${active ? "color:#1E1B18;font-weight:600;" : ""}">
+        <span>${m.label}</span><span>${m.format(v)}</span>
+      </div>`;
+    }).join("");
+    tooltip.innerHTML = `
+      <h4 style="color:#1E1B18">${esCountry(c.iso, c.name)}</h4>
+      ${rows}
+      <div class="muted" style="margin-top:6px; font-size:11px;">${esRegion(c.region)}</div>
+    `;
+  }
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+function renderRankTables() {
+  const m = currentMetric;
+  const sorted = [...atlasCountryList]
+    .filter(c => c[m.key] != null)
+    .sort((a, b) => b[m.key] - a[m.key]);
+  const top = sorted.slice(0, 10);
+  const bot = sorted.slice(-10).reverse();
+
+  const maxVal = sorted[0][m.key];
+  const minVal = sorted[sorted.length - 1][m.key];
+  const range = maxVal - minVal || 1;
+
+  document.getElementById("topTitle").textContent = m.invert ? `Más ricos (mayor ${m.label.toLowerCase()})` : `Mayor ${m.label.toLowerCase()}`;
+  document.getElementById("botTitle").textContent = m.invert ? `Más pobres (menor ${m.label.toLowerCase()})` : `Menor ${m.label.toLowerCase()}`;
+  document.getElementById("tablesSub").textContent = `Países ordenados por ${m.label.toLowerCase()} (${m.unit}).`;
+
+  const paint = (containerId, rows) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = "";
+    rows.forEach(r => {
+      const v = r[m.key];
+      const pct = Math.min(1, (v - minVal) / range);
+      const width = 6 + pct * 90;
+      const color = metricColor(v, m);
+      const row = document.createElement("div");
+      row.className = "fpd-row";
+      row.innerHTML = `
+        <div class="name" style="color:#1E1B18">${esCountry(r.iso, r.name)}</div>
+        <div class="fpd-bar-container">
+          <div class="fpd-bar" style="width:${width}%; background:${color};">
+            <span>${esRegion(r.region)}</span>
+          </div>
+        </div>
+        <div class="score">${m.format(v)}</div>
+      `;
+      el.appendChild(row);
+    });
+  };
+  paint("topTable", top);
+  paint("botTable", bot);
+}
+
+// Tooltip movement helpers (local, because viz.js may not export)
+function moveTip(ev) {
+  const tip = document.getElementById("tooltip");
+  if (!tip) return;
+  const pad = 14;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  const rect = tip.getBoundingClientRect();
+  if (x + rect.width > window.innerWidth) x = ev.clientX - rect.width - pad;
+  if (y + rect.height > window.innerHeight) y = ev.clientY - rect.height - pad;
+  tip.style.left = (x + window.scrollX) + "px";
+  tip.style.top  = (y + window.scrollY) + "px";
+}
+function hideTip() {
+  const t = document.getElementById("tooltip");
+  if (t) t.style.opacity = 0;
+}
+
+// =================================================================
+// KICK OFF
+// =================================================================
+// Default view is the scatter
+renderScatterYChips();
+renderScatterRegions();
+renderScatterCommentary();
+drawScatter();
+
+// Pre-render the time-series machinery so switching to that tab is instant
+renderScope();
+renderLegend();
+drawChart();
+updateCommentary();
+
+// Pre-render the map too, since "Around the world" is a core tab.
+initMap();
+
+renderViewTabs();
+window.addEventListener("resize", () => {
+  drawChart();
+  if (mapInitialized) drawMap();
+  if (currentView === "scatter") drawScatter();
+});
+</script>
+
+</body>
+</html>

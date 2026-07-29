@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Mode. Deaths per billion passenger-miles by transport mode. Motorcycles at 213, cars at 7.3, buses at 0.11, commercial aviation at 0.07. A 3,000x gap between safest and riskiest." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-mode.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Mode: a 3,000x safety gap | MortalityIndex" />
+<meta property="og:description" content="US passenger-mile mortality by transport mode. Motorcycles vs aviation vs buses." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-mode.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Mode | MortalityIndex" />
+<meta name="twitter:description" content="US deaths per billion passenger-miles by mode." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Mode | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Transport Mode</div>
+    <h1>Motorcycles are <span class="mark">3,000x more lethal</span> per mile than airlines.</h1>
+    <p class="lede">
+      Passenger-mile mortality varies by more than three orders of magnitude across US transport modes. Motorcycles run 213 deaths
+      per billion passenger-miles. Cars run 7.3. Passenger rail runs about 0.4. Scheduled US commercial aviation runs under 0.07.
+      A commercial flight is roughly 100x safer per mile than a car and 3,000x safer than a motorcycle. Yet US public perception
+      of transport risk is systematically inverted: people dramatically overestimate flight risk and underestimate driving risk.
+    </p>
+    <p class="lede small">
+      Sources: Bureau of Transportation Statistics National Transportation Statistics Table 2-1, NHTSA FARS 2022, FAA accident
+      data 2013-2022, IIHS Motorcycle Facts 2022, Savage IJTE 2013 "Comparing the Fatality Risks in United States Transportation
+      across Modes and over Time", NTSB annual review.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US deaths per billion passenger-miles, by mode</h2>
+      <div class="sub">BTS / Savage 2013 ten-year average. Motorcycles lead by orders of magnitude.</div>
+    </div>
+    <div id="modeBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US deaths per billion passenger-miles, log scale</h2>
+      <div class="sub">Same data on a log10 axis so the two safest modes are legible.</div>
+    </div>
+    <div id="modeLogBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Risk per mile is not what most people think it is</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Motorcycle vs car: 29x</div><div class="ratio">per mile</div></div>
+        <div class="body">
+          Motorcycles kill their riders at about 29 times the rate of car occupants per mile traveled. US motorcycle registrations
+          are under 4% of all vehicles, but motorcyclists make up about 14% of all US traffic deaths. Helmet use, training, and
+          alcohol involvement are the strongest modifiable risk factors.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Airlines: safer than walking</div><div class="ratio">per passenger-mile</div></div>
+        <div class="body">
+          US scheduled commercial airlines run roughly 0.07 deaths per billion passenger-miles. Walking runs about 30. That is 400x
+          safer per mile for airlines. This is part of why per-mile comparisons can be misleading: typical walking trips and typical
+          flight trips differ by multiple orders of magnitude in distance and setting.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Buses are the quiet champion</div><div class="ratio">0.11 per billion pm</div></div>
+        <div class="body">
+          Intercity and transit buses run about 0.11 deaths per billion passenger-miles. That is comparable to commercial aviation
+          and about 66x safer per mile than cars. Yet bus safety gets little public attention. For most intercity trips under 500
+          miles, taking the bus is statistically safer than flying door-to-door.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Car mode dominates US exposure</div><div class="ratio">82% of person-miles</div></div>
+        <div class="body">
+          About 82% of US person-miles are in cars and light trucks. Cars are neither the safest nor the riskiest mode per mile,
+          but they account for more than 90% of US total transport deaths simply because Americans use them more than any other
+          mode. Any large reduction in US transport mortality requires car-miles to become safer or to be replaced by safer modes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:mode");
+renderFooter();
+renderLateralNav("lateralNav", "mode");
+
+// US deaths per billion passenger-miles, 10-year avg, BTS / Savage 2013.
+const modes = [
+  { name: "Motorcycle",         rate: 213.0,  color: "#7F1D1D" },
+  { name: "Walking",            rate:  30.0,  color: "#B91C1C" },
+  { name: "Bicycle",            rate:  20.0,  color: "#DC2626" },
+  { name: "Car / light truck",  rate:   7.3,  color: "#EF4444" },
+  { name: "Rail (Amtrak+commuter)", rate: 0.43, color: "#F59E0B" },
+  { name: "Urban transit bus",  rate:   0.11, color: "#0891B2" },
+  { name: "Intercity bus",      rate:   0.11, color: "#1E40AF" },
+  { name: "Commercial aviation",rate:   0.07, color: "#065F46" }
+];
+
+function renderLinear(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...modes].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(2)} per bn pax-mile</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(2)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderLog(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...modes].sort((a, b) => b.rate - a.rate);
+  const logMax = Math.log10(d3.max(sorted, d => d.rate));
+  const logMin = Math.log10(d3.min(sorted, d => d.rate));
+  sorted.forEach(d => {
+    const logVal = Math.log10(d.rate);
+    const width = 5 + ((logVal - logMin) / (logMax - logMin)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>log10 = ${logVal.toFixed(2)}</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(2)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderLinear("modeBars");
+renderLog("modeLogBars");
+</script>
+
+</body>
+</html>

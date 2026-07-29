@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Heart disease kills ~702,000 Americans each year, the #1 cause of death in 43 of 51 US states and DC. Maps of US and world mortality, funding per death, medical spend, and why the leading killer gets 2.5% of news coverage." />
+<link rel="canonical" href="https://mortalityindex.com/heart-disease.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Heart disease: the #1 killer in 43 of 51 US states and DC | MortalityIndex" />
+<meta property="og:description" content="Where heart disease kills Americans, where it kills the world, how much we spend on it, and why it absorbs a small fraction of the attention it deserves." />
+<meta property="og:url" content="https://mortalityindex.com/heart-disease.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Heart disease: the #1 killer in 43 of 51 US states and DC | MortalityIndex" />
+<meta name="twitter:description" content="US state map, world map, funding, and medical spend for the leading cause of death." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Heart disease: the #1 killer in 43 of 51 US states and DC | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* Disease page, shared styles for any disease-level deep dive. */
+  .dx-hero {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: end; margin: 0 0 28px;
+  }
+  @media (max-width: 720px) {
+    .dx-hero { grid-template-columns: 1fr; }
+  }
+  .dx-icd {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #14161c; border: 1px solid #2a2e37;
+    border-radius: 999px; padding: 6px 14px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px; color: #c9cdd6; letter-spacing: 0.03em;
+  }
+  .dx-icd strong { color: #fff; font-weight: 600; }
+
+  .dx-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin: 0 0 28px;
+  }
+  @media (max-width: 900px) { .dx-stats { grid-template-columns: repeat(2, 1fr); } }
+  .dx-stat {
+    background: #14161c; border: 1px solid #2a2e37;
+    border-radius: 12px; padding: 18px 18px 16px;
+  }
+  .dx-stat .lab {
+    font-size: 11px; color: #8a8f9b; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 600; margin: 0 0 6px;
+  }
+  .dx-stat .num {
+    font-family: var(--font-serif);
+    font-size: 32px; color: #fff; margin: 0 0 4px;
+    line-height: 1;
+  }
+  .dx-stat .unit { font-size: 13px; color: #c9cdd6; }
+  .dx-stat .src  { font-size: 11px; color: #6a7080; margin-top: 6px; }
+
+  /* Map blocks */
+  .dx-map-wrap {
+    background: #0d0e12; border: 1px solid #1e2028;
+    border-radius: 10px; padding: 12px 6px 8px;
+  }
+  .dx-map-wrap svg { display: block; width: 100%; }
+  .dx-map-wrap .country, .dx-map-wrap .state {
+    cursor: pointer; transition: opacity 0.12s ease;
+  }
+  .dx-map-wrap .country:hover, .dx-map-wrap .state:hover {
+    opacity: 0.85;
+  }
+
+  .dx-legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 10px; margin: 10px 2px 14px;
+    font-size: 12px; color: #8a8f9b;
+  }
+  .dx-legend .legend-bar {
+    display: inline-flex; border: 1px solid #2a2e37; border-radius: 6px; overflow: hidden;
+  }
+  .dx-legend .legend-step {
+    width: 56px; height: 22px; position: relative;
+  }
+  .dx-legend .legend-step span {
+    position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: #8a8f9b; white-space: nowrap;
+  }
+  .dx-legend .legend-marker { color: #c9cdd6; font-weight: 600; font-size: 11px; }
+
+  .dx-ranks {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 720px) { .dx-ranks { grid-template-columns: 1fr; } }
+  .dx-rank-title {
+    font-family: var(--font-serif); font-size: 15px; color: #fff; margin: 0 0 8px;
+  }
+  .dx-rank-row {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px;
+    align-items: center; padding: 6px 0; border-bottom: 1px solid #1e2028;
+    font-size: 13px;
+  }
+  .dx-rank-row:last-child { border-bottom: 0; }
+  .dx-rank-row .name { color: #fff; font-weight: 600; }
+  .dx-rank-row .bar {
+    height: 6px; background: #2a2e37; border-radius: 3px;
+    overflow: hidden; position: relative;
+  }
+  .dx-rank-row .bar-fill {
+    position: absolute; inset: 0; border-radius: 3px;
+  }
+  .dx-rank-row .val { color: #c9cdd6; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero">
+    <div>
+      <div class="kicker">Disease deep dive · Heart disease</div>
+      <h1>The <span class="mark">leading cause of death</span> in America, almost everywhere.</h1>
+      <p class="lede">
+        Heart disease kills about <strong>702,000 Americans</strong> every year, roughly one American every 45 seconds.
+        Among the ten tracked causes on this site, it is the top killer in <strong>43 of 51</strong> US states and DC (cancer
+        takes the lead in eight Western and Northern states). Yet heart disease absorbs about 2.5% of mortality-related news
+        coverage and less than 4% of federal disease-research dollars.
+      </p>
+      <p class="lede small">
+        "Heart disease" on this page covers ischemic heart disease plus other diseases of the heart (ICD-10 I00–I09, I11, I13, I20–I51).
+        State numbers are age-adjusted deaths per 100,000 from CDC WONDER (2022). World numbers are age-standardized deaths per 100,000
+        from IHME Global Burden of Disease 2023 for all cardiovascular diseases (ICD-10 I00–I99), as reported by Our World in Data.
+      </p>
+    </div>
+    <div>
+      <span class="dx-icd">ICD-10 <strong>I20–I25</strong> · ischemic heart</span>
+    </div>
+  </header>
+
+  <!-- ================= STAT STRIP ================= -->
+  <div class="dx-stats">
+    <div class="dx-stat">
+      <div class="lab">US deaths / year</div>
+      <div class="num">702,000</div>
+      <div class="unit">~1 every 45 seconds</div>
+      <div class="src">CDC NVSS 2022</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">US research funding</div>
+      <div class="num">$2.5B</div>
+      <div class="unit">NIH NHLBI $1.6B + AHA ~$900M</div>
+      <div class="src">NIH RCDC 2023 · AHA 2023</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">US medical spend</div>
+      <div class="num">$219B</div>
+      <div class="unit">direct medical cost, all CVD</div>
+      <div class="src">AHA Stat Update 2024</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">Research $ per death</div>
+      <div class="num">$3,650</div>
+      <div class="unit">research funding ÷ annual deaths</div>
+      <div class="src">Derived from NIH + CDC</div>
+    </div>
+  </div>
+
+  <!-- ================= US MAP ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where heart disease kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state. The "Stroke Belt" runs MS–LA–AR–AL–OK. Minnesota, Hawaii, Washington, and Colorado sit at roughly half the mortality rate.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of heart disease mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div>
+        <div class="dx-rank-title">Highest mortality</div>
+        <div id="usTop"></div>
+      </div>
+      <div>
+        <div class="dx-rank-title">Lowest mortality</div>
+        <div id="usBot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WORLD MAP ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where heart disease kills the world</h2>
+      <div class="sub">Age-standardized cardiovascular death rate per 100,000, 2023. Monaco, Israel, Korea, Japan, and France are under 80 per 100k. Central Asia, the Pacific islands, and Egypt run ten times higher.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of cardiovascular mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div>
+        <div class="dx-rank-title">Highest mortality</div>
+        <div id="worldTop"></div>
+      </div>
+      <div>
+        <div class="dx-rank-title">Lowest mortality</div>
+        <div id="worldBot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NARRATIVE ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why the leading killer is the quietest</h2>
+      <div class="sub">The four reasons heart disease loses the attention competition</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Chronic and slow</div><div class="ratio">0.03×</div></div>
+        <div class="body">
+          Heart disease kills quietly, usually at the end of a long life. It has no news hook, no obvious villain,
+          no single event to photograph. News attention favors the sudden, the violent, and the rare; heart disease is
+          the opposite on all three.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Under-funded per death</div><div class="ratio">$3.6k</div></div>
+        <div class="body">
+          Federal research spends about <strong>$3,650 per American killed</strong> by heart disease. Breast cancer research
+          spends about $18,000 per death. Terrorism research spends tens of millions per death. The difference is not danger,
+          it is advocacy and narrative.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">No movement, no ribbon</div><div class="ratio">, </div></div>
+        <div class="body">
+          Breast cancer has pink ribbons, AIDS has red ribbons, suicide prevention has yellow ribbons. Heart disease has
+          American Heart Month every February, which most Americans do not notice. The single largest killer in the country
+          has the weakest consumer-facing brand of any major cause.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Prevention sells badly</div><div class="ratio">100×</div></div>
+        <div class="body">
+          For every dollar the US spends <em>researching</em> heart disease, it spends roughly <strong>$100 treating it</strong>.
+          Procedures pay; prevention doesn't. The US health system earns more when heart disease exists than when it is
+          averted, and the map above is what that incentive structure looks like in lives.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TREND CARD ANCHOR ================= -->
+  <!-- renderCauseTrend() inserts the time-series card before this div. -->
+  <div id="dxTrendAnchor"></div>
+
+  <!-- ================= NEXT ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How heart disease ranks against every other way Americans die</div>
+    </div>
+    <p style="color:#c9cdd6; font-size:14px; margin:8px 0 14px;">
+      Heart disease is not just the biggest killer. It is the most structurally ignored one. The pages below place it next to every other cause.
+    </p>
+    <div class="dv-grid">
+      <a class="dv-card" href="death-vs-funding.html" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Research dollars per American life lost, cause by cause. Heart disease ranks second-lowest.</div>
+        <div class="dv-arrow">OPEN →</div>
+      </a>
+      <a class="dv-card" href="death-vs-news.html" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News Coverage</strong></div>
+        <div class="dv-thesis">Share of deaths vs share of news coverage. Heart disease: 30% of deaths, 2.5% of coverage.</div>
+        <div class="dv-arrow">OPEN →</div>
+      </a>
+      <a class="dv-card" href="death-vs-medical-spend.html" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Spend vs prevent</div>
+        <div class="dv-title">Death vs <strong>Medical Spend</strong></div>
+        <div class="dv-thesis">Total US medical spending per cause. Heart disease: $219B a year, mostly on treatment.</div>
+        <div class="dv-arrow">OPEN →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="disease-state-data.js"></script>
+<script src="disease-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("");
+renderFooter();
+renderCauseTrend("heart", ["#220a0f", "#E63946"]);
+
+// =================================================================
+// US STATE MAP, heart disease
+// =================================================================
+(function renderUSHeart() {
+  const KEY = "heart_disease";
+  const COLOR_LO = "#220a0f";
+  const COLOR_HI = "#E63946";
+
+  const states = Object.entries(US_STATES).map(([fips, s]) => ({
+    fips, ...s, val: s[KEY]
+  }));
+  const vals = states.map(d => d.val);
+  const lo = d3.min(vals), hi = d3.max(vals);
+  const scale = d3.scaleLinear().domain([lo, hi]).range([0, 1]).clamp(true);
+  const color = v => v == null ? "#242832" : d3.interpolateRgb(COLOR_LO, COLOR_HI)(scale(v));
+
+  // Legend
+  const legendEl = document.getElementById("usLegend");
+  const stops = [lo, lo + (hi - lo) * 0.25, lo + (hi - lo) * 0.5, lo + (hi - lo) * 0.75, hi];
+  legendEl.innerHTML = `
+    <span>Age-adjusted deaths per 100,000</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${color(v)}"><span>${Math.round(v)}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">Low → High</span>
+  `;
+
+  // Map
+  const svg = d3.select("#usMap");
+  const el = document.getElementById("usMap");
+  const W = Math.max(600, el.clientWidth || 1100);
+  const H = Math.round(W * 0.58);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const projection = d3.geoAlbersUsa().translate([W / 2, H / 2]).scale(W * 1.2);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(topo => {
+    const features = topojson.feature(topo, topo.objects.states).features;
+    svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#0b0c10");
+    const lookup = Object.fromEntries(states.map(s => [s.fips, s]));
+    svg.append("g").selectAll("path")
+      .data(features)
+      .join("path")
+      .attr("class", "state")
+      .attr("d", path)
+      .attr("fill", d => {
+        const fips = String(d.id).padStart(2, "0");
+        const s = lookup[fips];
+        return color(s ? s.val : null);
+      })
+      .attr("stroke", "#16181d")
+      .attr("stroke-width", 0.6)
+      .on("mouseenter", (ev, d) => {
+        const fips = String(d.id).padStart(2, "0");
+        const s = lookup[fips];
+        const t = document.getElementById("tooltip");
+        if (s) {
+          t.innerHTML = `
+            <h4>${s.name}</h4>
+            <div class="row"><span>Heart disease</span><span><strong>${s.val}</strong> per 100k</span></div>
+            <div class="muted" style="margin-top:6px;font-size:11px">Age-adjusted · CDC WONDER 2022</div>
+          `;
+        } else {
+          t.innerHTML = `<h4>${d.properties && d.properties.name || "Unknown"}</h4>`;
+        }
+        t.style.opacity = 1;
+        moveTip(ev);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2)
+       .attr("text-anchor", "middle").attr("fill", "#c9cdd6")
+       .text("Couldn't load US map topology.");
+    console.error(err);
+  });
+
+  // Rank tables
+  const sorted = [...states].sort((a, b) => b.val - a.val);
+  const paint = (containerId, rows) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r => {
+      const pct = scale(r.val);
+      return `
+        <div class="dx-rank-row">
+          <div class="name">${r.name}</div>
+          <div class="bar"><div class="bar-fill" style="width:${(pct * 100).toFixed(0)}%;background:${color(r.val)}"></div></div>
+          <div class="val">${r.val}</div>
+        </div>
+      `;
+    }).join("");
+  };
+  paint("usTop", sorted.slice(0, 8));
+  paint("usBot", sorted.slice(-8).reverse());
+
+  function moveTip(ev) {
+    const t = document.getElementById("tooltip");
+    t.style.left = (ev.pageX + 12) + "px";
+    t.style.top  = (ev.pageY + 12) + "px";
+  }
+  function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
+})();
+
+// =================================================================
+// WORLD MAP, cardiovascular (all CVD)
+// =================================================================
+(function renderWorldHeart() {
+  const disease = DISEASE_WORLD.heart_disease;
+  const records = disease.values;
+  const COLOR_LO = "#220a0f";
+  const COLOR_HI = "#E63946";
+
+  const list = Object.entries(records).map(([iso, r]) => ({ iso, ...r }));
+  const vals = list.map(d => d.rate);
+  const lo = d3.min(vals), hi = d3.max(vals);
+  // Use sqrt scale to better distribute the very wide range (70 → 819)
+  const scale = d3.scalePow().exponent(0.6).domain([lo, hi]).range([0, 1]).clamp(true);
+  const color = v => v == null ? "#242832" : d3.interpolateRgb(COLOR_LO, COLOR_HI)(scale(v));
+
+  // Legend
+  const legendEl = document.getElementById("worldLegend");
+  const stops = [lo, lo + (hi - lo) * 0.15, lo + (hi - lo) * 0.35, lo + (hi - lo) * 0.6, hi];
+  legendEl.innerHTML = `
+    <span>${disease.label}</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${color(v)}"><span>${Math.round(v)}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">Low → High</span>
+  `;
+
+  const svg = d3.select("#worldMap");
+  const el = document.getElementById("worldMap");
+  const W = Math.max(600, el.clientWidth || 1100);
+  const H = Math.round(W * 0.52);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const projection = d3.geoNaturalEarth1().translate([W / 2, H / 2]).scale(W / 6);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+    const features = topojson.feature(topo, topo.objects.countries).features;
+    svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#0b0c10");
+    svg.append("g").selectAll("path")
+      .data(features)
+      .join("path")
+      .attr("class", "country")
+      .attr("d", path)
+      .attr("fill", d => {
+        const iso = String(d.id).padStart(3, "0");
+        const r = records[iso];
+        return color(r ? r.rate : null);
+      })
+      .attr("stroke", "#16181d")
+      .attr("stroke-width", 0.5)
+      .on("mouseenter", (ev, d) => {
+        const iso = String(d.id).padStart(3, "0");
+        const r = records[iso];
+        const t = document.getElementById("tooltip");
+        if (r) {
+          t.innerHTML = `
+            <h4>${r.name}</h4>
+            <div class="row"><span>Cardiovascular disease</span><span><strong>${r.rate}</strong> per 100k</span></div>
+            <div class="muted" style="margin-top:6px;font-size:11px">Age-standardized · IHME GBD 2023</div>
+          `;
+        } else {
+          t.innerHTML = `<h4>${d.properties && d.properties.name || "Unknown"}</h4><div class="muted" style="font-size:11px">No GBD data loaded.</div>`;
+        }
+        t.style.opacity = 1;
+        moveTip(ev);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2)
+       .attr("text-anchor", "middle").attr("fill", "#c9cdd6")
+       .text("Couldn't load world map topology.");
+    console.error(err);
+  });
+
+  const sorted = [...list].sort((a, b) => b.rate - a.rate);
+  const paint = (containerId, rows) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r => {
+      const pct = scale(r.rate);
+      return `
+        <div class="dx-rank-row">
+          <div class="name">${r.name}</div>
+          <div class="bar"><div class="bar-fill" style="width:${(pct * 100).toFixed(0)}%;background:${color(r.rate)}"></div></div>
+          <div class="val">${r.rate}</div>
+        </div>
+      `;
+    }).join("");
+  };
+  paint("worldTop", sorted.slice(0, 8));
+  paint("worldBot", sorted.slice(-8).reverse());
+
+  function moveTip(ev) {
+    const t = document.getElementById("tooltip");
+    t.style.left = (ev.pageX + 12) + "px";
+    t.style.top  = (ev.pageY + 12) + "px";
+  }
+  function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
+})();
+</script>
+
+</body>
+</html>

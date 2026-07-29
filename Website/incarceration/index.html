@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The US holds ~1.9 million people in prisons and jails, a rate of 542 per 100,000, the highest of any major country and 5-16x peer democracies. State maps, world maps, and why the US is the global incarceration outlier." />
+<link rel="canonical" href="https://mortalityindex.com/incarceration/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/incarceration/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/incarceration/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/incarceration/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Incarceration: US 542 per 100k vs Japan 33, Germany 71 — MortalityIndex" />
+<meta property="og:description" content="Where the US locks people up, where the world does, and why the US is the global incarceration outlier." />
+<meta property="og:url" content="https://mortalityindex.com/incarceration/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Incarceration: US 542 per 100k vs Japan 33, Germany 71 — MortalityIndex" />
+<meta name="twitter:description" content="US state map, world country map, and the biggest US-vs-world anomaly on the site." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Incarceration in America and the world — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/incarceration/#article",
+      "headline": "Incarceration in America and the world",
+      "description": "The US holds ~1.9 million people in prisons and jails, a rate of 542 per 100,000, the highest of any major country and 5-16x peer democracies. State maps, world maps, and why the US is the global incarceration outlier.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/incarceration/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/incarceration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Incarceration in America and the world",
+          "item": "https://mortalityindex.com/incarceration/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where America locks people up</h2>
+      <div class="sub">Sentenced prisoners under state/federal jurisdiction per 100,000 residents, 2023 (BJS Prisoners in 2023, Table 7). Mississippi, Louisiana, Arkansas, and Oklahoma lead, each above 500. Massachusetts, Maine, Rhode Island, and Vermont are all under 125. DC is excluded: since 2001 DC felony prisoners are held by the Federal Bureau of Prisons, so DC has no state-level rate in this series.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of imprisonment rates"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest imprisonment rate</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest imprisonment rate</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where the world locks people up</h2>
+      <div class="sub">Prison population per 100,000 residents, most recent year per country (World Prison Brief 2018–2026). This number includes both sentenced prisoners and pre-trial detainees. El Salvador tops the list at 1,659 after the Bukele-era mega-prison expansion. The US is 542, the highest rate of any major democracy and 5-16&times; higher than peer wealthy countries.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of prison population rates"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest imprisonment rate</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest imprisonment rate</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- Methodology note -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Why the two maps don't agree on the US number</h2>
+      <div class="sub" style="max-width: 760px;">
+        The US state map uses <strong>BJS</strong>, sentenced prisoners in state or federal prison, per 100k residents. US total: 360.
+        The world map uses <strong>World Prison Brief</strong>, the international standard, which also counts local jail inmates and pre-trial detainees. US total: 542.
+        Both numbers are correct; they measure slightly different things. The world map number is what lets the US be compared to other countries, because every country reports a single "prison population rate" to WPB that includes everyone being held by the state.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why the US locks up so many people</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How incarceration fits into US crime and mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/homicide/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDE</div>
+        <div class="dv-title">Homicide</div>
+        <div class="dv-thesis">The US homicide rate (5.9 per 100k) is 4-8&times; peer countries. Roughly 80% of US homicides involve a gun.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/drug-overdose/" style="--dv-accent:#A855F7;">
+        <div class="dv-kicker">DRUG OVERDOSE</div>
+        <div class="dv-title">Drug overdose</div>
+        <div class="dv-thesis">105,000 US overdose deaths a year. The War on Drugs built much of the US prison system; fentanyl is the current front.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/crime/" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">CRIME INDEX</div>
+        <div class="dv-title">All crimes</div>
+        <div class="dv-thesis">Eight crimes, each with a US state map and a world country map. Homicide and incarceration are live; the rest are in progress.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:incarceration");
+renderFooter();
+
+const INCARCERATION_CONFIG = {
+  slug: "incarceration",
+  name: "Incarceration",
+  shortName: "Incarceration",
+  icd: "",
+  icdLabel: "",
+  icdSuffix: "sentenced prisoners + pre-trial detainees (per 100,000 residents)",
+  color: ["#1a1a0a", "#D97706"],
+  heroH1: "1.9 million Americans behind bars, 542 per 100,000.",
+  heroLede: "The US has the highest incarceration rate of any major democracy, 5&times; Canada, 8&times; Germany, 16&times; Japan. Inside the US, the range is nearly 7&times; from state to state: Mississippi holds 652 per 100,000; Massachusetts holds 96.",
+  heroSmall: "The maps below show where the US locks people up and where the world does. Below them, the narrative covers the War on Drugs, mandatory minimums, pre-trial detention, and why El Salvador, not the US, now leads the world.",
+  stats: [
+    { label: "US imprisonment rate, 2023",       value: "360",     unit: "sentenced prisoners per 100k (BJS)",         source: "BJS Prisoners in 2023" },
+    { label: "US prison + jail rate",            value: "542",     unit: "per 100k (WPB, with pretrial & jails)",      source: "World Prison Brief 2023" },
+    { label: "US vs Japan",                      value: "16×",     unit: "higher rate (US 542 vs Japan 33)",            source: "WPB 2024" },
+    { label: "Highest state (MS) vs lowest (MA)", value: "6.8×",   unit: "gap in US imprisonment rates",                source: "BJS 2023, Table 7" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "The US is the rich-country outlier",
+      metric: "US 542 vs Canada 103, UK 139, Germany 71, Japan 33",
+      body: "Every wealthy democracy holds somewhere between 30 and 150 people per 100k. The US holds 542. The gap isn't higher crime, the US homicide rate is ~4-8&times; peer countries but the imprisonment rate is 5-16&times;. The difference is policy: long sentences, mandatory minimums, the War on Drugs, heavy use of pre-trial detention, and a political economy that treats prison-building as a job program."
+    },
+    {
+      direction: "under",
+      title: "El Salvador has taken the world #1 spot",
+      metric: "El Salvador 1,659 (2024), up from ~350 in 2019",
+      body: "Since 2022, President Bukele's state-of-exception has seen roughly 85,000 Salvadorans arrested on suspicion of gang membership. The country built a 40,000-capacity mega-prison (CECOT) and its incarceration rate more than tripled in 3 years. Homicide fell sharply. Civil liberties groups and the IACHR have documented mass due-process violations."
+    },
+    {
+      direction: "under",
+      title: "The 6.8&times; state gap",
+      metric: "Mississippi 652 vs Massachusetts 96 per 100k",
+      body: "Inside the US, the Deep South locks people up at rates that would make the state, if it were a country, one of the top 10 in the world. Mississippi, Louisiana, Arkansas, Oklahoma, and Alabama all sit above 390. The Northeast (MA, ME, RI, VT) runs closer to Western Europe at 96-124. This gap reflects sentencing law, racial history, and what each state criminalizes most aggressively."
+    },
+    {
+      direction: "under",
+      title: "The slow decline from the 2007 peak",
+      metric: "US imprisonment rate: 2007 peak 506 → 2023 360 (sentenced only, BJS)",
+      body: "The US imprisonment rate has been falling since 2007, down about 29% from its peak. Most of the decline is from lower state prison populations; federal and jail populations are flatter. Reasons include falling crime, bipartisan sentencing reform (First Step Act, state-level), and slower drug-war prosecutions. The US is still a massive outlier, just a slightly smaller one than 15 years ago."
+    }
+  ],
+  usSource: "Sentenced prisoners · BJS 2023",
+  usUnit: "per 100k",
+  usLegendLabel: "Sentenced prisoners per 100,000 residents (BJS 2023)",
+  worldRowLabel: "Prison population",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD
+};
+
+renderDiseasePage(INCARCERATION_CONFIG);
+</script>
+</body>
+</html>

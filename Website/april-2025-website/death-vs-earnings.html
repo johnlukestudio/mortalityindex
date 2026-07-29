@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Lost Lifetime Earnings. Each cause of death erases a measurable number of working years. Drug overdose outranks cancer once age-at-death is priced in." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-earnings.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Lost Lifetime Earnings: the ranking nobody gets right | MortalityIndex" />
+<meta property="og:description" content="Multiply years-of-life-lost before 65 by median earnings. Overdose and homicide outrank heart disease once working years are priced in." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-earnings.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Lost Lifetime Earnings | MortalityIndex" />
+<meta name="twitter:description" content="CDC YPLL-65 times BLS median earnings, per cause. A completely different ranking than the death-count alone." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Lost Lifetime Earnings | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Lost Lifetime Earnings</div>
+    <h1>The ranking <span class="mark">nobody</span> gets right.</h1>
+    <p class="lede">
+      Count deaths and heart disease wins. Count working years lost and the list flips. A death at 33 takes 32 years of earnings off the
+      national ledger. A death at 85 takes zero. Multiply each cause's years of potential life lost before age 65 by the US median wage and
+      you get a radically different ranking of what America actually loses every year.
+    </p>
+    <p class="lede small">
+      Years of potential life lost before 65 come from CDC WISQARS. Median earnings: $59,500 (BLS OES 2023). This page counts only forgone
+      wages, not pain, not grief, not household production. The Value of a Life page applies the wider DOT number.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Annual lost earnings, by cause</h2>
+      <div class="sub">Deaths times years of potential life lost before age 65 times median US earnings. Sort by raw deaths or by dollars lost.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="lost">Order by lost earnings</button>
+      <button class="btn" data-sort="perDeath">Order by earnings per death</button>
+    </div>
+    <div id="earningsBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Earnings forgone per death</h2>
+      <div class="sub">YPLL-65 times median earnings. The age-at-death effect isolated from volume.</div>
+    </div>
+    <div id="perDeathBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Why the rank-by-dollars list is not the rank-by-deaths list</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Drug overdose, the economic top killer</div><div class="ratio">~$156B</div></div>
+        <div class="body">
+          105,000 overdose deaths at a mean age of 41. Each erases roughly 25 working years. Total forgone earnings: about $156 billion
+          a year, more than any other cause on this page, including cancer and heart disease. The death count alone puts overdose sixth.
+          The earnings count puts it first.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart disease, volume without working years</div><div class="ratio">~$65B</div></div>
+        <div class="body">
+          683,000 deaths, but mean age 77. Most are after retirement, so the per-death wage loss is small. Heart disease still produces
+          a $65 billion earnings hit from sheer numbers, but drops from #1 by death count to roughly #4 on the earnings list.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicide and firearm, concentrated loss</div><div class="ratio">$48B, $61B</div></div>
+        <div class="body">
+          Homicide kills 25,000 Americans a year at mean age 33, firearm deaths (homicide plus suicide combined) kill 47,000 at mean age 42.
+          Per death, homicide removes 32 working years, the most of any cause tracked. Small death counts by the scale of this site, but
+          enormous per-capita economic damage.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Alzheimer's, a near-zero earnings loss</div><div class="ratio">~$2B</div></div>
+        <div class="body">
+          116,000 deaths a year, mean age 85. Almost nobody dies of Alzheimer's while still working. The earnings-lost number is among
+          the smallest on the page, which is not a case for ignoring it. Its cost shows up overwhelmingly in the End-of-Life and Medical
+          Spend pages, where long-term-care costs dominate.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:earnings");
+renderFooter();
+renderLateralNav("lateralNav", "earnings");
+
+let earnSort = "deaths";
+
+function renderEarningsBars() {
+  const container = document.getElementById("earningsBars");
+  container.innerHTML = "";
+  const sortKey = { deaths: "deaths", lost: "lostEarnings", perDeath: "lostEarningsPerDeath" }[earnSort];
+  const items = [...causes].filter(c => c.lostEarnings > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const maxLog = Math.log10(d3.max(items, d => d.lostEarnings));
+  const minLog = Math.log10(Math.max(1, d3.min(items, d => d.lostEarnings)));
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.lostEarnings)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const lostBn = d.lostEarnings / 1000;
+    const amount = lostBn >= 10 ? "$" + lostBn.toFixed(0) + "B"
+                 : lostBn >= 1  ? "$" + lostBn.toFixed(1) + "B"
+                 :                "$" + Math.round(d.lostEarnings) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths, age ${d.meanAge}, ${d.ypll65} yrs YPLL-65</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPerDeathBars() {
+  const container = document.getElementById("perDeathBars");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.lostEarningsPerDeath > 0).sort((a, b) => b.lostEarningsPerDeath - a.lostEarningsPerDeath);
+  const max = d3.max(items, d => d.lostEarningsPerDeath);
+  items.forEach(d => {
+    const width = 5 + (d.lostEarningsPerDeath / max) * 92;
+    const val = d.lostEarningsPerDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(2) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.ypll65} working years lost, mean age at death ${d.meanAge}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    earnSort = btn.dataset.sort;
+    renderEarningsBars();
+  });
+});
+
+renderEarningsBars();
+renderPerDeathBars();
+</script>
+
+</body>
+</html>

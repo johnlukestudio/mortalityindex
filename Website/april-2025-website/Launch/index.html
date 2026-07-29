@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Two people die every second on Earth, over 62 million a year. Watch it happen live, by continent. Then see how news coverage, research funding, and attention line up against the real death toll. CDC, WHO, UN and NIH data, unedited." />
+<link rel="canonical" href="https://mortalityindex.com/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="MortalityIndex: What we talk about vs what actually kills us" />
+<meta property="og:description" content="Two deaths a second, 62 million a year. Watch it happen live, by continent. What the news talks about looks almost nothing like what is ending human lives." />
+<meta property="og:url" content="https://mortalityindex.com/" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MortalityIndex: What we talk about vs what actually kills us" />
+<meta name="twitter:description" content="Two deaths a second, 62 million a year. Watch it happen live, by continent. What the news talks about looks almost nothing like what is ending human lives." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>MortalityIndex: What we talk about vs what actually kills us</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* ---------- Home hero ---------- */
+  .mi-hero h1 {
+    font-size: clamp(48px, 7vw, 92px);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    margin: 2px 0 14px;
+  }
+  .mi-subtitle {
+    font-size: clamp(18px, 2.1vw, 24px);
+    color: #e6e8ee;
+    max-width: 780px;
+    line-height: 1.35;
+    margin: 0 0 20px;
+    font-weight: 500;
+  }
+
+  /* ---------- Global live death counter (hero) ---------- */
+  .mi-counter-card {
+    position: relative;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(230, 57, 70, 0.15) 0%, transparent 55%),
+      linear-gradient(180deg, #151821 0%, #0e1016 100%);
+    border: 1px solid #26303a;
+    border-left: 3px solid #E63946;
+    border-radius: 14px;
+    padding: 22px 26px 24px;
+    margin: 8px 0 14px;
+    overflow: hidden;
+  }
+  .mi-counter-label {
+    color: #9aa1ae;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .mi-counter-num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(56px, 8vw, 104px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 24px rgba(230, 57, 70, 0.2);
+    transition: text-shadow 0.4s ease-out;
+  }
+  .mi-counter-num.tick { text-shadow: 0 0 40px rgba(230, 57, 70, 0.6); }
+  .mi-counter-rate {
+    color: #c9cdd6;
+    font-size: 15px;
+    line-height: 1.55;
+    margin-top: 14px;
+    max-width: 720px;
+  }
+  .mi-counter-rate strong { color: #fff; }
+  .mi-counter-coda {
+    color: #E63946;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin-left: 2px;
+  }
+
+  /* ---------- Continent counter grid (page-fold) ---------- */
+  .mi-continent-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 4px 0 22px;
+  }
+  .mi-cc {
+    background: linear-gradient(180deg, #121722 0%, #0d0f15 100%);
+    border: 1px solid #1e2130;
+    border-top: 2px solid var(--cc-color, #E63946);
+    border-radius: 10px;
+    padding: 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .mi-cc-name {
+    color: var(--cc-color, #E63946);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .mi-cc-num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    transition: text-shadow 0.35s ease-out;
+  }
+  .mi-cc-num.tick { text-shadow: 0 0 18px var(--cc-color, #E63946); }
+  .mi-cc-rate {
+    color: #8a8f9b;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  .mi-cc-rate strong { color: #c9cdd6; font-weight: 600; }
+  .mi-cc-total {
+    color: #6c7280;
+    font-size: 11px;
+    margin-top: auto;
+    padding-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 1100px) {
+    .mi-continent-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .mi-continent-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 420px) {
+    .mi-continent-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Data-sources disclosure ---------- */
+  .mi-method {
+    max-width: 860px;
+    margin: 8px 0 4px;
+  }
+  .mi-method summary {
+    color: #8a8f9b;
+    font-size: 13px;
+    cursor: pointer;
+    list-style: none;
+    padding: 4px 0;
+    user-select: none;
+  }
+  .mi-method summary::-webkit-details-marker { display: none; }
+  .mi-method summary:hover { color: #c9cdd6; }
+  .mi-method summary::before {
+    content: "+";
+    display: inline-block;
+    margin-right: 8px;
+    color: #E63946;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .mi-method[open] summary::before { content: "−"; }
+
+  /* ---------- Section heading used between blocks ---------- */
+  .mi-section-head {
+    margin-top: 36px;
+    margin-bottom: 8px;
+  }
+  .mi-section-head h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+    color: #fff;
+  }
+  .mi-section-head .sub {
+    color: #9aa1ae;
+    font-size: 15px;
+    max-width: 680px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Anomaly pair (the headline gap) ---------- */
+  .mi-anomaly-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 32px 0 8px;
+  }
+  .mi-anom {
+    position: relative;
+    padding: 22px 24px 24px;
+    border-radius: 14px;
+    border: 1px solid #26303a;
+    background:
+      radial-gradient(140% 160% at 0% 0%, var(--anom-glow, rgba(230,57,70,0.12)) 0%, transparent 55%),
+      linear-gradient(180deg, #141822 0%, #0d0f15 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mi-anom.over  { --anom-glow: rgba(220, 38, 38, 0.14); border-left: 3px solid #DC2626; }
+  .mi-anom.under { --anom-glow: rgba(59, 130, 246, 0.14); border-left: 3px solid #3B82F6; }
+  .mi-anom .label {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #9aa1ae; font-weight: 700;
+  }
+  .mi-anom.over  .label { color: #F87171; }
+  .mi-anom.under .label { color: #60A5FA; }
+  .mi-anom .cause {
+    font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: #fff;
+    letter-spacing: -0.015em; line-height: 1.1; margin: 2px 0 0;
+  }
+  .mi-anom .ratio {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(32px, 4vw, 44px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    margin: 4px 0 8px;
+  }
+  .mi-anom.over  .ratio { color: #F87171; }
+  .mi-anom.under .ratio { color: #60A5FA; }
+  .mi-anom .body {
+    color: #c9cdd6; font-size: 14px; line-height: 1.55;
+  }
+  .mi-anom .body strong { color: #fff; }
+  .mi-anom .link {
+    margin-top: auto; padding-top: 12px;
+    color: #9aa1ae; font-size: 12px; letter-spacing: 0.02em;
+    text-decoration: none; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .mi-anom .link:hover { color: #fff; }
+  .mi-anom-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 10px; max-width: 860px;
+  }
+  .mi-anom-header .title {
+    font-size: clamp(20px, 2.4vw, 28px); font-weight: 800; color: #fff;
+    letter-spacing: -0.02em; line-height: 1.2;
+  }
+  .mi-anom-header .sub {
+    color: #9aa1ae; font-size: 13px; margin-top: 4px; max-width: 720px; line-height: 1.5;
+  }
+  @media (max-width: 780px) {
+    .mi-anomaly-pair { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Peer democracies band ---------- */
+  .mi-peer-band {
+    margin: 18px 0 4px;
+    padding: 22px 26px 22px;
+    background:
+      radial-gradient(120% 160% at 0% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 55%),
+      linear-gradient(180deg, #141822 0%, #0d0f15 100%);
+    border: 1px solid #26303a;
+    border-left: 3px solid #DC2626;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 22px;
+    align-items: center;
+  }
+  .mi-peer-band .mi-peer-label {
+    color: #F87171;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .mi-peer-band .mi-peer-ratio {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    color: #F87171;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .mi-peer-band .mi-peer-title {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    margin: 0 0 6px;
+  }
+  .mi-peer-band .mi-peer-body {
+    color: #c9cdd6;
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 640px;
+  }
+  .mi-peer-band .mi-peer-body strong { color: #fff; }
+  .mi-peer-band .mi-peer-cta {
+    color: #c9cdd6;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid #2e3642;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .mi-peer-band .mi-peer-cta:hover { background: #1a1f29; color: #fff; }
+  @media (max-width: 760px) {
+    .mi-peer-band { grid-template-columns: 1fr; gap: 12px; }
+    .mi-peer-band .mi-peer-cta { justify-self: start; }
+  }
+
+  /* ---------- Atlas teaser ---------- */
+  .mi-atlas-teaser {
+    margin-top: 22px;
+    padding: 28px 30px 30px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(59, 130, 246, 0.18) 0%, transparent 55%),
+      linear-gradient(180deg, #121722 0%, #0e1016 100%);
+    border: 1px solid #26303a;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 22px;
+    align-items: center;
+  }
+  .mi-atlas-teaser .atlas-title {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .mi-atlas-teaser .atlas-title strong { color: #3B82F6; }
+  .mi-atlas-teaser .atlas-body {
+    color: #c9cdd6;
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 620px;
+  }
+  .mi-atlas-teaser .atlas-cta {
+    background: #3B82F6;
+    color: #fff;
+    border: 1px solid #3B82F6;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.15s;
+  }
+  .mi-atlas-teaser .atlas-cta:hover {
+    background: #2563EB; border-color: #2563EB; transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .mi-atlas-teaser { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page mi-hero">
+    <div class="kicker">Global · real death, real data</div>
+    <h1><span class="mark">Mortality</span>Index</h1>
+    <p class="mi-subtitle">
+      What actually ends human lives looks almost nothing like what we talk about.
+    </p>
+
+    <div class="mi-counter-card" aria-live="polite">
+      <div class="mi-counter-label">People who have died worldwide since you opened this page</div>
+      <div class="mi-counter-num" id="miGlobalCounter">0</div>
+      <div class="mi-counter-rate">
+        ≈ <strong>2 every second</strong> ·
+        ≈ <strong>170,000</strong> a day ·
+        ≈ <strong>62 million</strong> a year.
+        <span class="mi-counter-coda">You will never see their names.</span>
+      </div>
+    </div>
+
+    <div class="mi-continent-grid" aria-label="Live deaths by continent">
+      <div class="mi-cc" style="--cc-color:#F59E0B">
+        <div class="mi-cc-name">Asia</div>
+        <div class="mi-cc-num" data-cc="asia">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 0.9s</strong></div>
+        <div class="mi-cc-total">37.0M / year</div>
+      </div>
+      <div class="mi-cc" style="--cc-color:#E63946">
+        <div class="mi-cc-name">Africa</div>
+        <div class="mi-cc-num" data-cc="africa">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 3.1s</strong></div>
+        <div class="mi-cc-total">10.3M / year</div>
+      </div>
+      <div class="mi-cc" style="--cc-color:#3B82F6">
+        <div class="mi-cc-name">Europe</div>
+        <div class="mi-cc-num" data-cc="europe">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 3.3s</strong></div>
+        <div class="mi-cc-total">9.5M / year</div>
+      </div>
+      <div class="mi-cc" style="--cc-color:#10B981">
+        <div class="mi-cc-name">Latin America</div>
+        <div class="mi-cc-num" data-cc="latam">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 7.5s</strong></div>
+        <div class="mi-cc-total">4.2M / year</div>
+      </div>
+      <div class="mi-cc" style="--cc-color:#8B5CF6">
+        <div class="mi-cc-name">N. America</div>
+        <div class="mi-cc-num" data-cc="namerica">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 9.1s</strong></div>
+        <div class="mi-cc-total">3.45M / year</div>
+      </div>
+      <div class="mi-cc" style="--cc-color:#06B6D4">
+        <div class="mi-cc-name">Oceania</div>
+        <div class="mi-cc-num" data-cc="oceania">0</div>
+        <div class="mi-cc-rate">≈ <strong>1 every 99s</strong></div>
+        <div class="mi-cc-total">320K / year</div>
+      </div>
+    </div>
+
+    <p class="lede">
+      Each cause below is drawn three times, sized by <strong>total funding</strong>, by <strong>actual deaths</strong>,
+      and by <strong>news coverage</strong>. The lines connect the same cause across all three columns.
+      Where they are parallel, the story is honest. Where they are diagonal, it is not.
+    </p>
+
+    <details class="mi-method">
+      <summary>Data sources &amp; methodology</summary>
+      <p class="lede small">
+        Live counters: UN World Population Prospects 2024 annual death estimates by region, distributed evenly across the year.
+        Cause-level chart deaths: CDC National Vital Statistics System (2023, the latest full year). Funding blends NIH categorical
+        research spending (FY2024 RCDC table) with major disease-specific charitable giving from ProPublica's Nonprofit Explorer
+        (Form 990 filings for ACS, AHA, Komen, Alzheimer's Association and peers), plus federal non-NIH research from NHTSA,
+        FAA and DHS where relevant. News coverage shares come from Shen et al. (2018), <em>Death: Reality vs. Reported</em>,
+        as summarized by Our World in Data, with post-2018 categories estimated and labeled.
+      </p>
+    </details>
+
+    <div class="hint">Hover a circle to trace one cause across all three columns. Click to pin. Dashed circles can be drilled into.</div>
+  </header>
+
+  <div class="mi-anom-header">
+    <div>
+      <div class="title">The headline gap, right now.</div>
+      <div class="sub">A rotating pair of the most over-covered and most under-covered causes of US death, measured as share-of-news-coverage divided by share-of-deaths. Reload for a different pair. The full leaderboard is on the <a href="anomalies.html" style="color:#c9cdd6;">Anomalies page</a>.</div>
+    </div>
+  </div>
+  <div class="mi-anomaly-pair" id="miAnomPair"></div>
+
+  <div class="mi-peer-band" id="miPeerBand"></div>
+
+  <div class="carousel" id="statCarousel" aria-label="Disparity highlights">
+    <button class="carousel-arrow prev" aria-label="Previous stat">‹</button>
+    <div class="carousel-track"></div>
+    <button class="carousel-arrow next" aria-label="Next stat">›</button>
+    <div class="carousel-dots"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Funding · Deaths · News coverage</h2>
+      <div class="sub">Circle area is proportional to value within each column</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+      <a class="btn primary" href="cancer-subtypes.html" style="margin-left:auto;">Explore cancer subtypes →</a>
+    </div>
+    <svg class="bubble-chart" id="bubbles"></svg>
+  </div>
+
+  <div class="mi-section-head">
+    <h2>Where the gaps are biggest</h2>
+    <div class="sub">If the chart above hit you, pick a gap and go deeper. Every page is one specific disparity, drawn with real data.</div>
+  </div>
+
+  <div class="dv-grid">
+    <a class="dv-card" href="death-vs-funding.html" style="--dv-accent:#E63946">
+      <div class="dv-kicker">$830 vs $30M per death</div>
+      <div class="dv-title">COPD (lung disease) gets <strong>$830 per death.</strong> Terrorism gets <strong>$30M.</strong></div>
+      <div class="dv-thesis">Divide US research funding by annual deaths and the ratio runs over five orders of magnitude. The same society, funding prevention in wildly uneven ways.</div>
+      <div class="dv-arrow">Open Deaths vs Funding →</div>
+    </a>
+
+    <a class="dv-card" href="death-vs-news.html" style="--dv-accent:#F59E0B">
+      <div class="dv-kicker">Homicide: 25&times; over-covered</div>
+      <div class="dv-title">Heart disease kills <strong>30%</strong> of us and gets <strong>2.5%</strong> of the coverage.</div>
+      <div class="dv-thesis">News share versus death share for every major cause. Homicide 25&times;, terrorism thousands&times;. The quiet killers get the remainder.</div>
+      <div class="dv-arrow">Open Deaths vs News →</div>
+    </a>
+
+    <a class="dv-card" href="death-vs-money-vs-media.html" style="--dv-accent:#8B5CF6">
+      <div class="dv-kicker">Funding &middot; Deaths &middot; News</div>
+      <div class="dv-title">The <strong>three-way map</strong> of what we fund, cover, and die of.</div>
+      <div class="dv-thesis">Plots every major cause on two axes: funding-to-death and coverage-to-death. Four quadrants of American attention, and most causes land somewhere asymmetric.</div>
+      <div class="dv-arrow">Open the 3-way map →</div>
+    </a>
+
+    <a class="dv-card" href="replacement.html" style="--dv-accent:#06B6D4">
+      <div class="dv-kicker">60% already below replacement</div>
+      <div class="dv-title">Most of humanity is already <strong>below replacement.</strong></div>
+      <div class="dv-thesis">Birth rates are below 2.1 in roughly 60% of the world. Who shrinks, who grows, 2023 &rarr; 2100. The map tells you who.</div>
+      <div class="dv-arrow">Open the Replacement Map →</div>
+    </a>
+
+    <a class="dv-card" href="death-vs-vaccination.html" style="--dv-accent:#10B981">
+      <div class="dv-kicker">4 vaccines in 1950, 19 today</div>
+      <div class="dv-title">Under-5 mortality fell <strong>87%</strong>. Six safety events changed policy.</div>
+      <div class="dv-thesis">The childhood schedule grew fivefold and under-5 deaths collapsed. Six documented safety incidents, including withdrawn vaccines and injury claims, got policy changed. Both sides of a complicated story.</div>
+      <div class="dv-arrow">Open Death vs Vaccination →</div>
+    </a>
+
+    <a class="dv-card" href="anomalies.html" style="--dv-accent:#EC4899">
+      <div class="dv-kicker">Countries dominated by one cause</div>
+      <div class="dv-title">Road deaths in Thailand. Alcohol in Kazakhstan. <strong>HIV in southern Africa.</strong></div>
+      <div class="dv-thesis">The mortality signature of ten countries that don't look like anyone else. Where one cause eats a country's death toll whole.</div>
+      <div class="dv-arrow">Open the Anomalies →</div>
+    </a>
+  </div>
+
+  <div class="mi-atlas-teaser">
+    <div>
+      <div class="atlas-title">The other view: <strong>seven forces, 34 years.</strong></div>
+      <div class="atlas-body">
+        Life expectancy. Air pollution. GDP per capita. Heat deaths. Homicide. Work hours. All-cause mortality.
+        Indexed to 1990 = 100, US and Global, overlaid on one chart. Plus a world map you can toggle any metric on.
+        If the main chart is "what America looks like now," the Atlas is "what the world has actually done."
+      </div>
+    </div>
+    <a class="atlas-cta" href="atlas.html">Open the Atlas →</a>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("home");
+renderFooter();
+initCarousel("statCarousel", disparityStats);
+
+// ---------- Rotating peer-democracies band ----------
+// Surfaces one of the Tier-1 US-vs-peer outliers so home visitors see the
+// international dimension, not just the news-vs-deaths axis.
+(function renderPeerBand() {
+  const el = document.getElementById("miPeerBand");
+  if (!el) return;
+  const items = [
+    {
+      label: "US vs 24 peer democracies",
+      ratio: "11.7&times;",
+      title: "Firearm deaths: the peer-median outlier",
+      body: "On age-standardized firearm mortality, the US rate is <strong>11.7&times; the median</strong> of 24 OECD peer democracies (IHME GBD 2019, all intents). No other rich country sits in the same order of magnitude.",
+      href: "firearm-deaths.html",
+      cta: "Firearm &rarr;"
+    },
+    {
+      label: "US vs 24 peer democracies",
+      ratio: "7.0&times;",
+      title: "Homicide: the peer-median outlier",
+      body: "US intentional homicide runs about <strong>7&times; the peer-democracy median</strong> (UNODC most recent). The closest peer is Israel at roughly 2.6; most sit under 1.",
+      href: "homicide.html",
+      cta: "Homicide &rarr;"
+    },
+    {
+      label: "US vs 24 peer democracies",
+      ratio: "5.2&times;",
+      title: "Incarceration: the peer-median outlier",
+      body: "The US locks up its citizens at <strong>5.2&times; the peer-democracy rate</strong>: 541 per 100,000 vs a peer median of 104 (World Prison Brief).",
+      href: "incarceration.html",
+      cta: "Incarceration &rarr;"
+    },
+    {
+      label: "US vs 24 peer democracies",
+      ratio: "2.7&times;",
+      title: "Motor vehicle deaths: the peer outlier",
+      body: "US road fatalities run about <strong>2.7&times; the peer-democracy median</strong>: 12.9 per 100,000 vs a peer median of 4.7 (WHO Road Safety 2023).",
+      href: "motor-vehicle.html",
+      cta: "Motor vehicle &rarr;"
+    },
+    {
+      label: "US vs 24 peer democracies",
+      ratio: "&minus;4.6 yr",
+      title: "Life expectancy: the peer-median gap",
+      body: "American life expectancy sits <strong>4.6 years below the peer-democracy median</strong>: 77.5 vs 82.1 (World Bank WDI 2022). The gap was closing until 2015; it has since reversed.",
+      href: "atlas.html",
+      cta: "The Atlas &rarr;"
+    }
+  ];
+  const pick = items[Math.floor(Math.random() * items.length)];
+  el.innerHTML = `
+    <div>
+      <div class="mi-peer-label">${pick.label}</div>
+      <div class="mi-peer-ratio">${pick.ratio}</div>
+    </div>
+    <div>
+      <div class="mi-peer-title">${pick.title}</div>
+      <div class="mi-peer-body">${pick.body}</div>
+    </div>
+    <a class="mi-peer-cta" href="${pick.href}">${pick.cta}</a>`;
+})();
+
+// ---------- Rotating anomaly pair ----------
+// Picks one over- and one under-covered cause on each page load so returning
+// visitors see a different dive-in each time.
+(function renderAnomPair() {
+  const container = document.getElementById("miAnomPair");
+  if (!container || typeof anomalyHighlights === "undefined") return;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const over = pick(anomalyHighlights.over);
+  const under = pick(anomalyHighlights.under);
+  container.innerHTML = `
+    <div class="mi-anom over">
+      <div class="label">Most over-covered</div>
+      <div class="cause">${over.cause}</div>
+      <div class="ratio">${over.ratio}</div>
+      <div class="body">${over.body}</div>
+      <a class="link" href="${over.linkHref}">${over.linkText}</a>
+    </div>
+    <div class="mi-anom under">
+      <div class="label">Most under-covered</div>
+      <div class="cause">${under.cause}</div>
+      <div class="ratio">${under.ratio}</div>
+      <div class="body">${under.body}</div>
+      <a class="link" href="${under.linkHref}">${under.linkText}</a>
+    </div>`;
+})();
+
+// ---------- Live death counters: global + by continent ----------
+// Source: UN World Population Prospects 2024 annual death totals by region.
+// Distributed evenly across seconds; not a real-time feed.
+(function deathCounters() {
+  const SEC_PER_YEAR = 365.25 * 24 * 60 * 60;
+  const continents = [
+    { key: "global",   total: 62000000, el: document.getElementById("miGlobalCounter") },
+    { key: "asia",     total: 37000000 },
+    { key: "africa",   total: 10300000 },
+    { key: "europe",   total:  9500000 },
+    { key: "latam",    total:  4200000 },
+    { key: "namerica", total:  3450000 },
+    { key: "oceania",  total:   320000 }
+  ].map(c => {
+    const el = c.el || document.querySelector(`.mi-cc-num[data-cc="${c.key}"]`);
+    return { ...c, el, rate: c.total / SEC_PER_YEAR, last: -1 };
+  });
+
+  const t0 = performance.now();
+  function tick() {
+    const elapsedSec = (performance.now() - t0) / 1000;
+    continents.forEach(c => {
+      if (!c.el) return;
+      const asInt = Math.floor(elapsedSec * c.rate);
+      if (asInt !== c.last) {
+        c.last = asInt;
+        c.el.textContent = asInt.toLocaleString();
+        c.el.classList.add("tick");
+        // stagger ticks off slightly so the global counter doesn't mask continents
+        setTimeout(() => c.el.classList.remove("tick"), 320);
+      }
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+// ---------- Main bubble chart ----------
+let mainSort = "deaths";
+function renderMain() {
+  renderBubbles(document.getElementById("bubbles"), causes, {
+    sort: mainSort,
+    onDrill: (d) => { if (d.id === "cancer") window.location.href = "cancer-subtypes.html"; }
+  });
+}
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mainSort = btn.dataset.sort;
+    renderMain();
+  });
+});
+renderMain();
+window.addEventListener("resize", renderMain);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Ingresos de por vida perdidos. Cada causa de muerte borra un número medible de años de trabajo. La sobredosis de drogas supera al cáncer en cuanto se pondera la edad al morir." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-earnings/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-earnings/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-earnings/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-earnings/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Ingresos perdidos: el costo de morir joven — MortalityIndex" />
+<meta property="og:description" content="Multiplica los años de vida perdidos antes de los 65 por el ingreso mediano. La sobredosis y el homicidio superan a las enfermedades del corazón en cuanto se ponderan los años de trabajo." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-earnings/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Ingresos perdidos — MortalityIndex" />
+<meta name="twitter:description" content="AVPP-65 del CDC multiplicados por el ingreso mediano de BLS, por causa. Un ranking completamente distinto al de solo contar muertes." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Ingresos perdidos — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-earnings/#article",
+      "headline": "Muerte vs Ingresos perdidos",
+      "description": "Muerte vs Ingresos de por vida perdidos. Cada causa de muerte borra un número medible de años de trabajo. La sobredosis de drogas supera al cáncer en cuanto se pondera la edad al morir.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-earnings/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-earnings/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Ingresos perdidos",
+          "item": "https://mortalityindex.com/es/death-vs-earnings/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Ingresos perdidos</div>
+    <h1>El costo de morir <span class="mark">joven</span>.</h1>
+    <p class="lede">Cuenta muertes y ganan las enfermedades del corazón.</p>
+    <p class="lede small">
+      Los años de vida productiva perdidos antes de los 65 vienen de CDC WISQARS. Ingreso mediano: 59 500 dólares (BLS OES 2023). Esta página cuenta solo
+      los salarios no percibidos, no el dolor, no el duelo, no la producción doméstica. La página El valor de una vida aplica la cifra más amplia del DOT.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Ingresos anuales perdidos, por causa</h2>
+      <div class="sub">Muertes multiplicadas por años de vida productiva perdidos antes de los 65 multiplicados por el ingreso mediano de EE. UU. Ordena por muertes o por dólares perdidos.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="lost">Ordenar por ingresos perdidos</button>
+      <button class="btn" data-sort="perDeath">Ordenar por ingresos por muerte</button>
+    </div>
+    <div id="earningsBars"></div>
+  </div>
+
+  <p class="lede small">Cuenta los años de trabajo perdidos y la lista se invierte. Una muerte a los 33 años le quita 32 años de ingresos a la
+      cuenta nacional. Una muerte a los 85 no le quita nada. Multiplica los años de vida productiva perdidos antes de los 65 de cada causa por el
+      salario mediano de EE. UU. y obtienes un ranking radicalmente distinto de lo que Estados Unidos pierde de verdad cada año.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Ingresos no percibidos por muerte</h2>
+      <div class="sub">YPLL-65 multiplicado por el ingreso mediano. El efecto de la edad al morir, aislado del volumen.</div>
+    </div>
+    <div id="perDeathBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Por qué la lista ordenada por dólares no es la lista ordenada por muertes</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Sobredosis de drogas, el primer asesino económico</div><div class="ratio">~$156B</div></div>
+        <div class="body">
+          105 000 muertes por sobredosis a una edad media de 41 años. Cada una borra unos 25 años de trabajo. Ingresos totales no percibidos: unos
+          156 000 millones de dólares al año, más que cualquier otra causa de esta página, incluidos el cáncer y las enfermedades del corazón. El
+          recuento de muertes por sí solo pone a la sobredosis en el sexto lugar. El recuento de ingresos la pone en el primero.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Enfermedades del corazón, volumen sin años de trabajo</div><div class="ratio">~$65B</div></div>
+        <div class="body">
+          683 000 muertes, pero con edad media de 77 años. La mayoría ocurre después del retiro, así que la pérdida salarial por muerte es pequeña.
+          Las enfermedades del corazón todavía generan un golpe de 65 000 millones de dólares en ingresos solo por volumen, pero caen del puesto 1
+          por número de muertes a cerca del puesto 4 en la lista de ingresos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicidio y armas de fuego, pérdida concentrada</div><div class="ratio">$48B, $61B</div></div>
+        <div class="body">
+          El homicidio mata a 25 000 estadounidenses al año a una edad media de 33 años; las muertes por armas de fuego (homicidio más suicidio
+          combinados) matan a 47 000 a una edad media de 42 años. Por muerte, el homicidio quita 32 años de trabajo, más que cualquier otra causa
+          registrada en este sitio. Recuentos de muertes pequeños para la escala de este sitio, pero un daño económico per cápita enorme.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Alzhéimer, una pérdida de ingresos casi nula</div><div class="ratio">~$2B</div></div>
+        <div class="body">
+          116 000 muertes al año, edad media 85 años. Casi nadie muere de alzhéimer mientras sigue trabajando. La cifra de ingresos perdidos es de
+          las más bajas de la página, lo cual no es motivo para ignorarla. Su costo aparece de forma abrumadora en las páginas de Cuidados al final
+          de la vida y Gasto médico, donde dominan los costos de cuidados de largo plazo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:earnings");
+renderFooter();
+renderLateralNav("lateralNav", "earnings");
+
+let earnSort = "deaths";
+
+function renderEarningsBars() {
+  const container = document.getElementById("earningsBars");
+  container.innerHTML = "";
+  const sortKey = { deaths: "deaths", lost: "lostEarnings", perDeath: "lostEarningsPerDeath" }[earnSort];
+  const items = [...causes].filter(c => c.lostEarnings > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const maxLog = Math.log10(d3.max(items, d => d.lostEarnings));
+  const minLog = Math.log10(Math.max(1, d3.min(items, d => d.lostEarnings)));
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.lostEarnings)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const lostBn = d.lostEarnings / 1000;
+    const amount = lostBn >= 10 ? "$" + lostBn.toFixed(0) + "B"
+                 : lostBn >= 1  ? "$" + lostBn.toFixed(1) + "B"
+                 :                "$" + Math.round(d.lostEarnings) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes, edad ${d.meanAge}, ${d.ypll65} años YPLL-65</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPerDeathBars() {
+  const container = document.getElementById("perDeathBars");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.lostEarningsPerDeath > 0).sort((a, b) => b.lostEarningsPerDeath - a.lostEarningsPerDeath);
+  const max = d3.max(items, d => d.lostEarningsPerDeath);
+  items.forEach(d => {
+    const width = 5 + (d.lostEarningsPerDeath / max) * 92;
+    const val = d.lostEarningsPerDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(2) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.ypll65} años de trabajo perdidos, edad media al morir ${d.meanAge}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    earnSort = btn.dataset.sort;
+    renderEarningsBars();
+  });
+});
+
+renderEarningsBars();
+renderPerDeathBars();
+</script>
+
+</body>
+</html>

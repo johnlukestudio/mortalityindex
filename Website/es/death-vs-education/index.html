@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Educación. Un título universitario suma unos 5 años de esperanza de vida frente a solo la secundaria. La brecha entre educación y mortalidad se ha ampliado con fuerza desde 2010, y se agranda aún más al aislar las «muertes por desesperación»." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-education/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-education/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-education/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-education/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Educación: un título vale 5 años de vida — MortalityIndex" />
+<meta property="og:description" content="Esperanza de vida en EE. UU. según nivel educativo. Muertes por desesperación de Case & Deaton. Diferenciales del CDC NCHS." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-education/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Educación — MortalityIndex" />
+<meta name="twitter:description" content="Esperanza de vida en EE. UU. según nivel educativo." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Educación — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-education/#article",
+      "headline": "Muerte vs Educación",
+      "description": "Muerte vs Educación. Un título universitario suma unos 5 años de esperanza de vida frente a solo la secundaria. La brecha entre educación y mortalidad se ha ampliado con fuerza desde 2010, y se agranda aún más al aislar las «muertes por desesperación».",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-education/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-education/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Educación",
+          "item": "https://mortalityindex.com/es/death-vs-education/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Educación</div>
+    <h1>Un <span class="mark">título universitario</span> vale 5 años de vida.</h1>
+    <p class="lede">Un adulto de 25 años en EE. UU. con título universitario o más puede esperar vivir unos 9 años más que un par de la misma
+      edad que no terminó la secundaria, y unos 5 años más que un par con solo el diploma de secundaria.</p>
+    <p class="lede small">
+      Fuentes: Case & Deaton, «Deaths of Despair and the Future of Capitalism», Princeton, 2020; Case & Deaton, PNAS 2023, «Life Expectancy
+      in Adulthood Is Falling for Those Without a BA Degree»; tablas de esperanza de vida por educación del CDC NCHS Health United States 2020;
+      Montez et al., Journal of Health and Social Behavior, 2019. Los valores de esperanza de vida a continuación son a los 25 años.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Esperanza de vida en EE. UU. a los 25 años, según educación</h2>
+      <div class="sub">Años restantes esperados a los 25, según el nivel educativo más alto alcanzado. La brecha entre título universitario y sin título va de 5 a 9 años.</div>
+    </div>
+    <div id="eduBars"></div>
+  </div>
+
+  <p class="lede small">La brecha se ha ampliado desde 2000. El trabajo de Case y Deaton sobre las «muertes por desesperación» (alcohol,
+      sobredosis de drogas y suicidio) encontró que toda la caída de la esperanza de vida en EE. UU. posterior a 2010 se concentró en la
+      población sin título universitario. Entre los estadounidenses con título, la esperanza de vida siguió subiendo; entre quienes no
+      lo tienen, cayó.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes por desesperación, con título vs sin título</h2>
+      <div class="sub">Muertes anuales por cada 100 000 estadounidenses en edad laboral, por causa. Las tasas sin título van de 3 a 5 veces las tasas con título.</div>
+    </div>
+    <div id="despairBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La educación es un marcador derivado de muchos factores, pero sigue de cerca a la mortalidad</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Brecha de 9 años a los 25</div><div class="ratio">título vs sin diploma de secundaria</div></div>
+        <div class="body">
+          Alguien de 25 años con título universitario o más tiene unos 59 años de vida restante esperada. Un par de la misma edad sin
+          diploma de secundaria tiene unos 50. La brecha de 9 años supera el tamaño del efecto del tabaquismo, la obesidad o los hábitos
+          de ejercicio medidos a nivel individual. La educación resume un conjunto de factores previos, pero la asociación es fuerte y constante.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Título = +5 años vs secundaria</div><div class="ratio">misma dirección, menor magnitud</div></div>
+        <div class="body">
+          La brecha entre quienes tienen título universitario y quienes solo terminaron la secundaria es de unos 5 años. Entre quienes
+          terminaron la secundaria y quienes no la terminaron, otros 3 a 4 años más. El gradiente es continuo y se ha vuelto más
+          pronunciado desde 2000. Los títulos técnicos y las carreras cortas quedan entre la secundaria y el título universitario, algo
+          más cerca de la secundaria.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La esperanza de vida sin título cae</div><div class="ratio">Case & Deaton 2023</div></div>
+        <div class="body">
+          La esperanza de vida entre los estadounidenses sin título universitario ha caído desde 2010. Entre quienes sí lo tienen, ha
+          seguido subiendo. La divergencia es el primer caso en la historia de las estadísticas vitales de EE. UU. en que una categoría
+          educativa importante retrocede en tiempos de paz. Los motores son la sobredosis de drogas, la enfermedad hepática relacionada
+          con el alcohol y el suicidio, concentrados en la cohorte sin título.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes por desesperación: 3 a 5 veces más</div><div class="ratio">sin título, edad laboral</div></div>
+        <div class="body">
+          Los estadounidenses en edad laboral sin título universitario mueren por sobredosis de drogas, suicidio y enfermedad hepática
+          relacionada con el alcohol a una tasa de 3 a 5 veces la de quienes sí tienen título. Ese es, por sí solo, el mayor contribuyente
+          a la divergencia en esperanza de vida. El declive económico, social y de las instituciones comunitarias en las regiones sin
+          título también aporta.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:education");
+renderFooter();
+renderLateralNav("lateralNav", "education");
+
+// Remaining life at age 25 by education, US adults. NCHS + Case & Deaton 2023.
+const eduData = [
+  { name: "Título universitario o más",     le: 59.0, color: "#065F46" },
+  { name: "Estudios universitarios incompletos", le: 54.5, color: "#059669" },
+  { name: "Diploma de secundaria",          le: 53.5, color: "#0891B2" },
+  { name: "Secundaria incompleta",          le: 50.0, color: "#DC2626" }
+];
+
+// Per-100,000 deaths-of-despair rates, working-age, by education.
+const despair = [
+  { name: "Sobredosis de drogas, sin título", rate: 65, color: "#B91C1C" },
+  { name: "Sobredosis de drogas, con título", rate: 13, color: "#6B7280" },
+  { name: "Hígado por alcohol, sin título",   rate: 28, color: "#F59E0B" },
+  { name: "Hígado por alcohol, con título",   rate:  6, color: "#9CA3AF" },
+  { name: "Suicidio, sin título",             rate: 24, color: "#1E40AF" },
+  { name: "Suicidio, con título",             rate:  8, color: "#D1D5DB" }
+];
+
+function renderEduBars() {
+  const container = document.getElementById("eduBars");
+  container.innerHTML = "";
+  const max = d3.max(eduData, d => d.le);
+  const min = d3.min(eduData, d => d.le) - 2;
+  eduData.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>vida restante a los 25</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} años</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderDespairBars() {
+  const container = document.getElementById("despairBars");
+  container.innerHTML = "";
+  const sorted = [...despair].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate} por 100 000</span>
+        </div>
+      </div>
+      <div class="score">${d.rate}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderEduBars();
+renderDespairBars();
+</script>
+
+</body>
+</html>

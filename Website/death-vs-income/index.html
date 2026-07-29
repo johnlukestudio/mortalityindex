@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Income. Chetty et al JAMA 2016 found a 15-year life expectancy gap between the top and bottom US income deciles. The gap has grown since 2001." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-income/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-income/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-income/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-income/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Income: a 15-year life-expectancy gap — MortalityIndex" />
+<meta property="og:description" content="Chetty 2016 JAMA. US life expectancy by income decile. The 1% vs the bottom 1%." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-income/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Income — MortalityIndex" />
+<meta name="twitter:description" content="US life expectancy by income, Chetty et al 2016." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Income — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-income/#article",
+      "headline": "Death vs Income",
+      "description": "Death vs Income. Chetty et al JAMA 2016 found a 15-year life expectancy gap between the top and bottom US income deciles. The gap has grown since 2001.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-income/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-income/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Income",
+          "item": "https://mortalityindex.com/death-vs-income/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Income</div>
+    <h1>The top 1% live <span class="mark">15 years longer</span> than the bottom 1%.</h1>
+    <p class="lede">Raj Chetty and coauthors' 2016 JAMA paper used 1.4 billion Social Security and tax records to measure the life-expectancy gap
+      between US income groups.</p>
+    <p class="lede small">
+      Sources: Chetty et al "The Association Between Income and Life Expectancy in the United States, 2001-2014", JAMA 2016,
+      Chetty group income-and-mortality replication data, CDC NCHS life-tables by education and income, Case & Deaton "Deaths of
+      Despair and the Future of Capitalism" Princeton 2020. Life expectancy values below are at age 40.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Life expectancy at 40, by US income percentile</h2>
+      <div class="sub">Men (solid bars) and women (paired). Top 1% live to ~87; bottom 1% to ~73 (men) or 79 (women).</div>
+    </div>
+    <div id="incBars"></div>
+  </div>
+
+  <p class="lede small">The result: men in the top 1% of household income have 14.6 years more life expectancy than men in
+      the bottom 1%. The gap for women is 10.1 years. Between 2001 and 2014, life expectancy in the top income decile rose by 2.3
+      years; in the bottom decile, it barely moved. The income-mortality gradient has widened, not narrowed.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Income is one of the strongest US mortality predictors</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">14.6-year gap, men</div><div class="ratio">Chetty 2016</div></div>
+        <div class="body">
+          The gap between the top 1% and bottom 1% of US household income for men is 14.6 years of life expectancy at age 40. For
+          women it is 10.1 years. Both gaps are larger than the gap between the US national average and any country on earth with
+          more than 10 million people.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Gap widens 2001-2014</div><div class="ratio">top +2.3yr, bottom +0.3yr</div></div>
+        <div class="body">
+          Chetty's panel found top-decile life expectancy rose by 2.3 years over the study period. Bottom-decile life expectancy
+          rose by 0.3 years for men and fell for women in the lowest decile. The bottom end of the distribution is the only cohort
+          where US life expectancy moved backward in the 21st century, even before COVID.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Geography matters below the mean</div><div class="ratio">but not above</div></div>
+        <div class="body">
+          The same study found that the bottom income quartile's life expectancy varied substantially by city: the poorest quartile
+          in New York City outlived the poorest quartile in Detroit by about 4 years. Above the median, geography mattered much less.
+          Local factors affect the bottom of the distribution more than the top.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Deaths of despair concentrate low</div><div class="ratio">Case & Deaton</div></div>
+        <div class="body">
+          Case and Deaton's 2015-present work documents rising mortality from alcohol, drug overdose, and suicide among working-age
+          Americans without a bachelor's degree. The pattern is sharpest in the bottom 30% of income. The loss of stable, pension-backed
+          manufacturing and service employment since the 1980s is the leading published explanation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:income");
+renderFooter();
+renderLateralNav("lateralNav", "income");
+
+// Life expectancy at age 40 by income percentile, from Chetty 2016, rounded.
+const incData = [
+  { pct: "Top 1%",      men: 87.3, women: 88.9, color: "#065F46" },
+  { pct: "95-99%",      men: 85.5, women: 88.5, color: "#047857" },
+  { pct: "90-95%",      men: 84.7, women: 87.9, color: "#059669" },
+  { pct: "80-90%",      men: 83.6, women: 87.2, color: "#10B981" },
+  { pct: "70-80%",      men: 82.4, women: 86.5, color: "#0EA5E9" },
+  { pct: "60-70%",      men: 81.4, women: 85.8, color: "#0891B2" },
+  { pct: "50-60%",      men: 80.4, women: 85.1, color: "#1E40AF" },
+  { pct: "40-50%",      men: 79.4, women: 84.3, color: "#7C3AED" },
+  { pct: "30-40%",      men: 78.1, women: 83.5, color: "#A16207" },
+  { pct: "20-30%",      men: 77.0, women: 82.7, color: "#F59E0B" },
+  { pct: "10-20%",      men: 75.3, women: 81.5, color: "#EF4444" },
+  { pct: "5-10%",       men: 74.1, women: 80.5, color: "#DC2626" },
+  { pct: "1-5%",        men: 73.3, women: 79.8, color: "#B91C1C" },
+  { pct: "Bottom 1%",   men: 72.7, women: 78.8, color: "#7F1D1D" }
+];
+
+function renderIncomeBars() {
+  const container = document.getElementById("incBars");
+  container.innerHTML = "";
+  const allVals = incData.flatMap(d => [d.men, d.women]);
+  const max = d3.max(allVals);
+  const min = d3.min(allVals) - 2;
+  incData.forEach(d => {
+    const menWidth = 5 + ((d.men - min) / (max - min)) * 92;
+    const womenWidth = 5 + ((d.women - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.pct}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${menWidth}%; background:${d.color}; margin-bottom:4px;">
+          <span>men ${d.men.toFixed(1)} yr</span>
+        </div>
+        <div class="fpd-bar" style="width:${womenWidth}%; background:${d.color}; opacity:0.55;">
+          <span>women ${d.women.toFixed(1)} yr</span>
+        </div>
+      </div>
+      <div class="score">${d.men.toFixed(1)} / ${d.women.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderIncomeBars();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# /heart-disease/
+
+- **SEO title:** Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC | MortalityIndex
+- **SEO description:** Las enfermedades del corazón matan a unos 702 000 estadounidenses cada año, la causa n.º 1 de muerte en 43 de 51 estados de EE. UU. y DC. Mapas de mortalidad de EE. UU. y del mundo, financiamiento por muerte, gasto médico y por qué el principal asesino recibe el 2,5 % de la cobertura mediática.
+- **Social title:** Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC | MortalityIndex
+- **Social description:** Dónde matan las enfermedades del corazón a los estadounidenses, dónde matan en el mundo, cuánto gastamos en ellas y por qué absorben una fracción mínima de la atención que merecen.
+- **Kicker:** Enfermedad a fondo · Enfermedades del corazón
+- **H1:** La principal causa de muerte en Estados Unidos, casi en todas partes.
+- **Lede:** Las enfermedades del corazón matan a cerca de 702 000 estadounidenses cada año, más o menos un estadounidense cada 45 segundos.
+- **Lede:** «Enfermedades del corazón» en esta página abarca la cardiopatía isquémica más otras enfermedades del corazón (ICD-10 I00–I09, I11, I13, I20–I51). Las cifras por estado son muertes ajustadas por edad por cada 100 000 de CDC WONDER (2022). Las cifras mundiales son muertes estandarizadas por edad por cada 100 000 del IHME Global Burden of Disease 2023 para todas las enfermedades cardiovasculares (ICD-10 I00–I99), según lo reportado por Our World in Data.
+- **Label:** Muertes en EE. UU. / año
+- **Label:** Financiamiento de investigación en EE. UU.
+- **Label:** Gasto médico en EE. UU.
+- **Label:** $ de investigación por muerte
+- **H2:** Dónde matan las enfermedades del corazón a los estadounidenses
+- **Sub:** Muertes ajustadas por edad por cada 100 000, por estado. El «Cinturón del Derrame» va de MS–LA–AR–AL–OK. Minnesota, Hawái, Washington y Colorado están en cerca de la mitad de la tasa de mortalidad.
+- **Lede:** Entre las diez causas que este sitio rastrea, es el principal asesino en 43 de 51 estados de EE. UU. y DC (el cáncer toma la delantera en ocho estados del oeste y del norte). Y aun así las enfermedades del corazón absorben cerca del 2,5 % de la cobertura mediática sobre mortalidad y menos del 4 % de los dólares federales de investigación de enfermedades.
+- **H2:** Dónde matan las enfermedades del corazón en el mundo
+- **Sub:** Tasa de muerte cardiovascular estandarizada por edad por cada 100 000, 2023. Mónaco, Israel, Corea, Japón y Francia están por debajo de 80 por cada 100 000. Asia Central, las islas del Pacífico y Egipto van diez veces más alto.
+- **H2:** Por qué el principal asesino es el más silencioso
+- **Sub:** Las cuatro razones por las que las enfermedades del corazón pierden la competencia por la atención
+- **Card title:** Crónico y lento
+- **Card stat:** 0.03×
+- **Card body:** Las enfermedades del corazón matan en silencio, por lo general al final de una vida larga. No tienen gancho noticioso, ni villano obvio, ni un solo evento que fotografiar. La atención mediática favorece lo súbito, lo violento y lo raro; la enfermedad del corazón es lo contrario en las tres cosas.
+- **Card title:** Subfinanciado por muerte
+- **Card stat:** $3.6k
+- **Card body:** La investigación federal gasta cerca de 3650 dólares por cada estadounidense que matan las enfermedades del corazón. La investigación del cáncer de mama gasta cerca de 18 000 dólares por muerte. La investigación del terrorismo gasta decenas de millones por muerte. La diferencia no es el peligro, es el activismo y la narrativa.
+- **Card title:** Sin movimiento, sin lazo
+- **Card body:** El cáncer de mama tiene lazos rosados, el sida tiene lazos rojos, la prevención del suicidio tiene lazos amarillos. Las enfermedades del corazón tienen el Mes del Corazón cada febrero, que la mayoría de los estadounidenses no nota. El mayor asesino del país tiene la marca de cara al público más débil de cualquier causa importante.
+- **Card title:** La prevención se vende mal
+- **Card stat:** 100×
+- **Card body:** Por cada dólar que EE. UU. gasta investigando las enfermedades del corazón, gasta cerca de 100 tratándolas. Los procedimientos pagan; la prevención no. El sistema de salud de EE. UU. gana más cuando la enfermedad del corazón existe que cuando se evita, y el mapa de arriba es cómo se ve esa estructura de incentivos en vidas.
+- **H2:** El panorama más amplio
+- **Sub:** Cómo se ubican las enfermedades del corazón frente a todas las demás formas en que mueren los estadounidenses
+- **Paragraph:** Las enfermedades del corazón no son solo el mayor asesino. Son el más ignorado de forma estructural. Las páginas de abajo las colocan junto a todas las demás causas.

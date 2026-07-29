@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Condado. El IHME sitúa la brecha de esperanza de vida en EE. UU. en más de 20 años entre los condados más altos y más bajos. Condado de Summit, Colorado vs Condado de Oglala Lakota, Dakota del Sur." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-county/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-county/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-county/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-county/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Condado: 20 años de diferencia dentro de un mismo país — MortalityIndex" />
+<meta property="og:description" content="Datos de esperanza de vida por condado del IHME. Los condados más altos y más bajos difieren más que la brecha entre EE. UU. y Corea del Norte." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-county/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-county-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Condado: 20 años de diferencia dentro de un mismo país — MortalityIndex" />
+<meta name="twitter:description" content="Datos de esperanza de vida por condado del IHME. Los condados más altos y más bajos difieren más que la brecha entre EE. UU. y Corea del Norte." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-county-es.png?v=1" />
+<title>Muerte vs Condado — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+  .county-map-wrap { position: relative; margin-top: 8px; }
+  #countyMap { width: 100%; height: auto; display: block; }
+  #countyMap .state { stroke: var(--paper-warm); stroke-width: 0.6; }
+  #countyMap .state.nodata { fill: var(--paper-shade); }
+  #countyMap .cpin { stroke: var(--paper); stroke-width: 1.5; cursor: default; }
+  #countyMap .cpin-label { font-family: var(--grotesque); font-size: 11px; fill: var(--ink);
+                           font-weight: 600; paint-order: stroke; stroke: var(--paper-warm);
+                           stroke-width: 3px; }
+  .cm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 2px 0;
+               font-family: var(--grotesque); font-size: 12px; color: var(--ink-medium); }
+  .cm-scale { display: inline-flex; align-items: center; gap: 8px; }
+  .cm-ramp { width: 190px; height: 11px;
+             background: linear-gradient(90deg, #C0392B 0%, #E7DECF 50%, #2E7D5B 100%); }
+  .cm-key { display: inline-flex; align-items: center; gap: 6px; }
+  .cm-key .dot { width: 11px; height: 11px; border-radius: 999px; border: 1.5px solid var(--paper); }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-county/#article",
+      "headline": "Muerte vs Condado",
+      "description": "Muerte vs Condado. El IHME sitúa la brecha de esperanza de vida en EE. UU. en más de 20 años entre los condados más altos y más bajos. Condado de Summit, Colorado vs Condado de Oglala Lakota, Dakota del Sur.",
+      "image": "https://mortalityindex.com/og/og-death-vs-county-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-county/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-county/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Condado",
+          "item": "https://mortalityindex.com/es/death-vs-county/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs, Condado</div>
+    <h1><span class="mark">Veinte años de diferencia</span> dentro de un mismo país.</h1>
+    <p class="lede">La esperanza de vida al nacer en el condado de Summit, Colorado, es de unos 86,8 años.</p>
+    <p class="lede small">
+      Fuentes: IHME US Health Map (esperanza de vida por condado), Dwyer-Lindgren et al, JAMA Internal Medicine 2017, County Health Rankings
+      & Roadmaps (RWJF / University of Wisconsin Population Health Institute). Los valores de esperanza de vida por condado de abajo son
+      estimaciones del IHME 2014-2019 redondeadas a un decimal.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La esperanza de vida en todo Estados Unidos</h2>
+      <div class="sub">Estados sombreados según su esperanza de vida al nacer. Los círculos marcan los condados más altos y más bajos, donde la brecha se duplica.</div>
+    </div>
+    <div class="county-map-wrap">
+      <svg id="countyMap" viewBox="0 0 960 610" role="img"
+           aria-label="Mapa de Estados Unidos sombreado por esperanza de vida estatal, con los condados más altos y más bajos marcados"></svg>
+    </div>
+    <div class="cm-legend">
+      <span class="cm-scale"><span>72 años</span><span class="cm-ramp"></span><span>80 años</span> &nbsp;esperanza de vida estatal</span>
+      <span class="cm-key"><span class="dot" style="background:#2E7D5B"></span>condados más altos</span>
+      <span class="cm-key"><span class="dot" style="background:#C0392B"></span>condados más bajos</span>
+    </div>
+    <p class="dc-src" style="font-family:var(--grotesque);font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.5;">
+      Estados: NCHS US State Life Tables, 2021. Condados: IHME US Health Map / Dwyer-Lindgren et al, JAMA Internal Medicine 2017 (estimaciones 2014-2019). Esperanza de vida al nacer, en años.
+    </p>
+  </div>
+
+  <p class="lede small">La esperanza de vida en el condado de Oglala Lakota, Dakota del Sur, es
+      de unos 66,8 años. Esos 20 años de diferencia están dentro de un mismo país, bajo un mismo conjunto de leyes federales, con una
+      moneda y un idioma compartidos. Es una brecha mayor que la que separa al promedio nacional de EE. UU. de la mayoría de los países
+      de ingreso bajo. Los factores que la impulsan están mapeados: ingreso, vivienda, tabaquismo, obesidad, acceso a la atención y
+      exposición a la violencia. Los factores no se han movido.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Esperanza de vida por condado frente a naciones pares</h2>
+      <div class="sub">Las esperanzas de vida de los condados de EE. UU. situadas sobre el ranking de la OCDE. Los condados más altos de EE. UU. quedan por encima de Japón. Los más bajos, por debajo de Irak.</div>
+    </div>
+    <div id="countryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La geografía de la vida y la muerte en Estados Unidos</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">20 años de diferencia dentro de EE. UU.</div><div class="ratio">Summit CO vs Oglala Lakota SD</div></div>
+        <div class="body">
+          Un niño que nace en el condado de Summit, Colorado, tiene unos 20 años más de vida esperada que uno que nace en el condado de
+          Oglala Lakota, Dakota del Sur. Ambos son ciudadanos nacidos en EE. UU. La brecha entre los condados más ricos y más pobres de
+          EE. UU. es mayor que la que separa al promedio nacional de EE. UU. del de Vietnam. Ninguna palanca de política pública por sí
+          sola la cierra.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las reservas indígenas se agrupan en el fondo</div><div class="ratio">5 de los 10 condados más bajos</div></div>
+        <div class="body">
+          Cinco de los diez condados de EE. UU. con menor esperanza de vida son condados de reserva en las llanuras del norte. Los
+          condados de Buffalo (SD), Todd (SD), Oglala Lakota (SD), Sioux (ND) y McKinley (NM) están todos en el rango de 66 a 71 años.
+          El financiamiento per cápita del Servicio de Salud Indígena es cerca de un tercio de la tasa per cápita de Medicare.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los Apalaches y el Delta del Misisipi</div><div class="ratio">una franja continua de baja esperanza de vida</div></div>
+        <div class="body">
+          Fuera de las reservas, el otro grupo persistente de baja esperanza de vida es una franja que va desde el este de Kentucky,
+          pasa por Virginia Occidental y baja hasta el Delta del Misisipi. Los condados de McDowell (WV), Clay (KY) y Holmes (MS) son
+          representativos. El ingreso familiar mediano en estos condados es la mitad del promedio de EE. UU.; la prevalencia de
+          tabaquismo y las tasas de obesidad son de 1,5 a 2 veces mayores.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Los condados más altos de EE. UU. rivalizan con Japón</div><div class="ratio">86+ años</div></div>
+        <div class="body">
+          Summit (CO), Pitkin (CO), Marin (CA), Santa Clara (CA), Douglas (CO). La docena de condados más altos de EE. UU. registran una
+          esperanza de vida igual o superior al promedio nacional de Japón, de 84,6 años. Más ingreso, menos tabaquismo, hospitales mejor
+          financiados, más ejercicio. Lo mejor de Estados Unidos está entre lo mejor del mundo. Lo peor de Estados Unidos es el problema
+          de Estados Unidos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esState = window.esState || (s => s);
+const esCountryName = window.esCountryName || ((n, f) => f);
+
+renderNav("death-vs:county");
+renderFooter();
+renderLateralNav("lateralNav", "county");
+
+// Selected US counties, IHME 2014-2019 life expectancy at birth, rounded.
+// lonlat = approximate county centroid, used to place the map pin.
+const NATIONAL_MEAN = 77.5;
+const counties = [
+  { name: "Summit County, CO",        le: 86.8, hi: true,  tag: "el más alto de EE. UU.",                 lonlat: [-106.12, 39.63] },
+  { name: "Pitkin County, CO",        le: 86.5, hi: true,  tag: "zona de pueblos de esquí",                lonlat: [-106.92, 39.22] },
+  { name: "Marin County, CA",         le: 85.0, hi: true,  tag: "alta esperanza en el Área de la Bahía",   lonlat: [-122.75, 38.07] },
+  { name: "Santa Clara County, CA",   le: 84.3, hi: true,  tag: "condado del sector tecnológico",          lonlat: [-121.69, 37.23] },
+  { name: "Douglas County, CO",       le: 83.6, hi: true,  tag: "suburbios de Denver",                     lonlat: [-104.92, 39.30] },
+  { name: "McDowell County, WV",      le: 69.5, hi: false, tag: "Apalaches centrales",                     lonlat: [ -81.65, 37.38] },
+  { name: "Holmes County, MS",        le: 69.2, hi: false, tag: "Delta del Misisipi",                      lonlat: [ -90.09, 33.13] },
+  { name: "Sioux County, ND",         le: 68.6, hi: false, tag: "reserva de Standing Rock",                lonlat: [-101.00, 46.11] },
+  { name: "Todd County, SD",          le: 67.8, hi: false, tag: "reserva de Rosebud",                      lonlat: [-100.72, 43.19] },
+  { name: "Buffalo County, SD",       le: 67.1, hi: false, tag: "reserva de Crow Creek",                   lonlat: [ -99.21, 44.05] },
+  { name: "Oglala Lakota County, SD", le: 66.8, hi: false, tag: "reserva de Pine Ridge",                   lonlat: [-102.55, 43.33] }
+];
+
+// State life expectancy at birth, NCHS US State Life Tables 2021 (per state name).
+const STATE_LE = {
+  "Alabama":72.0,"Alaska":74.5,"Arizona":75.0,"Arkansas":72.5,"California":78.3,"Colorado":77.7,
+  "Connecticut":79.2,"Delaware":76.3,"District of Columbia":75.3,"Florida":76.1,"Georgia":74.3,
+  "Hawaii":79.9,"Idaho":77.2,"Illinois":77.1,"Indiana":74.6,"Iowa":77.7,"Kansas":76.0,
+  "Kentucky":72.3,"Louisiana":72.2,"Maine":76.7,"Maryland":77.2,"Massachusetts":79.6,"Michigan":75.7,
+  "Minnesota":78.8,"Mississippi":70.9,"Missouri":74.6,"Montana":75.8,"Nebraska":77.8,"Nevada":75.1,
+  "New Hampshire":78.5,"New Jersey":79.0,"New Mexico":73.0,"New York":79.0,"North Carolina":74.9,
+  "North Dakota":77.6,"Ohio":74.5,"Oklahoma":72.7,"Oregon":77.4,"Pennsylvania":76.4,"Rhode Island":78.5,
+  "South Carolina":73.5,"South Dakota":76.6,"Tennessee":72.4,"Texas":75.4,"Utah":78.2,"Vermont":78.4,
+  "Virginia":76.8,"Washington":78.2,"West Virginia":71.0,"Wisconsin":77.8,"Wyoming":75.0
+};
+
+function renderCountyMap() {
+  const svg = d3.select("#countyMap");
+  const W = 960, H = 610;
+  const color = d3.scaleLinear()
+    .domain([70.9, NATIONAL_MEAN, 79.9])
+    .range(["#C0392B", "#E7DECF", "#2E7D5B"]).clamp(true);
+  const tip = document.getElementById("tooltip");
+
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+    const states = topojson.feature(us, us.objects.states);
+    const proj = d3.geoAlbersUsa().fitSize([W, H - 10], states);
+    const path = d3.geoPath(proj);
+
+    // state choropleth
+    svg.append("g").selectAll("path").data(states.features).join("path")
+      .attr("class", d => "state" + (STATE_LE[d.properties.name] == null ? " nodata" : ""))
+      .attr("d", path)
+      .attr("fill", d => STATE_LE[d.properties.name] != null ? color(STATE_LE[d.properties.name]) : null)
+      .on("mousemove", (e, d) => {
+        const le = STATE_LE[d.properties.name];
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${esState(d.properties.name)}</strong><br>${le != null ? le.toFixed(1) + " años de esperanza de vida" : "sin datos"}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+
+    // county extreme pins
+    const pins = counties.map(c => ({ ...c, xy: proj(c.lonlat) })).filter(c => c.xy);
+    const g = svg.append("g");
+    g.selectAll("circle").data(pins).join("circle")
+      .attr("class", "cpin")
+      .attr("cx", d => d.xy[0]).attr("cy", d => d.xy[1])
+      .attr("r", d => 4 + Math.abs(d.le - NATIONAL_MEAN) * 0.7)
+      .attr("fill", d => d.hi ? "#2E7D5B" : "#C0392B")
+      .on("mousemove", (e, d) => {
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${d.name}</strong><br>${d.le.toFixed(1)} años &middot; ${d.tag}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+
+    // label the two extremes
+    const labelled = { "Summit County, CO": [8, -6], "Oglala Lakota County, SD": [8, 14] };
+    g.selectAll("text").data(pins.filter(p => labelled[p.name])).join("text")
+      .attr("class", "cpin-label")
+      .attr("x", d => d.xy[0] + labelled[d.name][0])
+      .attr("y", d => d.xy[1] + labelled[d.name][1])
+      .text(d => `${d.name.split(" County")[0]} · ${d.le}`);
+  });
+}
+
+// OECD/peer country life expectancy at birth, World Bank 2021-2022.
+const countries = [
+  { name: "Japan",        le: 84.6, color: "#059669" },
+  { name: "Switzerland",  le: 83.9, color: "#10B981" },
+  { name: "Spain",        le: 83.3, color: "#0EA5E9" },
+  { name: "Australia",    le: 83.2, color: "#0891B2" },
+  { name: "Italy",        le: 82.9, color: "#1E40AF" },
+  { name: "France",       le: 82.4, color: "#7C3AED" },
+  { name: "UK",           le: 80.7, color: "#A16207" },
+  { name: "US (national)",le: 77.5, color: "#EF4444" },
+  { name: "Mexico",       le: 75.0, color: "#F59E0B" },
+  { name: "Egypt",        le: 71.5, color: "#DB2777" },
+  { name: "India",        le: 70.1, color: "#DC2626" },
+  { name: "Iraq",         le: 70.5, color: "#991B1B" }
+];
+function countryLabel(name) {
+  if (name === "US (national)") return "EE. UU. (nacional)";
+  return esCountryName(name, name);
+}
+
+function renderCountryBars() {
+  const container = document.getElementById("countryBars");
+  container.innerHTML = "";
+  const sorted = [...countries].sort((a, b) => b.le - a.le);
+  const max = d3.max(sorted, d => d.le);
+  const min = d3.min(sorted, d => d.le) - 2;
+  sorted.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${countryLabel(d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>esperanza de vida al nacer</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} años</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCountyMap();
+renderCountryBars();
+</script>
+
+</body>
+</html>

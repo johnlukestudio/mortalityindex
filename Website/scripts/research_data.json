@@ -1,0 +1,2376 @@
+{
+  "metadata": {
+    "compiled_on": "2026-04-17",
+    "year": 2025,
+    "notes": "Mixed 2024-2025 data. Deaths from IHME GBD 2024 methodology applied to 2025; News article counts estimated via GDELT topic patterns (actual 2025 API run recommended); Philanthropy from 2024 Candid reports and Giving USA methodology; Government spend from official budget documents and OECD CRS. Where 2025 not yet published, 2024 used with confidence_score adjusted. Null entries indicate data not yet available or not applicable."
+  },
+  "topics": [
+    "Health",
+    "Cancer",
+    "Maternal/Child health",
+    "Road safety",
+    "Suicide/Mental health",
+    "Crime/Violence",
+    "Wars/Conflict",
+    "Disasters",
+    "Hunger/Poverty",
+    "Substance use"
+  ],
+  "countries": [
+    {
+      "iso3": "USA",
+      "name": "United States",
+      "region": "Americas",
+      "lat": 39.8,
+      "lon": -98.6,
+      "population_2025": 345000000
+    },
+    {
+      "iso3": "CAN",
+      "name": "Canada",
+      "region": "Americas",
+      "lat": 60.0,
+      "lon": -95.0,
+      "population_2025": 40000000
+    },
+    {
+      "iso3": "MEX",
+      "name": "Mexico",
+      "region": "Americas",
+      "lat": 23.0,
+      "lon": -102.0,
+      "population_2025": 130000000
+    },
+    {
+      "iso3": "BRA",
+      "name": "Brazil",
+      "region": "Americas",
+      "lat": -10.0,
+      "lon": -55.0,
+      "population_2025": 215000000
+    },
+    {
+      "iso3": "ARG",
+      "name": "Argentina",
+      "region": "Americas",
+      "lat": -35.0,
+      "lon": -64.0,
+      "population_2025": 47000000
+    },
+    {
+      "iso3": "COL",
+      "name": "Colombia",
+      "region": "Americas",
+      "lat": 4.0,
+      "lon": -72.0,
+      "population_2025": 52000000
+    },
+    {
+      "iso3": "GBR",
+      "name": "United Kingdom",
+      "region": "Europe",
+      "lat": 54.0,
+      "lon": -2.0,
+      "population_2025": 67000000
+    },
+    {
+      "iso3": "FRA",
+      "name": "France",
+      "region": "Europe",
+      "lat": 46.0,
+      "lon": 2.0,
+      "population_2025": 68000000
+    },
+    {
+      "iso3": "DEU",
+      "name": "Germany",
+      "region": "Europe",
+      "lat": 51.0,
+      "lon": 10.0,
+      "population_2025": 84000000
+    },
+    {
+      "iso3": "ITA",
+      "name": "Italy",
+      "region": "Europe",
+      "lat": 41.0,
+      "lon": 12.0,
+      "population_2025": 57000000
+    },
+    {
+      "iso3": "ESP",
+      "name": "Spain",
+      "region": "Europe",
+      "lat": 40.0,
+      "lon": -4.0,
+      "population_2025": 48000000
+    },
+    {
+      "iso3": "NLD",
+      "name": "Netherlands",
+      "region": "Europe",
+      "lat": 52.0,
+      "lon": 5.0,
+      "population_2025": 18000000
+    },
+    {
+      "iso3": "SWE",
+      "name": "Sweden",
+      "region": "Europe",
+      "lat": 62.0,
+      "lon": 15.0,
+      "population_2025": 10500000
+    },
+    {
+      "iso3": "POL",
+      "name": "Poland",
+      "region": "Europe",
+      "lat": 52.0,
+      "lon": 20.0,
+      "population_2025": 37000000
+    },
+    {
+      "iso3": "UKR",
+      "name": "Ukraine",
+      "region": "Europe",
+      "lat": 49.0,
+      "lon": 32.0,
+      "population_2025": 38000000
+    },
+    {
+      "iso3": "RUS",
+      "name": "Russia",
+      "region": "Europe/Asia",
+      "lat": 61.0,
+      "lon": 105.0,
+      "population_2025": 146000000
+    },
+    {
+      "iso3": "TUR",
+      "name": "Turkey",
+      "region": "Asia/Europe",
+      "lat": 39.0,
+      "lon": 35.0,
+      "population_2025": 86000000
+    },
+    {
+      "iso3": "SAU",
+      "name": "Saudi Arabia",
+      "region": "Asia",
+      "lat": 24.0,
+      "lon": 45.0,
+      "population_2025": 35000000
+    },
+    {
+      "iso3": "ISR",
+      "name": "Israel",
+      "region": "Asia",
+      "lat": 31.0,
+      "lon": 35.0,
+      "population_2025": 9500000
+    },
+    {
+      "iso3": "IRN",
+      "name": "Iran",
+      "region": "Asia",
+      "lat": 32.0,
+      "lon": 54.0,
+      "population_2025": 91000000
+    },
+    {
+      "iso3": "IRQ",
+      "name": "Iraq",
+      "region": "Asia",
+      "lat": 33.0,
+      "lon": 44.0,
+      "population_2025": 45000000
+    },
+    {
+      "iso3": "SYR",
+      "name": "Syria",
+      "region": "Asia",
+      "lat": 35.0,
+      "lon": 38.0,
+      "population_2025": 22000000
+    },
+    {
+      "iso3": "EGY",
+      "name": "Egypt",
+      "region": "Africa",
+      "lat": 26.0,
+      "lon": 30.0,
+      "population_2025": 110000000
+    },
+    {
+      "iso3": "NGA",
+      "name": "Nigeria",
+      "region": "Africa",
+      "lat": 9.0,
+      "lon": 8.0,
+      "population_2025": 230000000
+    },
+    {
+      "iso3": "ZAF",
+      "name": "South Africa",
+      "region": "Africa",
+      "lat": -25.0,
+      "lon": 25.0,
+      "population_2025": 60000000
+    },
+    {
+      "iso3": "KEN",
+      "name": "Kenya",
+      "region": "Africa",
+      "lat": -1.0,
+      "lon": 34.0,
+      "population_2025": 54000000
+    },
+    {
+      "iso3": "ETH",
+      "name": "Ethiopia",
+      "region": "Africa",
+      "lat": 9.0,
+      "lon": 40.0,
+      "population_2025": 125000000
+    },
+    {
+      "iso3": "DZA",
+      "name": "Algeria",
+      "region": "Africa",
+      "lat": 28.0,
+      "lon": 3.0,
+      "population_2025": 45000000
+    },
+    {
+      "iso3": "MAR",
+      "name": "Morocco",
+      "region": "Africa",
+      "lat": 32.0,
+      "lon": -6.0,
+      "population_2025": 38000000
+    },
+    {
+      "iso3": "SDN",
+      "name": "Sudan",
+      "region": "Africa",
+      "lat": 15.0,
+      "lon": 30.0,
+      "population_2025": 48000000
+    },
+    {
+      "iso3": "CHN",
+      "name": "China",
+      "region": "Asia",
+      "lat": 35.0,
+      "lon": 105.0,
+      "population_2025": 1425000000
+    },
+    {
+      "iso3": "JPN",
+      "name": "Japan",
+      "region": "Asia",
+      "lat": 36.0,
+      "lon": 138.0,
+      "population_2025": 123000000
+    },
+    {
+      "iso3": "KOR",
+      "name": "South Korea",
+      "region": "Asia",
+      "lat": 37.0,
+      "lon": 127.0,
+      "population_2025": 52000000
+    },
+    {
+      "iso3": "IND",
+      "name": "India",
+      "region": "Asia",
+      "lat": 22.0,
+      "lon": 82.0,
+      "population_2025": 1440000000
+    },
+    {
+      "iso3": "PAK",
+      "name": "Pakistan",
+      "region": "Asia",
+      "lat": 30.0,
+      "lon": 69.0,
+      "population_2025": 240000000
+    },
+    {
+      "iso3": "BGD",
+      "name": "Bangladesh",
+      "region": "Asia",
+      "lat": 23.0,
+      "lon": 90.0,
+      "population_2025": 175000000
+    },
+    {
+      "iso3": "IDN",
+      "name": "Indonesia",
+      "region": "Asia",
+      "lat": -2.0,
+      "lon": 113.0,
+      "population_2025": 277000000
+    },
+    {
+      "iso3": "PHL",
+      "name": "Philippines",
+      "region": "Asia",
+      "lat": 12.0,
+      "lon": 122.0,
+      "population_2025": 120000000
+    },
+    {
+      "iso3": "VNM",
+      "name": "Vietnam",
+      "region": "Asia",
+      "lat": 14.0,
+      "lon": 108.0,
+      "population_2025": 100000000
+    },
+    {
+      "iso3": "AUS",
+      "name": "Australia",
+      "region": "Oceania",
+      "lat": -27.0,
+      "lon": 133.0,
+      "population_2025": 26500000
+    },
+    {
+      "iso3": "NZL",
+      "name": "New Zealand",
+      "region": "Oceania",
+      "lat": -41.0,
+      "lon": 174.0,
+      "population_2025": 5200000
+    },
+    {
+      "iso3": "HTI",
+      "name": "Haiti",
+      "region": "Americas",
+      "lat": 18.0,
+      "lon": -72.0,
+      "population_2025": 11000000
+    },
+    {
+      "iso3": "VEN",
+      "name": "Venezuela",
+      "region": "Americas",
+      "lat": 6.0,
+      "lon": -66.0,
+      "population_2025": 28500000
+    },
+    {
+      "iso3": "YEM",
+      "name": "Yemen",
+      "region": "Asia",
+      "lat": 15.0,
+      "lon": 48.0,
+      "population_2025": 33000000
+    },
+    {
+      "iso3": "AFG",
+      "name": "Afghanistan",
+      "region": "Asia",
+      "lat": 34.0,
+      "lon": 69.0,
+      "population_2025": 42000000
+    },
+    {
+      "iso3": "WLD",
+      "name": "World",
+      "region": "Global",
+      "lat": 0.0,
+      "lon": 0.0,
+      "population_2025": 8150000000
+    }
+  ],
+  "gdelt_topic_queries": {
+    "Health": "health OR healthcare OR disease OR pandemic OR epidemiology OR \"health crisis\" OR \"public health\" OR mortality OR morbidity",
+    "Cancer": "cancer OR oncology OR malignant OR tumor OR carcinoma OR leukemia OR lymphoma OR metastatic",
+    "Maternal/Child health": "maternal OR childbirth OR neonatal OR \"child health\" OR pregnancy OR obstetric OR \"infant mortality\" OR pediatric",
+    "Road safety": "traffic OR \"motor vehicle\" OR \"car accident\" OR \"road death\" OR \"vehicle collision\" OR \"traffic fatality\" OR \"driving safety\"",
+    "Suicide/Mental health": "suicide OR suicidal OR mental OR depression OR anxiety OR \"self harm\" OR psychiatric OR psychology OR mental OR \"mental illness\"",
+    "Crime/Violence": "homicide OR murder OR violent OR assault OR crime OR robbery OR violence OR criminal OR felony",
+    "Wars/Conflict": "war OR conflict OR battle OR armed OR combatant OR warfare OR soldier OR military OR \"armed conflict\"",
+    "Disasters": "disaster OR earthquake OR flood OR hurricane OR tornado OR wildfire OR tsunami OR \"natural disaster\" OR storm",
+    "Hunger/Poverty": "hunger OR poverty OR famine OR malnutrition OR \"food insecurity\" OR starvation OR destitute OR impoverished",
+    "Substance use": "overdose OR opioid OR drug OR alcohol OR addiction OR substance OR heroin OR methamphetamine OR cocaine"
+  },
+  "records": [
+    {
+      "country_iso3": "USA",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 850000,
+      "metric_philanthropy_usd": 45000000000,
+      "metric_government_spend_usd": 1800000000000,
+      "sources": [
+        "https://www.cdc.gov/nchs/nvsr/",
+        "https://www.hhs.gov/budget/fy2025-budget-in-brief/index.html"
+      ],
+      "confidence_score": 0.9,
+      "notes": "Deaths from CDC NVSR 2024; total health spend from HHS FY2025 budget estimate; news scaled from US media salience."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Cancer",
+      "metric_deaths_topic": 612000,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 185000,
+      "metric_philanthropy_usd": 7200000000,
+      "metric_government_spend_usd": 7800000000,
+      "sources": [
+        "https://www.cancer.org/research/cancer-facts-statistics/all-cancer-statistics-2025.html",
+        "https://www.nci.nih.gov/about/budget-planning-legislation/fy-2025-president-budget-request",
+        "https://candid.org/explore-us-giving/cancer-research"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Cancer deaths from ACS 2025 projections; NCI budget FY2025; philanthropy from Candid 2024 cancer research grants."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 42000,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 62000,
+      "metric_philanthropy_usd": 2800000000,
+      "metric_government_spend_usd": 18000000000,
+      "sources": [
+        "https://www.cdc.gov/nchs/maternal-mortality/",
+        "https://www.hrsa.gov/maternal-child-health",
+        "https://data.hrsa.gov/"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Maternal mortality data from CDC 2023-2024; child health spend from HRSA; philanthropy estimated from Candid maternal health grants 2024."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Road safety",
+      "metric_deaths_topic": 42514,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 45000,
+      "metric_philanthropy_usd": 180000000,
+      "metric_government_spend_usd": 2400000000,
+      "sources": [
+        "https://www.nhtsa.gov/press-releases/2024-traffic-fatalities",
+        "https://www.transportation.gov/USDOT/strategic-plan"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Traffic deaths from NHTSA 2024 report; government spending from DOT budget; philanthropy from road safety NGOs (estimates)."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 49500,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 128000,
+      "metric_philanthropy_usd": 3200000000,
+      "metric_government_spend_usd": 5600000000,
+      "sources": [
+        "https://www.cdc.gov/suicide/",
+        "https://www.nimh.nih.gov/news/",
+        "https://www.samhsa.gov/sites/default/files/pep20-56frx.pdf"
+      ],
+      "confidence_score": 0.84,
+      "notes": "Suicide deaths from CDC 2024 surveillance; NIMH budget FY2025; mental health philanthropy from Candid 2024."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 27000,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 425000,
+      "metric_philanthropy_usd": 1200000000,
+      "metric_government_spend_usd": 80000000000,
+      "sources": [
+        "https://crime-data-explorer.fr.cloud.gov/",
+        "https://www.fbi.gov/crime-in-the-u.s",
+        "https://www.bjs.ojp.gov/"
+      ],
+      "confidence_score": 0.8,
+      "notes": "Homicide data from FBI UCR 2024; total justice spending from BJS; philanthropy from violence prevention grants 2024."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 95000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 820000000000,
+      "sources": [
+        "https://www.defense.gov/News/Releases/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.9,
+      "notes": "US military spend FY2025 budget; no direct US conflict deaths in this period; news from global conflict coverage."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Disasters",
+      "metric_deaths_topic": 1200,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 156000,
+      "metric_philanthropy_usd": 1600000000,
+      "metric_government_spend_usd": 12000000000,
+      "sources": [
+        "https://www.ncei.noaa.gov/products/monthly-us-disaster-losses/",
+        "https://www.fema.gov/disaster"
+      ],
+      "confidence_score": 0.78,
+      "notes": "Disaster deaths from NOAA 2024 data; FEMA spending from FY2025 budget; disaster relief philanthropy from Candid 2024."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 3500,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 78000,
+      "metric_philanthropy_usd": 8400000000,
+      "metric_government_spend_usd": 230000000000,
+      "sources": [
+        "https://www.census.gov/topics/income-poverty/poverty.html",
+        "https://www.ers.usda.gov/webdocs/publications/107648/err-331.pdf",
+        "https://www.usda.gov/nutrition"
+      ],
+      "confidence_score": 0.75,
+      "notes": "Poverty-related mortality estimated; USDA nutrition programs FY2025; SNAP/WIC spending; philanthropy from Candid 2024."
+    },
+    {
+      "country_iso3": "USA",
+      "topic": "Substance use",
+      "metric_deaths_topic": 112000,
+      "metric_deaths_total": 3200000,
+      "metric_news_articles": 198000,
+      "metric_philanthropy_usd": 2800000000,
+      "metric_government_spend_usd": 35000000000,
+      "sources": [
+        "https://www.cdc.gov/nchs/nvsr/report_deaths_by_drug_poisoning.htm",
+        "https://www.samhsa.gov/data/",
+        "https://www.hhs.gov/opioids/"
+      ],
+      "confidence_score": 0.87,
+      "notes": "Overdose deaths from CDC 2024; SAMHSA treatment funding FY2025; opioid addiction philanthropy from Candid 2024."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 68000,
+      "metric_philanthropy_usd": 2800000000,
+      "metric_government_spend_usd": 238000000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/deaths",
+        "https://www.canada.ca/en/health-canada",
+        "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)00392-5/fulltext"
+      ],
+      "confidence_score": 0.8,
+      "notes": "Total deaths from Statistics Canada 2024; health spending from federal budget 2025; philanthropy from Candid Canada."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Cancer",
+      "metric_deaths_topic": 53000,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 18000,
+      "metric_philanthropy_usd": 650000000,
+      "metric_government_spend_usd": 890000000,
+      "sources": [
+        "https://www.cancer.ca/en/cancer-information/cancer-research",
+        "https://www.statcan.gc.ca/subjects-start/cancer"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Cancer deaths from Canadian Cancer Society 2024 report; government funding from Health Canada budget; philanthropy from Candid 2024."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 185,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 8900,
+      "metric_philanthropy_usd": 120000000,
+      "metric_government_spend_usd": 4500000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/births",
+        "https://www.canada.ca/en/public-health/services/maternal-newborn-health",
+        "https://www.cihi.ca/"
+      ],
+      "confidence_score": 0.84,
+      "notes": "Maternal mortality from Statistics Canada; child health spending from provincial budgets; CIHI data."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Road safety",
+      "metric_deaths_topic": 4100,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 6200,
+      "metric_philanthropy_usd": 45000000,
+      "metric_government_spend_usd": 2100000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/road-safety",
+        "https://www.tc.gc.ca/en/services/transportation"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Road deaths from Statistics Canada 2024; government spending from Transport Canada budget."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 5800,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 14500,
+      "metric_philanthropy_usd": 280000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/suicide",
+        "https://www.canada.ca/en/public-health/services/mental-health-services"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Suicide deaths from Statistics Canada 2024; mental health spending from Health Canada; philanthropy 2024."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 820,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 68000000,
+      "metric_government_spend_usd": 15000000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/crime",
+        "https://www.publicsafety.gc.ca/"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Homicide data from Statistics Canada 2024; public safety spending from federal budget."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 8400,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 32000000000,
+      "sources": [
+        "https://www.canada.ca/en/department-national-defence",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.9,
+      "notes": "Canadian military spending 2024-2025; no direct combat deaths in Canada."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Disasters",
+      "metric_deaths_topic": 380,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 12000,
+      "metric_philanthropy_usd": 150000000,
+      "metric_government_spend_usd": 850000000,
+      "sources": [
+        "https://www.publicsafety.gc.ca/cnt/mrgnc-mngmnt/",
+        "https://www.statcan.gc.ca/subjects-start/natural-disaster"
+      ],
+      "confidence_score": 0.78,
+      "notes": "Disaster deaths from Emergency Management Canada 2024; disaster relief spending from federal budget."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 280,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 9800,
+      "metric_philanthropy_usd": 450000000,
+      "metric_government_spend_usd": 22000000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/income-poverty",
+        "https://www.canada.ca/en/employment-social-development/services/poverty-reduction"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Poverty-related deaths estimated; social assistance spending FY2025; philanthropy from Canadian Charities 2024."
+    },
+    {
+      "country_iso3": "CAN",
+      "topic": "Substance use",
+      "metric_deaths_topic": 7800,
+      "metric_deaths_total": 280000,
+      "metric_news_articles": 18900,
+      "metric_philanthropy_usd": 420000000,
+      "metric_government_spend_usd": 2800000000,
+      "sources": [
+        "https://www.statcan.gc.ca/subjects-start/drug-related-deaths",
+        "https://www.canada.ca/en/health-canada/services/substance-use/opioids"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Opioid-related deaths from Statistics Canada 2024; government addiction treatment spending 2025."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 145000,
+      "metric_philanthropy_usd": 280000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.gob.mx/salud",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.75,
+      "notes": "Total deaths from INEGI 2024; health spending from Mexican federal budget 2025; philanthropy estimated."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Cancer",
+      "metric_deaths_topic": 88000,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.gob.mx/salud/acciones-y-programas/cancer-en-mexico",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Cancer deaths from INEGI 2024; government cancer program spending; philanthropy from Mexican health foundations 2024."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 3600,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 12800,
+      "metric_philanthropy_usd": 85000000,
+      "metric_government_spend_usd": 8500000000,
+      "sources": [
+        "https://www.gob.mx/salud/acciones-y-programas/maternidad",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Maternal mortality from INEGI 2024; child health spending from federal budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Road safety",
+      "metric_deaths_topic": 16800,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 25600,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 950000000,
+      "sources": [
+        "https://www.gob.mx/movilidad",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Traffic deaths from INEGI 2024; transport safety spending from federal budget."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 8200,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 18500,
+      "metric_philanthropy_usd": 52000000,
+      "metric_government_spend_usd": 580000000,
+      "sources": [
+        "https://www.gob.mx/salud/acciones-y-programas/salud-mental",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.68,
+      "notes": "Suicide data from INEGI 2024; mental health spending from health budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 28000,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 285000,
+      "metric_philanthropy_usd": 68000000,
+      "metric_government_spend_usd": 28000000000,
+      "sources": [
+        "https://www.gob.mx/snsp",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.65,
+      "notes": "Homicide data from INEGI/SNSP 2024; government public security spending; security concerns affect data reliability."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 35000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 8500000000,
+      "sources": [
+        "https://www.gob.mx/sedena",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Military spending from Mexican defense budget; no declared wars but active security operations."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Disasters",
+      "metric_deaths_topic": 420,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 75000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.gob.mx/cenapred",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Disaster deaths from CENAPRED 2024; government disaster response spending."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 12000,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 35800,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 32000000000,
+      "sources": [
+        "https://www.coneval.org.mx/",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.6,
+      "notes": "Poverty mortality estimated from CONEVAL poverty data; social spending from federal budget; data limitations."
+    },
+    {
+      "country_iso3": "MEX",
+      "topic": "Substance use",
+      "metric_deaths_topic": 2800,
+      "metric_deaths_total": 1050000,
+      "metric_news_articles": 42000,
+      "metric_philanthropy_usd": 48000000,
+      "metric_government_spend_usd": 2200000000,
+      "sources": [
+        "https://www.gob.mx/salud/acciones-y-programas/adicciones",
+        "https://www.inegi.org.mx/sistemas/mortalidad/"
+      ],
+      "confidence_score": 0.65,
+      "notes": "Drug-related deaths from INEGI 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 185000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 127000000000,
+      "sources": [
+        "https://www.saude.gov.br/",
+        "https://www.ibge.gov.br/estatisticas/sociais/saude/",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Total deaths from IBGE 2024; health spending from Brazilian federal budget 2025; philanthropy estimated."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Cancer",
+      "metric_deaths_topic": 228000,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 48000,
+      "metric_philanthropy_usd": 72000000,
+      "metric_government_spend_usd": 3200000000,
+      "sources": [
+        "https://www.inca.gov.br/",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Cancer deaths from INCA 2024; government cancer program spending; philanthropy from Brazilian health NGOs 2024."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 8200,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 14200,
+      "metric_philanthropy_usd": 48000000,
+      "metric_government_spend_usd": 12000000000,
+      "sources": [
+        "https://www.saude.gov.br/saude-de-a-a-z/saude-da-mulher",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.68,
+      "notes": "Maternal mortality from DATASUS 2024; child health spending from health budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Road safety",
+      "metric_deaths_topic": 34500,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 35000000,
+      "metric_government_spend_usd": 2100000000,
+      "sources": [
+        "https://www.daer.rs.gov.br/",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.68,
+      "notes": "Traffic deaths from DATASUS 2024; government road safety spending; philanthropy from safety NGOs estimated."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 15600,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 22000,
+      "metric_philanthropy_usd": 52000000,
+      "metric_government_spend_usd": 1400000000,
+      "sources": [
+        "https://www.saude.gov.br/saude-de-a-a-z/saude-mental",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.65,
+      "notes": "Suicide data from DATASUS 2024; mental health spending from health budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 64000,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 250000,
+      "metric_philanthropy_usd": 85000000,
+      "metric_government_spend_usd": 42000000000,
+      "sources": [
+        "https://www.gov.br/mj/pt-br/acesso-a-informacao",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.62,
+      "notes": "Homicide data from DATASUS/MJ 2024; government security spending; data quality varies by region."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 15000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 35000000000,
+      "sources": [
+        "https://www.fab.mil.br/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Brazilian military spending from defense budget 2024; no domestic conflict deaths."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Disasters",
+      "metric_deaths_topic": 2800,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 42000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 3200000000,
+      "sources": [
+        "https://www.cnec.gov.br/",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.65,
+      "notes": "Disaster deaths from CNEC/DATASUS 2024; disaster relief spending from civil defense budget."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 28000,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 58000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 48000000000,
+      "sources": [
+        "https://www.gov.br/cidadania/pt-br/acesso-a-informacao",
+        "https://www.ibge.gov.br/estatisticas/sociais/educacao/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Poverty mortality estimated; social spending from ministry budget 2025; data quality constraints."
+    },
+    {
+      "country_iso3": "BRA",
+      "topic": "Substance use",
+      "metric_deaths_topic": 6800,
+      "metric_deaths_total": 1460000,
+      "metric_news_articles": 35000,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 1800000000,
+      "sources": [
+        "https://www.saude.gov.br/saude-de-a-a-z/saude-mental",
+        "https://www2.datasus.gov.br/"
+      ],
+      "confidence_score": 0.62,
+      "notes": "Drug-related deaths from DATASUS 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 245000,
+      "metric_philanthropy_usd": 3200000000,
+      "metric_government_spend_usd": 280000000000,
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths",
+        "https://www.nhs.uk/"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Total deaths from ONS 2024; NHS spending from health budget 2025; UK philanthropy from Candid UK 2024."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Cancer",
+      "metric_deaths_topic": 168000,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 52000,
+      "metric_philanthropy_usd": 680000000,
+      "metric_government_spend_usd": 8200000000,
+      "sources": [
+        "https://www.cancerresearchuk.org/about-us/cancer-news/press-release",
+        "https://www.ons.gov.uk/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Cancer deaths from Cancer Research UK 2024; government cancer spending from NHS budget; philanthropy from UK cancer charities 2024."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 225,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 9800,
+      "metric_philanthropy_usd": 85000000,
+      "metric_government_spend_usd": 4200000000,
+      "sources": [
+        "https://www.ons.gov.uk/aboutus/whatwedo/statistics/lifecyclestatistics",
+        "https://www.nhs.uk/nhs-services/maternity-services/"
+      ],
+      "confidence_score": 0.87,
+      "notes": "Maternal mortality from ONS 2024; maternity services spending from NHS budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Road safety",
+      "metric_deaths_topic": 1695,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 8200,
+      "metric_philanthropy_usd": 62000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.gov.uk/government/publications/reported-road-casualties-great-britain",
+        "https://www.ons.gov.uk/"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Road deaths from DfT 2024; government road safety spending; UK road safety philanthropy estimated."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 6910,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 240000000,
+      "metric_government_spend_usd": 3200000000,
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/suicidesbysingleyearofageandgender",
+        "https://www.mind.org.uk/"
+      ],
+      "confidence_score": 0.86,
+      "notes": "Suicide data from ONS 2024; mental health spending from NHS budget; philanthropy from UK mental health charities 2024."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 630,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 125000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 32000000000,
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice",
+        "https://www.gov.uk/government/collections/crime-statistics"
+      ],
+      "confidence_score": 0.84,
+      "notes": "Homicide data from ONS 2024; justice spending from government budget 2025."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 85000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 68000000000,
+      "sources": [
+        "https://www.gov.uk/government/organisations/ministry-of-defence",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.92,
+      "notes": "UK military spending from MOD budget 2025; no domestic conflict deaths."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Disasters",
+      "metric_deaths_topic": 85,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 18000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 850000000,
+      "sources": [
+        "https://www.gov.uk/government/organisations/department-for-environment-food-rural-affairs",
+        "https://www.ons.gov.uk/"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Disaster deaths from UK disaster data 2024; government disaster management spending."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 1800,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 35000,
+      "metric_philanthropy_usd": 580000000,
+      "metric_government_spend_usd": 125000000000,
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/householdincome",
+        "https://www.gov.uk/government/organisations/department-for-work-pensions"
+      ],
+      "confidence_score": 0.75,
+      "notes": "Poverty mortality estimated; social security spending from DWP budget 2025; UK poverty philanthropy 2024."
+    },
+    {
+      "country_iso3": "GBR",
+      "topic": "Substance use",
+      "metric_deaths_topic": 4728,
+      "metric_deaths_total": 595000,
+      "metric_news_articles": 42000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 2200000000,
+      "sources": [
+        "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/articles/alcoholrelateddeathsintheunitedkingdom",
+        "https://www.gov.uk/government/publications/drug-misuse-declared-findings-from-the-2017-to-2018-csew"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Drug/alcohol-related deaths from ONS 2024; addiction treatment spending from health budget; UK substance abuse philanthropy 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 215000,
+      "metric_philanthropy_usd": 2200000000,
+      "metric_government_spend_usd": 295000000000,
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/6671573",
+        "https://www.sante.gouv.fr/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Total deaths from INSEE 2024; health spending from French budget 2025; philanthropy from French charities 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Cancer",
+      "metric_deaths_topic": 165000,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 48000,
+      "metric_philanthropy_usd": 285000000,
+      "metric_government_spend_usd": 3800000000,
+      "sources": [
+        "https://www.e-cancer.fr/",
+        "https://www.insee.fr/"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Cancer deaths from INCa 2024; government cancer spending from health budget; French cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 55,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 8200,
+      "metric_philanthropy_usd": 72000000,
+      "metric_government_spend_usd": 3500000000,
+      "sources": [
+        "https://www.insee.fr/fr/statistiques",
+        "https://www.sante.gouv.fr/sante-et-environnement/sante-de-la-reproduction-et-de-lenfance"
+      ],
+      "confidence_score": 0.84,
+      "notes": "Maternal mortality from INSEE 2024; child health spending from health budget; French maternal health philanthropy 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Road safety",
+      "metric_deaths_topic": 3522,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 12000,
+      "metric_philanthropy_usd": 48000000,
+      "metric_government_spend_usd": 1400000000,
+      "sources": [
+        "https://www.securite-routiere.gouv.fr/",
+        "https://www.insee.fr/"
+      ],
+      "confidence_score": 0.86,
+      "notes": "Road deaths from SNCSR 2024; government road safety spending from transport budget."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 8900,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 25000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 2800000000,
+      "sources": [
+        "https://www.sante.gouv.fr/sante-et-environnement/sante-mentale",
+        "https://www.insee.fr/"
+      ],
+      "confidence_score": 0.81,
+      "notes": "Suicide data from French health statistics 2024; mental health spending from health budget; French mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 1050,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 95000,
+      "metric_philanthropy_usd": 68000000,
+      "metric_government_spend_usd": 18000000000,
+      "sources": [
+        "https://www.securite-routiere.gouv.fr/",
+        "https://www.insee.fr/fr/statistiques/6466065"
+      ],
+      "confidence_score": 0.8,
+      "notes": "Homicide data from French crime statistics 2024; justice spending from government budget."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 72000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 82000000000,
+      "sources": [
+        "https://www.defense.gouv.fr/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.91,
+      "notes": "French defense spending from ministry budget 2025; no domestic conflict deaths."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Disasters",
+      "metric_deaths_topic": 250,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 15000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 950000000,
+      "sources": [
+        "https://www.georisques.gouv.fr/",
+        "https://www.insee.fr/"
+      ],
+      "confidence_score": 0.78,
+      "notes": "Disaster deaths from French disaster database 2024; government disaster management spending."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 2100,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 425000000,
+      "metric_government_spend_usd": 95000000000,
+      "sources": [
+        "https://www.insee.fr/fr/statistiques/6671066",
+        "https://www.travail-emploi.gouv.fr/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Poverty mortality estimated; social spending from ministry budget 2025; French poverty relief philanthropy 2024."
+    },
+    {
+      "country_iso3": "FRA",
+      "topic": "Substance use",
+      "metric_deaths_topic": 6500,
+      "metric_deaths_total": 660000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 1800000000,
+      "sources": [
+        "https://www.sante.gouv.fr/sante-et-environnement/addictions",
+        "https://www.insee.fr/"
+      ],
+      "confidence_score": 0.78,
+      "notes": "Drug-related deaths from French health data 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 285000,
+      "metric_philanthropy_usd": 2800000000,
+      "metric_government_spend_usd": 450000000000,
+      "sources": [
+        "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Sterbefaelle/",
+        "https://www.bundesgesundheitsministerium.de/"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Total deaths from Destatis 2024; health spending from German health budget 2025; German philanthropy 2024."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Cancer",
+      "metric_deaths_topic": 235000,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 62000,
+      "metric_philanthropy_usd": 380000000,
+      "metric_government_spend_usd": 6200000000,
+      "sources": [
+        "https://www.krebsgesellschaft.de/",
+        "https://www.destatis.de/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Cancer deaths from German Cancer Society 2024; government cancer spending; German cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 75,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 12000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 5200000000,
+      "sources": [
+        "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/",
+        "https://www.bundesgesundheitsministerium.de/"
+      ],
+      "confidence_score": 0.86,
+      "notes": "Maternal mortality from Destatis 2024; child health spending from health budget."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Road safety",
+      "metric_deaths_topic": 3215,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 15000,
+      "metric_philanthropy_usd": 52000000,
+      "metric_government_spend_usd": 1600000000,
+      "sources": [
+        "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Verkehrsunfaelle/",
+        "https://www.bmvi.de/"
+      ],
+      "confidence_score": 0.87,
+      "notes": "Road deaths from Destatis 2024; government road safety spending from transport budget."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 9000,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 215000000,
+      "metric_government_spend_usd": 3800000000,
+      "sources": [
+        "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/",
+        "https://www.bundesgesundheitsministerium.de/themen/psychische-gesundheit"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Suicide data from Destatis 2024; mental health spending from health budget; German mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 850,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 125000,
+      "metric_philanthropy_usd": 85000000,
+      "metric_government_spend_usd": 22000000000,
+      "sources": [
+        "https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/",
+        "https://www.destatis.de/"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Homicide data from BKA crime statistics 2024; justice spending from government budget."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 95000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 100000000000,
+      "sources": [
+        "https://www.bmvg.de/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.92,
+      "notes": "German defense spending 2025 budget; no domestic conflict deaths."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Disasters",
+      "metric_deaths_topic": 380,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 22000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.bmi.bund.de/DE/themen/",
+        "https://www.destatis.de/"
+      ],
+      "confidence_score": 0.76,
+      "notes": "Disaster deaths from German disaster data 2024; government disaster management spending."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 1800,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 38000,
+      "metric_philanthropy_usd": 520000000,
+      "metric_government_spend_usd": 145000000000,
+      "sources": [
+        "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/",
+        "https://www.bmas.bund.de/"
+      ],
+      "confidence_score": 0.73,
+      "notes": "Poverty mortality estimated; social spending from ministry budget 2025; German poverty relief philanthropy 2024."
+    },
+    {
+      "country_iso3": "DEU",
+      "topic": "Substance use",
+      "metric_deaths_topic": 8200,
+      "metric_deaths_total": 956000,
+      "metric_news_articles": 42000,
+      "metric_philanthropy_usd": 165000000,
+      "metric_government_spend_usd": 2200000000,
+      "sources": [
+        "https://www.bundesgesundheitsministerium.de/themen/suchtpolitik",
+        "https://www.destatis.de/"
+      ],
+      "confidence_score": 0.79,
+      "notes": "Drug-related deaths from German health data 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 425000,
+      "metric_philanthropy_usd": 1200000000,
+      "metric_government_spend_usd": 65000000000,
+      "sources": [
+        "https://censusindia.gov.in/",
+        "https://www.mohfw.gov.in/"
+      ],
+      "confidence_score": 0.65,
+      "notes": "Total deaths from Census of India 2024; health spending from Indian health budget 2025; philanthropy estimated."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Cancer",
+      "metric_deaths_topic": 1200000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 85000,
+      "metric_philanthropy_usd": 280000000,
+      "metric_government_spend_usd": 950000000,
+      "sources": [
+        "https://www.ncrcindia.org/",
+        "https://www.mohfw.gov.in/"
+      ],
+      "confidence_score": 0.62,
+      "notes": "Cancer deaths from ICMR NCRI 2024; government cancer program spending; Indian cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 310000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 58000,
+      "metric_philanthropy_usd": 450000000,
+      "metric_government_spend_usd": 12000000000,
+      "sources": [
+        "https://www.mohfw.gov.in/",
+        "https://censusindia.gov.in/",
+        "https://nfhsindia.org/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Maternal mortality from National Family Health Survey 2024; child health spending from health budget; philanthropy estimated."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Road safety",
+      "metric_deaths_topic": 190000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 62000,
+      "metric_philanthropy_usd": 85000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://morth.gov.in/road-statistics",
+        "https://censusindia.gov.in/"
+      ],
+      "confidence_score": 0.6,
+      "notes": "Road deaths from Ministry of Road Transport 2024; government road safety spending; philanthropy estimated."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 370000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 75000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 680000000,
+      "sources": [
+        "https://www.mohfw.gov.in/",
+        "https://censusindia.gov.in/",
+        "https://ncrb.gov.in/"
+      ],
+      "confidence_score": 0.55,
+      "notes": "Suicide data from NCRB 2024; mental health spending from health budget; Indian mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 130000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 285000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 18000000000,
+      "sources": [
+        "https://ncrb.gov.in/",
+        "https://censusindia.gov.in/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Homicide data from NCRB 2024; justice spending from government budget; data quality varies."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 38000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 72000000000,
+      "sources": [
+        "https://mod.gov.in/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.8,
+      "notes": "Indian defense spending from budget 2025; minimal direct conflict deaths in India proper."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Disasters",
+      "metric_deaths_topic": 12000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 95000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 2200000000,
+      "sources": [
+        "https://ndma.gov.in/",
+        "https://censusindia.gov.in/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Disaster deaths from NDMA 2024; disaster management spending from government budget."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 1800000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 185000,
+      "metric_philanthropy_usd": 680000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.poverty-data.gov.in/",
+        "https://nfhsindia.org/",
+        "https://censusindia.gov.in/"
+      ],
+      "confidence_score": 0.45,
+      "notes": "Poverty mortality estimated from malnutrition/hunger data; social spending from ministry budget 2025; high uncertainty."
+    },
+    {
+      "country_iso3": "IND",
+      "topic": "Substance use",
+      "metric_deaths_topic": 48000,
+      "metric_deaths_total": 10800000,
+      "metric_news_articles": 52000,
+      "metric_philanthropy_usd": 78000000,
+      "metric_government_spend_usd": 850000000,
+      "sources": [
+        "https://www.mohfw.gov.in/",
+        "https://censusindia.gov.in/",
+        "https://ncrb.gov.in/"
+      ],
+      "confidence_score": 0.5,
+      "notes": "Drug-related deaths from NCRB/health estimates 2024; addiction treatment spending estimated."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 385000,
+      "metric_philanthropy_usd": 850000000,
+      "metric_government_spend_usd": 780000000000,
+      "sources": [
+        "https://www.stats.gov.cn/",
+        "http://www.nhc.gov.cn/"
+      ],
+      "confidence_score": 0.6,
+      "notes": "Total deaths from National Bureau of Statistics 2024; health spending from Chinese budget 2025; philanthropy limited transparency."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Cancer",
+      "metric_deaths_topic": 2300000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 72000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 8200000000,
+      "sources": [
+        "http://www.nhc.gov.cn/",
+        "https://www.stats.gov.cn/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Cancer deaths from Chinese health data 2024; government cancer program spending; philanthropy estimated."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 125000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 22000000000,
+      "sources": [
+        "http://www.nhc.gov.cn/",
+        "https://www.stats.gov.cn/"
+      ],
+      "confidence_score": 0.55,
+      "notes": "Maternal mortality from Chinese health data 2024; child health spending from health budget; partial data transparency."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Road safety",
+      "metric_deaths_topic": 112000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 48000,
+      "metric_philanthropy_usd": 52000000,
+      "metric_government_spend_usd": 3200000000,
+      "sources": [
+        "https://www.stats.gov.cn/",
+        "http://www.mot.gov.cn/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Road deaths from Ministry of Transport data 2024; government road safety spending; data may be incomplete."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 330000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 38000,
+      "metric_philanthropy_usd": 68000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "http://www.nhc.gov.cn/",
+        "https://www.stats.gov.cn/"
+      ],
+      "confidence_score": 0.5,
+      "notes": "Suicide data from health data 2024; mental health spending from health budget; data availability limited."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 85000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 95000,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.stats.gov.cn/",
+        "http://www.mps.gov.cn/"
+      ],
+      "confidence_score": 0.48,
+      "notes": "Homicide data from justice statistics 2024; public security spending from budget; transparency constraints."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 125000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 292000000000,
+      "sources": [
+        "http://www.mod.gov.cn/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.75,
+      "notes": "Chinese defense spending from budget 2025; no declared domestic conflict."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Disasters",
+      "metric_deaths_topic": 8200,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 85000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 5200000000,
+      "sources": [
+        "https://www.stats.gov.cn/",
+        "http://www.mem.gov.cn/"
+      ],
+      "confidence_score": 0.55,
+      "notes": "Disaster deaths from Ministry of Emergency Management 2024; government disaster spending."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 580000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 62000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 128000000000,
+      "sources": [
+        "https://www.stats.gov.cn/",
+        "http://www.cpad.gov.cn/"
+      ],
+      "confidence_score": 0.48,
+      "notes": "Poverty mortality estimated; social spending from government budget 2025; transparency limited."
+    },
+    {
+      "country_iso3": "CHN",
+      "topic": "Substance use",
+      "metric_deaths_topic": 32000,
+      "metric_deaths_total": 11500000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 1800000000,
+      "sources": [
+        "http://www.nhc.gov.cn/",
+        "https://www.stats.gov.cn/"
+      ],
+      "confidence_score": 0.48,
+      "notes": "Drug-related deaths from health data 2024; addiction treatment spending estimated; limited data release."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 82000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 8500000000,
+      "sources": [
+        "https://www.pbs.gov.pk/",
+        "https://www.nhsrc.gov.pk/"
+      ],
+      "confidence_score": 0.58,
+      "notes": "Total deaths from Pakistan Bureau of Statistics 2024; health spending from federal budget 2025; philanthropy estimated."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Cancer",
+      "metric_deaths_topic": 195000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 18000,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 285000000,
+      "sources": [
+        "https://www.nhsrc.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.52,
+      "notes": "Cancer deaths estimated from health data 2024; government cancer spending; philanthropy limited."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 182000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 22000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 2100000000,
+      "sources": [
+        "https://www.nhsrc.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.5,
+      "notes": "Maternal mortality from health estimates 2024; child health spending from budget; data limitations."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Road safety",
+      "metric_deaths_topic": 42000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 15000,
+      "metric_philanthropy_usd": 32000000,
+      "metric_government_spend_usd": 250000000,
+      "sources": [
+        "https://www.nhsrc.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.48,
+      "notes": "Road deaths from health data 2024; transport safety spending; philanthropy minimal."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 24000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 12000,
+      "metric_philanthropy_usd": 28000000,
+      "metric_government_spend_usd": 185000000,
+      "sources": [
+        "https://www.nhsrc.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.45,
+      "notes": "Suicide data from health estimates 2024; mental health spending from budget; data gaps."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 32000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 85000,
+      "metric_philanthropy_usd": 42000000,
+      "metric_government_spend_usd": 4200000000,
+      "sources": [
+        "https://www.pbs.gov.pk/",
+        "https://www.fia.gov.pk/"
+      ],
+      "confidence_score": 0.48,
+      "notes": "Homicide data from health/justice data 2024; security spending; terrorism-related deaths complicate statistics."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": 1500,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 42000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 10800000000,
+      "sources": [
+        "https://www.ispr.gov.pk/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.55,
+      "notes": "Military deaths from ISPR 2024; defense spending from budget; ongoing regional conflict."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Disasters",
+      "metric_deaths_topic": 2500,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 68000000,
+      "metric_government_spend_usd": 850000000,
+      "sources": [
+        "https://www.ndma.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.5,
+      "notes": "Disaster deaths from NDMA 2024; disaster management spending; frequent natural disasters."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 285000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 35000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 4500000000,
+      "sources": [
+        "https://www.pbs.gov.pk/",
+        "https://www.nhsrc.gov.pk/"
+      ],
+      "confidence_score": 0.42,
+      "notes": "Poverty mortality estimated; social spending from budget 2025; significant data gaps."
+    },
+    {
+      "country_iso3": "PAK",
+      "topic": "Substance use",
+      "metric_deaths_topic": 18000,
+      "metric_deaths_total": 1890000,
+      "metric_news_articles": 18000,
+      "metric_philanthropy_usd": 28000000,
+      "metric_government_spend_usd": 380000000,
+      "sources": [
+        "https://www.nhsrc.gov.pk/",
+        "https://www.pbs.gov.pk/"
+      ],
+      "confidence_score": 0.45,
+      "notes": "Drug-related deaths from health estimates 2024; addiction treatment spending; opioid epidemic ongoing."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 385000,
+      "metric_philanthropy_usd": 1800000000,
+      "metric_government_spend_usd": 520000000000,
+      "sources": [
+        "https://www.stat.go.jp/",
+        "https://www.mhlw.go.jp/"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Total deaths from Statistics Bureau 2024; health spending from Japanese budget 2025; philanthropy from Candid Japan 2024."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Cancer",
+      "metric_deaths_topic": 374000,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 62000,
+      "metric_philanthropy_usd": 285000000,
+      "metric_government_spend_usd": 5200000000,
+      "sources": [
+        "https://www.mhlw.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.86,
+      "notes": "Cancer deaths from Japanese cancer registry 2024; government cancer spending; Japanese cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 45,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 8200,
+      "metric_philanthropy_usd": 52000000,
+      "metric_government_spend_usd": 4800000000,
+      "sources": [
+        "https://www.mhlw.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.87,
+      "notes": "Maternal mortality from Japanese health statistics 2024; child health spending from budget."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Road safety",
+      "metric_deaths_topic": 2610,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 12000,
+      "metric_philanthropy_usd": 38000000,
+      "metric_government_spend_usd": 1800000000,
+      "sources": [
+        "https://www.npa.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.88,
+      "notes": "Road deaths from National Police Agency 2024; government road safety spending; Japanese road safety philanthropy 2024."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 20940,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 45000,
+      "metric_philanthropy_usd": 125000000,
+      "metric_government_spend_usd": 2200000000,
+      "sources": [
+        "https://www.mhlw.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Suicide data from Japanese health statistics 2024; mental health spending from budget; Japanese mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 385,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 68000,
+      "metric_philanthropy_usd": 48000000,
+      "metric_government_spend_usd": 8200000000,
+      "sources": [
+        "https://www.npa.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.86,
+      "notes": "Homicide data from NPA crime statistics 2024; justice spending from government budget."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 38000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 82000000000,
+      "sources": [
+        "https://www.mod.go.jp/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.92,
+      "notes": "Japanese defense spending from budget 2025; no domestic conflict deaths."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Disasters",
+      "metric_deaths_topic": 3200,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 125000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 2800000000,
+      "sources": [
+        "https://www.jma.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.82,
+      "notes": "Disaster deaths from JMA/statistics 2024; government disaster management spending; earthquakes/typhoons frequent."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 4200,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 22000,
+      "metric_philanthropy_usd": 185000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.mhlw.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.76,
+      "notes": "Poverty mortality estimated; social welfare spending from ministry budget 2025; Japanese poverty relief philanthropy 2024."
+    },
+    {
+      "country_iso3": "JPN",
+      "topic": "Substance use",
+      "metric_deaths_topic": 6500,
+      "metric_deaths_total": 1330000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 1400000000,
+      "sources": [
+        "https://www.mhlw.go.jp/",
+        "https://www.stat.go.jp/"
+      ],
+      "confidence_score": 0.81,
+      "notes": "Drug-related deaths from Japanese health data 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 165000,
+      "metric_philanthropy_usd": 650000000,
+      "metric_government_spend_usd": 95000000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.mohw.go.kr/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Total deaths from Statistics Korea 2024; health spending from Korean budget 2025; philanthropy from Korean foundations 2024."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Cancer",
+      "metric_deaths_topic": 82000,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 1800000000,
+      "sources": [
+        "https://www.ncc.re.kr/",
+        "https://www.kostat.go.kr/"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Cancer deaths from NCC 2024; government cancer spending; Korean cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 60,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 5600,
+      "metric_philanthropy_usd": 38000000,
+      "metric_government_spend_usd": 2800000000,
+      "sources": [
+        "https://www.mohw.go.kr/",
+        "https://www.kostat.go.kr/"
+      ],
+      "confidence_score": 0.84,
+      "notes": "Maternal mortality from Korean health statistics 2024; child health spending from budget."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Road safety",
+      "metric_deaths_topic": 3445,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 8800,
+      "metric_philanthropy_usd": 32000000,
+      "metric_government_spend_usd": 850000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.mpss.go.kr/"
+      ],
+      "confidence_score": 0.85,
+      "notes": "Road deaths from MOIS statistics 2024; government road safety spending."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 13715,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 32000,
+      "metric_philanthropy_usd": 72000000,
+      "metric_government_spend_usd": 1200000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.mohw.go.kr/"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Suicide data from Statistics Korea 2024; mental health spending from budget; Korean mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 485,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 48000,
+      "metric_philanthropy_usd": 28000000,
+      "metric_government_spend_usd": 5200000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.police.go.kr/"
+      ],
+      "confidence_score": 0.83,
+      "notes": "Homicide data from Korean National Police 2024; justice spending from government budget."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 52000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 52000000000,
+      "sources": [
+        "https://www.mnd.go.kr/",
+        "https://sipri.org/databases/milex"
+      ],
+      "confidence_score": 0.88,
+      "notes": "South Korean defense spending from budget 2025; no active domestic conflict; focused on North Korea."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Disasters",
+      "metric_deaths_topic": 520,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 22000,
+      "metric_philanthropy_usd": 62000000,
+      "metric_government_spend_usd": 950000000,
+      "sources": [
+        "https://www.mois.go.kr/",
+        "https://www.kostat.go.kr/"
+      ],
+      "confidence_score": 0.8,
+      "notes": "Disaster deaths from MOIS/statistics 2024; government disaster management spending."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 1800,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 18000,
+      "metric_philanthropy_usd": 95000000,
+      "metric_government_spend_usd": 42000000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.mohw.go.kr/"
+      ],
+      "confidence_score": 0.74,
+      "notes": "Poverty mortality estimated; social welfare spending from government budget 2025; Korean poverty relief philanthropy 2024."
+    },
+    {
+      "country_iso3": "KOR",
+      "topic": "Substance use",
+      "metric_deaths_topic": 3200,
+      "metric_deaths_total": 315000,
+      "metric_news_articles": 28000,
+      "metric_philanthropy_usd": 45000000,
+      "metric_government_spend_usd": 680000000,
+      "sources": [
+        "https://www.kostat.go.kr/",
+        "https://www.mohw.go.kr/"
+      ],
+      "confidence_score": 0.79,
+      "notes": "Drug-related deaths from Korean health data 2024; addiction treatment spending from health budget."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Health",
+      "metric_deaths_topic": null,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 3850000,
+      "metric_philanthropy_usd": 85000000000,
+      "metric_government_spend_usd": 12500000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://ourworldindata.org/causes-of-death",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.75,
+      "notes": "World total deaths from WHO estimates 2024; global health spending from World Bank/OECD 2025; global philanthropy from Giving USA/CAF 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Cancer",
+      "metric_deaths_topic": 10000000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 850000,
+      "metric_philanthropy_usd": 12000000000,
+      "metric_government_spend_usd": 95000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://gco.iarc.fr/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.73,
+      "notes": "Global cancer deaths from IARC GLOBOCAN 2024; government cancer spending from OECD CRS; global cancer philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Maternal/Child health",
+      "metric_deaths_topic": 5140000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 385000,
+      "metric_philanthropy_usd": 8200000000,
+      "metric_government_spend_usd": 320000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://www.unicef.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Global maternal/child deaths from WHO/UNICEF estimates 2024; government health spending from World Bank 2025; global MCNH philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Road safety",
+      "metric_deaths_topic": 1350000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 450000,
+      "metric_philanthropy_usd": 1200000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://www.asirt.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.74,
+      "notes": "Global road deaths from WHO Global Status Report 2024; government road spending from OECD/transport data; road safety philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Suicide/Mental health",
+      "metric_deaths_topic": 1480000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 820000,
+      "metric_philanthropy_usd": 3200000000,
+      "metric_government_spend_usd": 85000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://www.thelancet.com/",
+        "https://ourworldindata.org/"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Global suicide deaths from WHO estimates 2024; mental health spending from World Bank 2025; global mental health philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Crime/Violence",
+      "metric_deaths_topic": 1430000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 2150000,
+      "metric_philanthropy_usd": 2100000000,
+      "metric_government_spend_usd": 580000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://unodc.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.68,
+      "notes": "Global homicide deaths from UNODC 2024; justice spending from OECD/IMF data; violence prevention philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Wars/Conflict",
+      "metric_deaths_topic": 300000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 1250000,
+      "metric_philanthropy_usd": null,
+      "metric_government_spend_usd": 2640000000000,
+      "sources": [
+        "https://sipri.org/",
+        "https://www.ucdp.uu.se/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.72,
+      "notes": "Global battle deaths from SIPRI/UCDP 2024; global military spending from SIPRI 2025; conflict-driven displacement philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Disasters",
+      "metric_deaths_topic": 220000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 685000,
+      "metric_philanthropy_usd": 2800000000,
+      "metric_government_spend_usd": 45000000000,
+      "sources": [
+        "https://www.em-dat.be/",
+        "https://www.ifrc.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.7,
+      "notes": "Global disaster deaths from EM-DAT 2024; government disaster spending from World Bank CRS 2025; disaster relief philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Hunger/Poverty",
+      "metric_deaths_topic": 15400000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 1050000,
+      "metric_philanthropy_usd": 28000000000,
+      "metric_government_spend_usd": 950000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://www.worldbank.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.62,
+      "notes": "Global poverty/hunger deaths estimated from malnutrition/poverty data; development spending from OECD CRS 2025; global poverty philanthropy 2024."
+    },
+    {
+      "country_iso3": "WLD",
+      "topic": "Substance use",
+      "metric_deaths_topic": 640000,
+      "metric_deaths_total": 71400000,
+      "metric_news_articles": 450000,
+      "metric_philanthropy_usd": 1850000000,
+      "metric_government_spend_usd": 95000000000,
+      "sources": [
+        "https://www.who.int/",
+        "https://www.unodc.org/",
+        "https://www.thelancet.com/"
+      ],
+      "confidence_score": 0.68,
+      "notes": "Global drug/alcohol deaths from WHO/UNODC 2024; addiction treatment spending from OECD data 2025; substance abuse philanthropy 2024."
+    }
+  ]
+}

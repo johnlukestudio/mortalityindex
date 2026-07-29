@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Robbery in the US, 2024 FBI UCR rates per 100,000 residents, by state. DC reports 481; Idaho reports 7. A nearly 70× gap driven almost entirely by urban density and transit reliance." />
+<link rel="canonical" href="https://mortalityindex.com/robbery/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/robbery/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/robbery/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/robbery/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Robbery: 69× state gap, nearly all urban — MortalityIndex" />
+<meta property="og:description" content="US state map of robbery rates, 2024 FBI UCR data. DC, Maryland, California, and New York lead; rural states are orders of magnitude lower." />
+<meta property="og:url" content="https://mortalityindex.com/robbery/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Robbery: 69× state gap, nearly all urban — MortalityIndex" />
+<meta name="twitter:description" content="US state map of robbery rates, 2024 FBI UCR data." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Robbery in America — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/robbery/#article",
+      "headline": "Robbery in America",
+      "description": "Robbery in the US, 2024 FBI UCR rates per 100,000 residents, by state. DC reports 481; Idaho reports 7. A nearly 70× gap driven almost entirely by urban density and transit reliance.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/robbery/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/robbery/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Robbery in America",
+          "item": "https://mortalityindex.com/robbery/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where robbery concentrates</h2>
+      <div class="sub">Robberies per 100,000 residents, by state (FBI UCR 2024). DC reports 481, more than four times the next state (Maryland at 123). At the other end, Idaho, Wyoming, and West Virginia report fewer than 10 robberies per 100,000. This is the most urban crime on the site.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of robbery rates"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest robbery rate</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest robbery rate</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY / NO WORLD MAP -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Why there's no world map on this page</h2>
+      <div class="sub" style="max-width: 760px;">
+        Robbery, theft by force or threat of force, is defined similarly enough across UNODC reporting countries that a world comparison is in principle valid, but the country-level data needed to render a global choropleth was not available through a citable primary source at the time of build. Rather than fill the map with estimates, this page stays US-only. The FBI UCR definition used in the state map is: <em>the taking or attempting to take anything of value from the care, custody, or control of a person by force or threat of force or violence.</em> Unlike burglary (no victim present) or larceny (no force), robbery requires both a victim and the use or threat of force.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why robbery lands the way it does</h2>
+      <div class="sub">Four forces behind the map above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How robbery fits into the rest of US violent and property crime</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/aggravated-assault/" style="--dv-accent:#B91C1C;">
+        <div class="dv-kicker">AGGRAVATED ASSAULT</div>
+        <div class="dv-title">Aggravated assault</div>
+        <div class="dv-thesis">Robbery and assault share the "force" element but robbery is narrower, it requires a theft motive. Assault rates run roughly 5× robbery rates nationally.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/homicide/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDE</div>
+        <div class="dv-title">Homicide</div>
+        <div class="dv-thesis">A small but meaningful share of robberies escalate to killings. State-level robbery and homicide rates are positively but imperfectly correlated.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/crime/" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">CRIME INDEX</div>
+        <div class="dv-title">All crimes</div>
+        <div class="dv-thesis">Homicide, incarceration, robbery, assault, rape, each with a state map, each sourced to FBI UCR, BJS, UNODC, or the World Prison Brief.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:robbery");
+renderFooter();
+
+const ROBBERY_CONFIG = {
+  slug: "robbery",
+  name: "Robbery",
+  shortName: "Robbery",
+  icd: "Part I violent",
+  icdLabel: "FBI UCR",
+  icdSuffix: "theft by force or threat of force",
+  color: ["#1a0a14", "#DB2777"],
+  heroH1: "DC reports 481 robberies per 100,000. Idaho reports 7.",
+  heroLede: "Robbery is the most urban of the major violent crimes on this site. DC, Maryland, California, New York, and Illinois, the densest jurisdictions, sit at the top of the 2024 FBI UCR map. Idaho, Wyoming, West Virginia, Maine, and New Hampshire sit at the bottom. The gap between highest and lowest state is nearly 70×, larger than any other violent crime here. Most of this gap is explained by one variable: how many people spend how many hours in public urban space each day.",
+  heroSmall: "The map below shows where robbery concentrates. The narrative underneath covers the urban concentration, the steep decline since 1991, the firearm element, and why transit-reliant cities lead even when their overall violence is not unusually high.",
+  stats: [
+    { label: "Highest state rate (DC)",        value: "481.5",  unit: "per 100,000 residents",               source: "FBI UCR 2024" },
+    { label: "Lowest state rate (ID)",         value: "7.0",    unit: "per 100,000 residents",               source: "FBI UCR 2024" },
+    { label: "Unweighted state-mean rate",     value: "~52",    unit: "per 100,000 residents",               source: "FBI UCR 2024, 51-state mean" },
+    { label: "Gap across US states",           value: "69×",    unit: "between highest and lowest",          source: "FBI UCR 2024" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "Urban density is the whole story",
+      metric: "DC 481 · MD 123 · CA 119 · NY 96 · IL 90 · AK 82",
+      body: "Robbery rates at the state level are almost entirely a function of how urban the state is. DC, which <em>is</em> a city, tops the chart by a factor of four. Maryland, California, New York, Illinois, and Washington follow, each with a single dominant metro area that drives most of the state total. Rural states like Idaho, Wyoming, and West Virginia report rates an order of magnitude lower because robbery needs a target-rich public environment to exist at scale."
+    },
+    {
+      direction: "under",
+      title: "The long decline from the 1991 peak",
+      metric: "US robbery rate: 1991 peak ~272 → ~66 in 2024 (−76%)",
+      body: "Like almost every violent crime in the US, robbery peaked in 1991 and has fallen enormously since. Most US states now report robbery rates at roughly a quarter of their early-1990s levels. Explanations include improved policing, more security cameras, the collapse of the crack market, falling lead exposure in the childhood of 1990s adults, and the shift of both cash and valuables into digital form (which reduced the attractiveness of street robbery)."
+    },
+    {
+      direction: "under",
+      title: "The firearm share",
+      metric: "Firearm share of US robbery: ~40% (FBI UCR)",
+      body: "About 4 in 10 US robberies involve a firearm, roughly a third involve strong-arm (no weapon), and the rest involve knives or other weapons. A gun raises the take and suppresses resistance, but it also raises the chance that a robbery becomes a homicide, which is why robbery-rate and homicide-rate state maps overlap substantially, even though robbery itself kills relatively few people."
+    },
+    {
+      direction: "under",
+      title: "Why the state map misleads for rural crime",
+      metric: "State rate averages mask metro/non-metro splits",
+      body: "The state-level rate on the map hides enormous intra-state variation. California's 119 per 100k is an average of Oakland-scale robbery rates and Sierra Nevada-scale rates that are effectively zero. A state map of robbery is mostly a map of which states contain big cities; it is not a map of how dangerous the average square mile of that state is. Every page on this site with a state choropleth has this limitation, but robbery is the crime where it bites hardest."
+    }
+  ],
+  usSource: "Reported robberies · FBI UCR 2024",
+  usUnit: "per 100k",
+  usLegendLabel: "Robberies per 100,000 residents (FBI UCR 2024)",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipWorld: true
+};
+
+renderDiseasePage(ROBBERY_CONFIG);
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Funding · Deaths · News coverage — MortalityIndex</title>
+<meta name="description" content="The flagship view: every major US cause of death drawn three times — by funding, by actual deaths, and by news coverage. The lines connect the same cause across all three columns." />
+<meta name="theme-color" content="#0e0f12" />
+
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="stylesheet" href="../styles.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+
+<style>
+  /* ---- Editorial system tokens ---------------------------------- */
+  :root {
+    --bg: #0e0f12;
+    --panel: #16181d;
+    --ink: #e9eaee;
+    --ink-soft: #c9cdd6;
+    --muted: #8b93a1;
+    --line: #2a2d35;
+    --accent: #e63946;
+    --display: "Fraunces", Georgia, serif;
+    --grotesque: "Inter", system-ui, sans-serif;
+    --grain: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/></svg>");
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { font-family: var(--grotesque); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
+  body::before { content: ""; position: fixed; inset: 0; background: var(--grain); opacity: 0.4; pointer-events: none; z-index: 1; mix-blend-mode: overlay; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { font-family: var(--display); }
+
+  /* ---- Editorial nav (lifted from home-b) ----------------------- */
+  .ed-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center;
+    padding: 22px 32px;
+    background: rgba(14, 15, 18, 0.78);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px); gap: 40px;
+  }
+  .ed-nav .brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .ed-nav .brand .red { color: var(--accent); }
+  .ed-nav .links { display: flex; gap: 4px; align-items: center; margin-left: 24px; }
+  .ed-nav .link { position: relative; padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0.01em; background: transparent; border: none; cursor: pointer; transition: color 0.18s; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+  .ed-nav .link:hover { color: var(--ink); }
+  .ed-nav .link .caret { width: 10px; height: 10px; opacity: 0.65; transition: transform 0.2s, opacity 0.2s; }
+  .ed-nav .link.is-active::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 1px; background: var(--accent); }
+  .ed-nav .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .ed-nav .ghost-cta { color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 9px 14px; border-bottom: 1px solid transparent; transition: border-color 0.18s; }
+  .ed-nav .ghost-cta:hover { border-color: var(--accent); }
+  .ed-nav .search { display: inline-flex; align-items: center; gap: 12px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer; background: transparent; font-family: inherit; transition: border-color 0.18s, color 0.18s; }
+  .ed-nav .search:hover { color: var(--ink); border-color: #3a3d46; }
+  .ed-nav .search svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .ed-nav .search .kbd { color: var(--muted); font-size: 10px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; }
+
+  /* ---- Page shell ----------------------------------------------- */
+  .container {
+    max-width: 1500px; margin: 0 auto; padding: 0 32px 120px;
+    position: relative; z-index: 2;
+  }
+
+  /* ---- Hero ------------------------------------------------------ */
+  header.page {
+    padding-top: 200px; padding-bottom: 80px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 56px;
+  }
+  header.page .breadcrumb {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 28px;
+  }
+  header.page .breadcrumb a { color: var(--muted); }
+  header.page .breadcrumb a:hover { color: var(--ink); }
+  header.page .breadcrumb .sep { margin: 0 12px; color: #3a3d46; }
+  header.page h1 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(48px, 7vw, 120px); line-height: 1; margin: 0 0 28px; color: var(--ink);
+    max-width: 1300px;
+  }
+  header.page h1 .sep {
+    color: var(--muted); font-weight: 400;
+    margin: 0 0.18em;
+  }
+  header.page .lede {
+    font-family: var(--display);
+    font-size: clamp(20px, 2.2vw, 30px); line-height: 1.4;
+    color: var(--ink-soft); max-width: 1100px; margin: 0;
+    font-weight: 500; letter-spacing: -0.005em;
+  }
+  header.page .lede strong { color: var(--ink); font-weight: 700; }
+
+  /* ---- Stat strip in hero --------------------------------------- */
+  .strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; margin-top: 56px;
+  }
+  .strip .item { background: var(--bg); padding: 28px 28px 30px; }
+  .strip .item .num { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(34px, 3.5vw, 54px); color: var(--accent); line-height: 1; font-feature-settings: "tnum" 1; }
+  .strip .item .label { color: var(--ink); font-size: 14px; font-weight: 600; margin-top: 14px; }
+  .strip .item .sub { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+  @media (max-width: 880px) { .strip { grid-template-columns: 1fr; } }
+
+  /* ---- Flagship chart card -------------------------------------- */
+  .chart-card.flagship {
+    background: var(--bg) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 18px !important;
+    padding: 56px 56px 64px !important;
+    margin-top: 64px !important;
+    position: relative;
+  }
+  .chart-card.flagship::before {
+    content: "Flagship"; position: absolute; top: 28px; right: 32px;
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  .chart-card.flagship .chart-title h2 {
+    font-family: var(--display); font-weight: 600;
+    font-size: clamp(28px, 3vw, 42px) !important;
+    letter-spacing: -0.02em !important; line-height: 1.15 !important;
+    margin: 0 0 8px !important;
+  }
+  .chart-card.flagship .chart-title .sub {
+    font-size: 14px !important; color: var(--muted) !important; line-height: 1.55;
+  }
+  .chart-card.flagship .controls { margin-top: 32px !important; gap: 8px !important; }
+  .chart-card.flagship svg.bubble-chart { margin-top: 24px; }
+  @media (max-width: 720px) { .chart-card.flagship { padding: 32px 24px 36px !important; } }
+
+  /* ---- How to read this ----------------------------------------- */
+  .reading {
+    margin: 96px 0 0;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 96px;
+    align-items: start;
+  }
+  .reading .lead-kicker {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+  }
+  .reading .lead-kicker::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+  .reading h2 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(36px, 4vw, 64px); line-height: 1.1; margin: 0;
+  }
+  .reading .body { font-size: 17px; line-height: 1.7; color: var(--ink-soft); max-width: 720px; }
+  .reading .body p { margin: 0 0 20px; }
+  .reading .body p:first-child::first-letter {
+    font-family: var(--display); font-weight: 800; color: var(--accent);
+    font-size: 84px; line-height: 0.85; float: left; margin: 6px 12px 0 0;
+  }
+  .reading .body strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 980px) { .reading { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* ---- Findings list -------------------------------------------- */
+  .findings { margin-top: 96px; }
+  .findings .head {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 32px;
+  }
+  .findings .head::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+  .findings .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  @media (max-width: 980px) { .findings .grid { grid-template-columns: 1fr; gap: 16px; } }
+  .finding {
+    border-top: 1px solid var(--line); padding-top: 28px;
+  }
+  .finding .ratio {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.025em;
+    font-size: clamp(40px, 4.5vw, 72px); color: var(--accent); line-height: 1;
+    font-feature-settings: "tnum" 1;
+  }
+  .finding .title {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
+    font-size: 22px; color: var(--ink); margin: 18px 0 10px; line-height: 1.25;
+  }
+  .finding .body { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+  .finding .body strong { color: var(--ink); }
+
+  /* ---- Methodology ---------------------------------------------- */
+  .method {
+    margin-top: 96px;
+    padding: 40px 44px;
+    border: 1px solid var(--line); border-radius: 18px;
+    background: linear-gradient(180deg, #121620 0%, #0a0c10 100%);
+  }
+  .method h3 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: 28px; margin: 0 0 18px;
+  }
+  .method p { color: var(--ink-soft); font-size: 15px; line-height: 1.65; margin: 0 0 14px; max-width: 920px; }
+  .method p:last-child { margin-bottom: 0; }
+  .method em { color: var(--ink); font-style: italic; }
+
+  /* ---- Related ---------------------------------------------------- */
+  .related { margin-top: 96px; }
+  .related .head {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+  }
+  .related .head::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+  .related h2 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(32px, 4vw, 56px); line-height: 1.05; margin: 0 0 32px;
+    max-width: 900px;
+  }
+  .related .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  }
+  @media (max-width: 980px) { .related .grid { grid-template-columns: 1fr; gap: 14px; } }
+  .rel-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 28px 28px 26px;
+    display: flex; flex-direction: column;
+    transition: border-color 0.18s, transform 0.18s;
+    text-decoration: none;
+  }
+  .rel-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .rel-card .kicker {
+    color: var(--muted); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
+  }
+  .rel-card .title {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
+    font-size: 22px; line-height: 1.2; margin: 12px 0 10px;
+    color: var(--ink);
+  }
+  .rel-card .title strong { color: var(--accent); }
+  .rel-card .desc { color: var(--ink-soft); font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+  .rel-card .arrow { margin-top: auto; color: var(--muted); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; }
+  .rel-card:hover .arrow { color: var(--accent); }
+
+  /* ---- Footer breathing room ----------------------------------- */
+  #sitefooter { margin-top: 96px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+  @media (max-width: 720px) {
+    .ed-nav { padding: 16px 20px; gap: 14px; }
+    .ed-nav .links { display: none; }
+    .ed-nav .ghost-cta { display: none; }
+    .ed-nav .search span:not(.kbd) { display: none; }
+    .ed-nav .search .kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Editorial nav (no dropdown wired here; it links straight to overview pages) -->
+<nav class="ed-nav" role="navigation" aria-label="Primary">
+  <a class="brand" href="/index-variants/home-b-counter.html"><span class="red">Mortality</span><span>Index</span></a>
+  <div class="links">
+    <a class="link" href="/index-variants/home-b-counter.html">Home</a>
+    <a class="link is-active" href="/index-variants/funding-deaths-news.html" aria-current="page">Funding · Deaths · News</a>
+    <a class="link" href="/atlas.html">Atlas</a>
+    <a class="link" href="/anomalies.html">Anomalies</a>
+    <a class="link" href="/death-vs.html">Compare</a>
+  </div>
+  <div class="right">
+    <a class="ghost-cta" href="/cite.html">Sources</a>
+    <button class="search" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+      <span class="kbd">⌘K</span>
+    </button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <header class="page">
+    <div class="breadcrumb">
+      <a href="/index-variants/home-b-counter.html">MortalityIndex</a>
+      <span class="sep">/</span>
+      <span>The flagship view</span>
+    </div>
+    <h1>Funding<span class="sep">·</span>Deaths<span class="sep">·</span>News coverage.</h1>
+    <p class="lede">
+      Every major US cause of death drawn three times. Sized by <strong>research funding</strong>,
+      by <strong>actual deaths</strong>, by <strong>news coverage.</strong> Where the lines run parallel,
+      the story is honest. Where they run diagonal, it is not.
+    </p>
+
+    <div class="strip">
+      <div class="item"><div class="num">$48B</div><div class="label">NIH research funding · FY2024</div><div class="sub">Plus disease-specific charity, FAA/NHTSA, DHS</div></div>
+      <div class="item"><div class="num">3.1M</div><div class="label">US deaths · 2023</div><div class="sub">CDC NVSS final mortality</div></div>
+      <div class="item"><div class="num">25×</div><div class="label">Homicide's coverage-to-death ratio</div><div class="sub">News share / death share, Shen et al. 2018</div></div>
+    </div>
+  </header>
+
+  <!-- THE FLAGSHIP CHART -->
+  <div class="chart-card flagship">
+    <div class="chart-title">
+      <h2>Three views of the same body count.</h2>
+      <div class="sub">Circle area is proportional to value within each column. Lines connect the same cause across all three.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+      <a class="btn primary" href="/cancer-subtypes.html" style="margin-left:auto;">Drill into cancer subtypes →</a>
+    </div>
+    <svg class="bubble-chart" id="bubbles"></svg>
+  </div>
+
+  <!-- HOW TO READ THIS -->
+  <section class="reading">
+    <div class="left">
+      <div class="lead-kicker">How to read this</div>
+      <h2>Diagonal lines are arguments.</h2>
+    </div>
+    <div class="body">
+      <p>Each row is one cause of death. The same cause is plotted three times: how much money it gets, how many people it kills, and how often it makes the news. The line through the three columns is what tells you the story.</p>
+      <p>A horizontal line means the three are in proportion. The cause is funded as much as it kills, and covered as much as it kills. <strong>This is rare.</strong></p>
+      <p>A line that drops sharply from "deaths" to "news" means a cause is being ignored. A line that rises sharply means a cause is being amplified. The largest disparities tend to be the most policy-relevant ones.</p>
+      <p>Click any cause to pin it. Hover to trace it. Use the sort controls to re-rank by funding or news; the lines re-fan, and the asymmetries re-organize.</p>
+    </div>
+  </section>
+
+  <!-- THE KEY FINDINGS -->
+  <section class="findings">
+    <div class="head">What the chart says, in three numbers</div>
+    <div class="grid">
+      <div class="finding">
+        <div class="ratio">25×</div>
+        <div class="title">Homicide is over-covered, 25 to 1.</div>
+        <div class="body">Homicide accounts for ~0.7% of US deaths but roughly 18% of cause-of-death news coverage. The ratio has been roughly stable since the 1990s, despite homicide rates falling.</div>
+      </div>
+      <div class="finding">
+        <div class="ratio">$830</div>
+        <div class="title">COPD gets $830 per death.</div>
+        <div class="body">Chronic lower respiratory disease kills 145,000 Americans a year. NIH research funding works out to <strong>under a thousand dollars per death.</strong> Terrorism gets roughly $30 million per death.</div>
+      </div>
+      <div class="finding">
+        <div class="ratio">2.5%</div>
+        <div class="title">Heart disease gets 2.5% of the coverage.</div>
+        <div class="body">It kills about <strong>30%</strong> of us. The two numbers should be roughly the same. They aren't.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODOLOGY -->
+  <section class="method">
+    <h3>Methodology</h3>
+    <p>
+      <strong>Deaths.</strong> CDC National Vital Statistics System (NVSS) final mortality, 2023 (the latest fully reported year). Categories follow CDC's broad cause-of-death groupings; sub-categories where available.
+    </p>
+    <p>
+      <strong>Funding.</strong> NIH categorical research spending from the FY2024 RCDC table, blended with major disease-specific philanthropy from ProPublica's Nonprofit Explorer (Form 990 filings for the American Cancer Society, AHA, Komen, the Alzheimer's Association, and peers). Federal non-NIH research is added where relevant: NHTSA for road, FAA for aviation, DHS for terrorism.
+    </p>
+    <p>
+      <strong>News coverage.</strong> Cause-of-death share of news coverage from <em>Shen, Marshall, Kennedy &amp; Greene-Smith (2018) "Death: Reality vs. Reported,"</em> as summarized by Our World in Data. Categories that emerged or shifted after 2018 (e.g. fentanyl-specific overdose) are estimated and labeled.
+    </p>
+    <p>
+      <strong>What we don't do.</strong> We don't synthesize values to make the chart "feel right." If a cause isn't represented in the funding or coverage data sets, we leave it out rather than impute. Every figure is traceable to its source.
+    </p>
+  </section>
+
+  <!-- RELATED -->
+  <section class="related">
+    <div class="head">Read deeper</div>
+    <h2>The same gap, from three angles.</h2>
+    <div class="grid">
+      <a class="rel-card" href="/death-vs-funding.html">
+        <div class="kicker">Funding</div>
+        <div class="title">Five orders of magnitude in <strong>research dollars per death.</strong></div>
+        <div class="desc">From COPD's $830 per death to terrorism's $30M, the funding gap quantified cause by cause.</div>
+        <div class="arrow">Open Death vs Funding  →</div>
+      </a>
+      <a class="rel-card" href="/death-vs-news.html">
+        <div class="kicker">News coverage</div>
+        <div class="title">Heart disease kills 30%, gets <strong>2.5% of the coverage.</strong></div>
+        <div class="desc">News share vs death share for every major cause. The quiet killers get the remainder.</div>
+        <div class="arrow">Open Death vs News  →</div>
+      </a>
+      <a class="rel-card" href="/death-vs-money-vs-media.html">
+        <div class="kicker">3-way map</div>
+        <div class="title">The <strong>2D map</strong> of funding-to-death and coverage-to-death.</div>
+        <div class="desc">Plots every major cause on two axes. Four quadrants of American attention.</div>
+        <div class="arrow">Open the 3-way map  →</div>
+      </a>
+    </div>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="../data.js"></script>
+<script src="../viz.js"></script>
+<script>
+  // Use the existing viz.js footer; nav is hand-rolled here so we skip renderNav.
+  if (typeof renderFooter === "function") renderFooter();
+
+  let mainSort = "deaths";
+  function renderMain() {
+    renderBubbles(document.getElementById("bubbles"), causes, {
+      sort: mainSort,
+      onDrill: (d) => { if (d.id === "cancer") window.location.href = "/cancer-subtypes.html"; }
+    });
+  }
+  document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      mainSort = btn.dataset.sort;
+      renderMain();
+    });
+  });
+  renderMain();
+  window.addEventListener("resize", renderMain);
+</script>
+
+</body>
+</html>

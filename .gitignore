@@ -1,0 +1,39 @@
+# Dependencies (504MB, 42k files — never commit)
+node_modules/
+
+# Archives and build artifacts (Website.zip is 141MB, over GitHub's 100MB hard limit)
+*.zip
+Website.zip
+
+# Local export/build output
+/backups/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Next.js (the unused app in Website/)
+.next/
+out/
+next-env.d.ts
+
+# Remotion / video render cache
+.remotion/
+Video/out/

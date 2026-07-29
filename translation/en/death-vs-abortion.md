@@ -1,0 +1,58 @@
+# /death-vs-abortion/
+
+- **SEO title:** Abortion: 73M a year worldwide, the largest cause of ended life on Earth | MortalityIndex
+- **SEO description:** Roughly 73 million abortions a year worldwide, more than every cardiovascular death, cancer death, and COVID death combined. 1.03 million in the US in 2023. ~65 million US lives ended since Roe. MortalityIndex counts it as a cause of death because the registries don't.
+- **Social title:** Abortion: 73M a year worldwide, the largest cause of ended life on Earth | MortalityIndex
+- **Social description:** Head-to-head comparison against every other global cause of death. 73M/yr exceeds all 60M annual deaths from every disease, injury, and conflict combined.
+- **Kicker:** Death vs · Abortion
+- **H1:** The largest cause of ended human life on Earth is abortion .
+- **Lede:** Sources, Guttmacher Institute Monthly Abortion Provision Study (2024); WHO + Guttmacher Worldwide Unintended Pregnancy and Abortion (2020, 2015–2019 averages); IHME Global Burden of Disease (2025, World 2023 cause totals); CDC NCHS 2023 provisional births.
+- **H2:** The global scale: abortion vs every other cause of death
+- **Sub:** Induced abortions per year (WHO + Guttmacher, 2015–2019 average) vs IHME Global Burden of Disease totals for the World, 2023. Bar length is linear in deaths.
+- **Paragraph:** Abortion as a single category exceeds every disease, every form of violence, every accident category, and every infectious disease on Earth. It is larger than cardiovascular disease (the #1 registered cause) by roughly 3.8×, and larger than all 60 million annual deaths combined.
+- **H2:** The US scale: abortion vs every leading US cause of death
+- **Sub:** US 2023. Leading causes of death from CDC NCHS; abortion count from Guttmacher MAP. In the US ledger, abortion would be the second-largest single category, larger than cancer, larger than every accident and overdose and suicide combined.
+- **Paragraph:** CDC doesn't include induced abortion in its "Leading Causes of Death" tables. If it did, abortion would rank between heart disease and cancer, above every other category.
+- **H2:** Cumulative US abortions since Roe v. Wade
+- **Sub:** Running total from 1973 to 2023. Data: Guttmacher Institute annual and biennial estimates; CDC Abortion Surveillance (where compatible).
+- **Paragraph:** Approximately 65 million US abortions since January 22, 1973. For scale: the US population in 1973 was 212 million. The cumulative total since Roe is roughly 30% of that.
+- **H2:** What the ratios actually look like
+- **Sub:** The numbers side by side, US and global
+- **Card title:** Global abortion vs all-cause deaths
+- **Card stat:** 122%
+- **Card body:** The world records about 60 million deaths per year across every disease, injury, war, and old-age cause combined. It experiences about 73 million abortions in that same year. Abortion is 122% of the global mortality burden, a larger single category than all other causes combined.
+- **Card title:** US abortion-to-birth ratio
+- **Card stat:** 29 : 100
+- **Card body:** For every 100 US babies born in 2023, another 29 pregnancies were terminated. That's up from 21 per 100 in 2017, partly from rising abortion counts in states with expanded access, partly from 15 straight years of declining US births.
+- **Card title:** Post-Dobbs shift
+- **Card stat:** +11%
+- **Card body:** Despite 14 states enacting near-total bans after Dobbs , US abortions rose about 11% from 2020 to 2023. The increase came from expanded access in other states, interstate travel, and telehealth medication abortion, which now accounts for about 63% of all US abortions.
+- **Card title:** Medication abortion share
+- **Card stat:** 63%
+- **Card body:** Nearly two-thirds of US abortions in 2023 were medication abortions, mifepristone plus misoprostol, often delivered through telehealth and shipped by mail. This shift has made post-Dobbs enforcement of state bans substantially harder.
+- **Card title:** Below replacement fertility
+- **Card stat:** 1.62
+- **Card body:** US total fertility rate sits at 1.62 children per woman, well below the 2.1 replacement level. Every abortion removes a potential life; every below-replacement year compounds the demographic arithmetic. See the Replacement Map for the full global picture.
+- **Card title:** Cumulative global since 2000
+- **Card stat:** ~1.6 B
+- **Card body:** Applying the WHO/Guttmacher average of ~73M/yr across 2000–2023 yields a running total of approximately 1.6 billion induced abortions globally in the 21st century so far, a number larger than the population of any country on Earth except China and India.
+- **H2:** Where the 73 million happen
+- **Sub:** Regional breakdown · WHO + Guttmacher 2015–2019 averages. Rate is per 1,000 women age 15–49.
+- **Paragraph:** Abortion is not a rich-world phenomenon. The highest rates are in Latin America & the Caribbean and in Sub-Saharan Africa, where contraceptive access is limited and abortion becomes the primary means of fertility control. Eastern Europe has the highest rate in the world (34 per 1,000 women); North America is 17.
+- **H2:** What the numbers actually say
+- **Sub:** The scale of abortion compared to everything else in the ledger
+- **Lede:** Worldwide, roughly 73 million induced abortions take place each year.
+- **Lede:** In the United States, 1,026,690 abortions were performed in 2023, the first full year after Dobbs v. Jackson . Against 3,596,017 US births that year, that's 29 abortions per 100 live births. Cumulatively since Roe v. Wade in 1973, approximately 65 million American lives have been ended this way, more than the population of every US state except California.
+- **H2:** Why this number doesn't appear on mortality charts
+- **Sub:** A note on how MortalityIndex counts
+- **H3:** Editorial framing
+- **Paragraph:** The CDC's Leading Causes of Death , the WHO's Global Health Estimates , and IHME's Global Burden of Disease all exclude induced abortion from their mortality tables. These registries count deaths of people with a birth certificate, a methodological choice that dates back to 19th-century vital statistics and is consistent across every major public-health body.
+- **Paragraph:** MortalityIndex counts it.
+- **Paragraph:** The premise of this site is Using Real Death as the indicator , comparing what actually ends human life to what the news loudly talks about. By the biological definition used in every embryology textbook (a new human organism begins at fertilization), an induced abortion ends a developing human life. 73 million a year is real. 1 million a year in the US is real. 65 million cumulative since 1973 is real. Excluding these numbers from a "leading causes" chart because of a definitional convention is exactly the kind of gap this project was built to surface.
+- **Paragraph:** Reasonable people disagree about the moral weight to assign to a pregnancy ended at 6 weeks vs 24 weeks vs in medical emergency. This page does not try to litigate that. It puts the number on the same scale as every other number on the site, sourced to the same institutions (Guttmacher, WHO, CDC) that public-health researchers on all sides of politics rely on, and lets the reader see what the ledger looks like.
+- **Lede:** That single number is larger than every other cause of death on the planet combined , larger than all 19 million cardiovascular deaths, all 10.6 million cancer deaths, every COVID death, every war death, every road fatality, every suicide. Total global all-cause mortality is about 60 million. Abortion alone is 73.
+- **H2:** Zoom out: fertility, births, and demographic arithmetic
+- **Sub:** Abortion is one input to the decline in births. It is not the only one.
+- **Paragraph:** US total fertility rate is 1.62, below the 2.1 replacement threshold. Every high-income country is in the same position, and most of them have lower abortion rates than the US. South Korea (TFR 0.72) and Italy (TFR 1.24) have some of the strictest abortion laws in the developed world and the lowest fertility rates on Earth. The demographic math of replacement does not turn on abortion policy alone, it's driven by contraception, age at first birth, education, housing cost, and cultural change as well. The Replacement Map charts this for every country.
+
+<a id="death-vs-air-pollution"></a>

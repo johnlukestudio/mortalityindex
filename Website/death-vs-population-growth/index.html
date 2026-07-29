@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The three leading chronic diseases kill nearly 3× the natural increase of the US population. Immigration does 69% of total US growth, not births. A waterfall of the national ledger." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-population-growth/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-population-growth/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-population-growth/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-population-growth/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Population Growth: Who's shrinking America? — MortalityIndex" />
+<meta property="og:description" content="The three leading chronic diseases kill nearly 3× the natural increase of the US population. Immigration does 69% of total US growth, not births. A waterfall of the national ledger." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-population-growth/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Population Growth: Who's shrinking America? — MortalityIndex" />
+<meta name="twitter:description" content="The three leading chronic diseases kill nearly 3× the natural increase of the US population. Immigration does 69% of total US growth, not births. A waterfall of the national ledger." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Population Growth: Who's shrinking America? — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-population-growth/#article",
+      "headline": "Death vs Population Growth: Who's shrinking America?",
+      "description": "The three leading chronic diseases kill nearly 3× the natural increase of the US population. Immigration does 69% of total US growth, not births. A waterfall of the national ledger.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-population-growth/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-population-growth/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Population Growth: Who's shrinking America?",
+          "item": "https://mortalityindex.com/death-vs-population-growth/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · Population Growth</div>
+    <h1>What's actually driving <span class="mark">demographic decline</span>?</h1>
+    <p class="lede">The United States grew by roughly 1.6 million people in 2023.</p>
+    <p class="lede small">
+      Figures: births 3,596,017 (CDC), deaths 3,090,582 (CDC), net international migration ~1,130,000 (Census 2023).
+      Natural increase: 505,435. Total growth: 1,635,435.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The national ledger, 2023</h2>
+      <div class="sub">Births add. Each leading cause of death subtracts. Net immigration tops it back up. The final bar is the net change.</div>
+    </div>
+    <svg class="wf-chart" id="waterfall"></svg>
+  </div>
+
+  <p class="lede small">Births add 3.6M. All-cause deaths subtract 3.1M. Net immigration
+      puts 1.1M back. Look at the leading causes of death against that ledger and you can see which ones individually move the needle
+      on how fast the country grows.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Share of US population growth "cancelled" by each cause</h2>
+      <div class="sub">What percentage of the year's total population growth each cause offsets on its own.</div>
+    </div>
+    <div id="popRatio"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Three structural truths about US demographics</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart disease alone &gt; total growth</div><div class="ratio">42%</div></div>
+        <div class="body">
+          Heart disease kills about 683,000 Americans a year, roughly 42% of the 1.6M net increase in US population.
+          One chronic, diffuse disease offsets nearly half of everything that's keeping the country's population from shrinking.
+          No celebrity walks for it. Funding has been flat for a decade.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart + cancer + stroke &gt; natural increase</div><div class="ratio">290%</div></div>
+        <div class="body">
+          The top three chronic killers (heart, cancer, stroke) combined take 1.47M lives a year, nearly three times the
+          natural increase of 505,000. Without immigration, the US would be rapidly shrinking, and these three diseases are
+          the single biggest reason why.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Immigration is the growth engine</div><div class="ratio">69%</div></div>
+        <div class="body">
+          Net international migration contributes about 1.13M people a year, 69% of total US population growth. Media attention
+          and political rhetoric treat immigration as a threat to national demographics. The data tells the opposite story:
+          without it, the country would be growing at less than a third of its current rate.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">"Scary" deaths don't move the needle</div><div class="ratio">&lt;0.01%</div></div>
+        <div class="body">
+          Terrorism, shark attacks, and plane crashes combined offset roughly 28 lives out of 1.6M net growth, less than one
+          hundredth of one percent. The causes most loudly covered in the news are, structurally, irrelevant to the country's demographic arc.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:population-growth");
+renderFooter();
+renderLateralNav("lateralNav", "population-growth");
+
+function buildWaterfall() {
+  const topN = 6;
+  const sorted = [...causes].sort((a, b) => b.deaths - a.deaths);
+  const top = sorted.slice(0, topN);
+  const otherDeaths = populationContext.totalDeaths - top.reduce((s, c) => s + c.deaths, 0);
+
+  const steps = [
+    { name: "Births", sublabel: "2023", value: populationContext.totalBirths, color: "#10B981" },
+    ...top.map(c => ({ name: c.name, sublabel: "deaths", value: -c.deaths, color: c.color })),
+    { name: "All other / causes", sublabel: "combined", value: -otherDeaths, color: "#4B5563" },
+    { name: "Net immigration", sublabel: "2023 est", value: populationContext.netMigration, color: "#10B981" },
+    { name: "Net growth", sublabel: "final", value: 0, color: "#E63946", isTotal: true }
+  ];
+  renderWaterfall(document.getElementById("waterfall"), steps);
+}
+
+function renderPopRatio() {
+  const container = document.getElementById("popRatio");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.pctOfPopGrowth - a.pctOfPopGrowth);
+  const maxPct = sorted[0].pctOfPopGrowth;
+  sorted.forEach(d => {
+    const width = 5 + (d.pctOfPopGrowth / maxPct) * 92;
+    const pct = d.pctOfPopGrowth * 100;
+    const pctLabel = pct >= 10 ? pct.toFixed(0) + "%"
+                    : pct >= 1 ? pct.toFixed(1) + "%"
+                    : pct.toFixed(3) + "%";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths vs ${d3.format(",")(populationContext.totalGrowth)} net growth</span>
+        </div>
+      </div>
+      <div class="score">${pctLabel}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+buildWaterfall();
+renderPopRatio();
+window.addEventListener("resize", buildWaterfall);
+</script>
+
+</body>
+</html>

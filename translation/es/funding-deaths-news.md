@@ -1,0 +1,35 @@
+# /funding-deaths-news/
+
+- **SEO title:** Financiamiento · Muertes · Cobertura mediática — MortalityIndex
+- **SEO description:** La vista insignia: cada causa importante de muerte en EE. UU. dibujada tres veces. Por financiamiento de investigación. Por muertes reales. Por cobertura mediática. Las líneas conectan la misma causa en las tres columnas. Fuente: CDC NVSS, NIH RCDC, ProPublica Nonprofit Explorer, Shen et al. 2018.
+- **Social title:** Financiamiento · Muertes · Cobertura mediática — MortalityIndex
+- **Social description:** Cada causa importante de muerte en EE. UU. dibujada tres veces: financiamiento, muertes, noticias. Las líneas cuentan la historia.
+- **Kicker:** La vista insignia
+- **H1:** Financiamiento · Muertes · Cobertura mediática.
+- **Lede:** Cada causa importante de muerte en EE. UU. dibujada tres veces. Dimensionada por financiamiento de investigación, por muertes reales y por cobertura mediática. Donde las líneas corren paralelas, la historia es honesta. Donde corren en diagonal, no lo es.
+- **Sub:** Más filantropía específica por enfermedad, FAA / NHTSA / DHS
+- **Sub:** Mortalidad final del CDC NVSS
+- **Sub:** Proporción de noticias / proporción de muertes, Shen et al. 2018
+- **H2:** Tres vistas del mismo recuento de muertes.
+- **Sub:** El área del círculo es proporcional al valor dentro de cada columna. Las líneas conectan la misma causa en las tres.
+- **Button:** Ordenar por muertes
+- **Button:** Ordenar por financiamiento
+- **Button:** Ordenar por cobertura mediática
+- **H2:** Las líneas diagonales son argumentos.
+- **Paragraph:** Cada fila es una causa de muerte. La misma causa está trazada tres veces: cuánto dinero recibe, a cuánta gente mata y con qué frecuencia sale en las noticias. La línea que atraviesa las tres columnas es lo que te cuenta la historia.
+- **Paragraph:** Una línea horizontal significa que las tres están en proporción. La causa se financia tanto como mata, y se cubre tanto como mata. Esto es raro.
+- **Paragraph:** Una línea que cae bruscamente de «muertes» a «noticias» significa que una causa está siendo ignorada. Una línea que sube bruscamente significa que una causa está siendo amplificada. Las mayores disparidades suelen ser las más relevantes para la política pública.
+- **Paragraph:** Haz clic en cualquier causa para fijarla. Pasa el cursor para seguirla. Usa los controles de orden para reordenar por financiamiento o noticias; las líneas se vuelven a abrir en abanico y las asimetrías se reorganizan.
+- **Card stat:** 25×
+- **Card body:** El homicidio representa cerca del 0,7 % de las muertes en EE. UU., pero alrededor del 18 % de la cobertura sobre causas de muerte. La proporción se ha mantenido más o menos estable desde los años noventa, a pesar de que las tasas de homicidio han bajado.
+- **Card stat:** $830
+- **Card body:** La enfermedad respiratoria crónica de las vías bajas mata a 145 000 estadounidenses al año. El financiamiento de investigación del NIH sale en menos de mil dólares por muerte. El terrorismo recibe cerca de 30 millones de dólares por muerte.
+- **Card stat:** 2,5 %
+- **Card body:** Mata a cerca del 30 % de nosotros. Los dos números deberían ser más o menos iguales. No lo son.
+- **H3:** Metodología
+- **Paragraph:** Muertes. Mortalidad final del Sistema Nacional de Estadísticas Vitales (NVSS) del CDC, 2023 (el último año con reporte completo). Las categorías siguen las agrupaciones amplias de causas de muerte del CDC.
+- **Paragraph:** Financiamiento. Gasto de investigación por categoría del NIH según la tabla RCDC del año fiscal 2024, combinado con la principal filantropía específica por enfermedad de Nonprofit Explorer de ProPublica (declaraciones del Formulario 990 de la American Cancer Society, la AHA, Komen, la Alzheimer's Association y afines). Se suma investigación federal ajena al NIH donde corresponde: NHTSA para carretera, FAA para aviación, DHS para terrorismo.
+- **Paragraph:** Cobertura mediática. Proporción de la cobertura por causa de muerte según Shen, Marshall, Kennedy y Greene-Smith (2018) «Death: Reality vs. Reported», resumido por Our World in Data. Las categorías que surgieron o cambiaron después de 2018 (p. ej., la sobredosis específica por fentanilo) se estiman y se rotulan.
+- **Paragraph:** Lo que no hacemos. No inventamos valores para que el gráfico «se sienta bien». Si una causa no está representada en los conjuntos de datos de financiamiento o cobertura, la dejamos fuera en vez de imputarla. Cada cifra es rastreable hasta su fuente.
+- **H2:** Lee más a fondo.
+- **Sub:** La misma brecha, desde tres ángulos.

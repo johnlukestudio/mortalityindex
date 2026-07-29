@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Día de la semana. Los infartos repuntan los lunes. Los homicidios se concentran los fines de semana. Los choques fatales por manejar ebrio alcanzan su pico los viernes y sábados por la noche. El calendario moldea el registro de muertes en EE. UU." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-day-of-week/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-day-of-week/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-day-of-week/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-day-of-week/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Día de la semana: lunes cardíaco, homicidio de fin de semana — MortalityIndex" />
+<meta property="og:description" content="Patrones semanales en la mortalidad por causa en EE. UU. Infarto el lunes, choque vial el sábado, homicidio el fin de semana." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-day-of-week/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Día de la semana — MortalityIndex" />
+<meta name="twitter:description" content="Patrones semanales de mortalidad en EE. UU. por causa." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Día de la semana — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .dow-row { display:grid; grid-template-columns:minmax(180px, 220px) 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+  .dow-row .label { font-weight:600; }
+  .dow-bars { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; align-items:end; height:70px; }
+  .dow-tick { background:#E5E7EB; border-radius:3px; position:relative; min-height:6px; }
+  .dow-tick span { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:0.7rem; color:#374151; }
+  .dow-labels { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; font-size:0.75rem; color:#6B7280; text-align:center; margin-top:6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-day-of-week/#article",
+      "headline": "Muerte vs Día de la semana",
+      "description": "Muerte vs Día de la semana. Los infartos repuntan los lunes. Los homicidios se concentran los fines de semana. Los choques fatales por manejar ebrio alcanzan su pico los viernes y sábados por la noche. El calendario moldea el registro de muertes en EE. UU.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-day-of-week/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-day-of-week/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Día de la semana",
+          "item": "https://mortalityindex.com/es/death-vs-day-of-week/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Día de la semana</div>
+    <h1>Los lunes matan con infartos. Los <span class="mark">fines de semana</span> matan con todo lo demás.</h1>
+    <p class="lede">El calendario de siete días moldea la mortalidad estadounidense más de lo que la mayoría imagina.</p>
+    <p class="lede small">
+      Fuentes: Willich et al., Circulation 1994 (efecto cardíaco del lunes), replicación del efecto de fin de semana de Witte et al.,
+      AJPH 2005, tablas de choques por día de la semana de NHTSA FARS, distribución semanal de los Supplementary Homicide Reports (SHR)
+      del FBI, Peduzzi et al., Ann Intern Med 2020 (mortalidad hospitalaria de fin de semana). Valores normalizados con martes = 100
+      como referencia.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Índice de mortalidad por día de la semana</h2>
+      <div class="sub">Riesgo relativo por día, martes = 100. Barras más altas significan más muertes.</div>
+    </div>
+    <div id="dowChart"></div>
+  </div>
+
+  <p class="lede small">Los ingresos por infarto agudo de miocardio son cerca de un 20 % más altos los lunes que los sábados, un
+      patrón replicado en múltiples bases de datos nacionales y descrito por primera vez por Willich en 1994. La tasa de homicidios
+      prácticamente se duplica del martes al sábado. Los choques fatales con alcohol de por medio alcanzan su pico los viernes y
+      sábados por la noche. El día de calma de referencia es el martes; el día peligroso depende de cómo mueras.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La semana misma es un factor de riesgo</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Infarto del lunes: +20 % vs. sábado</div><div class="ratio">Willich 1994</div></div>
+        <div class="body">
+          La incidencia de infarto agudo de miocardio es medible y mayor los lunes. Las teorías apuntan al estrés psicológico de
+          volver al trabajo, que eleva el cortisol y las catecolaminas, y al rebote del consumo de alcohol tras el fin de semana.
+          El efecto persiste entre países, culturas y décadas. Los jubilados muestran una curva más plana, lo que sugiere que el
+          trabajo mismo es un factor.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Accidentes de tránsito fatales del sábado: +60 %</div><div class="ratio">NHTSA FARS</div></div>
+        <div class="body">
+          El sábado es el día más letal en las carreteras de EE. UU. Los choques fatales están cerca de un 60 % por encima de la
+          referencia del martes. Los choques fatales con alcohol de por medio más que se duplican. La ventana entre el viernes por
+          la noche y el sábado por la noche concentra cerca del 40 % del total anual de muertes por manejar ebrio.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicidio: concentración de fin de semana</div><div class="ratio">SHR 2010-2022</div></div>
+        <div class="body">
+          Los Supplementary Homicide Reports del FBI muestran un pico constante los fines de semana. Cerca del 32 % de los
+          homicidios en EE. UU. ocurren el viernes o el sábado, frente a cerca del 13 % los martes. El patrón se intensifica en los
+          homicidios con arma de fuego en barrios urbanos, donde sigue los patrones de reunión social y consumo de alcohol más que
+          cualquier efecto de planeación.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El efecto hospitalario de fin de semana</div><div class="ratio">+7 % de mortalidad hospitalaria</div></div>
+        <div class="body">
+          Los pacientes ingresados en hospitales de EE. UU. durante el fin de semana enfrentan cerca de un 7 % más de mortalidad
+          hospitalaria para el mismo nivel de gravedad, según múltiples réplicas del hallazgo original de Bell y Redelmeier. La
+          proporción de personal, la presencia de médicos sénior y la disponibilidad de interconsultas especializadas explican la
+          mayor parte de la brecha.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:day-of-week");
+renderFooter();
+renderLateralNav("lateralNav", "day-of-week");
+
+// Day-of-week relative risk (Tue = 100). Representative of cited literature.
+const dowCauses = [
+  { name: "Infarto",              color: "#EF4444",
+    values: { Sun: 102, Mon: 120, Tue: 100, Wed:  98, Thu:  99, Fri: 101, Sat:  97 } },
+  { name: "Derrame cerebral",     color: "#0EA5E9",
+    values: { Sun:  98, Mon: 115, Tue: 100, Wed:  99, Thu:  99, Fri: 100, Sat:  98 } },
+  { name: "Accidente de tránsito fatal", color: "#0891B2",
+    values: { Sun: 135, Mon:  88, Tue: 100, Wed: 100, Thu: 112, Fri: 140, Sat: 160 } },
+  { name: "Homicidio",            color: "#B91C1C",
+    values: { Sun: 165, Mon:  90, Tue: 100, Wed:  95, Thu: 110, Fri: 155, Sat: 180 } },
+  { name: "Suicidio",             color: "#1E40AF",
+    values: { Sun:  95, Mon: 115, Tue: 100, Wed: 102, Thu:  98, Fri:  95, Sat:  90 } },
+  { name: "Todas las causas naturales", color: "#6B7280",
+    values: { Sun: 103, Mon: 105, Tue: 100, Wed:  99, Thu:  99, Fri:  98, Sat:  99 } }
+];
+
+const dayOrder = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dayLabelsEs = { Sun: "dom", Mon: "lun", Tue: "mar", Wed: "mié", Thu: "jue", Fri: "vie", Sat: "sáb" };
+
+function renderDow() {
+  const host = document.getElementById("dowChart");
+  host.innerHTML = "";
+  dowCauses.forEach(c => {
+    const vals = dayOrder.map(d => c.values[d]);
+    const max = Math.max(...vals);
+    const bars = vals.map(v => {
+      const h = (v / max) * 100;
+      return `<div class="dow-tick" style="height:${h}%; background:${c.color};"><span>${v}</span></div>`;
+    }).join("");
+    const row = document.createElement("div");
+    row.className = "dow-row";
+    row.innerHTML = `
+      <div class="label" style="color:${c.color}">${c.name}</div>
+      <div>
+        <div class="dow-bars">${bars}</div>
+        <div class="dow-labels">${dayOrder.map(d => `<span>${dayLabelsEs[d]}</span>`).join("")}</div>
+      </div>
+    `;
+    host.appendChild(row);
+  });
+}
+
+renderDow();
+</script>
+
+</body>
+</html>

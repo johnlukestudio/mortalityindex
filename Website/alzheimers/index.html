@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where Alzheimer's kills Americans and the world. 116,000 deaths a year, $345B in care spending, $4.25B research. The gap between deaths and dollars is the opposite of most diseases." />
+<link rel="canonical" href="https://mortalityindex.com/alzheimers/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/alzheimers/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/alzheimers/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/alzheimers/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Alzheimer's: the only major killer with caregiving costs bigger than cancer + heart disease combined — MortalityIndex" />
+<meta property="og:description" content="State and world maps of dementia mortality, NIH's $3.7B research engine, and why care costs dwarf research." />
+<meta property="og:url" content="https://mortalityindex.com/alzheimers/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Alzheimer's: the only major killer with caregiving costs bigger than cancer + heart disease combined — MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of dementia mortality, NIH's $3.7B research engine, and why care costs dwarf research." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Alzheimer's: 116,000 deaths, $345B in care, the slow killer — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/alzheimers/#article",
+      "headline": "Alzheimer's: 116,000 deaths, $345B in care, the slow killer",
+      "description": "Where Alzheimer's kills Americans and the world. 116,000 deaths a year, $345B in care spending, $4.25B research. The gap between deaths and dollars is the opposite of most diseases.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/alzheimers/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/alzheimers/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Alzheimer's: 116,000 deaths, $345B in care, the slow killer",
+          "item": "https://mortalityindex.com/alzheimers/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Alzheimer's kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of alzheimer's mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Alzheimer's kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of alzheimer's mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Alzheimer's kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Alzheimer's fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/death-vs-medical-spend/" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Spend vs prevent</div>
+        <div class="dv-title">Death vs <strong>Medical Spend</strong></div>
+        <div class="dv-thesis">$345B caring for people with dementia, the biggest annual spend of any cause on this site.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Alzheimer's funding has tripled since 2015, the cleanest success story in federal disease research.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-population-growth/" style="--dv-accent:#3B82F6;">
+        <div class="dv-kicker">Aging nation</div>
+        <div class="dv-title">Death vs <strong>Population Growth</strong></div>
+        <div class="dv-thesis">Dementia prevalence rises with age. As America gets older, this map darkens.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "alzheimers",
+"name": "Alzheimer's & dementia",
+"shortName": "Alzheimer's",
+"icd": "G30 \u00b7 F01\u2013F03",
+"icdSuffix": "Alzheimer's + other dementias",
+"color": [
+"#1a0f1a",
+"#8B5CF6"
+],
+"heroH1": "The only major killer whose <span class=\"mark\">caregiving bill</span> exceeds its research bill by <span class=\"mark\">80\u00d7</span>.",
+"heroLede": "Alzheimer's and related dementias kill about <strong>116,000 Americans</strong> per year. The US spends <strong>$345B a year</strong> caring for people with dementia \u2014 more than it spends on cancer and heart disease combined. Research funding is a quarter of that.",
+"heroSmall": "\"Alzheimer's\" here includes Alzheimer's disease and related dementias (ICD-10 G30, F01\u2013F03). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "116,022",
+"unit": "6th leading cause, trending up",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$4.25B",
+"unit": "NIH $3.7B + Alz. Assoc ~$550M",
+"source": "NIH RCDC 2023 \u00b7 AA 2023"
+},
+{
+"label": "US caregiving spend",
+"value": "$345B",
+"unit": "direct + unpaid family care",
+"source": "Alz. Assoc Facts 2024"
+},
+{
+"label": "Research $ per death",
+"value": "$36,600",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "The slowest, most expensive death",
+"metric": "$345B",
+"body": "Alzheimer's is not quick. It is often a decade of gradual loss, during which direct and unpaid family caregiving costs pile up to roughly $345B a year \u2014 a larger annual bill than cancer plus heart disease combined. Almost none of that is research or prevention; nearly all of it is end-stage care."
+},
+{
+"title": "The ratio is the opposite of cancer",
+"metric": "1 : 80",
+"body": "For every $1 the US spends researching Alzheimer's, it spends roughly $80 caring for people who already have it. Compared with cancer (about 1:23) or heart disease (about 1:87), this reflects a disease we treat almost entirely as custodial rather than as a research frontier \u2014 though NIH funding has tripled since 2015."
+},
+{
+"title": "A map mostly drawn by diagnosis",
+"metric": "\u2014",
+"body": "The state map for Alzheimer's mortality is less geographically intuitive than others. Mississippi, Alabama, and Louisiana still lead, but Washington, Oregon, and Utah also sit high. Reporting quality, diagnostic rates, and how causes of death are coded on death certificates shape this map as much as underlying prevalence does."
+},
+{
+"title": "No cure, and few treatments",
+"metric": "~30%",
+"body": "Even the newest approved therapies, such as lecanemab and donanemab, slow cognitive decline by roughly 30% at early stages. They do not stop the disease. The gap between the attention Alzheimer's draws and the therapies we can offer is a reminder of how early we still are scientifically."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Alzheimer's"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

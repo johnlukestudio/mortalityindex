@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Maternal. US maternal mortality is the worst in the developed world. Black women die at 3x the white rate. CDC 2021 peaked at 32.9 per 100,000 live births." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-maternal/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-maternal/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-maternal/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-maternal/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Maternal: the worst record in the developed world — MortalityIndex" />
+<meta property="og:description" content="US maternal mortality by race, peer-country comparison, and CDC data 2000-2022." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-maternal/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Maternal — MortalityIndex" />
+<meta name="twitter:description" content="US maternal mortality in global and domestic comparison." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Maternal — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-maternal/#article",
+      "headline": "Death vs Maternal",
+      "description": "Death vs Maternal. US maternal mortality is the worst in the developed world. Black women die at 3x the white rate. CDC 2021 peaked at 32.9 per 100,000 live births.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-maternal/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-maternal/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Maternal",
+          "item": "https://mortalityindex.com/death-vs-maternal/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Maternal</div>
+    <h1>The US has the <span class="mark">worst maternal mortality</span> in the developed world.</h1>
+    <p class="lede">US maternal mortality ran 32.9 deaths per 100,000 live births in 2021, the highest in the developed world by a wide margin.</p>
+    <p class="lede small">
+      Sources: CDC NCHS "Maternal Mortality in the United States" annual series 2018-2023, Commonwealth Fund "Health and Health Care
+      for Women of Reproductive Age" 2022 international comparison, WHO Maternal Mortality Estimation 2023, CDC "Pregnancy Mortality
+      Surveillance System" cause-specific tabulations.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="matStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US maternal mortality vs peer countries</h2>
+      <div class="sub">Deaths per 100,000 live births, 2021-2022. US in bold; all peer figures from OECD and WHO.</div>
+    </div>
+    <div id="matCountryBars"></div>
+  </div>
+
+  <p class="lede small">The 2022 figure dropped to 22.3 after the COVID-19 effect subsided, but even the non-pandemic baseline is 2 to 4 times the rate
+      of most OECD peer countries. Black women die at approximately three times the rate of white women (49.5 vs 19.0 per 100,000 in
+      2022). The pattern holds across education, income, and insurance status, which has pushed CDC, WHO, and ACOG to characterize
+      this as a structural quality-of-care issue rather than an individual-patient issue.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US maternal mortality by race/ethnicity</h2>
+      <div class="sub">Deaths per 100,000 live births, CDC 2022. The gap is not explained by education or insurance.</div>
+    </div>
+    <div id="matRaceBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A preventable mortality gap</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">US rate 2-4x peer countries</div><div class="ratio">Commonwealth Fund 2022</div></div>
+        <div class="body">
+          Norway, Sweden, and the Netherlands post maternal mortality under 5 per 100,000. The UK is about 7. Germany 4. The US peak
+          of 32.9 in 2021 was over 6x Germany's. Even the 2022 US figure of 22.3 is 4 to 5x peer country rates. These are not
+          low-income comparators; these are the closest cultural and economic peer nations.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Black maternal mortality 3x white</div><div class="ratio">49.5 vs 19.0 per 100k</div></div>
+        <div class="body">
+          CDC 2022 data shows Black women dying at about 2.6x the rate of white women. The gap persists at every education level,
+          every income tier, and for every insurance category. College-educated Black women have higher maternal mortality than
+          non-high-school-graduate white women. Implicit bias, care-quality differentials at delivery hospitals, and differential
+          access to postpartum follow-up are the documented drivers.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Postpartum deaths carry most weight</div><div class="ratio">~60% of total</div></div>
+        <div class="body">
+          About 60% of US maternal deaths occur in the first year after delivery, outside the traditional 42-day postpartum window.
+          Postpartum cardiovascular events, untreated mental-health conditions, and overdose are the leading late-postpartum causes.
+          Only 32 states have extended postpartum Medicaid coverage to 12 months as of 2024.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Rural maternal deserts widening</div><div class="ratio">7 million US women</div></div>
+        <div class="body">
+          March of Dimes reports roughly 7 million US women of reproductive age live in counties with limited or no maternity care
+          access. Obstetric unit closures have been concentrated in rural and low-Medicaid-reimbursement counties. Travel time to
+          delivery is a documented independent risk factor for maternal death.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:maternal");
+renderFooter();
+renderLateralNav("lateralNav", "maternal");
+
+const matStats = [
+  { label: "US 2021 rate",                 value: "32.9",  unit: "per 100k live births, peak",  source: "CDC NCHS" },
+  { label: "US 2022 rate",                 value: "22.3",  unit: "per 100k live births",        source: "CDC NCHS" },
+  { label: "Black vs white gap",           value: "2.6x",  unit: "2022, 49.5 vs 19.0",          source: "CDC NCHS" },
+  { label: "Peer country median",          value: "~5",    unit: "per 100k, OECD high-income",  source: "WHO MMEIG" }
+];
+
+(function(){
+  const host = document.getElementById("matStats");
+  host.innerHTML = "";
+  matStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US vs peer countries, maternal deaths per 100k live births, 2021-2022.
+const matCountries = [
+  { name: "Norway",      rate:  1.8, color: "#065F46" },
+  { name: "Netherlands", rate:  3.7, color: "#047857" },
+  { name: "Sweden",      rate:  4.0, color: "#059669" },
+  { name: "Germany",     rate:  4.0, color: "#10B981" },
+  { name: "Japan",       rate:  4.2, color: "#0EA5E9" },
+  { name: "Spain",       rate:  6.0, color: "#0891B2" },
+  { name: "UK",          rate:  6.8, color: "#1E40AF" },
+  { name: "France",      rate:  7.6, color: "#7C3AED" },
+  { name: "Canada",      rate: 11.0, color: "#A16207" },
+  { name: "US (2022)",   rate: 22.3, color: "#DC2626" },
+  { name: "US (2021)",   rate: 32.9, color: "#B91C1C" }
+];
+
+// US maternal mortality by race/ethnicity, per 100k live births, 2022.
+const matRace = [
+  { name: "Non-Hispanic Black",         rate: 49.5, color: "#7F1D1D" },
+  { name: "American Indian / Alaska",   rate: 31.0, color: "#991B1B" },
+  { name: "Non-Hispanic White",         rate: 19.0, color: "#EF4444" },
+  { name: "Hispanic",                   rate: 16.9, color: "#F59E0B" },
+  { name: "Non-Hispanic Asian / PI",    rate: 13.2, color: "#0891B2" }
+];
+
+function renderBars(containerId, items, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(1)} per 100,000 live births</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBars("matCountryBars", matCountries);
+renderBars("matRaceBars", matRace);
+</script>
+
+</body>
+</html>

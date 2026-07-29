@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-news/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-news/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-news/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-news/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón — MortalityIndex" />
+<meta property="og:description" content="Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-news/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-news-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón — MortalityIndex" />
+<meta name="twitter:description" content="Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-news-es.png?v=1" />
+<title>Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-news/#article",
+      "headline": "Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón",
+      "description": "Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes.",
+      "image": "https://mortalityindex.com/og/og-death-vs-news-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-news/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-news/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón",
+          "item": "https://mortalityindex.com/es/death-vs-news/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Cobertura mediática</div>
+    <h1>Lo que las noticias <span class="mark">muestran</span> vs lo que las noticias <span class="mark">son</span>.</h1>
+    <p class="lede">Los grandes periódicos dedican una parte de su cobertura sobre mortalidad a cada causa de muerte.</p>
+    <p class="lede small">
+      Las cifras de proporción de noticias están adaptadas de Shen et al. (2018), <em>Death: Reality vs. Reported</em>, resumido por Our World in Data,
+      con las categorías posteriores a 2018 estimadas y rotuladas. El estudio original usó las bases de datos de artículos del New York Times y The Guardian.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes &middot; Cobertura mediática</h2>
+      <div class="sub">Cada causa está dibujada dos veces, dimensionada por muertes en EE. UU. y por su proporción de cobertura mediática. Las líneas conectan la misma causa en ambas columnas. Donde corren planas, la atención coincide con la realidad. Donde se inclinan, no. <a href="/death-vs-money-vs-media/" style="color:#F59E0B;">Agrega la columna de financiamiento &rarr;</a></div>
+    </div>
+    <div class="controls" id="newsBubbleSortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="news">Ordenar por cobertura mediática</button>
+    </div>
+    <svg class="bubble-chart" id="newsBubbles" aria-label="Gráfico de burbujas de muertes y cobertura mediática"></svg>
+  </div>
+
+  <p class="lede small">Esa proporción casi nunca coincide con la
+      proporción de estadounidenses que en realidad mueren por esa causa. El homicidio se cubre veinticinco veces más de lo que justificaría su
+      total de muertes. Las enfermedades del corazón, que acaban con una de cada tres vidas estadounidenses, reciben cerca del 2,5 % de la cobertura.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Proporción de muertes vs proporción de cobertura mediática</h2>
+      <div class="sub">Izquierda: porcentaje de muertes en EE. UU. causadas por cada una. Derecha: porcentaje estimado de la cobertura mediática sobre mortalidad.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="news">Ordenar por cobertura mediática</button>
+    </div>
+    <div id="dualBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Quién es dueño de los titulares</h2>
+      <div class="sub">Cuatro fuerzas que deciden de qué muertes nos enteramos</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Vívido, raro, políticamente potente</div><div class="ratio">Terrorismo</div></div>
+        <div class="body">
+          El terrorismo mata a cerca de una docena de estadounidenses al año y acapara alrededor del 35 % de la cobertura de prensa sobre mortalidad. Es
+          la expresión más pura de la heurística de disponibilidad. Le damos demasiado peso a lo que es horroroso, fotografiable y de carga ideológica,
+          y muy poco a lo que es crónico y silencioso.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Barato de cubrir a nivel local</div><div class="ratio">Homicidio</div></div>
+        <div class="body">
+          El homicidio representa menos del uno por ciento de las muertes en EE. UU., pero más del 22 % de la cobertura sobre mortalidad. La economía
+          de las noticias locales explica la mayor parte: el homicidio es barato de cubrir, algorítmicamente pegajoso y retiene la atención sin falta.
+          «Si sangra, encabeza» no es un cliché, sino una distorsión medible de la percepción pública.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Crónico, lento, ordinario</div><div class="ratio">Enfermedades del corazón</div></div>
+        <div class="body">
+          La principal causa de muerte del país, cubierta en un estimado 2,5 % de la cobertura sobre mortalidad. Crónica, de avance lento y difusa,
+          la enfermedad del corazón no tiene ninguno de los rasgos narrativos que atraen la atención mediática. Tampoco tiene un lazo de color, ni
+          una caminata benéfica con famosos, ni una campaña viral.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Estigmatizado</div><div class="ratio">EPOC</div></div>
+        <div class="body">
+          La EPOC (enfermedad pulmonar) mata a 145 000 estadounidenses al año y recibe muy por debajo del 1 % de la cobertura sobre mortalidad. La
+          cuestión no es solo que sea crónica; es que el estigma del tabaquismo ahoga el activismo y la simpatía mediática. El mismo patrón apaga la
+          cobertura del cáncer de pulmón y (de otra forma) de las muertes por sobredosis.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>¿Quieres el índice de desajuste completo?</h2>
+      <div class="sub">Cada causa ordenada según cuánto se sobrecubre o subcubre</div>
+    </div>
+    <p style="color:#c9cdd6; font-size:14px; margin:8px 0 14px;">
+      El análisis a fondo Las Anomalías ordena cada causa por su razón logarítmica entre proporción de noticias y proporción de muertes. La tabla completa de los asesinos sobre y subcubiertos.
+    </p>
+    <a class="btn primary" href="/es/anomalies/">Abrir Las Anomalías →</a>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:news");
+renderFooter();
+renderLateralNav("lateralNav", "news");
+
+// ---------- Deaths | News 2-column bubble chart ----------
+let newsBubbleSort = "deaths";
+function renderNewsBubbles() {
+  renderBubbles(document.getElementById("newsBubbles"), causes, {
+    sort: newsBubbleSort,
+    columns: ["deaths", "news"]
+  });
+}
+document.querySelectorAll("#newsBubbleSortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#newsBubbleSortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    newsBubbleSort = btn.dataset.sort;
+    renderNewsBubbles();
+  });
+});
+renderNewsBubbles();
+window.addEventListener("resize", renderNewsBubbles);
+
+let newsSort = "deaths";
+
+function renderDual() {
+  const sortKey = newsSort === "deaths" ? "deathShare" : "newsShareNorm";
+  const items = [...causes].sort((a, b) => b[sortKey] - a[sortKey]).map(c => ({
+    id: c.id, name: c.name, color: c.color,
+    left: c.deathShare * 100,
+    right: c.newsShareNorm * 100
+  }));
+  renderDualBars("dualBars", items, {
+    units: { left: "Porcentaje de muertes en EE. UU. (%)", right: "Porcentaje de cobertura mediática (%)" },
+    fmt: {
+      left: v => v.toFixed(2) + "%",
+      right: v => v.toFixed(2) + "%"
+    }
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    newsSort = btn.dataset.sort;
+    renderDual();
+  });
+});
+
+renderDual();
+</script>
+
+</body>
+</html>

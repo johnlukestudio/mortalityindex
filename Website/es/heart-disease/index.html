@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Las enfermedades del corazón matan a unos 702 000 estadounidenses cada año, la causa n.º 1 de muerte en 43 de 51 estados de EE. UU. y DC. Mapas de mortalidad de EE. UU. y del mundo, financiamiento por muerte, gasto médico y por qué el principal asesino recibe el 2,5 % de la cobertura mediática." />
+<link rel="canonical" href="https://mortalityindex.com/es/heart-disease/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/heart-disease/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/heart-disease/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/heart-disease/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC — MortalityIndex" />
+<meta property="og:description" content="Dónde matan las enfermedades del corazón a los estadounidenses, dónde matan en el mundo, cuánto gastamos en ellas y por qué absorben una fracción mínima de la atención que merecen." />
+<meta property="og:url" content="https://mortalityindex.com/es/heart-disease/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-heart-disease-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC — MortalityIndex" />
+<meta name="twitter:description" content="Mapa por estado, mapa mundial, financiamiento y gasto médico del principal asesino." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-heart-disease-es.png?v=1" />
+<title>Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* Disease page, shared styles for any disease-level deep dive. */
+  .dx-hero {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: end; margin: 0 0 28px;
+  }
+  @media (max-width: 720px) {
+    .dx-hero { grid-template-columns: 1fr; }
+  }
+  .dx-icd {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 999px; padding: 6px 14px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px; color: #3A342D; letter-spacing: 0.03em;
+  }
+  .dx-icd strong { color: #1E1B18; font-weight: 600; }
+
+  .dx-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 14px; margin: 0 0 28px;
+  }
+  @media (max-width: 900px) { .dx-stats { grid-template-columns: repeat(2, 1fr); } }
+  .dx-stat {
+    background: #F4EFE6; border: 1px solid #E4DED2;
+    border-radius: 12px; padding: 18px 18px 16px;
+  }
+  .dx-stat .lab {
+    font-size: 11px; color: #8C8478; letter-spacing: 0.08em;
+    text-transform: uppercase; font-weight: 600; margin: 0 0 6px;
+  }
+  .dx-stat .num {
+    font-family: var(--font-serif);
+    font-size: 32px; color: #1E1B18; margin: 0 0 4px;
+    line-height: 1;
+  }
+  .dx-stat .unit { font-size: 13px; color: #3A342D; }
+  .dx-stat .src  { font-size: 11px; color: #6a7080; margin-top: 6px; }
+
+  /* Map blocks */
+  .dx-map-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 12px 6px 8px;
+  }
+  .dx-map-wrap svg { display: block; width: 100%; }
+  .dx-map-wrap .country, .dx-map-wrap .state {
+    cursor: pointer; transition: opacity 0.12s ease;
+  }
+  .dx-map-wrap .country:hover, .dx-map-wrap .state:hover {
+    opacity: 0.85;
+  }
+
+  .dx-legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 10px; margin: 10px 2px 14px;
+    font-size: 12px; color: #8C8478;
+  }
+  .dx-legend .legend-bar {
+    display: inline-flex; border: 1px solid #E4DED2; border-radius: 6px; overflow: hidden;
+  }
+  .dx-legend .legend-step {
+    width: 56px; height: 22px; position: relative;
+  }
+  .dx-legend .legend-step span {
+    position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%);
+    font-size: 10px; color: #8C8478; white-space: nowrap;
+  }
+  .dx-legend .legend-marker { color: #3A342D; font-weight: 600; font-size: 11px; }
+
+  .dx-ranks {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 14px;
+  }
+  @media (max-width: 720px) { .dx-ranks { grid-template-columns: 1fr; } }
+  .dx-rank-title {
+    font-family: var(--font-serif); font-size: 15px; color: #1E1B18; margin: 0 0 8px;
+  }
+  .dx-rank-row {
+    display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px;
+    align-items: center; padding: 6px 0; border-bottom: 1px solid #E4DED2;
+    font-size: 13px;
+  }
+  .dx-rank-row:last-child { border-bottom: 0; }
+  .dx-rank-row .name { color: #1E1B18; font-weight: 600; }
+  .dx-rank-row .bar {
+    height: 6px; background: #E4DED2; border-radius: 3px;
+    overflow: hidden; position: relative;
+  }
+  .dx-rank-row .bar-fill {
+    position: absolute; inset: 0; border-radius: 3px;
+  }
+  .dx-rank-row .val { color: #3A342D; font-variant-numeric: tabular-nums; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/heart-disease/#article",
+      "headline": "Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC",
+      "description": "Las enfermedades del corazón matan a unos 702 000 estadounidenses cada año, la causa n.º 1 de muerte en 43 de 51 estados de EE. UU. y DC. Mapas de mortalidad de EE. UU. y del mundo, financiamiento por muerte, gasto médico y por qué el principal asesino recibe el 2,5 % de la cobertura mediática.",
+      "image": "https://mortalityindex.com/og/og-heart-disease-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/heart-disease/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/heart-disease/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Enfermedades del corazón: el asesino n.º 1 en 43 de 51 estados de EE. UU. y DC",
+          "item": "https://mortalityindex.com/es/heart-disease/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero">
+    <div>
+      <div class="kicker">Enfermedad a fondo · Enfermedades del corazón</div>
+      <h1>La <span class="mark">principal causa de muerte</span> en Estados Unidos, casi en todas partes.</h1>
+      <p class="lede">Las enfermedades del corazón matan a cerca de <strong>702 000 estadounidenses</strong> cada año, más o menos un estadounidense cada 45 segundos.</p>
+      <p class="lede small">
+        «Enfermedades del corazón» en esta página abarca la cardiopatía isquémica más otras enfermedades del corazón (ICD-10 I00–I09, I11, I13, I20–I51).
+        Las cifras por estado son muertes ajustadas por edad por cada 100 000 de CDC WONDER (2022). Las cifras mundiales son muertes estandarizadas por edad
+        por cada 100 000 del IHME Global Burden of Disease 2023 para todas las enfermedades cardiovasculares (ICD-10 I00–I99), según lo reportado por Our World in Data.
+      </p>
+    </div>
+    <div>
+      <span class="dx-icd">ICD-10 <strong>I20–I25</strong> · cardiopatía isquémica</span>
+    </div>
+  </header>
+
+  <!-- ================= STAT STRIP ================= -->
+  <div class="dx-stats">
+    <div class="dx-stat">
+      <div class="lab">Muertes en EE. UU. / año</div>
+      <div class="num">702,000</div>
+      <div class="unit">~1 cada 45 segundos</div>
+      <div class="src">CDC NVSS 2022</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">Financiamiento de investigación en EE. UU.</div>
+      <div class="num">$2.5B</div>
+      <div class="unit">NIH NHLBI $1.6B + AHA ~$900M</div>
+      <div class="src">NIH RCDC 2023 · AHA 2023</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">Gasto médico en EE. UU.</div>
+      <div class="num">$219B</div>
+      <div class="unit">costo médico directo, todas las ECV</div>
+      <div class="src">AHA Stat Update 2024</div>
+    </div>
+    <div class="dx-stat">
+      <div class="lab">$ de investigación por muerte</div>
+      <div class="num">$3,650</div>
+      <div class="unit">financiamiento de investigación ÷ muertes anuales</div>
+      <div class="src">Derivado de NIH + CDC</div>
+    </div>
+  </div>
+
+  <!-- ================= US MAP ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde matan las enfermedades del corazón a los estadounidenses</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, por estado. El «Cinturón del Derrame» va de MS–LA–AR–AL–OK. Minnesota, Hawái, Washington y Colorado están en cerca de la mitad de la tasa de mortalidad.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la mortalidad por enfermedades del corazón"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div>
+        <div class="dx-rank-title">Mortalidad más alta</div>
+        <div id="usTop"></div>
+      </div>
+      <div>
+        <div class="dx-rank-title">Mortalidad más baja</div>
+        <div id="usBot"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lede small">Entre las diez causas que este sitio rastrea, es el principal asesino en <strong>43 de 51</strong> estados de EE. UU. y DC (el cáncer
+        toma la delantera en ocho estados del oeste y del norte). Y aun así las enfermedades del corazón absorben cerca del 2,5 % de la cobertura mediática
+        sobre mortalidad y menos del 4 % de los dólares federales de investigación de enfermedades.</p>
+
+  <!-- ================= WORLD MAP ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde matan las enfermedades del corazón en el mundo</h2>
+      <div class="sub">Tasa de muerte cardiovascular estandarizada por edad por cada 100 000, 2023. Mónaco, Israel, Corea, Japón y Francia están por debajo de 80 por cada 100 000. Asia Central, las islas del Pacífico y Egipto van diez veces más alto.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la mortalidad cardiovascular"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div>
+        <div class="dx-rank-title">Mortalidad más alta</div>
+        <div id="worldTop"></div>
+      </div>
+      <div>
+        <div class="dx-rank-title">Mortalidad más baja</div>
+        <div id="worldBot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= NARRATIVE ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué el principal asesino es el más silencioso</h2>
+      <div class="sub">Las cuatro razones por las que las enfermedades del corazón pierden la competencia por la atención</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Crónico y lento</div><div class="ratio">0.03×</div></div>
+        <div class="body">
+          Las enfermedades del corazón matan en silencio, por lo general al final de una vida larga. No tienen gancho noticioso, ni villano
+          obvio, ni un solo evento que fotografiar. La atención mediática favorece lo súbito, lo violento y lo raro; la enfermedad del corazón
+          es lo contrario en las tres cosas.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Subfinanciado por muerte</div><div class="ratio">$3.6k</div></div>
+        <div class="body">
+          La investigación federal gasta cerca de <strong>3650 dólares por cada estadounidense</strong> que matan las enfermedades del corazón.
+          La investigación del cáncer de mama gasta cerca de 18 000 dólares por muerte. La investigación del terrorismo gasta decenas de
+          millones por muerte. La diferencia no es el peligro, es el activismo y la narrativa.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Sin movimiento, sin lazo</div><div class="ratio">, </div></div>
+        <div class="body">
+          El cáncer de mama tiene lazos rosados, el sida tiene lazos rojos, la prevención del suicidio tiene lazos amarillos. Las enfermedades
+          del corazón tienen el Mes del Corazón cada febrero, que la mayoría de los estadounidenses no nota. El mayor asesino del país tiene
+          la marca de cara al público más débil de cualquier causa importante.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La prevención se vende mal</div><div class="ratio">100×</div></div>
+        <div class="body">
+          Por cada dólar que EE. UU. gasta <em>investigando</em> las enfermedades del corazón, gasta cerca de <strong>100 dólares tratándolas</strong>.
+          Los procedimientos pagan; la prevención no. El sistema de salud de EE. UU. gana más cuando la enfermedad del corazón existe que cuando
+          se evita, y el mapa de arriba es cómo se ve esa estructura de incentivos en vidas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TREND CARD ANCHOR ================= -->
+  <!-- renderCauseTrend() inserts the time-series card before this div. -->
+  <div id="dxTrendAnchor"></div>
+
+  <!-- ================= NEXT ================= -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo se ubican las enfermedades del corazón frente a todas las demás formas en que mueren los estadounidenses</div>
+    </div>
+    <p style="color:#3A342D; font-size:14px; margin:8px 0 14px;">
+      Las enfermedades del corazón no son solo el mayor asesino. Son el más ignorado de forma estructural. Las páginas de abajo las colocan junto a todas las demás causas.
+    </p>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/death-vs-funding/" style="--dv-accent:#C33A34;">
+        <div class="dv-kicker">$ por muerte</div>
+        <div class="dv-title">Muerte vs <strong>Financiamiento</strong></div>
+        <div class="dv-thesis">Dólares de investigación por cada vida estadounidense perdida, causa por causa. Las enfermedades del corazón ocupan el segundo lugar más bajo.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Cobertura vs realidad</div>
+        <div class="dv-title">Muerte vs <strong>Cobertura mediática</strong></div>
+        <div class="dv-thesis">Porcentaje de muertes vs porcentaje de cobertura mediática. Enfermedades del corazón: 30 % de las muertes, 2,5 % de la cobertura.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/death-vs-medical-spend/" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Gasto vs prevención</div>
+        <div class="dv-title">Muerte vs <strong>Gasto médico</strong></div>
+        <div class="dv-thesis">Gasto médico total de EE. UU. por causa. Enfermedades del corazón: 219 000 millones de dólares al año, sobre todo en tratamiento.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+renderCauseTrend("heart", ["#220a0f", "#C33A34"]);
+
+// =================================================================
+// US STATE MAP, heart disease
+// =================================================================
+(function renderUSHeart() {
+  const KEY = "heart_disease";
+  const COLOR_LO = "#220a0f";
+  const COLOR_HI = "#C33A34";
+
+  const states = Object.entries(US_STATES).map(([fips, s]) => ({
+    fips, ...s, val: s[KEY]
+  }));
+  const vals = states.map(d => d.val);
+  const lo = d3.min(vals), hi = d3.max(vals);
+  const scale = d3.scaleLinear().domain([lo, hi]).range([0, 1]).clamp(true);
+  const color = v => v == null ? "#F4EFE6" : d3.interpolateRgb(COLOR_LO, COLOR_HI)(scale(v));
+
+  // Legend
+  const legendEl = document.getElementById("usLegend");
+  const stops = [lo, lo + (hi - lo) * 0.25, lo + (hi - lo) * 0.5, lo + (hi - lo) * 0.75, hi];
+  legendEl.innerHTML = `
+    <span>Muertes ajustadas por edad por cada 100 000</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${color(v)}"><span>${Math.round(v)}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">Bajo → Alto</span>
+  `;
+
+  // Map
+  const svg = d3.select("#usMap");
+  const el = document.getElementById("usMap");
+  const W = Math.max(600, el.clientWidth || 1100);
+  const H = Math.round(W * 0.58);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const projection = d3.geoAlbersUsa().translate([W / 2, H / 2]).scale(W * 1.2);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(topo => {
+    const features = topojson.feature(topo, topo.objects.states).features;
+    svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#E4DED2");
+    const lookup = Object.fromEntries(states.map(s => [s.fips, s]));
+    svg.append("g").selectAll("path")
+      .data(features)
+      .join("path")
+      .attr("class", "state")
+      .attr("d", path)
+      .attr("fill", d => {
+        const fips = String(d.id).padStart(2, "0");
+        const s = lookup[fips];
+        return color(s ? s.val : null);
+      })
+      .attr("stroke", "#F4EFE6")
+      .attr("stroke-width", 0.6)
+      .on("mouseenter", (ev, d) => {
+        const fips = String(d.id).padStart(2, "0");
+        const s = lookup[fips];
+        const t = document.getElementById("tooltip");
+        if (s) {
+          t.innerHTML = `
+            <h4>${esState(s.name)}</h4>
+            <div class="row"><span>Enfermedades del corazón</span><span><strong>${s.val}</strong> por 100 000</span></div>
+            <div class="muted" style="margin-top:6px;font-size:11px">Ajustada por edad · CDC WONDER 2022</div>
+          `;
+        } else {
+          t.innerHTML = `<h4>${d.properties && d.properties.name || "Desconocido"}</h4>`;
+        }
+        t.style.opacity = 1;
+        moveTip(ev);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2)
+       .attr("text-anchor", "middle").attr("fill", "#3A342D")
+       .text("No se pudo cargar la topología del mapa de EE. UU.");
+    console.error(err);
+  });
+
+  // Rank tables
+  const sorted = [...states].sort((a, b) => b.val - a.val);
+  const paint = (containerId, rows) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r => {
+      const pct = scale(r.val);
+      return `
+        <div class="dx-rank-row">
+          <div class="name">${esState(r.name)}</div>
+          <div class="bar"><div class="bar-fill" style="width:${(pct * 100).toFixed(0)}%;background:${color(r.val)}"></div></div>
+          <div class="val">${r.val}</div>
+        </div>
+      `;
+    }).join("");
+  };
+  paint("usTop", sorted.slice(0, 8));
+  paint("usBot", sorted.slice(-8).reverse());
+
+  function moveTip(ev) {
+    const t = document.getElementById("tooltip");
+    t.style.left = (ev.pageX + 12) + "px";
+    t.style.top  = (ev.pageY + 12) + "px";
+  }
+  function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
+})();
+
+// =================================================================
+// WORLD MAP, cardiovascular (all CVD)
+// =================================================================
+(function renderWorldHeart() {
+  const disease = (typeof dxLocalize === "function")
+    ? dxLocalize("world", "heart_disease", DISEASE_WORLD.heart_disease)
+    : DISEASE_WORLD.heart_disease;
+  const records = disease.values;
+  const COLOR_LO = "#220a0f";
+  const COLOR_HI = "#C33A34";
+
+  const list = Object.entries(records).map(([iso, r]) => ({ iso, ...r }));
+  const vals = list.map(d => d.rate);
+  const lo = d3.min(vals), hi = d3.max(vals);
+  // Use sqrt scale to better distribute the very wide range (70 → 819)
+  const scale = d3.scalePow().exponent(0.6).domain([lo, hi]).range([0, 1]).clamp(true);
+  const color = v => v == null ? "#F4EFE6" : d3.interpolateRgb(COLOR_LO, COLOR_HI)(scale(v));
+
+  // Legend
+  const legendEl = document.getElementById("worldLegend");
+  const stops = [lo, lo + (hi - lo) * 0.15, lo + (hi - lo) * 0.35, lo + (hi - lo) * 0.6, hi];
+  legendEl.innerHTML = `
+    <span>${disease.label}</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${color(v)}"><span>${Math.round(v)}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">Bajo → Alto</span>
+  `;
+
+  const svg = d3.select("#worldMap");
+  const el = document.getElementById("worldMap");
+  const W = Math.max(600, el.clientWidth || 1100);
+  const H = Math.round(W * 0.52);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const projection = d3.geoNaturalEarth1().translate([W / 2, H / 2]).scale(W / 6);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+    const features = topojson.feature(topo, topo.objects.countries).features;
+    svg.append("rect").attr("width", W).attr("height", H).attr("fill", "#E4DED2");
+    svg.append("g").selectAll("path")
+      .data(features)
+      .join("path")
+      .attr("class", "country")
+      .attr("d", path)
+      .attr("fill", d => {
+        const iso = String(d.id).padStart(3, "0");
+        const r = records[iso];
+        return color(r ? r.rate : null);
+      })
+      .attr("stroke", "#F4EFE6")
+      .attr("stroke-width", 0.5)
+      .on("mouseenter", (ev, d) => {
+        const iso = String(d.id).padStart(3, "0");
+        const r = records[iso];
+        const t = document.getElementById("tooltip");
+        if (r) {
+          t.innerHTML = `
+            <h4>${esCountry(iso, r.name)}</h4>
+            <div class="row"><span>Enfermedad cardiovascular</span><span><strong>${r.rate}</strong> por 100 000</span></div>
+            <div class="muted" style="margin-top:6px;font-size:11px">Estandarizada por edad · IHME GBD 2023</div>
+          `;
+        } else {
+          t.innerHTML = `<h4>${d.properties && d.properties.name || "Desconocido"}</h4><div class="muted" style="font-size:11px">No se cargaron datos de GBD.</div>`;
+        }
+        t.style.opacity = 1;
+        moveTip(ev);
+      })
+      .on("mousemove", moveTip)
+      .on("mouseleave", hideTip);
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2)
+       .attr("text-anchor", "middle").attr("fill", "#3A342D")
+       .text("No se pudo cargar la topología del mapa mundial.");
+    console.error(err);
+  });
+
+  const sorted = [...list].sort((a, b) => b.rate - a.rate);
+  const paint = (containerId, rows) => {
+    const el = document.getElementById(containerId);
+    el.innerHTML = rows.map(r => {
+      const pct = scale(r.rate);
+      return `
+        <div class="dx-rank-row">
+          <div class="name">${esCountry(r.iso, r.name)}</div>
+          <div class="bar"><div class="bar-fill" style="width:${(pct * 100).toFixed(0)}%;background:${color(r.rate)}"></div></div>
+          <div class="val">${r.rate}</div>
+        </div>
+      `;
+    }).join("");
+  };
+  paint("worldTop", sorted.slice(0, 8));
+  paint("worldBot", sorted.slice(-8).reverse());
+
+  function moveTip(ev) {
+    const t = document.getElementById("tooltip");
+    t.style.left = (ev.pageX + 12) + "px";
+    t.style.top  = (ev.pageY + 12) + "px";
+  }
+  function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
+})();
+</script>
+
+</body>
+</html>

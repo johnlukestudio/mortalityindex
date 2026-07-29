@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Treinta años de diferencia entre países. La esperanza de vida al nacer va de unos 85 años en Japón a 55 en Nigeria y Chad. La mayor brecha de supervivencia del planeta es la del lugar donde naciste. Mapa mundial, cada país, con datos reales de la ONU." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-country/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-country/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-country/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-country/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs País: treinta años de diferencia entre naciones — MortalityIndex" />
+<meta property="og:description" content="Esperanza de vida al nacer, cada país en un mapa. Japón ~85, Nigeria ~55. La mayor brecha de supervivencia del planeta es la del lugar donde naciste." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-country/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-country-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs País: treinta años de diferencia entre naciones — MortalityIndex" />
+<meta name="twitter:description" content="Esperanza de vida al nacer, cada país en un mapa. Japón ~85, Nigeria ~55." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-country-es.png?v=1" />
+<title>Muerte vs País — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+  .world-map-wrap { position: relative; margin-top: 8px; }
+  #countryMap { width: 100%; height: auto; display: block; }
+  #countryMap .cty { stroke: var(--paper-warm); stroke-width: 0.4; }
+  #countryMap .cty.nodata { fill: var(--paper-shade); }
+  .wm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 2px 0;
+               font-family: var(--grotesque); font-size: 12px; color: var(--ink-medium); }
+  .wm-ramp { width: 200px; height: 11px;
+             background: linear-gradient(90deg, #C0392B 0%, #E7DECF 50%, #2E7D5B 100%); }
+  .cty-src { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin: 14px 2px 0; line-height: 1.5; }
+  .cty-src a { color: var(--ink-medium); }
+
+  .le-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 8px; }
+  @media (max-width: 680px) { .le-cols { grid-template-columns: 1fr; gap: 22px; } }
+  .le-col h3 { font-family: var(--grotesque); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+               text-transform: uppercase; color: var(--ink-medium); margin: 0 0 12px; }
+  .le-row { display: grid; grid-template-columns: 132px 1fr 52px; align-items: center; gap: 12px; padding: 5px 0; }
+  .le-name { font-family: var(--grotesque); font-size: 14px; color: var(--ink); }
+  .le-track { position: relative; height: 20px; background: var(--paper-shade); }
+  .le-bar { position: absolute; left: 0; top: 0; height: 100%; }
+  .le-val { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--ink);
+            font-feature-settings: "tnum" 1; text-align: right; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-country/#article",
+      "headline": "Muerte vs País",
+      "description": "Treinta años de diferencia entre países. La esperanza de vida al nacer va de unos 85 años en Japón a 55 en Nigeria y Chad. La mayor brecha de supervivencia del planeta es la del lugar donde naciste. Mapa mundial, cada país, con datos reales de la ONU.",
+      "image": "https://mortalityindex.com/og/og-death-vs-country-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-country/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-country/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs País",
+          "item": "https://mortalityindex.com/es/death-vs-country/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs, País</div>
+    <h1><span class="mark">Treinta años de diferencia</span> entre países.</h1>
+    <p class="lede">Un niño que nace en Japón puede esperar unos 85 años de vida. Uno que nace en Nigeria o Chad, unos 55.</p>
+    <p class="lede small">
+      Esperanza de vida al nacer, cada país, 2023. Fuente: Perspectivas de la Población Mundial de la ONU, vía Our World in Data.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La esperanza de vida en todo el mundo</h2>
+      <div class="sub">Cada país sombreado según su esperanza de vida al nacer. Pasa el cursor para ver la cifra.</div>
+    </div>
+    <div class="world-map-wrap">
+      <svg id="countryMap" viewBox="0 0 960 500" role="img"
+           aria-label="Mapa mundial sombreado por esperanza de vida al nacer, por país"></svg>
+    </div>
+    <div class="wm-legend">
+      <span>55 años</span><span class="wm-ramp"></span><span>85 años</span> &nbsp;esperanza de vida al nacer
+      <span id="wmMean" style="margin-left:auto"></span>
+    </div>
+    <p class="cty-src">
+      Fuente: Perspectivas de la Población Mundial de la ONU 2024, esperanza de vida al nacer (período), 2023, vía <a href="https://ourworldindata.org/life-expectancy">Our World in Data</a>. 204 países y territorios. Gris = sin geometría de mapa correspondiente.
+    </p>
+  </div>
+
+  <p class="lede small">
+    La diferencia entre los países donde más y donde menos se vive es de unos treinta años, y por la medida más amplia, cercana a treinta y dos: alrededor de ochenta y seis en Mónaco y Japón frente a cincuenta y cuatro en Nigeria. Es mayor que la brecha de veinte años entre los mejores y peores condados de Estados Unidos, y coincide casi a la perfección con la riqueza y con la carga de enfermedades infecciosas. Los países del fondo son aquellos donde los niños todavía mueren por lo que el mundo rico ya venció, y el mismo patrón aparece causa por causa en la página de causas por país. La esperanza de vida no determina tu destino, pero refleja con inquietante precisión dónde naciste.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Las vidas más largas y más cortas del planeta</h2>
+      <div class="sub">Mayor y menor esperanza de vida, 2023. Cada cifra real y citada.</div>
+    </div>
+    <div class="le-cols">
+      <div class="le-col"><h3>Donde más se vive</h3><div id="leTop"></div></div>
+      <div class="le-col"><h3>Donde menos se vive</h3><div id="leBot"></div></div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La mayor brecha de supervivencia es la del lugar donde naciste</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Treinta y dos años de diferencia entre naciones</div><div class="ratio">Mónaco 86 vs Nigeria 55</div></div>
+        <div class="body">
+          La distancia entre los países donde más y donde menos se vive es mayor que una vida laboral completa. Empequeñece la brecha de veinte años entre los mejores y peores condados de EE. UU., y casi no comparte con ella una sola palanca de política pública. Nada de la biología humana lo explica. Lo escriben, casi por completo, la riqueza, el saneamiento y si un niño sobrevive sus primeros cinco años.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El fondo es el África subsahariana</div><div class="ratio">los 15 países más bajos</div></div>
+        <div class="body">
+          Nigeria, Chad, la República Centroafricana, Lesoto, Sudán del Sur, Somalia: los países donde menos se vive se agrupan casi por completo en el África subsahariana, donde las infecciones respiratorias bajas, la malaria y las muertes en las primeras semanas de vida todavía encabezan las tablas. Es el mismo perfil que se dibuja en la página de <a href="/causes-by-country/">causas por país</a>.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La brecha se ha ido cerrando, despacio</div><div class="ratio">y entonces el COVID la frenó</div></div>
+        <div class="body">
+          La esperanza de vida mundial casi se duplicó en el último siglo y la distancia entre países se estrechó durante décadas. La pandemia revirtió parte de esa ganancia casi en todas partes a la vez. La convergencia es real, pero frágil, y no está garantizado que se reanude.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:country");
+renderFooter();
+renderLateralNav("lateralNav", "country");
+
+const COUNTRY_LE = {
+  "004": { n: "Afghanistan", le: 66.0 },
+  "008": { n: "Albania", le: 79.6 },
+  "012": { n: "Algeria", le: 76.3 },
+  "016": { n: "American Samoa", le: 72.9 },
+  "020": { n: "Andorra", le: 84.0 },
+  "024": { n: "Angola", le: 64.6 },
+  "028": { n: "Antigua and Barbuda", le: 77.6 },
+  "031": { n: "Azerbaijan", le: 74.4 },
+  "032": { n: "Argentina", le: 77.4 },
+  "036": { n: "Australia", le: 83.9 },
+  "040": { n: "Austria", le: 82.0 },
+  "044": { n: "Bahamas", le: 74.6 },
+  "048": { n: "Bahrain", le: 81.3 },
+  "050": { n: "Bangladesh", le: 74.7 },
+  "051": { n: "Armenia", le: 75.7 },
+  "052": { n: "Barbados", le: 76.2 },
+  "056": { n: "Belgium", le: 82.1 },
+  "060": { n: "Bermuda", le: 82.3 },
+  "064": { n: "Bhutan", le: 73.0 },
+  "068": { n: "Bolivia", le: 68.6 },
+  "070": { n: "Bosnia and Herzegovina", le: 77.9 },
+  "072": { n: "Botswana", le: 69.2 },
+  "076": { n: "Brazil", le: 75.8 },
+  "084": { n: "Belize", le: 73.6 },
+  "090": { n: "Solomon Islands", le: 70.5 },
+  "096": { n: "Brunei", le: 75.3 },
+  "100": { n: "Bulgaria", le: 75.6 },
+  "104": { n: "Myanmar", le: 66.9 },
+  "108": { n: "Burundi", le: 63.7 },
+  "112": { n: "Belarus", le: 74.4 },
+  "116": { n: "Cambodia", le: 70.7 },
+  "120": { n: "Cameroon", le: 63.7 },
+  "124": { n: "Canada", le: 82.6 },
+  "132": { n: "Cape Verde", le: 76.1 },
+  "140": { n: "Central African Republic", le: 57.4 },
+  "144": { n: "Sri Lanka", le: 77.5 },
+  "148": { n: "Chad", le: 55.1 },
+  "152": { n: "Chile", le: 81.2 },
+  "156": { n: "China", le: 78.0 },
+  "158": { n: "Taiwan", le: 80.6 },
+  "170": { n: "Colombia", le: 77.7 },
+  "174": { n: "Comoros", le: 66.8 },
+  "178": { n: "Congo", le: 65.8 },
+  "180": { n: "Democratic Republic of Congo", le: 61.9 },
+  "184": { n: "Cook Islands", le: 75.3 },
+  "188": { n: "Costa Rica", le: 80.8 },
+  "191": { n: "Croatia", le: 78.6 },
+  "192": { n: "Cuba", le: 78.1 },
+  "196": { n: "Cyprus", le: 81.6 },
+  "203": { n: "Czechia", le: 79.8 },
+  "204": { n: "Benin", le: 60.8 },
+  "208": { n: "Denmark", le: 81.9 },
+  "212": { n: "Dominica", le: 71.1 },
+  "214": { n: "Dominican Republic", le: 73.7 },
+  "218": { n: "Ecuador", le: 77.4 },
+  "222": { n: "El Salvador", le: 72.1 },
+  "226": { n: "Equatorial Guinea", le: 63.7 },
+  "231": { n: "Ethiopia", le: 67.3 },
+  "232": { n: "Eritrea", le: 68.6 },
+  "233": { n: "Estonia", le: 79.2 },
+  "242": { n: "Fiji", le: 67.3 },
+  "246": { n: "Finland", le: 81.9 },
+  "250": { n: "France", le: 83.3 },
+  "262": { n: "Djibouti", le: 66.0 },
+  "266": { n: "Gabon", le: 68.3 },
+  "268": { n: "Georgia", le: 74.5 },
+  "270": { n: "Gambia", le: 65.9 },
+  "275": { n: "Palestine", le: 65.2 },
+  "276": { n: "Germany", le: 81.4 },
+  "288": { n: "Ghana", le: 65.5 },
+  "296": { n: "Kiribati", le: 66.5 },
+  "300": { n: "Greece", le: 81.9 },
+  "304": { n: "Greenland", le: 70.1 },
+  "308": { n: "Grenada", le: 75.2 },
+  "316": { n: "Guam", le: 77.2 },
+  "320": { n: "Guatemala", le: 72.6 },
+  "324": { n: "Guinea", le: 60.7 },
+  "328": { n: "Guyana", le: 70.2 },
+  "332": { n: "Haiti", le: 64.9 },
+  "340": { n: "Honduras", le: 72.9 },
+  "348": { n: "Hungary", le: 77.0 },
+  "352": { n: "Iceland", le: 82.7 },
+  "356": { n: "India", le: 72.0 },
+  "360": { n: "Indonesia", le: 71.1 },
+  "364": { n: "Iran", le: 77.7 },
+  "368": { n: "Iraq", le: 72.3 },
+  "372": { n: "Ireland", le: 82.4 },
+  "376": { n: "Israel", le: 82.4 },
+  "380": { n: "Italy", le: 83.7 },
+  "384": { n: "Cote d'Ivoire", le: 61.9 },
+  "388": { n: "Jamaica", le: 71.5 },
+  "392": { n: "Japan", le: 84.7 },
+  "398": { n: "Kazakhstan", le: 74.4 },
+  "400": { n: "Jordan", le: 77.8 },
+  "404": { n: "Kenya", le: 63.6 },
+  "408": { n: "North Korea", le: 73.6 },
+  "410": { n: "South Korea", le: 84.3 },
+  "414": { n: "Kuwait", le: 80.4 },
+  "417": { n: "Kyrgyzstan", le: 71.7 },
+  "418": { n: "Laos", le: 69.0 },
+  "422": { n: "Lebanon", le: 77.8 },
+  "426": { n: "Lesotho", le: 57.4 },
+  "428": { n: "Latvia", le: 76.2 },
+  "430": { n: "Liberia", le: 62.2 },
+  "434": { n: "Libya", le: 69.3 },
+  "440": { n: "Lithuania", le: 76.0 },
+  "442": { n: "Luxembourg", le: 82.2 },
+  "450": { n: "Madagascar", le: 63.6 },
+  "454": { n: "Malawi", le: 67.4 },
+  "458": { n: "Malaysia", le: 76.7 },
+  "462": { n: "Maldives", le: 81.0 },
+  "466": { n: "Mali", le: 60.4 },
+  "470": { n: "Malta", le: 83.3 },
+  "478": { n: "Mauritania", le: 68.5 },
+  "480": { n: "Mauritius", le: 74.9 },
+  "484": { n: "Mexico", le: 75.1 },
+  "492": { n: "Monaco", le: 86.4 },
+  "496": { n: "Mongolia", le: 71.7 },
+  "498": { n: "Moldova", le: 71.2 },
+  "499": { n: "Montenegro", le: 77.1 },
+  "504": { n: "Morocco", le: 75.3 },
+  "508": { n: "Mozambique", le: 63.6 },
+  "512": { n: "Oman", le: 80.0 },
+  "516": { n: "Namibia", le: 67.4 },
+  "520": { n: "Nauru", le: 62.1 },
+  "524": { n: "Nepal", le: 70.4 },
+  "528": { n: "Netherlands", le: 82.2 },
+  "548": { n: "Vanuatu", le: 71.5 },
+  "554": { n: "New Zealand", le: 82.1 },
+  "558": { n: "Nicaragua", le: 74.9 },
+  "562": { n: "Niger", le: 61.2 },
+  "566": { n: "Nigeria", le: 54.5 },
+  "570": { n: "Niue", le: 70.0 },
+  "578": { n: "Norway", le: 83.3 },
+  "580": { n: "Northern Mariana Islands", le: 78.8 },
+  "583": { n: "Micronesia (country)", le: 67.2 },
+  "584": { n: "Marshall Islands", le: 66.9 },
+  "585": { n: "Palau", le: 69.3 },
+  "586": { n: "Pakistan", le: 67.6 },
+  "591": { n: "Panama", le: 79.6 },
+  "598": { n: "Papua New Guinea", le: 66.1 },
+  "600": { n: "Paraguay", le: 73.8 },
+  "604": { n: "Peru", le: 77.7 },
+  "608": { n: "Philippines", le: 69.8 },
+  "616": { n: "Poland", le: 78.6 },
+  "620": { n: "Portugal", le: 82.4 },
+  "624": { n: "Guinea-Bissau", le: 64.1 },
+  "626": { n: "East Timor", le: 67.7 },
+  "630": { n: "Puerto Rico", le: 81.7 },
+  "634": { n: "Qatar", le: 82.4 },
+  "642": { n: "Romania", le: 75.9 },
+  "643": { n: "Russia", le: 73.2 },
+  "646": { n: "Rwanda", le: 67.8 },
+  "659": { n: "Saint Kitts and Nevis", le: 72.1 },
+  "662": { n: "Saint Lucia", le: 72.7 },
+  "670": { n: "Saint Vincent and the Grenadines", le: 71.2 },
+  "674": { n: "San Marino", le: 85.7 },
+  "678": { n: "Sao Tome and Principe", le: 69.7 },
+  "682": { n: "Saudi Arabia", le: 78.7 },
+  "686": { n: "Senegal", le: 68.7 },
+  "688": { n: "Serbia", le: 76.8 },
+  "690": { n: "Seychelles", le: 72.9 },
+  "694": { n: "Sierra Leone", le: 61.8 },
+  "702": { n: "Singapore", le: 83.7 },
+  "703": { n: "Slovakia", le: 78.3 },
+  "704": { n: "Vietnam", le: 74.6 },
+  "705": { n: "Slovenia", le: 81.6 },
+  "706": { n: "Somalia", le: 58.8 },
+  "710": { n: "South Africa", le: 66.1 },
+  "716": { n: "Zimbabwe", le: 62.8 },
+  "724": { n: "Spain", le: 83.7 },
+  "728": { n: "South Sudan", le: 57.6 },
+  "729": { n: "Sudan", le: 66.3 },
+  "740": { n: "Suriname", le: 73.6 },
+  "748": { n: "Eswatini", le: 64.1 },
+  "752": { n: "Sweden", le: 83.3 },
+  "756": { n: "Switzerland", le: 84.0 },
+  "760": { n: "Syria", le: 72.1 },
+  "762": { n: "Tajikistan", le: 71.8 },
+  "764": { n: "Thailand", le: 76.4 },
+  "768": { n: "Togo", le: 62.7 },
+  "772": { n: "Tokelau", le: 77.1 },
+  "776": { n: "Tonga", le: 72.9 },
+  "780": { n: "Trinidad and Tobago", le: 73.5 },
+  "784": { n: "United Arab Emirates", le: 82.9 },
+  "788": { n: "Tunisia", le: 76.5 },
+  "792": { n: "Turkey", le: 77.2 },
+  "795": { n: "Turkmenistan", le: 70.1 },
+  "798": { n: "Tuvalu", le: 67.1 },
+  "800": { n: "Uganda", le: 68.3 },
+  "804": { n: "Ukraine", le: 73.4 },
+  "807": { n: "North Macedonia", le: 77.4 },
+  "818": { n: "Egypt", le: 71.6 },
+  "826": { n: "United Kingdom", le: 81.3 },
+  "834": { n: "Tanzania", le: 67.0 },
+  "840": { n: "United States", le: 79.3 },
+  "850": { n: "United States Virgin Islands", le: 75.5 },
+  "854": { n: "Burkina Faso", le: 61.1 },
+  "858": { n: "Uruguay", le: 78.1 },
+  "860": { n: "Uzbekistan", le: 72.4 },
+  "862": { n: "Venezuela", le: 72.5 },
+  "882": { n: "Samoa", le: 71.7 },
+  "887": { n: "Yemen", le: 69.3 },
+  "894": { n: "Zambia", le: 66.3 },
+};
+
+const leColor = d3.scaleLinear().domain([55, 73, 85])
+  .range(["#C0392B", "#E7DECF", "#2E7D5B"]).clamp(true);
+const tip = document.getElementById("tooltip");
+function esName(iso, fallback) { return (typeof window.esCountry === "function") ? window.esCountry(iso, fallback) : fallback; }
+
+function renderWorldMap() {
+  const svg = d3.select("#countryMap");
+  const W = 960, H = 500;
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+    const feats = topojson.feature(topo, topo.objects.countries).features
+      .filter(d => String(d.id) !== "010"); // drop Antarctica
+    const proj = d3.geoNaturalEarth1().fitSize([W, H], { type: "FeatureCollection", features: feats });
+    const path = d3.geoPath(proj);
+    svg.append("g").selectAll("path").data(feats).join("path")
+      .attr("class", d => "cty" + (COUNTRY_LE[String(d.id).padStart(3, "0")] ? "" : " nodata"))
+      .attr("d", path)
+      .attr("fill", d => {
+        const rec = COUNTRY_LE[String(d.id).padStart(3, "0")];
+        return rec ? leColor(rec.le) : null;
+      })
+      .on("mousemove", (e, d) => {
+        const rec = COUNTRY_LE[String(d.id).padStart(3, "0")];
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${rec ? esName(String(d.id).padStart(3, "0"), rec.n) : d.properties.name}</strong><br>${rec ? rec.le.toFixed(1) + " años de esperanza de vida" : "sin datos"}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+  });
+  const vals = Object.values(COUNTRY_LE).map(d => d.le);
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  document.getElementById("wmMean").textContent = `media mundial ${mean.toFixed(1)} años`;
+}
+
+function renderRanked() {
+  const arr = Object.entries(COUNTRY_LE).map(([iso, d]) => ({ ...d, iso })).sort((a, b) => b.le - a.le);
+  const top = arr.slice(0, 10);
+  const bot = arr.slice(-10).reverse();
+  const bar = (list, elId) => {
+    const el = document.getElementById(elId);
+    el.innerHTML = list.map(d => {
+      const w = ((d.le - 50) / (87 - 50)) * 100;
+      return `<div class="le-row">
+        <div class="le-name">${esName(d.iso, d.n)}</div>
+        <div class="le-track"><div class="le-bar" style="width:${w}%;background:${leColor(d.le)}"></div></div>
+        <div class="le-val">${d.le.toFixed(1)}</div>
+      </div>`;
+    }).join("");
+  };
+  bar(top, "leTop");
+  bar(bot, "leBot");
+}
+
+renderWorldMap();
+renderRanked();
+</script>
+
+</body>
+</html>

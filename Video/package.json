@@ -1,0 +1,36 @@
+{
+  "name": "mortalityindex-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion-driven motion piece for MortalityIndex.com — 26s narrated sequence in the editorial-data-vis tradition.",
+  "scripts": {
+    "preview": "remotion studio",
+    "render": "remotion render MortalityIndex out/mortality-index.mp4",
+    "render-4k": "remotion render MortalityIndex out/mortality-index-4k.mp4 --width=3840 --height=2160",
+    "render-social": "remotion render MortalityIndexSocial out/social.mp4",
+    "render-all": "npm run render && npm run render-social"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.260",
+    "@remotion/cli": "4.0.260",
+    "@remotion/google-fonts": "4.0.260",
+    "@remotion/renderer": "4.0.260",
+    "@remotion/zod-types": "4.0.260",
+    "@types/d3-geo": "^3.1.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "d3-geo": "^3.1.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.260",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1",
+    "zod": "3.22.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.5.4"
+  }
+}

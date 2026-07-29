@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Infantil. La mortalidad infantil en EE. UU. es de 5,6 por cada 1000 nacidos vivos, casi el doble del promedio de los países ricos (Japón, Alemania, Reino Unido, Francia, Canadá). Entre la población negra es de 10,9, más del doble que entre la blanca. La prematuridad es el principal factor." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-infant/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-infant/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-infant/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-infant/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Infantil: la brecha de mortalidad de EE. UU. desde el primer día — MortalityIndex" />
+<meta property="og:description" content="Tasas de mortalidad infantil del CDC NCHS, EE. UU. frente a países pares y por raza/etnia." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-infant/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-infant-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Infantil — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad infantil de EE. UU. en comparación internacional y doméstica." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-infant-es.png?v=1" />
+<title>Muerte vs Infantil — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-infant/#article",
+      "headline": "Muerte vs Infantil",
+      "description": "Muerte vs Infantil. La mortalidad infantil en EE. UU. es de 5,6 por cada 1000 nacidos vivos, casi el doble del promedio de los países ricos (Japón, Alemania, Reino Unido, Francia, Canadá). Entre la población negra es de 10,9, más del doble que entre la blanca. La prematuridad es el principal factor.",
+      "image": "https://mortalityindex.com/og/og-death-vs-infant-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-infant/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-infant/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Infantil",
+          "item": "https://mortalityindex.com/es/death-vs-infant/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Infantil</div>
+    <h1><span class="mark">5,6 por cada 1000.</span> El doble del promedio de los países ricos.</h1>
+    <p class="lede">Un bebé nacido en EE. UU. tiene casi el doble de probabilidad de morir en su primer año de vida que uno nacido en Japón, Alemania, Reino Unido, Francia o Canadá.</p>
+  </header>
+
+  <div class="dx-stats" id="infStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>EE. UU. frente a otros países ricos</h2>
+      <div class="sub">Mortalidad infantil por cada 1000 nacidos vivos, 2022. EE. UU. en rojo; las cifras de los países pares provienen del Banco Mundial y la WHO. Cuanto más corta la barra, mejor.</div>
+    </div>
+    <div id="infCountryBars"></div>
+  </div>
+
+  <p class="lede small">La brecha entre población negra y blanca dentro de EE. UU. es más amplia hoy que en 1960.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Países ricos frente al resto del mundo</h2>
+      <div class="sub">Mortalidad infantil por cada 1000 nacidos vivos, 2022. Banco Mundial y WHO Global Health Observatory. La tasa de Sierra Leona es más de 40 veces la de Finlandia.</div>
+    </div>
+    <div id="infWealthVsPoor"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Mortalidad infantil en EE. UU. por raza/etnia</h2>
+      <div class="sub">Por cada 1000 nacidos vivos, 2022. Los bebés negros e indígenas americanos enfrentan casi el doble de la tasa nacional.</div>
+    </div>
+    <div id="infRaceBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dosis de vacunas infantiles antes del año vs mortalidad infantil</h2>
+      <div class="sub">Solo países ricos (EE. UU., Canadá, Reino Unido, Alemania, Francia, Suecia, Finlandia, Noruega, Japón, Australia, Nueva Zelanda, Italia). El conteo de dosis proviene de la autoridad de salud pública nacional de cada país; la mortalidad infantil, de Banco Mundial y WHO, 2022. La relación se afirma con frecuencia; los datos no muestran una correlación clara.</div>
+    </div>
+    <svg class="scatter" id="infVaxScatter"></svg>
+    <p class="lede small" style="margin-top:14px;">
+      Leído con honestidad: la dispersión de la tasa de mortalidad infantil entre países ricos responde sobre todo a la tasa de prematuridad, la salud materna, el acceso a la atención médica y cómo cuenta cada país los nacidos vivos muy prematuros. EE. UU. tiene el calendario más agresivo y la tasa más alta del grupo, pero Australia tiene un calendario casi tan extenso con una tasa mucho más baja, y Noruega tiene un calendario reducido con una tasa cercana a la de Finlandia. Según la WHO, las vacunas infantiles evitan entre 4 y 5 millones de muertes al año en el mundo, incluidas las causadas por sarampión, tosferina y Hib. Tanto el calendario como la tasa merecen atención; el gráfico no debe leerse como causal.
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La línea de partida de la esperanza de vida en EE. UU.</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">EE. UU.: el doble del promedio de países ricos</div><div class="ratio">5.6 vs ~3.0</div></div>
+        <div class="body">
+          La mortalidad infantil en EE. UU. es casi el doble del promedio de otros países ricos (Japón, Alemania, Reino Unido, Francia, Canadá, Australia, países nórdicos). Si EE. UU. igualara el promedio de sus 10 países pares más cercanos,
+          se evitarían cerca de 11 000 muertes infantiles al año en el país. La brecha se ha mantenido en cada administración desde que comenzaron los datos
+          internacionales confiables, en la década de 1970.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La brecha negro-blanco es mayor que en 1960</div><div class="ratio">Tendencia CDC NCHS</div></div>
+        <div class="body">
+          En 1960, la mortalidad infantil de la población negra en EE. UU. era cerca de 1,9 veces la de la población blanca. En 2022, era de 2,4 veces. Las tasas
+          absolutas bajaron en ambos grupos, pero la proporción se amplió. La carga de enfermedades crónicas maternas, la obesidad previa al embarazo y las
+          brechas de acceso a la atención contribuyen todas; el factor que explica la mayor parte de la brecha racial es la tasa de prematuridad.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Prematuridad: 10,4 % de los nacimientos en EE. UU.</div><div class="ratio">March of Dimes 2023</div></div>
+        <div class="body">
+          La tasa de prematuridad en EE. UU. es de 10,4 %. Los países pares rondan entre 6 % y 8 %. La prematuridad impulsa cerca del 35 % de las muertes
+          infantiles en EE. UU. y es la causa subyacente de casi todas las muertes antes de los 28 días de vida. El Report Card 2023 de March of Dimes califica
+          a EE. UU. con una D+.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes por sueño inseguro: siguen en 8 %</div><div class="ratio">SMSL y afines</div></div>
+        <div class="body">
+          El SMSL y las muertes infantiles relacionadas con el sueño representan cerca del 8 % del total en EE. UU. Las campañas Back-to-Sleep, desde 1994,
+          redujeron la tasa general de SMSL casi a la mitad, pero el descenso se ha estancado desde entonces. La ropa de cama blanda, el colecho y la
+          persistencia de ciertas posiciones de sueño en algunos grupos demográficos siguen siendo los principales objetivos de intervención.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lede small" style="margin-top:18px;">
+    Fuentes: CDC NCHS, «Infant Mortality in the United States» 2022; Banco Mundial (Open Data); WHO Global Health Observatory;
+    Organización para la Cooperación y el Desarrollo Económicos (OCDE), Health at a Glance 2023; March of Dimes, Premature Birth Report Card 2023;
+    calendarios nacionales de vacunación del CDC de EE. UU., el NHS del Reino Unido, el Robert Koch Institute (Alemania), Folkhälsomyndigheten (Suecia), THL (Finlandia),
+    el Ministerio de Salud de Japón y sus equivalentes en Noruega, Australia y Nueva Zelanda. El conteo de dosis de vacunas incluye todas las inyecciones
+    recomendadas de forma rutinaria antes de los 12 meses de edad para todos los antígenos; la metodología de conteo puede desplazar el total en algunas dosis en cualquier dirección.
+  </p>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:infant");
+renderFooter();
+renderLateralNav("lateralNav", "infant");
+
+const infStats = [
+  { label: "Mortalidad infantil en EE. UU.",       value: "5.6",  unit: "por cada 1000 nacidos vivos, 2022",  source: "CDC NCHS" },
+  { label: "Promedio de países ricos",             value: "~3.0", unit: "Japón, Alemania, Reino Unido, Francia, Canadá, etc., 2022", source: "Banco Mundial / WHO" },
+  { label: "Mortalidad infantil, población negra", value: "10.9", unit: "por cada 1000, 2022",              source: "CDC NCHS" },
+  { label: "Tasa de prematuridad en EE. UU.",      value: "10.4%",unit: "March of Dimes 2023",          source: "March of Dimes" }
+];
+
+(function(){
+  const host = document.getElementById("infStats");
+  host.innerHTML = "";
+  infStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Builds a Spanish country label via esCountryName (from i18n-es.js), falling
+// back to the English name if the dictionary can't resolve it. `suffix`
+// appends a parenthetical tag, e.g. infName("United States", "2022") -> "Estados Unidos (2022)".
+function infName(base, suffix) {
+  const es = (window.esCountryName ? window.esCountryName(base, base) : base);
+  return suffix ? `${es} (${suffix})` : es;
+}
+
+const infCountries = [
+  { name: infName("Finland"),               rate: 1.8, color: "#065F46" },
+  { name: infName("Japan"),                 rate: 1.8, color: "#047857" },
+  { name: infName("Iceland"),               rate: 1.8, color: "#059669" },
+  { name: infName("Norway"),                rate: 2.0, color: "#10B981" },
+  { name: infName("Sweden"),                rate: 2.1, color: "#0EA5E9" },
+  { name: infName("Spain"),                 rate: 2.6, color: "#0891B2" },
+  { name: infName("Germany"),               rate: 3.1, color: "#1E40AF" },
+  { name: infName("France"),                rate: 3.6, color: "#7C3AED" },
+  { name: infName("UK"),                    rate: 3.9, color: "#A16207" },
+  { name: infName("Canada"),                rate: 4.4, color: "#F59E0B" },
+  { name: infName("United States", "2022"), rate: 5.6, color: "#DC2626" }
+];
+
+const infRace = [
+  { name: "Negra no hispana",                          rate: 10.9, color: "#7F1D1D" },
+  { name: "Indígena americana / nativa de Alaska",     rate:  9.1, color: "#991B1B" },
+  { name: "Hispana",                                    rate:  4.9, color: "#F59E0B" },
+  { name: "Blanca no hispana",                          rate:  4.5, color: "#EF4444" },
+  { name: "Asiática / isleña del Pacífico no hispana", rate:  3.6, color: "#0891B2" }
+];
+
+// World Bank / WHO 2022 IMR per 1,000 live births. Curated to span the full range,
+// from highest-mortality low-income countries down to wealthy peers.
+const infWealthVsPoor = [
+  { name: infName("Sierra Leone"),          rate: 76.6, color: "#7F1D1D", tier: "ingreso bajo" },
+  { name: infName("Nigeria"),               rate: 70.0, color: "#991B1B", tier: "ingreso bajo" },
+  { name: infName("Somalia"),               rate: 68.7, color: "#B91C1C", tier: "ingreso bajo" },
+  { name: infName("DR Congo"),              rate: 60.6, color: "#DC2626", tier: "ingreso bajo" },
+  { name: infName("Pakistan"),              rate: 51.0, color: "#EF4444", tier: "ingreso bajo" },
+  { name: infName("Afghanistan"),           rate: 49.0, color: "#F87171", tier: "ingreso bajo" },
+  { name: infName("Ethiopia"),              rate: 31.0, color: "#FB923C", tier: "ingreso medio-bajo" },
+  { name: infName("India"),                 rate: 25.5, color: "#F59E0B", tier: "ingreso medio-bajo" },
+  { name: infName("Bangladesh"),            rate: 22.5, color: "#FBBF24", tier: "ingreso medio-bajo" },
+  { name: infName("Indonesia"),             rate: 19.4, color: "#FCD34D", tier: "ingreso medio-bajo" },
+  { name: infName("Brazil"),                rate: 12.6, color: "#A16207", tier: "ingreso medio-alto" },
+  { name: infName("Mexico"),                rate: 12.0, color: "#92400E", tier: "ingreso medio-alto" },
+  { name: infName("China"),                 rate:  5.0, color: "#0891B2", tier: "ingreso medio-alto" },
+  { name: infName("United States", "rico"), rate:  5.6, color: "#DC2626", tier: "rico" },
+  { name: infName("UK", "rico"),            rate:  3.9, color: "#1E40AF", tier: "rico" },
+  { name: infName("Germany", "rico"),       rate:  3.1, color: "#1E40AF", tier: "rico" },
+  { name: infName("Sweden", "rico"),        rate:  2.1, color: "#0EA5E9", tier: "rico" },
+  { name: infName("Japan", "rico"),         rate:  1.8, color: "#10B981", tier: "rico" },
+  { name: infName("Finland", "rico"),       rate:  1.8, color: "#065F46", tier: "rico" }
+];
+
+// Childhood vaccine doses by age 1, wealthy countries.
+// Counting all recommended injections by 12 months across all antigens (DTaP/IPV/Hib/HepB/PCV/Rota/MMR/Var/Influenza/HepA where on national schedule).
+// Sources: CDC, NHS, RKI, THL, MHLW, Folkhälsomyndigheten, NIPH Norway, ATAGI Australia, MoH NZ.
+const infVax = [
+  { name: infName("United States"),  doses: 26, imr: 5.6, color: "#DC2626" },
+  { name: infName("New Zealand"),    doses: 22, imr: 4.0, color: "#F59E0B" },
+  { name: infName("Canada"),         doses: 21, imr: 4.4, color: "#F87171" },
+  { name: infName("Australia"),      doses: 21, imr: 3.2, color: "#7C3AED" },
+  { name: infName("Italy"),          doses: 20, imr: 2.5, color: "#0891B2" },
+  { name: infName("United Kingdom"), doses: 17, imr: 3.9, color: "#A16207" },
+  { name: infName("Germany"),        doses: 14, imr: 3.1, color: "#1E40AF" },
+  { name: infName("Norway"),         doses: 13, imr: 2.0, color: "#10B981" },
+  { name: infName("Finland"),        doses: 13, imr: 1.8, color: "#065F46" },
+  { name: infName("Sweden"),         doses: 12, imr: 2.1, color: "#0EA5E9" },
+  { name: infName("Japan"),          doses: 12, imr: 1.8, color: "#047857" }
+];
+
+function renderBars(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const tierTag = d.tier ? ` <span style="color:#8b93a1; font-weight:500; font-size:11px; margin-left:6px;">(${d.tier})</span>` : "";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}${tierTag}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(1)} por cada 1000 nacidos vivos</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBars("infCountryBars", infCountries);
+renderBars("infWealthVsPoor", infWealthVsPoor);
+renderBars("infRaceBars", infRace);
+
+// Vaccination scatter
+function renderVaxScatter() {
+  const svg = d3.select("#infVaxScatter");
+  svg.selectAll("*").remove();
+  const node = svg.node();
+  const W = node.getBoundingClientRect().width;
+  const H = 480;
+  svg.attr("viewBox", `0 0 ${W} ${H}`);
+  const margin = { top: 30, right: 24, bottom: 56, left: 60 };
+
+  const x = d3.scaleLinear()
+    .domain([10, 28])
+    .range([margin.left, W - margin.right]);
+  const y = d3.scaleLinear()
+    .domain([0, 6.5])
+    .range([H - margin.bottom, margin.top]);
+
+  // Grid
+  const xTicks = x.ticks(8);
+  const yTicks = y.ticks(7);
+  const grid = svg.append("g").attr("class", "sc-grid");
+  xTicks.forEach(t => grid.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", margin.top).attr("y2", H - margin.bottom));
+  yTicks.forEach(t => grid.append("line").attr("y1", y(t)).attr("y2", y(t)).attr("x1", margin.left).attr("x2", W - margin.right));
+
+  // Linear regression line for visual reference
+  const xs = infVax.map(d => d.doses);
+  const ys = infVax.map(d => d.imr);
+  const n = xs.length;
+  const meanX = d3.mean(xs);
+  const meanY = d3.mean(ys);
+  const num = xs.reduce((s, xi, i) => s + (xi - meanX) * (ys[i] - meanY), 0);
+  const den = xs.reduce((s, xi) => s + (xi - meanX) ** 2, 0);
+  const slope = num / den;
+  const intercept = meanY - slope * meanX;
+  const ssRes = ys.reduce((s, yi, i) => s + (yi - (slope * xs[i] + intercept)) ** 2, 0);
+  const ssTot = ys.reduce((s, yi) => s + (yi - meanY) ** 2, 0);
+  const r2 = 1 - ssRes / ssTot;
+
+  const xLineDomain = [x.domain()[0], x.domain()[1]];
+  svg.append("path")
+    .attr("d", d3.line()
+      .x(d => x(d))
+      .y(d => y(slope * d + intercept))(xLineDomain))
+    .attr("stroke", "#3c4150")
+    .attr("stroke-dasharray", "4 4")
+    .attr("fill", "none");
+  svg.append("text")
+    .attr("class", "sc-label")
+    .attr("x", W - margin.right - 6)
+    .attr("y", y(slope * x.domain()[1] + intercept) - 8)
+    .attr("text-anchor", "end")
+    .text(`ajuste lineal: R² = ${r2.toFixed(2)}`);
+
+  // Axes
+  const xAxis = d3.axisBottom(x).ticks(8).tickFormat(d => d);
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(0, ${H - margin.bottom})`).call(xAxis);
+  const yAxis = d3.axisLeft(y).ticks(7).tickFormat(d => d.toFixed(1));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(${margin.left}, 0)`).call(yAxis);
+
+  svg.append("text").attr("class", "sc-label").attr("x", W / 2).attr("y", H - 16).attr("text-anchor", "middle")
+    .text("Dosis de vacunas recomendadas antes del año de vida");
+  svg.append("text").attr("class", "sc-label").attr("transform", `rotate(-90)`).attr("x", -H / 2).attr("y", 18).attr("text-anchor", "middle")
+    .text("Mortalidad infantil por cada 1000 nacidos vivos");
+
+  // Dots
+  const dotG = svg.append("g");
+  infVax.forEach(d => {
+    const g = dotG.append("g").attr("class", "sc-dot").attr("transform", `translate(${x(d.doses)}, ${y(d.imr)})`)
+      .on("mouseenter", (ev) => showVaxTip(ev, d))
+      .on("mousemove", (ev) => moveVaxTip(ev))
+      .on("mouseleave", () => hideVaxTip());
+    g.append("circle").attr("r", 9).attr("fill", d.color).attr("fill-opacity", 0.85).attr("stroke", "#fff").attr("stroke-opacity", 0.2);
+    g.append("text").attr("class", "sc-name").attr("text-anchor", "middle").attr("y", -14).text(d.name);
+  });
+}
+
+function showVaxTip(ev, d) {
+  tooltip.innerHTML = `
+    <h4 style="color:${d.color}">${d.name}</h4>
+    <div class="row"><span>Dosis de vacunas al año de edad</span><span>${d.doses}</span></div>
+    <div class="row"><span>Mortalidad infantil</span><span>${d.imr.toFixed(1)} por cada 1000</span></div>
+  `;
+  tooltip.style.opacity = 1;
+  moveVaxTip(ev);
+}
+function moveVaxTip(ev) {
+  tooltip.style.left = (ev.clientX + 14) + "px";
+  tooltip.style.top  = (ev.clientY + 14) + "px";
+}
+function hideVaxTip() { tooltip.style.opacity = 0; }
+
+renderVaxScatter();
+window.addEventListener("resize", renderVaxScatter);
+</script>
+
+</body>
+</html>

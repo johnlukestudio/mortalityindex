@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Robo con violencia en EE. UU., tasas FBI UCR 2024 por cada 100 000 residentes, por estado. DC reporta 481; Idaho reporta 7. Una brecha de casi 70×, explicada casi por completo por la densidad urbana y la dependencia del transporte público." />
+<link rel="canonical" href="https://mortalityindex.com/es/robbery/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/robbery/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/robbery/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/robbery/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Robo con violencia: brecha de 69× entre estados, casi toda urbana — MortalityIndex" />
+<meta property="og:description" content="Mapa estatal de tasas de robo con violencia, datos FBI UCR 2024. DC, Maryland, California y Nueva York lideran; los estados rurales están en un orden de magnitud menor." />
+<meta property="og:url" content="https://mortalityindex.com/es/robbery/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Robo con violencia: brecha de 69× entre estados, casi toda urbana — MortalityIndex" />
+<meta name="twitter:description" content="Mapa estatal de tasas de robo con violencia, datos FBI UCR 2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Robo con violencia en Estados Unidos — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/robbery/#article",
+      "headline": "Robo con violencia en Estados Unidos",
+      "description": "Robo con violencia en EE. UU., tasas FBI UCR 2024 por cada 100 000 residentes, por estado. DC reporta 481; Idaho reporta 7. Una brecha de casi 70×, explicada casi por completo por la densidad urbana y la dependencia del transporte público.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/robbery/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/robbery/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Robo con violencia en Estados Unidos",
+          "item": "https://mortalityindex.com/es/robbery/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde se concentra el robo con violencia</h2>
+      <div class="sub">Robos con violencia por cada 100 000 residentes, por estado (FBI UCR 2024). DC reporta 481, más de cuatro veces la tasa del siguiente estado (Maryland, con 123). En el otro extremo, Idaho, Wyoming y Virginia Occidental reportan menos de 10 robos con violencia por cada 100 000. Es el delito más urbano del sitio.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de tasas de robo con violencia"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Tasa más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY / NO WORLD MAP -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Por qué esta página no tiene mapa mundial</h2>
+      <div class="sub" style="max-width: 760px;">
+        El robo con violencia, la sustracción de bienes mediante fuerza o amenaza de fuerza, se define de forma bastante similar entre los países que reportan a la UNODC como para que una comparación mundial sea, en principio, válida. Pero los datos a nivel país necesarios para construir un mapa coroplético mundial no estaban disponibles en una fuente primaria citable al momento de construir esta página. En lugar de llenar el mapa con estimaciones, esta página se queda solo con datos de EE. UU. La definición del FBI UCR usada en el mapa estatal es: <em>la sustracción o intento de sustracción de cualquier objeto de valor bajo el cuidado, custodia o control de una persona, mediante fuerza o amenaza de fuerza o violencia.</em> A diferencia del robo a domicilio (sin víctima presente) o el hurto (sin fuerza), el robo con violencia exige tanto una víctima como el uso o la amenaza de fuerza.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué el robo con violencia se distribuye así</h2>
+      <div class="sub">Cuatro fuerzas detrás del mapa de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja el robo con violencia en el resto del crimen violento y contra la propiedad en EE. UU.</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/aggravated-assault/" style="--dv-accent:#B91C1C;">
+        <div class="dv-kicker">AGRESIÓN CON AGRAVANTES</div>
+        <div class="dv-title">Agresión con agravantes</div>
+        <div class="dv-thesis">El robo con violencia y la agresión comparten el elemento de «fuerza», pero el robo es más específico: exige un motivo de sustracción. A nivel nacional, las tasas de agresión son casi 5× las de robo con violencia.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/homicide/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDIO</div>
+        <div class="dv-title">Homicidio</div>
+        <div class="dv-thesis">Una porción pequeña pero significativa de los robos con violencia escala hasta convertirse en homicidio. A nivel estatal, las tasas de robo con violencia y de homicidio están correlacionadas de forma positiva, aunque imperfecta.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/crime/" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">ÍNDICE DE CRIMEN</div>
+        <div class="dv-title">Todos los delitos</div>
+        <div class="dv-thesis">Homicidio, encarcelamiento, robo con violencia, agresión, violación, cada uno con su propio mapa estatal, cada uno con fuente en FBI UCR, BJS, UNODC o el World Prison Brief.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:robbery");
+renderFooter();
+
+const ROBBERY_CONFIG = {
+  slug: "robbery",
+  name: "Robo con violencia",
+  shortName: "Robo con violencia",
+  icd: "Delito violento (Parte I)",
+  icdLabel: "FBI UCR",
+  icdSuffix: "sustracción mediante fuerza o amenaza de fuerza",
+  color: ["#1a0a14", "#DB2777"],
+  heroH1: "DC reporta 481 robos con violencia por cada 100 000. Idaho reporta 7.",
+  heroLede: "El robo con violencia es el más urbano de los grandes delitos violentos de este sitio. DC, Maryland, California, Nueva York e Illinois, las jurisdicciones más densas, encabezan el mapa FBI UCR 2024. Idaho, Wyoming, Virginia Occidental, Maine y Nueva Hampshire están al fondo. La brecha entre el estado más alto y el más bajo es de casi 70×, mayor que la de cualquier otro delito violento de este sitio. La mayor parte de esa brecha se explica por una sola variable: cuánta gente pasa cuántas horas al día en el espacio público urbano.",
+  heroSmall: "El mapa de abajo muestra dónde se concentra el robo con violencia. El texto que sigue cubre la concentración urbana, la fuerte caída desde 1991, el papel de las armas de fuego y por qué las ciudades que dependen del transporte público encabezan la lista incluso cuando su nivel general de violencia no es inusualmente alto.",
+  stats: [
+    { label: "Tasa estatal más alta (DC)",      value: "481.5",  unit: "por cada 100 000 residentes",         source: "FBI UCR 2024" },
+    { label: "Tasa estatal más baja (ID)",      value: "7.0",    unit: "por cada 100 000 residentes",         source: "FBI UCR 2024" },
+    { label: "Tasa media estatal sin ponderar", value: "~52",    unit: "por cada 100 000 residentes",         source: "FBI UCR 2024, media de 51 estados" },
+    { label: "Brecha entre estados de EE. UU.", value: "69×",    unit: "entre el más alto y el más bajo",     source: "FBI UCR 2024" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "La densidad urbana lo explica casi todo",
+      metric: "DC 481 · MD 123 · CA 119 · NY 96 · IL 90 · AK 82",
+      body: "Las tasas de robo con violencia a nivel estatal dependen casi por completo de cuán urbano es el estado. DC, que <em>es</em> una ciudad, encabeza la lista por un factor de cuatro. Le siguen Maryland, California, Nueva York, Illinois y Washington, cada uno con una sola área metropolitana dominante que explica la mayor parte del total estatal. Estados rurales como Idaho, Wyoming y Virginia Occidental reportan tasas un orden de magnitud menores porque el robo con violencia necesita un entorno público con muchos blancos posibles para existir a gran escala."
+    },
+    {
+      direction: "under",
+      title: "El largo descenso desde el pico de 1991",
+      metric: "Tasa de robo con violencia en EE. UU.: pico de 1991 ~272 → ~66 en 2024 (−76%)",
+      body: "Como casi todos los delitos violentos en EE. UU., el robo con violencia alcanzó su pico en 1991 y ha caído enormemente desde entonces. La mayoría de los estados reportan hoy tasas de robo con violencia de apenas una cuarta parte de sus niveles de comienzos de los años noventa. Entre las explicaciones están la mejora en la vigilancia policial, más cámaras de seguridad, el colapso del mercado del crack, la menor exposición al plomo en la infancia de los adultos de los noventa, y el traslado del efectivo y los objetos de valor hacia formas digitales, lo que redujo el atractivo del robo callejero."
+    },
+    {
+      direction: "under",
+      title: "La participación de las armas de fuego",
+      metric: "Participación de armas de fuego en el robo con violencia en EE. UU.: ~40% (FBI UCR)",
+      body: "Cerca de 4 de cada 10 robos con violencia en EE. UU. involucran un arma de fuego, aproximadamente un tercio se cometen con fuerza física, sin usar un arma, y el resto involucra cuchillos u otras armas. Un arma de fuego aumenta el botín y reduce la resistencia de la víctima, pero también eleva la probabilidad de que el robo termine en homicidio, razón por la cual los mapas estatales de robo con violencia y de homicidio se superponen de forma considerable, aunque el robo con violencia en sí mismo mata a relativamente pocas personas."
+    },
+    {
+      direction: "under",
+      title: "Por qué el mapa estatal engaña sobre el crimen rural",
+      metric: "Los promedios estatales esconden la brecha entre zona metropolitana y no metropolitana",
+      body: "La tasa estatal que muestra el mapa esconde una enorme variación dentro de cada estado. Los 119 por cada 100 000 de California son un promedio entre tasas de robo con violencia a escala de Oakland y tasas a escala de Sierra Nevada que son prácticamente cero. Un mapa estatal de robo con violencia es, sobre todo, un mapa de qué estados tienen grandes ciudades; no es un mapa de cuán peligrosa es la milla cuadrada promedio de ese estado. Toda página de este sitio con un mapa coroplético estatal tiene esta limitación, pero el robo con violencia es el delito donde más se nota."
+    }
+  ],
+  usSource: "Robos con violencia reportados · FBI UCR 2024",
+  usUnit: "por 100k",
+  usLegendLabel: "Robos con violencia por 100 000 residentes (FBI UCR 2024)",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipWorld: true
+};
+
+renderDiseasePage(ROBBERY_CONFIG);
+</script>
+</body>
+</html>

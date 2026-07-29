@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Season. Suicide peaks in April-May, not December. Flu deaths peak January. Drowning deaths peak July. US mortality has a seasonal shape most people guess wrong." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-season.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Season: the calendar most people guess wrong | MortalityIndex" />
+<meta property="og:description" content="Monthly US cause-specific mortality. Suicide spring peak, flu winter, drowning summer, cardiac Christmas." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-season.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Season | MortalityIndex" />
+<meta name="twitter:description" content="Seasonal patterns in US cause-specific mortality." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Season | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .s-row { display:grid; grid-template-columns:minmax(180px, 220px) 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+  .s-row .label { font-weight:600; }
+  .s-bars { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; align-items:end; height:74px; }
+  .s-tick { background:#E5E7EB; border-radius:2px; min-height:4px; }
+  .s-labels { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; font-size:0.72rem; color:#6B7280; text-align:center; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Season</div>
+    <h1>Suicide peaks in <span class="mark">spring</span>, not December.</h1>
+    <p class="lede">
+      Ask people when suicide rates peak and most will say the December holidays. The published data is the opposite. CDC NVSS
+      historical data shows US suicide deaths peaking in April and May, with December among the lowest months of the year. Influenza
+      deaths peak in January. Drowning deaths peak in July. Heart attack deaths peak in December and January, driven by cold exposure,
+      holiday stress, and respiratory infection. The calendar shapes the death ledger, but the shape is often the opposite of common
+      belief.
+    </p>
+    <p class="lede small">
+      Sources: Bridges et al Psychiatric Services 2018 (seasonality of US suicide), CDC NCHS National Vital Statistics System monthly
+      tabulations, CDC FluView seasonal surveillance, CDC WONDER monthly unintentional drowning, Phillips et al Circulation 2004
+      (holiday cardiac effect). Values below are index relative to the cause's annual average (100 = mean month).
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Monthly mortality index, US</h2>
+      <div class="sub">Relative frequency by month, 100 = annual mean for that cause.</div>
+    </div>
+    <div id="sChart"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Biology, weather, and social rhythm</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicide peaks April-May</div><div class="ratio">+15% vs December</div></div>
+        <div class="body">
+          The published US suicide seasonality is counterintuitive: highest in spring, lowest in December. Theories range from shifting
+          melatonin and serotonin rhythms during rapid daylength change, to the social contrast of persistent depression against
+          improving weather. The winter-holiday stereotype is not supported by the mortality data.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Flu + pneumonia peaks January</div><div class="ratio">3x June baseline</div></div>
+        <div class="body">
+          CDC FluView confirms the January peak year after year. All-cause respiratory mortality in the US is roughly 3x higher in
+          January than in June. Indoor crowding, school transmission, and lower vitamin D are the drivers. Aging populations and annual
+          vaccine effectiveness swing the peak height but not the timing.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Drowning July peak</div><div class="ratio">4x winter baseline</div></div>
+        <div class="body">
+          Unintentional drowning deaths peak sharply in July, with the week of July 4 routinely the single deadliest week of the year.
+          Pool, lake, and ocean exposure rise together. Alcohol involvement is documented in roughly 30% of adult drownings.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Cardiac deaths: winter + holiday double peak</div><div class="ratio">Phillips 2004</div></div>
+        <div class="body">
+          Cardiac mortality peaks in January in the broad US data, but the 2004 Phillips et al Circulation paper isolated two
+          specific peaks: Christmas Day and New Year's Day each show roughly 5% excess cardiac mortality over the surrounding week.
+          Cold exposure, dietary indiscretion, alcohol, psychological stress, and care-delay during holidays all contribute.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:season");
+renderFooter();
+renderLateralNav("lateralNav", "season");
+
+const seasonCauses = [
+  { name: "Heart attack (MI)",          color: "#EF4444",
+    m: [120, 108, 102,  96,  92,  88,  90,  92,  94, 100, 108, 122] },
+  { name: "Flu + pneumonia",            color: "#F59E0B",
+    m: [225, 175, 120,  80,  60,  50,  50,  55,  60,  80, 110, 155] },
+  { name: "Suicide",                    color: "#1E40AF",
+    m: [ 92,  96, 102, 115, 118, 108, 102,  99,  98,  97,  90,  88] },
+  { name: "Drowning (unintentional)",   color: "#0EA5E9",
+    m: [ 45,  50,  65,  85, 120, 165, 215, 180, 110,  75,  50,  45] },
+  { name: "Homicide (firearm)",         color: "#B91C1C",
+    m: [ 95,  90,  92,  98, 105, 115, 125, 120, 110, 100,  95, 105] },
+  { name: "Cold exposure (hypothermia)",color: "#0891B2",
+    m: [240, 210, 150,  70,  25,  10,   8,   8,  20,  55, 135, 200] },
+  { name: "Heat exposure",              color: "#DC2626",
+    m: [  5,   5,  10,  30,  75, 160, 230, 210, 120,  40,  10,   5] }
+];
+
+const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+function renderSeason() {
+  const host = document.getElementById("sChart");
+  host.innerHTML = "";
+  seasonCauses.forEach(c => {
+    const max = Math.max(...c.m);
+    const bars = c.m.map(v => `<div class="s-tick" style="height:${(v / max) * 100}%; background:${c.color}; opacity:${Math.min(1, v/max + 0.25)};"></div>`).join("");
+    const peak = months[c.m.indexOf(max)];
+    const row = document.createElement("div");
+    row.className = "s-row";
+    row.innerHTML = `
+      <div class="label" style="color:${c.color}">${c.name} <span style="display:block;font-size:0.7rem;color:#6B7280;font-weight:400">peak: ${peak}</span></div>
+      <div>
+        <div class="s-bars">${bars}</div>
+        <div class="s-labels">${months.map(m => `<span>${m}</span>`).join("")}</div>
+      </div>
+    `;
+    host.appendChild(row);
+  });
+}
+
+renderSeason();
+</script>
+
+</body>
+</html>

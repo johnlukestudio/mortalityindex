@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Exceso de mortalidad. El exceso de muertes en EE. UU. sobre la tendencia previa al COVID llegó al 20 % en 2021. Incluso en 2023, las muertes en EE. UU. siguieron por encima de la tendencia 2015-2019. No todo el exceso es COVID." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-excess/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-excess/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-excess/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-excess/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Exceso de mortalidad: el balance de EE. UU., 2020 a 2024 — MortalityIndex" />
+<meta property="og:description" content="Exceso de mortalidad en EE. UU. sobre la tendencia previa al COVID. Estimaciones del CDC y HMD por año y causa." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-excess/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Exceso de mortalidad — MortalityIndex" />
+<meta name="twitter:description" content="Exceso de mortalidad en EE. UU., 2020-2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Exceso de mortalidad — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-excess/#article",
+      "headline": "Muerte vs Exceso de mortalidad",
+      "description": "Muerte vs Exceso de mortalidad. El exceso de muertes en EE. UU. sobre la tendencia previa al COVID llegó al 20 % en 2021. Incluso en 2023, las muertes en EE. UU. siguieron por encima de la tendencia 2015-2019. No todo el exceso es COVID.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-excess/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-excess/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Exceso de mortalidad",
+          "item": "https://mortalityindex.com/es/death-vs-excess/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Exceso de mortalidad</div>
+    <h1>EE. UU. todavía está <span class="mark">por encima de su línea base previa a la pandemia.</span></h1>
+    <p class="lede">El exceso de mortalidad cuenta las muertes por encima de lo esperado según la tendencia previa a la pandemia.</p>
+    <p class="lede small">
+      Fuentes: serie Excess Deaths Associated with COVID-19 del CDC NCHS, Human Mortality Database STMF, exceso de mortalidad global de
+      Msemburi et al., Nature 2023, CDC WONDER por causa específica 2015-2023, Woolf et al., JAMA 2021, «Excess Deaths from COVID-19 and
+      Other Causes in the US».
+    </p>
+  </header>
+
+  <div class="dx-stats" id="exStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en exceso en EE. UU. por año, 2020-2024</h2>
+      <div class="sub">Muertes estimadas en EE. UU. por encima de la línea base 2015-2019, CDC NCHS y HMD STMF.</div>
+    </div>
+    <div id="exYearBars"></div>
+  </div>
+
+  <p class="lede small">En EE. UU., las muertes en exceso alcanzaron su pico en 2021: cerca de 610 000 por encima de la línea base, un
+      aumento de casi el 20 % sobre el promedio 2015-2019. En 2022 el exceso rondó las 300 000 muertes. En 2023 la cifra cayó a unas
+      100 000, pero siguió siendo positiva. No todo el exceso es COVID: entre el 70 % y el 80 % se atribuyó al COVID-19 en el pico, y el
+      resto se vincula a atención médica postergada, sobredosis, enfermedad cardiovascular y diabetes.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en exceso de 2021 por causa</h2>
+      <div class="sub">Desglose de las 610 000 muertes en exceso en EE. UU. en 2021, por categoría de causa atribuida.</div>
+    </div>
+    <div id="exCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La cuenta llegó por partes, y no todas fueron infecciosas</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">COVID: 70-80 % del exceso máximo</div><div class="ratio">Woolf JAMA 2021</div></div>
+        <div class="body">
+          El COVID-19 explicó cerca de 460 000 de las 610 000 muertes en exceso en EE. UU. en 2021, alrededor del 75 %. Las 150 000
+          restantes se atribuyeron a otras causas: sobredosis de drogas, alcohol, enfermedad cardíaca y diabetes, con efectos de la
+          atención postergada sobre enfermedades crónicas visibles en los datos. La mortalidad pandémica no es solo el costo viral
+          directo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La esperanza de vida cayó 2,4 años</div><div class="ratio">2019 a 2021</div></div>
+        <div class="body">
+          La esperanza de vida al nacer en EE. UU. cayó de 78,8 años en 2019 a 76,4 en 2021, la mayor caída en dos años de la era moderna
+          de estadísticas vitales del país. La mayoría de los países pares de la OCDE perdieron menos de un año en el mismo período. Para
+          2023, la esperanza de vida en EE. UU. se recuperó a 78,4 años, todavía por debajo del pico de 2019 y con un déficit mayor que
+          el de los países pares.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La sobredosis siguió subiendo durante la pandemia</div><div class="ratio">109 000 en 2022</div></div>
+        <div class="body">
+          Las muertes por sobredosis de drogas en EE. UU. subieron de 70 600 en 2019 a 107 000 en 2022, un aumento del 52 %. El fentanilo
+          es el motor dominante. Las sobredosis siguieron en aumento durante y después de la pandemia, y son un componente importante del
+          exceso de mortalidad sostenido en EE. UU. en 2022-2023, independiente del COVID-19.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El exceso de 2023 sigue siendo positivo</div><div class="ratio">~100 000 sobre la línea base</div></div>
+        <div class="body">
+          Para 2023, las muertes en EE. UU. quedaron cerca de 100 000 por encima de la línea de tendencia 2015-2019. Es sustancialmente
+          menor que en los años pico, pero sigue siendo relevante. La sobredosis, las muertes por armas de fuego y los efectos
+          cardiovasculares persistentes en la población pos-COVID explican la mayor parte del exceso residual. EE. UU. no ha vuelto del
+          todo a su línea base previa a la pandemia, incluso antes de tener en cuenta el envejecimiento demográfico.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:excess");
+renderFooter();
+renderLateralNav("lateralNav", "excess");
+
+const exStats = [
+  { label: "Pico anual de exceso (2021)",             value: "~610k", unit: "muertes en EE. UU. sobre la línea base", source: "CDC NCHS" },
+  { label: "Exceso residual en 2023",                 value: "~100k", unit: "muertes en EE. UU. sobre la línea base", source: "HMD STMF" },
+  { label: "Caída de esperanza de vida 2019-2021",    value: "-2.4y", unit: "al nacer",                               source: "NCHS" },
+  { label: "Participación del COVID en el exceso de 2021", value: "~75%",  unit: "de 610k",                          source: "Woolf JAMA" }
+];
+
+(function(){
+  const host = document.getElementById("exStats");
+  host.innerHTML = "";
+  exStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US excess deaths by year, vs 2015-2019 baseline, CDC NCHS + HMD STMF.
+const exYear = [
+  { name: "2020",  deaths: 522000, color: "#B91C1C" },
+  { name: "2021",  deaths: 610000, color: "#7F1D1D" },
+  { name: "2022",  deaths: 300000, color: "#DC2626" },
+  { name: "2023",  deaths: 100000, color: "#EF4444" },
+  { name: "2024 (preliminar)", deaths: 60000, color: "#F59E0B" }
+];
+
+// 2021 excess cause decomposition. Woolf JAMA 2021 and CDC WONDER.
+const exCause = [
+  { name: "COVID-19 (directo)",            deaths: 460000, color: "#7F1D1D" },
+  { name: "Enfermedades del corazón",      deaths:  44000, color: "#B91C1C" },
+  { name: "Sobredosis de drogas",          deaths:  28000, color: "#DC2626" },
+  { name: "Alzhéimer / demencia",          deaths:  25000, color: "#EF4444" },
+  { name: "Diabetes",                      deaths:  22000, color: "#F59E0B" },
+  { name: "Relacionado con el alcohol",    deaths:  15000, color: "#A16207" },
+  { name: "Otras / indeterminadas",        deaths:  16000, color: "#6B7280" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en exceso en EE. UU.</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("exYearBars",  exYear);
+renderBarList("exCauseBars", exCause);
+</script>
+
+</body>
+</html>

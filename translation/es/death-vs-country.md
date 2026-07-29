@@ -1,0 +1,29 @@
+# /death-vs-country/
+
+- **SEO title:** Muerte vs País | MortalityIndex
+- **SEO description:** Treinta años de diferencia entre países. La esperanza de vida al nacer va de unos 85 años en Japón a 55 en Nigeria y Chad. La mayor brecha de supervivencia del planeta es la del lugar donde naciste. Mapa mundial, cada país, con datos reales de la ONU.
+- **Social title:** Muerte vs País: treinta años de diferencia entre naciones | MortalityIndex
+- **Social description:** Esperanza de vida al nacer, cada país en un mapa. Japón ~85, Nigeria ~55. La mayor brecha de supervivencia del planeta es la del lugar donde naciste.
+- **Kicker:** Muerte vs, País
+- **H1:** **Treinta años de diferencia** entre países.  _(accent on "Treinta años de diferencia")_
+- **Lede:** Un niño que nace en Japón puede esperar unos 85 años de vida. Uno que nace en Nigeria o Chad, unos 55.
+- **Lede:** Esperanza de vida al nacer, cada país, 2023. Fuente: Perspectivas de la Población Mundial de la ONU, vía Our World in Data.
+- **H2:** La esperanza de vida en todo el mundo
+- **Sub:** Cada país sombreado según su esperanza de vida al nacer. Pasa el cursor para ver la cifra.
+- **Paragraph:** Fuente: Perspectivas de la Población Mundial de la ONU 2024, esperanza de vida al nacer (período), 2023, vía Our World in Data. 204 países y territorios. Gris = sin geometría de mapa correspondiente.
+- **Lede:** La diferencia entre los países donde más y donde menos se vive es de unos treinta años, y por la medida más amplia, cercana a treinta y dos: alrededor de ochenta y seis en Mónaco y Japón frente a cincuenta y cuatro en Nigeria. Es mayor que la brecha de veinte años entre los mejores y peores condados de Estados Unidos, y coincide casi a la perfección con la riqueza y con la carga de enfermedades infecciosas. Los países del fondo son aquellos donde los niños todavía mueren por lo que el mundo rico ya venció, y el mismo patrón aparece causa por causa en la página de causas por país. La esperanza de vida no determina tu destino, pero refleja con inquietante precisión dónde naciste.
+- **H2:** Las vidas más largas y más cortas del planeta
+- **Sub:** Mayor y menor esperanza de vida, 2023. Cada cifra real y citada.
+- **H3:** Donde más se vive
+- **H3:** Donde menos se vive
+- **H2:** Lo que esto revela
+- **Sub:** La mayor brecha de supervivencia es la del lugar donde naciste
+- **Card title:** Treinta y dos años de diferencia entre naciones
+- **Card stat:** Mónaco 86 vs Nigeria 55
+- **Card body:** La distancia entre los países donde más y donde menos se vive es mayor que una vida laboral completa. Empequeñece la brecha de veinte años entre los mejores y peores condados de EE. UU., y casi no comparte con ella una sola palanca de política pública. Nada de la biología humana lo explica. Lo escriben, casi por completo, la riqueza, el saneamiento y si un niño sobrevive sus primeros cinco años.
+- **Card title:** El fondo es el África subsahariana
+- **Card stat:** los 15 países más bajos
+- **Card body:** Nigeria, Chad, la República Centroafricana, Lesoto, Sudán del Sur, Somalia: los países donde menos se vive se agrupan casi por completo en el África subsahariana, donde las infecciones respiratorias bajas, la malaria y las muertes en las primeras semanas de vida todavía encabezan las tablas. Es el mismo perfil que se dibuja en la página de causas por país.
+- **Card title:** La brecha se ha ido cerrando, despacio
+- **Card stat:** y entonces el COVID la frenó
+- **Card body:** La esperanza de vida mundial casi se duplicó en el último siglo y la distancia entre países se estrechó durante décadas. La pandemia revirtió parte de esa ganancia casi en todas partes a la vez. La convergencia es real, pero frágil, y no está garantizado que se reanude.

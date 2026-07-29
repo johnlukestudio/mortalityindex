@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs State. Woolf & Schoomaker BMJ 2022 documented a widening state-level mortality gap from 2001 to 2019. Mississippi and West Virginia now post all-cause mortality roughly 50% above Massachusetts and California." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-state/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-state/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-state/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-state/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs State: the US mortality map diverges — MortalityIndex" />
+<meta property="og:description" content="CDC and BMJ state-level all-cause mortality. The gap between highest- and lowest-mortality states has widened for two decades." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-state/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs State — MortalityIndex" />
+<meta name="twitter:description" content="US state-level mortality divergence 2001-2019." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs State — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-state/#article",
+      "headline": "Death vs State",
+      "description": "Death vs State. Woolf & Schoomaker BMJ 2022 documented a widening state-level mortality gap from 2001 to 2019. Mississippi and West Virginia now post all-cause mortality roughly 50% above Massachusetts and California.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-state/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-state/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs State",
+          "item": "https://mortalityindex.com/death-vs-state/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, State</div>
+    <h1>The US <span class="mark">mortality map</span> is diverging.</h1>
+    <p class="lede">Woolf and Schoomaker's 2022 BMJ paper documented a widening gap in all-cause state-level mortality from 2001 to 2019.</p>
+    <p class="lede small">
+      Sources: CDC WONDER state all-cause mortality, age-adjusted, 2021-2022. Woolf & Schoomaker BMJ 2022 on state mortality
+      trajectories. KFF state Medicaid expansion status and tobacco excise tax tables. The chart below reports age-adjusted deaths per
+      100,000 residents, a standard comparator that removes the distortion from older state populations.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Age-adjusted all-cause mortality, selected US states</h2>
+      <div class="sub">Deaths per 100,000 residents, age-adjusted. CDC WONDER 2021-2022. Roughly 50% gap between highest and lowest.</div>
+    </div>
+    <div id="stateBars"></div>
+  </div>
+
+  <p class="lede small">In 2001, the
+      highest-mortality state was about 30% above the lowest. By 2019, the gap was roughly 50%. The COVID-19 years widened it further.
+      Mississippi's age-adjusted all-cause death rate now runs about 1,100 per 100,000; Massachusetts and Hawaii run about 650 per
+      100,000. The divergence is not random noise. It tracks a set of state-level policy choices around tobacco, Medicaid expansion,
+      firearm access, and minimum wage.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Policy correlates</h2>
+      <div class="sub">Four state-level variables that correlate with mortality gaps. None is causal on its own; the bundle explains most of the variance.</div>
+    </div>
+    <div id="policyBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Place as a determinant of when you die</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Mississippi vs Hawaii: 70% higher mortality</div><div class="ratio">1,100 vs 650 per 100k</div></div>
+        <div class="body">
+          Mississippi's age-adjusted all-cause death rate is about 1,100 per 100,000 a year. Hawaii's is about 650. That difference
+          translates to roughly 13,500 excess Mississippi deaths a year compared with what the state would see at Hawaii's rate.
+          Residents do not move often enough to wash out the gap, and the population-weighted gap has grown over time.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Deaths of despair concentrate</div><div class="ratio">5 states, 30% of national total</div></div>
+        <div class="body">
+          Case & Deaton's "deaths of despair" (alcohol, drug overdose, and suicide among working-age non-college-educated adults) cluster
+          in a handful of states. West Virginia, Kentucky, Tennessee, Ohio, and New Mexico account for roughly 30% of the US total
+          despite about 9% of the population. The geographic concentration is the strongest evidence that the pattern is about local
+          economic and social conditions, not individual choice.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Non-expansion states, higher mortality</div><div class="ratio">CBO / KFF</div></div>
+        <div class="body">
+          Ten US states have not adopted ACA Medicaid expansion as of 2024. Published peer-reviewed estimates attribute 15,000 to 19,000
+          US deaths per year to the absence of expansion in those states, driven largely by delayed diagnosis of cancer and cardiovascular
+          conditions among near-poor adults who fall in the coverage gap.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Hawaii, Minnesota, Massachusetts, Vermont lead</div><div class="ratio">600-700 per 100k</div></div>
+        <div class="body">
+          Lowest-mortality states share a consistent profile: high smoking taxes, broader Medicaid coverage, stricter firearm
+          laws, higher college-attainment rates, and stronger state-level public-health agencies. None is a single cause; together they
+          are the cluster that maps to the lowest death rates.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:state");
+renderFooter();
+renderLateralNav("lateralNav", "state");
+
+// Age-adjusted all-cause deaths per 100k, selected states, CDC WONDER 2021-2022.
+const states = [
+  { name: "Mississippi",     rate: 1107, color: "#7F1D1D" },
+  { name: "West Virginia",   rate: 1094, color: "#991B1B" },
+  { name: "Alabama",         rate: 1063, color: "#B91C1C" },
+  { name: "Kentucky",        rate: 1048, color: "#DC2626" },
+  { name: "Louisiana",       rate: 1022, color: "#EF4444" },
+  { name: "Oklahoma",        rate: 1015, color: "#F87171" },
+  { name: "Tennessee",       rate:  972, color: "#F59E0B" },
+  { name: "US national mean",rate:  832, color: "#6B7280" },
+  { name: "Texas",           rate:  841, color: "#A16207" },
+  { name: "New York",        rate:  722, color: "#0EA5E9" },
+  { name: "California",      rate:  707, color: "#0891B2" },
+  { name: "Vermont",         rate:  698, color: "#10B981" },
+  { name: "Massachusetts",   rate:  687, color: "#059669" },
+  { name: "Minnesota",       rate:  681, color: "#047857" },
+  { name: "Hawaii",          rate:  648, color: "#065F46" }
+];
+
+// Policy correlates: high-mortality vs low-mortality state clusters, directional.
+const policies = [
+  { name: "Cigarette excise tax (avg)",  hi: 0.72, lo: 3.16, note: "high-mortality cluster: $0.72/pack. low: $3.16/pack" },
+  { name: "Medicaid expansion adoption",  hi: 20,   lo: 100,  note: "share of cluster that expanded" },
+  { name: "Firearm deaths per 100k",      hi: 21,   lo: 9,    note: "firearm mortality" },
+  { name: "Min wage above federal ($7.25)",hi: 10,  lo: 100,  note: "share with state minimum above federal" },
+  { name: "Uninsured rate",                hi: 14,  lo: 5,    note: "share of adults uninsured" },
+  { name: "College BA attainment",         hi: 24,  lo: 44,   note: "share with BA+" }
+];
+
+function renderStateBars() {
+  const container = document.getElementById("stateBars");
+  container.innerHTML = "";
+  const sorted = [...states].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>age-adjusted per 100,000</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toLocaleString()}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPolicyBars() {
+  const container = document.getElementById("policyBars");
+  container.innerHTML = "";
+  policies.forEach(p => {
+    const hiWidth = (p.hi / Math.max(p.hi, p.lo)) * 90 + 5;
+    const loWidth = (p.lo / Math.max(p.hi, p.lo)) * 90 + 5;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:#1F2937">${p.name}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${hiWidth}%; background:#DC2626; margin-bottom:4px;">
+          <span>high-mort cluster: ${p.hi}</span>
+        </div>
+        <div class="fpd-bar" style="width:${loWidth}%; background:#059669;">
+          <span>low-mort cluster: ${p.lo}</span>
+        </div>
+      </div>
+      <div class="score" style="font-size:0.78rem">${p.note.split(".")[0]}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderStateBars();
+renderPolicyBars();
+</script>
+
+</body>
+</html>

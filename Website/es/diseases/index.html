@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Diez análisis a fondo, uno por causa: enfermedades del corazón, cáncer, derrame cerebral, alzhéimer, diabetes, EPOC (enfermedad pulmonar), sobredosis de drogas, suicidio, muertes por armas de fuego y vehículos de motor. Cada página traza cómo esa causa mata a los estadounidenses y cómo mata al resto del mundo." />
+<link rel="canonical" href="https://mortalityindex.com/es/diseases/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/diseases/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/diseases/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/diseases/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Diez enfermedades, diez mapas: cómo mueren realmente los estadounidenses — MortalityIndex" />
+<meta property="og:description" content="Cada causa principal de muerte en EE. UU., mapeada por estado y por país. Mortalidad ajustada por edad según CDC WONDER e IHME Global Burden of Disease." />
+<meta property="og:url" content="https://mortalityindex.com/es/diseases/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-diseases.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Diez enfermedades, diez mapas: cómo mueren realmente los estadounidenses — MortalityIndex" />
+<meta name="twitter:description" content="Cada causa principal de muerte en EE. UU., mapeada por estado y por país." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-diseases.png?v=1" />
+<title>Enfermedades y causas, mapas de mortalidad por causa — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .diseases-hero { margin: 0 0 20px; }
+  .diseases-hero h1 { letter-spacing: -0.02em; }
+  .diseases-hero .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 760px; margin-top: 10px; }
+  .diseases-group-label {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin: 40px 0 8px;
+  }
+  .diseases-group-label:first-of-type { margin-top: 40px; }
+  .dv-meta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.03em;
+    position: relative; z-index: 1;
+  }
+  .dv-meta .chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 10px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .dv-deaths { font-size: 12px; color: var(--muted); position: relative; z-index: 1; margin-top: 2px; }
+  .dv-deaths strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Global top killers hero chart */
+  .gtk-wrap {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 22px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(229,57,53,0.06), transparent 55%),
+      radial-gradient(circle at 100% 100%, rgba(244,63,94,0.05), transparent 55%),
+      rgba(255,255,255,0.01);
+    margin: 0 0 8px;
+  }
+  .gtk-kicker {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; font-family: var(--font-mono, ui-monospace, monospace);
+    margin-bottom: 6px;
+  }
+  .gtk-title {
+    font-size: 28px; line-height: 1.15; letter-spacing: -0.02em;
+    margin: 0 0 10px; font-weight: 700;
+  }
+  .gtk-title .mark { color: #E53935; }
+  .gtk-sub {
+    color: var(--muted); font-size: 14px; line-height: 1.55;
+    max-width: 780px; margin: 0 0 22px;
+  }
+  .gtk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .gtk-wrap { padding: 20px 18px 16px; }
+    .gtk-title { font-size: 22px; }
+    .gtk-grid { grid-template-columns: 1fr; gap: 22px; }
+  }
+  .gtk-panel-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+  }
+  .gtk-year {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px; color: var(--ink); letter-spacing: 0.08em;
+  }
+  .gtk-tag {
+    font-size: 10.5px; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .gtk-row {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
+  .gtk-row:last-child { border-bottom: none; }
+  .gtk-rank {
+    color: var(--muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px; text-align: right;
+  }
+  .gtk-bar-cell {
+    display: flex; flex-direction: column; gap: 3px;
+    min-width: 0;
+  }
+  .gtk-label {
+    color: var(--ink); font-size: 12.5px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .gtk-bar {
+    height: 6px; border-radius: 3px; background: var(--accent, #E53935);
+    min-width: 2px;
+  }
+  .gtk-value {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .gtk-value .unit { color: var(--muted); font-size: 10.5px; margin-left: 2px; }
+  .gtk-footnote {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12px; line-height: 1.55;
+  }
+  .gtk-footnote strong { color: var(--ink); }
+  .gtk-footnote .pill {
+    display: inline-block; padding: 1px 7px; margin: 0 2px;
+    border: 1px solid var(--line); border-radius: 6px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px; color: var(--ink);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/diseases/#article",
+      "headline": "Enfermedades y causas, mapas de mortalidad por causa",
+      "description": "Diez análisis a fondo, uno por causa: enfermedades del corazón, cáncer, derrame cerebral, alzhéimer, diabetes, EPOC (enfermedad pulmonar), sobredosis de drogas, suicidio, muertes por armas de fuego y vehículos de motor. Cada página traza cómo esa causa mata a los estadounidenses y cómo mata al resto del mundo.",
+      "image": "https://mortalityindex.com/og/og-diseases.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/diseases/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/diseases/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Enfermedades y causas, mapas de mortalidad por causa",
+          "item": "https://mortalityindex.com/es/diseases/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page diseases-hero">
+    <h1>Diez enfermedades, diez mapas.</h1>
+    <p class="sub">
+      Las diez principales causas de muerte en EE. UU., cada una con su propia página y sus propios mapas. Con datos de
+      <strong>CDC WONDER 2022</strong> e <strong>IHME Global Burden of Disease 2023</strong>. Pero primero: ¿qué mata al <em>mundo</em>?
+    </p>
+  </header>
+
+  <section class="gtk-wrap">
+    <div class="gtk-kicker">Mundo · quién es el n.º 1 y cuándo</div>
+    <h2 class="gtk-title">Los mayores asesinos del mundo <span class="mark">2019, 2021, 2023.</span></h2>
+    <p class="gtk-sub">
+      Tres años de referencia según las WHO Global Health Estimates (edición de agosto de 2024) y el IHME Global Burden of Disease 2023.
+      <strong>2019</strong> fue el último año completo antes de la pandemia. <strong>2021</strong> fue el pico pandémico: la COVID&#8209;19 saltó
+      al n.º 2 mundial con 8,8 millones de muertes y empujó al derrame cerebral y a la EPOC un puesto hacia abajo. Para <strong>2023</strong>, la COVID
+      había caído al puesto 20 y las cinco causas clásicas volvieron a ocupar su lugar. La cardiopatía isquémica ha ocupado el n.º 1 cada año desde 1990.
+    </p>
+
+    <div class="gtk-grid">
+
+      <div class="gtk-panel">
+        <div class="gtk-panel-head">
+          <span class="gtk-year">2019 &middot; antes de la pandemia</span>
+          <span class="gtk-tag">55.4M muertes totales &middot; WHO GHE</span>
+        </div>
+        <div class="gtk-row"><span class="gtk-rank">1</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Cardiopatía isquémica</span>
+            <span class="gtk-bar" style="width:100%; background:#E53935"></span></div>
+          <span class="gtk-value">8.89<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">2</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Derrame cerebral</span>
+            <span class="gtk-bar" style="width:69.6%; background:#1565C0"></span></div>
+          <span class="gtk-value">6.19<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">3</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">EPOC (enfermedad pulmonar)</span>
+            <span class="gtk-bar" style="width:36.3%; background:#06B6D4"></span></div>
+          <span class="gtk-value">3.23<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">4</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Infecciones respiratorias bajas</span>
+            <span class="gtk-bar" style="width:29.2%; background:#22D3EE"></span></div>
+          <span class="gtk-value">2.60<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">5</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Afecciones neonatales</span>
+            <span class="gtk-bar" style="width:22.9%; background:#10B981"></span></div>
+          <span class="gtk-value">2.04<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">6</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Cáncer de pulmón (tráquea/bronquios)</span>
+            <span class="gtk-bar" style="width:19.9%; background:#C62828"></span></div>
+          <span class="gtk-value">1.77<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">7</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Alzhéimer y otras demencias</span>
+            <span class="gtk-bar" style="width:18.4%; background:#8B5CF6"></span></div>
+          <span class="gtk-value">1.64<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">8</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Enfermedades diarreicas</span>
+            <span class="gtk-bar" style="width:17.1%; background:#84CC16"></span></div>
+          <span class="gtk-value">1.52<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">9</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Diabetes mellitus</span>
+            <span class="gtk-bar" style="width:16.9%; background:#F59E0B"></span></div>
+          <span class="gtk-value">1.50<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">10</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Enfermedades renales</span>
+            <span class="gtk-bar" style="width:16.1%; background:#A16207"></span></div>
+          <span class="gtk-value">1.43<span class="unit">M</span></span></div>
+      </div>
+
+      <div class="gtk-panel">
+        <div class="gtk-panel-head">
+          <span class="gtk-year">2021 &middot; pico pandémico</span>
+          <span class="gtk-tag">68.0M muertes totales &middot; WHO GHE</span>
+        </div>
+        <div class="gtk-row"><span class="gtk-rank">1</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Cardiopatía isquémica</span>
+            <span class="gtk-bar" style="width:100%; background:#E53935"></span></div>
+          <span class="gtk-value">9.10<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">2</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">COVID&#8209;19</span>
+            <span class="gtk-bar" style="width:96.7%; background:#F43F5E"></span></div>
+          <span class="gtk-value">8.80<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">3</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Derrame cerebral</span>
+            <span class="gtk-bar" style="width:74.7%; background:#1565C0"></span></div>
+          <span class="gtk-value">~6.80<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">4</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">EPOC</span>
+            <span class="gtk-bar" style="width:37.4%; background:#06B6D4"></span></div>
+          <span class="gtk-value">~3.40<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">5</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Infecciones respiratorias bajas</span>
+            <span class="gtk-bar" style="width:27.5%; background:#22D3EE"></span></div>
+          <span class="gtk-value">2.50<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">6</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Cáncer de pulmón (tráquea/bronquios)</span>
+            <span class="gtk-bar" style="width:20.9%; background:#C62828"></span></div>
+          <span class="gtk-value">1.90<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">7</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Alzhéimer y otras demencias</span>
+            <span class="gtk-bar" style="width:19.8%; background:#8B5CF6"></span></div>
+          <span class="gtk-value">1.80<span class="unit">M</span></span></div>
+      </div>
+
+    </div>
+
+    <div class="gtk-footnote">
+      <strong>Actualización 2023 (IHME GBD 2023, publicado en octubre de 2025):</strong>
+      la enfermedad cardiovascular llegó a <span class="pill">19.2M</span> muertes globales (frente a 13,1 M en 1990).
+      La COVID&#8209;19 cayó del n.º 2 en 2021 al <span class="pill">#20</span> en 2023. Las cinco causas principales volvieron a
+      su orden habitual: cardiopatía isquémica, derrame cerebral, EPOC, infecciones respiratorias bajas, afecciones neonatales.
+      Entre los años de referencia marcados por la WHO, las cifras se mueven de forma gradual: desde el año 2000, la cardiopatía isquémica ha subido en 2,7 M de muertes al año,
+      el cáncer de pulmón en 700 000, el alzhéimer casi 4 veces, y la enfermedad renal un 95 %. Las enfermedades transmisibles (VIH, diarreicas) han caído.
+      El panel de 2021 muestra siete causas cuyos totales de 2021 la WHO reporta de forma explícita; otras tres (diabetes, afecciones neonatales, enfermedad renal) aparecieron en el top 10 de 2021, pero se omiten aquí para evitar aproximaciones.
+    </div>
+  </section>
+
+  <div class="diseases-group-label">Ahora, EE. UU.: enfermedades crónicas · ~1.64M muertes / año</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="/es/heart-disease/" style="--dv-accent:#E53935;">
+      <div class="dv-kicker">n.º 1 · cardiopatía isquémica</div>
+      <div class="dv-title">Enfermedades del corazón</div>
+      <div class="dv-meta">
+        <span class="chip">ICD I20–I25</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>702,000</strong> muertes en EE. UU. / año · n.º 1 en 43 estados + DC</div>
+      <div class="dv-thesis">La principal causa de muerte en Estados Unidos. Las tasas se concentran fuertemente en el Sur y los Apalaches; las más bajas están en Hawái, Minnesota y Colorado.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/cancer/" style="--dv-accent:#C62828;">
+      <div class="dv-kicker">n.º 2 · todas las neoplasias malignas</div>
+      <div class="dv-title">Cáncer</div>
+      <div class="dv-meta">
+        <span class="chip">ICD C00–D48</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>608,000</strong> muertes en EE. UU. / año · causa n.º 1 en 8 estados</div>
+      <div class="dv-thesis">La única causa que le quita el primer puesto a las enfermedades del corazón en algún estado. Lidera en buena parte del Mountain West y el norte del Medio Oeste, donde las tasas cardíacas caen más rápido que las oncológicas.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/stroke/" style="--dv-accent:#1565C0;">
+      <div class="dv-kicker">n.º 5 · enfermedad cerebrovascular</div>
+      <div class="dv-title">Derrame cerebral</div>
+      <div class="dv-meta">
+        <span class="chip">ICD I60–I69</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>162,000</strong> muertes en EE. UU. / año</div>
+      <div class="dv-thesis">El «Cinturón del Derrame» (Alabama, Mississippi, Arkansas, Luisiana, Tennessee) tiene tasas casi el doble que las de Nueva Inglaterra. A nivel mundial, la carga más alta está en Europa del Este y Asia Central.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/alzheimers/" style="--dv-accent:#8B5CF6;">
+      <div class="dv-kicker">n.º 7 · enfermedad de Alzheimer</div>
+      <div class="dv-title">Alzhéimer</div>
+      <div class="dv-meta">
+        <span class="chip">ICD G30</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>120,000</strong> muertes en EE. UU. / año · la de crecimiento más rápido</div>
+      <div class="dv-thesis">Las muertes se han más que duplicado desde el año 2000. El mapa de tasas refleja tanto las prácticas de diagnóstico y codificación de cada estado como la prevalencia real, pero la tendencia al alza es universal.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/diabetes/" style="--dv-accent:#F59E0B;">
+      <div class="dv-kicker">n.º 8 · diabetes mellitus</div>
+      <div class="dv-title">Diabetes</div>
+      <div class="dv-meta">
+        <span class="chip">ICD E10–E14</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>103,000</strong> muertes en EE. UU. / año (atribuidas directamente)</div>
+      <div class="dv-thesis">La pandemia «silenciosa». Mata directamente a 100 000 estadounidenses cada año y contribuye a cientos de miles de muertes más. Las tasas de EE. UU. siguen subiendo mientras sus pares de países ricos se mantienen estables.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/copd/" style="--dv-accent:#06B6D4;">
+      <div class="dv-kicker">n.º 6 · enfermedad respiratoria crónica</div>
+      <div class="dv-title">EPOC</div>
+      <div class="dv-meta">
+        <span class="chip">ICD J40–J44</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>148,000</strong> muertes en EE. UU. / año</div>
+      <div class="dv-thesis">El precio tardío del tabaquismo de mediados del siglo XX. Las tasas son más altas en Kentucky, Virginia Occidental y Tennessee; a nivel mundial se concentran en zonas con historial de consumo intenso de tabaco y contaminación del aire en interiores.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">Lesiones y violencia · ~244,000 muertes en EE. UU. / año</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="/es/drug-overdose/" style="--dv-accent:#F43F5E;">
+      <div class="dv-kicker">n.º 9 · muertes por intoxicación con drogas</div>
+      <div class="dv-title">Sobredosis de drogas</div>
+      <div class="dv-meta">
+        <span class="chip">ICD T36–T50 (UCD)</span>
+        <span class="chip">CDC WONDER · IHME GBD (proxy)</span>
+      </div>
+      <div class="dv-deaths"><strong>105,000</strong> muertes en EE. UU. / año</div>
+      <div class="dv-thesis">De unos pocos miles al año en 1999 a más de 100 000 hoy, impulsada primero por los opioides recetados, luego por la heroína y ahora por el fentanilo fabricado ilícitamente. La tasa de EE. UU. es cerca de 10 veces el promedio de los países ricos.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/suicide/" style="--dv-accent:#4F46E5;">
+      <div class="dv-kicker">n.º 11 · autolesión intencional</div>
+      <div class="dv-title">Suicidio</div>
+      <div class="dv-meta">
+        <span class="chip">ICD X60–X84, Y87.0</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>49,000</strong> muertes en EE. UU. / año</div>
+      <div class="dv-thesis">Más alto en el Mountain West (Wyoming, Montana, Alaska), una combinación de poblaciones con más hombres, aislamiento rural y acceso a armas de fuego. A nivel mundial, las tasas son más altas en Europa del Este y más bajas en el Mediterráneo.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/firearm-deaths/" style="--dv-accent:#DC2626;">
+      <div class="dv-kicker">todas las relacionadas con armas de fuego</div>
+      <div class="dv-title">Muertes por armas de fuego</div>
+      <div class="dv-meta">
+        <span class="chip">ICD W32–W34, X72–X74, X93–X95</span>
+        <span class="chip">CDC WONDER · IHME GBD (proxy)</span>
+      </div>
+      <div class="dv-deaths"><strong>47,000</strong> muertes en EE. UU. / año (~55% suicidio)</div>
+      <div class="dv-thesis">EE. UU. tiene más armas de fuego civiles que habitantes, y una tasa de muertes por armas de fuego muchas veces más alta que la de cualquier país par. Cerca del 55 % son suicidios y el 42 % homicidios.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/motor-vehicle/" style="--dv-accent:#0891B2;">
+      <div class="dv-kicker">accidentes de transporte</div>
+      <div class="dv-title">Vehículos de motor</div>
+      <div class="dv-meta">
+        <span class="chip">ICD V01–V99</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>43,000</strong> muertes en EE. UU. / año</div>
+      <div class="dv-thesis">Las carreteras rurales matan a casi el doble de la tasa urbana, pese a tener menos vehículos. EE. UU. queda muy por detrás de sus países pares: las muertes viales per cápita en EE. UU. son cerca del doble que en Alemania o el Reino Unido.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+  </div>
+
+  <section class="page" style="margin-top: 48px; max-width: 780px;">
+    <h2 style="margin-bottom: 10px;">Una nota sobre lo que está aquí y lo que no</h2>
+    <p class="sub" style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+      Estas son diez de las principales causas de muerte en EE. UU. por cifra bruta anual. Algunas causas notables se tratan en páginas propias,
+      en otro lugar del sitio: <a href="/es/cancer-subtypes/">los subtipos de cáncer</a> desglosan las 608 000 muertes por cáncer en cánceres individuales,
+      y <a href="/es/death-vs-vaccination/">las enfermedades prevenibles por vacunación</a> se tratan como su propia comparación.
+      La página de <a href="/es/anomalies/">las Anomalías</a> ordena cada causa según cuánto se subcubre o sobrecubre en las noticias.
+      Cada página de enfermedad enlaza de regreso a estas vistas más amplias.
+    </p>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+  renderNav("diseases");
+  renderFooter();
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Recaudación Fiscal Perdida. Impuestos federales, estatales y de nómina que cada causa de muerte deja de generar. La muerte de una persona de 30 años borra de forma permanente unos 400 000 dólares en pagos de impuestos futuros." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-taxes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-taxes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-taxes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-taxes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Impuestos: la base tributaria que cada causa borra — MortalityIndex" />
+<meta property="og:description" content="Cada muerte de un estadounidense en edad laboral borra una cantidad medible de recaudación fiscal futura. La sobredosis de drogas por sí sola le cuesta al Tesoro unos 47 000 millones de dólares al año." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-taxes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Impuestos — MortalityIndex" />
+<meta name="twitter:description" content="Impuestos federales, estatales y de nómina que cada causa deja de generar. El dinero ya se perdió." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Recaudación Fiscal Perdida — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-taxes/#article",
+      "headline": "Muerte vs Recaudación Fiscal Perdida",
+      "description": "Muerte vs Recaudación Fiscal Perdida. Impuestos federales, estatales y de nómina que cada causa de muerte deja de generar. La muerte de una persona de 30 años borra de forma permanente unos 400 000 dólares en pagos de impuestos futuros.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-taxes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-taxes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Recaudación Fiscal Perdida",
+          "item": "https://mortalityindex.com/es/death-vs-taxes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Recaudación fiscal perdida</div>
+    <h1>El <span class="mark">dinero</span> que ya perdimos.</h1>
+    <p class="lede">Un estadounidense en edad laboral paga cerca del 30 % de sus ingresos en impuestos federales, estatales y de nómina.</p>
+    <p class="lede small">
+      Tasa impositiva efectiva sobre el ingreso mediano (30 %) según los análisis distributivos de la CBO y la Tax Foundation. Años de vida
+      potencial perdidos antes de los 65 según CDC WISQARS. La cifra es la recaudación fiscal federal y estatal permanente que el Tesoro
+      nunca cobrará por esas muertes.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Recaudación fiscal anual perdida, por causa</h2>
+      <div class="sub">Años de vida perdidos antes de los 65 multiplicados por el ingreso mediano y por la tasa impositiva efectiva del 30 %. No es una proyección, es una medición.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="lostTaxes">Ordenar por impuestos perdidos</button>
+      <button class="btn" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="perDeath">Ordenar por impuestos por muerte</button>
+    </div>
+    <div id="taxBars"></div>
+  </div>
+
+  <p class="lede small">Cada muerte antes del retiro elimina de los libros los años restantes de esa corriente de pagos. Esto no es
+      un argumento moral. Es la misma aritmética que hace cualquier oficina de presupuesto estatal al evaluar una norma de seguridad
+      laboral. Casi siempre conviene aprobarla.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Recaudación que el Tesoro nunca cobrará, por muerte</h2>
+      <div class="sub">La cifra por muerte elimina el efecto del volumen. Una muerte por sobredosis de drogas le cuesta al Tesoro unos 450 000 dólares. Una muerte por enfermedad cardíaca, menos de 30 000.</div>
+    </div>
+    <div id="taxPerDeathBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Prevenir es más barato que el agujero</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Sobredosis de drogas, el agujero fiscal</div><div class="ratio">~$47B/año</div></div>
+        <div class="body">
+          105 000 muertes a una edad media de 41 años. Cada una borra cerca de 25 años de aportes fiscales, unos 450 000 dólares por
+          muerte. Recaudación federal y estatal perdida al año: unos 47 000 millones de dólares. Como referencia, el presupuesto
+          completo de la SAMHSA es de 7600 millones. El Tesoro pierde más por la sobredosis cada año de lo que Washington gasta en
+          prevenirla, por un factor de seis.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicidio, el delito silenciosamente fiscal</div><div class="ratio">~$14B/año</div></div>
+        <div class="body">
+          25 000 homicidios al año a una edad media de 33 años. Cada uno borra cerca de 32 años de aportes fiscales, unos 570 000
+          dólares por muerte. La conversación pública sobre el homicidio casi nunca menciona la base tributaria. Pero el agujero
+          permanente que deja en el Tesoro es, más o menos, del tamaño de todo el presupuesto federal de protección contra incendios.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Enfermedades del corazón, enormes pero tardías</div><div class="ratio">~$20B/año</div></div>
+        <div class="body">
+          Pese a las 683 000 muertes anuales, las enfermedades del corazón generan un golpe fiscal menor que la sobredosis, porque la
+          mayoría de las muertes ocurren después del retiro. En promedio, solo se pierden 1,6 años laborales por muerte cardíaca. El
+          peso económico real de esta causa está en las páginas de gasto médico y cuidados al final de la vida.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicidio y muertes por armas de fuego</div><div class="ratio">~$17B y ~$22B</div></div>
+        <div class="body">
+          Las dos categorías se superponen: cerca del 60 % de las muertes por arma de fuego son suicidios. En ambos casos, la edad
+          media de muerte ronda los 40 años o menos, y cada muerte elimina cerca de 20 años de aportes fiscales. Juntas, estas dos
+          categorías abren cada año un agujero fiscal mayor que toda la asignación federal para los Centros para el Control de
+          Enfermedades (CDC).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:taxes");
+renderFooter();
+renderLateralNav("lateralNav", "taxes");
+
+let taxSort = "lostTaxes";
+
+function renderTaxBars() {
+  const container = document.getElementById("taxBars");
+  container.innerHTML = "";
+  const sortKey = { lostTaxes: "lostTaxes", deaths: "deaths", perDeath: "lostTaxesPerDeath" }[taxSort];
+  const items = [...causes].filter(c => c.lostTaxes > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const max = d3.max(items, d => d.lostTaxes);
+  const min = Math.max(1, d3.min(items, d => d.lostTaxes));
+  const maxLog = Math.log10(max);
+  const minLog = Math.log10(min);
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.lostTaxes)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const lostBn = d.lostTaxes / 1000;
+    const amount = lostBn >= 10 ? "$" + lostBn.toFixed(0) + "B"
+                 : lostBn >= 1  ? "$" + lostBn.toFixed(1) + "B"
+                 :                "$" + Math.round(d.lostTaxes) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes, ${d.ypll65} años AVPP-65, edad media ${d.meanAge}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderTaxPerDeathBars() {
+  const container = document.getElementById("taxPerDeathBars");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.lostTaxesPerDeath > 0).sort((a, b) => b.lostTaxesPerDeath - a.lostTaxesPerDeath);
+  const max = d3.max(items, d => d.lostTaxesPerDeath);
+  items.forEach(d => {
+    const width = 5 + (d.lostTaxesPerDeath / max) * 92;
+    const val = d.lostTaxesPerDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(2) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.ypll65} años laborales perdidos, tasa impositiva efectiva del 30 %</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    taxSort = btn.dataset.sort;
+    renderTaxBars();
+  });
+});
+
+renderTaxBars();
+renderTaxPerDeathBars();
+</script>
+
+</body>
+</html>

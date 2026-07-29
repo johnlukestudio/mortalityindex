@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Holidays. Phillips 2004 Circulation documented a 5% cardiac excess on Christmas and New Year's Day. July 4 is the deadliest driving day. Thanksgiving travel week is the third-deadliest on US roads." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-holidays/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-holidays/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-holidays/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-holidays/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Holidays: the deadliest dates on the US calendar — MortalityIndex" />
+<meta property="og:description" content="Christmas cardiac cluster. New Year Day spike. July 4 driving deaths. Thanksgiving travel week fatals." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-holidays/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Holidays — MortalityIndex" />
+<meta name="twitter:description" content="US mortality spikes on specific holiday dates." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Holidays — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-holidays/#article",
+      "headline": "Death vs Holidays",
+      "description": "Death vs Holidays. Phillips 2004 Circulation documented a 5% cardiac excess on Christmas and New Year's Day. July 4 is the deadliest driving day. Thanksgiving travel week is the third-deadliest on US roads.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-holidays/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-holidays/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Holidays",
+          "item": "https://mortalityindex.com/death-vs-holidays/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Holidays</div>
+    <h1><span class="mark">Christmas Day</span> is the deadliest date for your heart.</h1>
+    <p class="lede">Phillips et al's 2004 Circulation paper compared daily US cardiac death counts and found two specific dates that exceeded any
+      seasonal baseline expectation: December 25 and January 1.</p>
+    <p class="lede small">
+      Sources: Phillips et al Circulation 2004 "The Christmas-New Year Effect", NHTSA FARS holiday-period fatal crash tables, Insurance
+      Institute for Highway Safety annual fatal-crash calendar, CDC NVSS daily mortality tabulations, NFPA fire-death holiday patterns.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Excess deaths on specific dates</h2>
+      <div class="sub">Estimated percent excess mortality above same-week baseline, by cause and holiday.</div>
+    </div>
+    <div id="holBars"></div>
+  </div>
+
+  <p class="lede small">Both produced about a 5% excess in cardiac mortality above the
+      surrounding week, even after controlling for winter respiratory infection and cold-weather trends. Separately, NHTSA fatality
+      data puts July 4 at the top of the driving-deaths-per-day ranking, Thanksgiving travel week as the third deadliest, and
+      New Year's Eve as the deadliest individual driving night.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Holidays concentrate risk</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Christmas +5% cardiac</div><div class="ratio">Phillips 2004</div></div>
+        <div class="body">
+          The Phillips et al study found December 25 is the single deadliest cardiac day of the year in the US, followed by December 26
+          and January 1. The excess is roughly 5% above the surrounding week. Candidate drivers: emotional stress, delayed care-seeking
+          during family gatherings, dietary and alcohol indiscretion, cold exposure, reduced hospital staffing.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">July 4: deadliest driving day</div><div class="ratio">~190 MVC deaths</div></div>
+        <div class="body">
+          NHTSA FARS consistently puts July 4 at the top of per-day fatal-crash counts, typically around 190 deaths on the day itself.
+          Alcohol involvement is documented in about 40% of those fatalities, above the ~30% national average. Evening hours carry
+          the disproportionate share.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">New Year's Eve: deadliest driving night</div><div class="ratio">~150% of baseline night</div></div>
+        <div class="body">
+          New Year's Eve (the overnight into January 1) is the single deadliest nighttime driving window of the year. Alcohol-involved
+          fatal crash rates run roughly 2.5x the weekday average. Ride-share availability and DUI enforcement patrols have softened
+          the curve modestly in the last decade but not eliminated it.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Cooking fires: Thanksgiving Day</div><div class="ratio">4x average day</div></div>
+        <div class="body">
+          The National Fire Protection Association reports Thanksgiving Day as the peak day of the year for US home cooking fires,
+          running roughly 4x the daily average. Unattended stoves, deep-frying accidents, and pre-heated oven fires all concentrate.
+          Reported injuries are roughly 2x the day-average; deaths show a smaller but measurable uptick.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:holidays");
+renderFooter();
+renderLateralNav("lateralNav", "holidays");
+
+// Excess-mortality spikes on specific US holiday dates, percent above surrounding-week baseline.
+const holidays = [
+  { date: "New Year's Eve night",     cause: "Fatal MVC (alcohol)",  excess: 150, color: "#0891B2" },
+  { date: "July 4",                   cause: "Fatal MVC",            excess: 85,  color: "#EF4444" },
+  { date: "Thanksgiving Day",         cause: "Cooking fires",        excess: 300, color: "#F59E0B" },
+  { date: "Thanksgiving week",        cause: "Fatal MVC",            excess: 35,  color: "#DC2626" },
+  { date: "Christmas Day",            cause: "Cardiac",              excess:  5,  color: "#B91C1C" },
+  { date: "New Year's Day",           cause: "Cardiac",              excess:  5,  color: "#991B1B" },
+  { date: "December 26",              cause: "Cardiac",              excess:  4,  color: "#7F1D1D" },
+  { date: "Labor Day weekend",        cause: "Fatal MVC",            excess: 45,  color: "#7C3AED" },
+  { date: "Memorial Day weekend",     cause: "Fatal MVC",            excess: 50,  color: "#DB2777" },
+  { date: "July 4 week",              cause: "Drowning",             excess: 75,  color: "#0EA5E9" },
+  { date: "Super Bowl Sunday",        cause: "Fatal MVC (alcohol)",  excess: 75,  color: "#1E40AF" }
+];
+
+function renderHolidayBars() {
+  const container = document.getElementById("holBars");
+  container.innerHTML = "";
+  const sorted = [...holidays].sort((a, b) => b.excess - a.excess);
+  const max = d3.max(sorted, d => d.excess);
+  sorted.forEach(d => {
+    const width = 5 + (d.excess / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.date}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.cause}, +${d.excess}% vs baseline</span>
+        </div>
+      </div>
+      <div class="score">+${d.excess}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderHolidayBars();
+</script>
+
+</body>
+</html>

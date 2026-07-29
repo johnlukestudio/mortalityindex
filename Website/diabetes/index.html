@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where diabetes kills Americans, where it kills the world. The state map maps onto obesity. US total cost: $413B/year. Research funding: $1.6B/year. The ratio tells the story." />
+<link rel="canonical" href="https://mortalityindex.com/diabetes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/diabetes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/diabetes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/diabetes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Diabetes: the social-determinants map — MortalityIndex" />
+<meta property="og:description" content="Where diabetes kills Americans and the world. State map tracks obesity prevalence; world map tracks the epidemiological transition." />
+<meta property="og:url" content="https://mortalityindex.com/diabetes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Diabetes: the social-determinants map — MortalityIndex" />
+<meta name="twitter:description" content="Where diabetes kills Americans and the world. State map tracks obesity prevalence; world map tracks the epidemiological transition." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Diabetes: 94,000 US deaths, $413B total cost, a social-determinants map — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/diabetes/#article",
+      "headline": "Diabetes: 94,000 US deaths, $413B total cost, a social-determinants map",
+      "description": "Where diabetes kills Americans, where it kills the world. The state map maps onto obesity. US total cost: $413B/year. Research funding: $1.6B/year. The ratio tells the story.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/diabetes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/diabetes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diabetes: 94,000 US deaths, $413B total cost, a social-determinants map",
+          "item": "https://mortalityindex.com/diabetes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Diabetes kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of diabetes mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Diabetes kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of diabetes mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Diabetes kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Diabetes fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/death-vs-medical-spend/" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Spend vs prevent</div>
+        <div class="dv-title">Death vs <strong>Medical Spend</strong></div>
+        <div class="dv-thesis">$413B in direct + indirect costs; $1.6B in research. The inversion is the story.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Where diabetes ranks on the per-death funding leaderboard.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/heart-disease/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">The sister killer</div>
+        <div class="dv-title">Heart <strong>Disease</strong></div>
+        <div class="dv-thesis">Diabetes doubles cardiovascular mortality. The two diseases share the same preventive agenda.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "diabetes",
+"name": "Diabetes",
+"shortName": "Diabetes",
+"icd": "E10\u2013E14",
+"icdSuffix": "diabetes mellitus (T1 + T2)",
+"color": [
+"#1a1a0a",
+"#F59E0B"
+],
+"heroH1": "The <span class=\"mark\">cleanest social-determinants map</span> on this site.",
+"heroLede": "Diabetes kills about <strong>94,000 Americans</strong> per year and costs the US <strong>$413B annually</strong> in direct medical care plus lost productivity. The state map maps almost perfectly onto obesity, poverty, and chronic-disease prevalence.",
+"heroSmall": "\"Diabetes\" combines Type 1 and Type 2 (ICD-10 E10\u2013E14). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized \u2014 captures the epidemiological transition under way in South Asia and the Middle East.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "94,445",
+"unit": "8th leading cause",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$1.6B",
+"unit": "NIH $1.2B + ADA + JDRF ~$400M",
+"source": "NIH RCDC 2023 \u00b7 ADA 2023"
+},
+{
+"label": "US total cost",
+"value": "$413B",
+"unit": "direct medical + lost productivity",
+"source": "ADA Economic Costs 2022"
+},
+{
+"label": "Research $ per death",
+"value": "$16,900",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "Diabetes is an obesity map",
+"metric": "2\u00d7",
+"body": "Mississippi (39 per 100k), West Virginia (37), Alabama (35), Louisiana (32), and Oklahoma (32) lead the state map. Minnesota, Massachusetts, and Vermont sit under 20. The gap tracks obesity prevalence, poverty rates, and food-access inequities \u2014 this is social determinants made visible."
+},
+{
+"title": "A disease of rising middle incomes",
+"metric": "5\u00d7",
+"body": "The world map is driven by the epidemiological transition. Diabetes mortality now peaks in middle-income countries \u2014 Pacific islands, the Gulf, parts of South Asia \u2014 where diets have industrialized faster than health systems have adapted. The low end (Monaco, Andorra, Northern Europe) is 5\u00d7 below the high end."
+},
+{
+"title": "Insulin is 100 years old. Access still isn't",
+"metric": "$100",
+"body": "Insulin was discovered in 1921. A century later, US insulin costs can hit $300 a vial without insurance, even as manufacturing costs a few dollars. Recent caps at $35 monthly for Medicare have narrowed but not closed the gap. This is the rare disease where the price of care is itself a major driver of mortality."
+},
+{
+"title": "Prevention works and isn't funded",
+"metric": "58%",
+"body": "The CDC's Diabetes Prevention Program reduces progression from pre-diabetes to diabetes by 58%. It is a rare intervention where the evidence is strong, the cost is low, and the scale is enormous \u2014 yet it reaches a small minority of eligible Americans. Research funds cure; insurance funds treatment; neither funds prevention at scale."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Diabetes"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

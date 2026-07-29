@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Ten per-cause deep dives: heart disease, cancer, stroke, Alzheimer's, diabetes, COPD (lung disease), drug overdose, suicide, firearm deaths, and motor-vehicle deaths. Each page maps how the cause kills Americans and how it kills the rest of the world." />
+<link rel="canonical" href="https://mortalityindex.com/diseases.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Ten diseases, ten maps: how Americans actually die | MortalityIndex" />
+<meta property="og:description" content="Every leading US cause of death, mapped by state and by country. Age-adjusted mortality from CDC WONDER and IHME Global Burden of Disease." />
+<meta property="og:url" content="https://mortalityindex.com/diseases.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ten diseases, ten maps: how Americans actually die | MortalityIndex" />
+<meta name="twitter:description" content="Every leading US cause of death, mapped by state and by country." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Diseases and causes, per-cause mortality maps | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .diseases-hero { margin: 0 0 20px; }
+  .diseases-hero h1 { letter-spacing: -0.02em; }
+  .diseases-hero .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 760px; margin-top: 10px; }
+  .diseases-group-label {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.2em;
+    text-transform: uppercase; margin: 40px 0 8px;
+  }
+  .diseases-group-label:first-of-type { margin-top: 40px; }
+  .dv-meta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.03em;
+    position: relative; z-index: 1;
+  }
+  .dv-meta .chip {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--line);
+    border-radius: 999px; padding: 3px 10px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .dv-deaths { font-size: 12px; color: var(--muted); position: relative; z-index: 1; margin-top: 2px; }
+  .dv-deaths strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Global top killers hero chart */
+  .gtk-wrap {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 28px 22px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(229,57,53,0.06), transparent 55%),
+      radial-gradient(circle at 100% 100%, rgba(244,63,94,0.05), transparent 55%),
+      rgba(255,255,255,0.01);
+    margin: 0 0 8px;
+  }
+  .gtk-kicker {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.22em;
+    text-transform: uppercase; font-family: var(--font-mono, ui-monospace, monospace);
+    margin-bottom: 6px;
+  }
+  .gtk-title {
+    font-size: 28px; line-height: 1.15; letter-spacing: -0.02em;
+    margin: 0 0 10px; font-weight: 700;
+  }
+  .gtk-title .mark { color: #E53935; }
+  .gtk-sub {
+    color: var(--muted); font-size: 14px; line-height: 1.55;
+    max-width: 780px; margin: 0 0 22px;
+  }
+  .gtk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .gtk-wrap { padding: 20px 18px 16px; }
+    .gtk-title { font-size: 22px; }
+    .gtk-grid { grid-template-columns: 1fr; gap: 22px; }
+  }
+  .gtk-panel-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+  }
+  .gtk-year {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 13px; color: var(--ink); letter-spacing: 0.08em;
+  }
+  .gtk-tag {
+    font-size: 10.5px; color: var(--muted);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .gtk-row {
+    display: grid;
+    grid-template-columns: 20px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(255,255,255,0.06);
+    font-size: 13px;
+  }
+  .gtk-row:last-child { border-bottom: none; }
+  .gtk-rank {
+    color: var(--muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px; text-align: right;
+  }
+  .gtk-bar-cell {
+    display: flex; flex-direction: column; gap: 3px;
+    min-width: 0;
+  }
+  .gtk-label {
+    color: var(--ink); font-size: 12.5px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .gtk-bar {
+    height: 6px; border-radius: 3px; background: var(--accent, #E53935);
+    min-width: 2px;
+  }
+  .gtk-value {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .gtk-value .unit { color: var(--muted); font-size: 10.5px; margin-left: 2px; }
+  .gtk-footnote {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12px; line-height: 1.55;
+  }
+  .gtk-footnote strong { color: var(--ink); }
+  .gtk-footnote .pill {
+    display: inline-block; padding: 1px 7px; margin: 0 2px;
+    border: 1px solid var(--line); border-radius: 6px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px; color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page diseases-hero">
+    <h1>Ten diseases, ten maps.</h1>
+    <p class="sub">
+      The ten leading US causes of death, each with its own page and maps. Sourced to
+      <strong>CDC WONDER 2022</strong> and <strong>IHME Global Burden of Disease 2023</strong>.
+      But first: what kills the <em>world</em>?
+    </p>
+  </header>
+
+  <section class="gtk-wrap">
+    <div class="gtk-kicker">World · who's #1 and when</div>
+    <h2 class="gtk-title">The world's top killers <span class="mark">2019, 2021, 2023.</span></h2>
+    <p class="gtk-sub">
+      Three benchmark years from the WHO Global Health Estimates (Aug 2024 release) and the IHME Global Burden of Disease 2023.
+      <strong>2019</strong> was the last full pre&#8209;pandemic year. <strong>2021</strong> was the pandemic peak, COVID&#8209;19 vaulted
+      to #2 globally with 8.8 million deaths, and pushed stroke and COPD down a rank. By <strong>2023</strong>, COVID had fallen
+      to the 20th leading cause and the classic top&#8209;five returned. Ischaemic heart disease has held #1 every year since 1990.
+    </p>
+
+    <div class="gtk-grid">
+
+      <div class="gtk-panel">
+        <div class="gtk-panel-head">
+          <span class="gtk-year">2019 &middot; pre&#8209;pandemic</span>
+          <span class="gtk-tag">55.4M total deaths &middot; WHO GHE</span>
+        </div>
+        <div class="gtk-row"><span class="gtk-rank">1</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Ischaemic heart disease</span>
+            <span class="gtk-bar" style="width:100%; background:#E53935"></span></div>
+          <span class="gtk-value">8.89<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">2</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Stroke</span>
+            <span class="gtk-bar" style="width:69.6%; background:#1565C0"></span></div>
+          <span class="gtk-value">6.19<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">3</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">COPD (lung disease)</span>
+            <span class="gtk-bar" style="width:36.3%; background:#06B6D4"></span></div>
+          <span class="gtk-value">3.23<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">4</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Lower respiratory infections</span>
+            <span class="gtk-bar" style="width:29.2%; background:#22D3EE"></span></div>
+          <span class="gtk-value">2.60<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">5</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Neonatal conditions</span>
+            <span class="gtk-bar" style="width:22.9%; background:#10B981"></span></div>
+          <span class="gtk-value">2.04<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">6</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Lung cancer (trachea/bronchus)</span>
+            <span class="gtk-bar" style="width:19.9%; background:#C62828"></span></div>
+          <span class="gtk-value">1.77<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">7</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Alzheimer's &amp; other dementias</span>
+            <span class="gtk-bar" style="width:18.4%; background:#8B5CF6"></span></div>
+          <span class="gtk-value">1.64<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">8</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Diarrhoeal diseases</span>
+            <span class="gtk-bar" style="width:17.1%; background:#84CC16"></span></div>
+          <span class="gtk-value">1.52<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">9</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Diabetes mellitus</span>
+            <span class="gtk-bar" style="width:16.9%; background:#F59E0B"></span></div>
+          <span class="gtk-value">1.50<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">10</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Kidney diseases</span>
+            <span class="gtk-bar" style="width:16.1%; background:#A16207"></span></div>
+          <span class="gtk-value">1.43<span class="unit">M</span></span></div>
+      </div>
+
+      <div class="gtk-panel">
+        <div class="gtk-panel-head">
+          <span class="gtk-year">2021 &middot; pandemic peak</span>
+          <span class="gtk-tag">68.0M total deaths &middot; WHO GHE</span>
+        </div>
+        <div class="gtk-row"><span class="gtk-rank">1</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Ischaemic heart disease</span>
+            <span class="gtk-bar" style="width:100%; background:#E53935"></span></div>
+          <span class="gtk-value">9.10<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">2</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">COVID&#8209;19</span>
+            <span class="gtk-bar" style="width:96.7%; background:#F43F5E"></span></div>
+          <span class="gtk-value">8.80<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">3</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Stroke</span>
+            <span class="gtk-bar" style="width:74.7%; background:#1565C0"></span></div>
+          <span class="gtk-value">~6.80<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">4</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">COPD</span>
+            <span class="gtk-bar" style="width:37.4%; background:#06B6D4"></span></div>
+          <span class="gtk-value">~3.40<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">5</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Lower respiratory infections</span>
+            <span class="gtk-bar" style="width:27.5%; background:#22D3EE"></span></div>
+          <span class="gtk-value">2.50<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">6</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Lung cancer (trachea/bronchus)</span>
+            <span class="gtk-bar" style="width:20.9%; background:#C62828"></span></div>
+          <span class="gtk-value">1.90<span class="unit">M</span></span></div>
+        <div class="gtk-row"><span class="gtk-rank">7</span>
+          <div class="gtk-bar-cell"><span class="gtk-label">Alzheimer's &amp; other dementias</span>
+            <span class="gtk-bar" style="width:19.8%; background:#8B5CF6"></span></div>
+          <span class="gtk-value">1.80<span class="unit">M</span></span></div>
+      </div>
+
+    </div>
+
+    <div class="gtk-footnote">
+      <strong>2023 update (IHME GBD 2023, published Oct 2025):</strong>
+      cardiovascular disease reached <span class="pill">19.2M</span> global deaths (up from 13.1M in 1990).
+      COVID&#8209;19 fell from #2 in 2021 to <span class="pill">#20</span> by 2023. The leading five causes returned to
+      their typical order: ischaemic heart disease, stroke, COPD, lower respiratory infections, neonatal conditions.
+      Between WHO&#8209;labelled benchmark years, counts move gradually: since 2000, ischaemic heart disease has risen by 2.7M deaths/yr,
+      lung cancer by 700k, Alzheimer's nearly 4&#215;, and kidney disease by 95%. Communicable diseases (HIV, diarrhoeal) have fallen.
+      The 2021 panel shows seven causes whose 2021 totals WHO reports explicitly; three more (diabetes, neonatal, kidney) appeared in the 2021 top 10 but are withheld here to avoid approximation.
+    </div>
+  </section>
+
+  <div class="diseases-group-label">Now the US, chronic disease · ~1.64M deaths / year</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="heart-disease.html" style="--dv-accent:#E53935;">
+      <div class="dv-kicker">#1 · ischemic heart disease</div>
+      <div class="dv-title">Heart disease</div>
+      <div class="dv-meta">
+        <span class="chip">ICD I20–I25</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>702,000</strong> US deaths / yr · #1 in 43 states + DC</div>
+      <div class="dv-thesis">The leading cause of American death. Rates cluster heavily in the South and Appalachia; lowest in Hawaii, Minnesota, and Colorado.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="cancer.html" style="--dv-accent:#C62828;">
+      <div class="dv-kicker">#2 · all malignant neoplasms</div>
+      <div class="dv-title">Cancer</div>
+      <div class="dv-meta">
+        <span class="chip">ICD C00–D48</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>608,000</strong> US deaths / yr · #1 cause in 8 states</div>
+      <div class="dv-thesis">The only cause that unseats heart disease in any state. Leads in much of the Mountain West and upper Midwest, where cardiac rates fall faster than oncology rates.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="stroke.html" style="--dv-accent:#1565C0;">
+      <div class="dv-kicker">#5 · cerebrovascular disease</div>
+      <div class="dv-title">Stroke</div>
+      <div class="dv-meta">
+        <span class="chip">ICD I60–I69</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>162,000</strong> US deaths / yr</div>
+      <div class="dv-thesis">The "Stroke Belt", Alabama, Mississippi, Arkansas, Louisiana, Tennessee, has rates nearly double New England's. Globally, the highest burdens are in Eastern Europe and Central Asia.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="alzheimers.html" style="--dv-accent:#8B5CF6;">
+      <div class="dv-kicker">#7 · Alzheimer's disease</div>
+      <div class="dv-title">Alzheimer's</div>
+      <div class="dv-meta">
+        <span class="chip">ICD G30</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>120,000</strong> US deaths / yr · fastest-rising</div>
+      <div class="dv-thesis">Deaths have more than doubled since 2000. The rate map tracks state-level diagnosis and coding practices as much as true prevalence, but the upward trend is universal.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="diabetes.html" style="--dv-accent:#F59E0B;">
+      <div class="dv-kicker">#8 · diabetes mellitus</div>
+      <div class="dv-title">Diabetes</div>
+      <div class="dv-meta">
+        <span class="chip">ICD E10–E14</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>103,000</strong> US deaths / yr (directly attributed)</div>
+      <div class="dv-thesis">The "quiet" pandemic. It kills 100,000 Americans outright each year and contributes to hundreds of thousands more. US rates are rising while wealthy-country peers hold flat.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="copd.html" style="--dv-accent:#06B6D4;">
+      <div class="dv-kicker">#6 · chronic lower respiratory</div>
+      <div class="dv-title">COPD</div>
+      <div class="dv-meta">
+        <span class="chip">ICD J40–J44</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>148,000</strong> US deaths / yr</div>
+      <div class="dv-thesis">The lagged price of mid-20th-century smoking. Rates are highest in Kentucky, West Virginia, and Tennessee; globally concentrated in areas of historic heavy tobacco use and indoor air pollution.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">Injury & violence · ~244,000 US deaths / year</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="drug-overdose.html" style="--dv-accent:#F43F5E;">
+      <div class="dv-kicker">#9 · drug-poisoning deaths</div>
+      <div class="dv-title">Drug overdose</div>
+      <div class="dv-meta">
+        <span class="chip">ICD T36–T50 (UCD)</span>
+        <span class="chip">CDC WONDER · IHME GBD (proxy)</span>
+      </div>
+      <div class="dv-deaths"><strong>105,000</strong> US deaths / yr</div>
+      <div class="dv-thesis">From a few thousand a year in 1999 to over 100,000 today, driven first by prescription opioids, then heroin, and now illicitly manufactured fentanyl. The US rate is roughly 10&times; the wealthy-country average.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="suicide.html" style="--dv-accent:#4F46E5;">
+      <div class="dv-kicker">#11 · intentional self-harm</div>
+      <div class="dv-title">Suicide</div>
+      <div class="dv-meta">
+        <span class="chip">ICD X60–X84, Y87.0</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>49,000</strong> US deaths / yr</div>
+      <div class="dv-thesis">Highest in the Mountain West (Wyoming, Montana, Alaska), a combination of male-skewed populations, rural isolation, and firearm access. Globally, rates are highest in Eastern Europe and lowest in the Mediterranean.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="firearm-deaths.html" style="--dv-accent:#DC2626;">
+      <div class="dv-kicker">all firearm-related</div>
+      <div class="dv-title">Firearm deaths</div>
+      <div class="dv-meta">
+        <span class="chip">ICD W32–W34, X72–X74, X93–X95</span>
+        <span class="chip">CDC WONDER · IHME GBD (proxy)</span>
+      </div>
+      <div class="dv-deaths"><strong>47,000</strong> US deaths / yr (~55% suicide)</div>
+      <div class="dv-thesis">The US has more civilian firearms than people, and a firearm death rate many times higher than any peer country. Roughly 55% are suicides and 42% homicides.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="motor-vehicle.html" style="--dv-accent:#0891B2;">
+      <div class="dv-kicker">transport accidents</div>
+      <div class="dv-title">Motor-vehicle</div>
+      <div class="dv-meta">
+        <span class="chip">ICD V01–V99</span>
+        <span class="chip">CDC WONDER · IHME GBD</span>
+      </div>
+      <div class="dv-deaths"><strong>43,000</strong> US deaths / yr</div>
+      <div class="dv-thesis">Rural roads kill at roughly twice the urban rate despite fewer vehicles. The US trails peer countries sharply: US per-capita road deaths are about double those of Germany or the UK.</div>
+      <div class="dv-arrow">OPEN &rarr;</div>
+    </a>
+
+  </div>
+
+  <section class="page" style="margin-top: 48px; max-width: 780px;">
+    <h2 style="margin-bottom: 10px;">A note on what's here and what isn't</h2>
+    <p class="sub" style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+      These are ten of the top US causes of death by raw annual count. A few notable causes are covered on dedicated pages
+      elsewhere: <a href="cancer-subtypes.html">cancer subtypes</a> breaks the 608,000 cancer deaths into individual cancers,
+      and <a href="death-vs-vaccination.html">vaccine-preventable disease</a> is treated as its own comparison.
+      The <a href="anomalies.html">Anomalies</a> page ranks every cause by how under- or over-covered it is in the news.
+      Each disease page links back into these broader views.
+    </p>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="viz.js"></script>
+<script>
+  renderNav("diseases");
+  renderFooter();
+</script>
+</body>
+</html>

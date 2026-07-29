@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Calor. El CDC identifica cerca de 1700 muertes directas por calor al año en EE. UU., pero los estudios de mortalidad atribuible a la temperatura sitúan la cifra real entre 5000 y 12 000. El calor es el asesino climático n.º 1 del país." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-heat/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-heat/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-heat/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-heat/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Calor: el asesino climático n.º 1 — MortalityIndex" />
+<meta property="og:description" content="La mortalidad por calor en EE. UU. está subcontada. Los estudios directos del CDC frente a los atribuibles a la temperatura difieren en 5x." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-heat/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Calor — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad atribuible al calor en EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Calor — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-heat/#article",
+      "headline": "Muerte vs Calor",
+      "description": "Muerte vs Calor. El CDC identifica cerca de 1700 muertes directas por calor al año en EE. UU., pero los estudios de mortalidad atribuible a la temperatura sitúan la cifra real entre 5000 y 12 000. El calor es el asesino climático n.º 1 del país.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-heat/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-heat/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Calor",
+          "item": "https://mortalityindex.com/es/death-vs-heat/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Calor</div>
+    <h1>El calor mata a <span class="mark">más estadounidenses</span> que cualquier otro peligro climático.</h1>
+    <p class="lede">El CDC de EE. UU. atribuye directamente al calor unas 1700 muertes al año.</p>
+    <p class="lede small">
+      Fuentes: CDC WONDER, causa de calor, ICD-10 X30; serie de mortalidad climática NWS StormData; Weinberger et al., Environmental
+      Epidemiology 2020, «Estimating the Number of Excess Deaths Attributable to Heat in 297 US Counties»; Maricopa County Public
+      Health, Heat Report 2023; Vicedo-Cabrera et al., Nature Climate Change 2021, sobre atribución climática; EPA Climate Change
+      Indicators, muertes por calor.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="htStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes relacionadas con el clima en EE. UU., promedio anual</h2>
+      <div class="sub">Promedio de 30 años del NWS. El calor lidera todos los peligros climáticos, por un margen amplio.</div>
+    </div>
+    <div id="htWeatherBars"></div>
+  </div>
+
+  <p class="lede small">Los estudios de mortalidad atribuible a la temperatura, que cuentan las muertes en las que el calor fue una causa
+      contribuyente en las vías cardiovascular, respiratoria y renal, sitúan la cifra entre 5000 y 12 000 al año. Solo el condado de
+      Maricopa, Arizona, registró 645 muertes relacionadas con el calor en 2023, más que la cifra directa nacional de EE. UU. en la
+      mayoría de los años de la década de 1990. El calor es el asesino climático número uno en Estados Unidos, por encima de huracanes,
+      tornados, inundaciones y frío combinados.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Estimaciones de muertes por calor: directas frente a atribuibles</h2>
+      <div class="sub">Cifras publicadas de mortalidad por calor en EE. UU. Recuento directo del CDC frente a estimaciones epidemiológicas atribuibles.</div>
+    </div>
+    <div id="htEstimateBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Una señal climática escondida dentro de la codificación rutinaria de causa de muerte</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">CDC directo frente a atribuible: brecha de 5x</div><div class="ratio">1,700 vs ~8,500</div></div>
+        <div class="body">
+          El recuento directo del CDC capta las muertes en las que el calor está codificado como causa subyacente. Los estudios
+          epidemiológicos que usan regresión de temperatura-mortalidad atribuyen al calor entre 5000 y 12 000 muertes en EE. UU. al
+          año, la mayoría codificadas como cardiovasculares, respiratorias o renales. La biología de fondo concuerda: el calor eleva
+          el gasto cardíaco y reduce la perfusión renal, empujando a los pacientes vulnerables al límite.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Condado de Maricopa: 645 en 2023</div><div class="ratio">un solo condado, un solo año</div></div>
+        <div class="body">
+          El condado de Maricopa, Arizona, registró 645 muertes confirmadas relacionadas con el calor en 2023, un nuevo récord local.
+          Esa cifra equivale a cerca del 38 % del recuento directo nacional oficial del CDC ese mismo año. Un solo condado concentró
+          el 38 % del total nacional. Esa concentración refleja tanto la severidad ambiental como la calidad de la vigilancia: el
+          sistema de médicos forenses de Maricopa codifica el calor de forma activa.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las muertes por calor van en aumento</div><div class="ratio">indicador de la EPA</div></div>
+        <div class="body">
+          Los EPA Climate Change Indicators muestran que las muertes relacionadas con el calor en EE. UU. vienen en aumento desde
+          2014, tras un período estable entre 2000 y 2014. El promedio de 2018-2022 está cerca de un 40 % por encima del promedio de
+          2000-2004. El efecto de isla de calor urbana, el envejecimiento poblacional y el aumento del punto de rocío en verano
+          contribuyen todos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Personas sin techo: riesgo 100-200x</div><div class="ratio">HUD / Maricopa</div></div>
+        <div class="body">
+          Los datos de HUD y del condado de Maricopa muestran que las personas en situación de calle mueren de calor a una tasa de
+          entre 100 y 200 veces la de la población general durante las olas de calor. En Maricopa, en 2023, cerca del 45 % de las
+          muertes por calor ocurrieron entre personas sin techo, pese a representar menos del 1 % de la población. La capacidad de
+          refugios climáticos en las áreas metropolitanas de EE. UU. no ha seguido el ritmo de las temperaturas extremas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:heat");
+renderFooter();
+renderLateralNav("lateralNav", "heat");
+
+const htStats = [
+  { label: "Muertes directas por calor, CDC", value: "~1,700", unit: "anual EE. UU., código X30",  source: "CDC WONDER" },
+  { label: "Mediana de estudios atribuibles",  value: "~8,500", unit: "anual EE. UU.",              source: "Env Epi" },
+  { label: "Condado de Maricopa, 2023",        value: "645",    unit: "condado, confirmadas",       source: "MCPH" },
+  { label: "Tendencia desde 2014",             value: "+40%",   unit: "vs. referencia 2000-2004",   source: "EPA" }
+];
+
+(function(){
+  const host = document.getElementById("htStats");
+  host.innerHTML = "";
+  htStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US weather deaths, 30-year NWS average, annual.
+const htWeather = [
+  { name: "Calor",                deaths: 1700, color: "#B91C1C" },
+  { name: "Inundación",           deaths:  103, color: "#0EA5E9" },
+  { name: "Tornado",              deaths:   71, color: "#DC2626" },
+  { name: "Frío",                 deaths:   65, color: "#1E40AF" },
+  { name: "Rayos",                deaths:   28, color: "#F59E0B" },
+  { name: "Huracán",              deaths:   46, color: "#7C3AED" },
+  { name: "Corriente de resaca",  deaths:   74, color: "#0891B2" },
+  { name: "Tormenta invernal",    deaths:   29, color: "#6B7280" }
+];
+
+// Published heat-mortality estimates for the US.
+const htEstimates = [
+  { name: "Vicedo-Cabrera (atribuible)",              deaths: 12000, color: "#7F1D1D" },
+  { name: "Shindell et al 2020",                      deaths: 10800, color: "#991B1B" },
+  { name: "Weinberger et al Env Epi 2020",            deaths:  5600, color: "#B91C1C" },
+  { name: "Anderson & Bell 2011",                     deaths:  4200, color: "#DC2626" },
+  { name: "CDC directo, ICD-10 X30",                  deaths:  1700, color: "#EF4444" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU. al año</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("htWeatherBars", htWeather);
+renderBarList("htEstimateBars", htEstimates);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Annual US medical spending on each cause of death against the deaths it produces. Alzheimer's and diabetes top the list at $3–4 million spent per eventual death." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-medical-spend.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Medical Spend: The US spends $4M per diabetes death | MortalityIndex" />
+<meta property="og:description" content="Annual US medical spending on each cause of death against the deaths it produces. Alzheimer's and diabetes top the list at $3–4 million spent per eventual death." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-medical-spend.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Medical Spend: The US spends $4M per diabetes death | MortalityIndex" />
+<meta name="twitter:description" content="Annual US medical spending on each cause of death against the deaths it produces. Alzheimer's and diabetes top the list at $3–4 million spent per eventual death." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Medical Spend: The US spends $4M per diabetes death | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · Medical Spend</div>
+    <h1>The cost of <span class="mark">dying</span> of each thing.</h1>
+    <p class="lede">
+      Research funding is a rounding error compared to what the US actually spends treating each cause of death.
+      Heart disease consumes $219 billion a year in medical costs. Diabetes: $413 billion. Alzheimer's: $345 billion when you
+      include long-term care. These are the real stakes behind the mortality numbers, and the real reason why tiny shifts in prevention budgets
+      matter so much.
+    </p>
+    <p class="lede small">
+      Medical spend figures are direct US medical costs (hospitalization, treatment, long-term care) compiled from the AHA, NCI,
+      Alzheimer's Association, ADA, USRDS, and CDC. Some indirect costs (lost productivity, informal caregiving) are included where
+      standard estimates fold them in, see methodology below.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Deaths vs medical spend</h2>
+      <div class="sub">Left: annual US deaths. Right: annual US medical spend on that cause. Both bars log-scaled so small causes stay visible.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="spend">Order by medical spend</button>
+      <button class="btn" data-sort="ratio">Order by spend per death</button>
+    </div>
+    <div id="dualBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Medical spend per death</h2>
+      <div class="sub">What the US healthcare system spends for each American lost to this cause</div>
+    </div>
+    <div id="spendPerDeath"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Treatment dollars are flowing, but not where research funding is</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Alzheimer's &amp; diabetes: the long tail</div><div class="ratio">$3–4M</div></div>
+        <div class="body">
+          Because these diseases progress for years or decades before killing someone, the US spends millions per death on care.
+          Alzheimer's alone drives roughly $345B/yr, including long-term care and informal caregiving hours valued in the national estimate.
+          Prevention research looks tiny next to the treatment bill, a classic case of paying for the problem instead of solving it.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Kidney disease: the dialysis engine</div><div class="ratio">$130B</div></div>
+        <div class="body">
+          About 58,000 Americans die of kidney disease each year, but Medicare spends over $130B annually, largely because
+          end-stage renal disease triggered automatic Medicare coverage in 1972, building a permanent dialysis industry.
+          Spend per death exceeds $2M, one of the highest in medicine, yet public awareness ranks near the bottom.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Firearm deaths: no meaningful medical tail</div><div class="ratio">$21k</div></div>
+        <div class="body">
+          47,000 firearm deaths a year, but because most are immediately fatal, the direct medical spend is tiny, roughly $1B
+          or $21,000 per death. The real cost is social (lost lives, disabled survivors, community trauma), which the medical-spend
+          number undercounts by design. Research funding per death is lower still.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Terrorism &amp; homicide: low medical, high attention</div><div class="ratio">$20k</div></div>
+        <div class="body">
+          Violent-death causes produce very little downstream medical spend per death, people either survive with some injuries
+          or die quickly. But they absorb disproportionate news coverage, policy attention, and non-medical federal budgets
+          (policing, counterterrorism). The medical bill is not where society actually bears the cost of these events.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:medical-spend");
+renderFooter();
+renderLateralNav("lateralNav", "medical-spend");
+
+let msSort = "deaths";
+
+function renderDual() {
+  const sortKey = { deaths: "deaths", spend: "medSpend", ratio: "spendPerDeath" }[msSort];
+  const items = [...causes].filter(c => c.medSpend > 0).sort((a, b) => b[sortKey] - a[sortKey]).map(c => ({
+    id: c.id, name: c.name, color: c.color,
+    left: c.deaths,
+    right: c.medSpend
+  }));
+  renderDualBars("dualBars", items, {
+    units: { left: "Annual US deaths (log)", right: "Annual medical spend, $M (log)" },
+    fmt: {
+      left: v => d3.format(",")(v),
+      right: v => v >= 1000 ? "$" + (v / 1000).toFixed(1) + "B" : "$" + v + "M"
+    }
+  });
+}
+
+function renderSpendPerDeath() {
+  const container = document.getElementById("spendPerDeath");
+  container.innerHTML = "";
+  const sorted = [...causes].filter(c => c.medSpend > 0).sort((a, b) => b.spendPerDeath - a.spendPerDeath);
+  const maxLog = Math.log10(d3.max(sorted, d => d.spendPerDeath));
+  const minLog = Math.log10(d3.min(sorted, d => d.spendPerDeath));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.spendPerDeath) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    const val = d.spendPerDeath;
+    const amount = val >= 1_000_000
+      ? "$" + (val / 1_000_000).toFixed(1) + "M"
+      : val >= 1000
+        ? "$" + Math.round(val / 1000) + "k"
+        : "$" + Math.round(val);
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};" title="${amount} spent per death">
+          <span>${d3.format(",")(d.deaths)} deaths · $${d.medSpend >= 1000 ? (d.medSpend/1000).toFixed(1)+"B" : d.medSpend+"M"} spent</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    msSort = btn.dataset.sort;
+    renderDual();
+  });
+});
+
+renderDual();
+renderSpendPerDeath();
+</script>
+
+</body>
+</html>

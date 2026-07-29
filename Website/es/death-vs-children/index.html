@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Niños. Desde 2020, las armas de fuego son la causa de muerte n.º 1 entre niños y adolescentes de 1 a 19 años en EE. UU., por delante de los choques de vehículos motorizados. En 2023 murieron 3597 niños y adolescentes por heridas de arma de fuego." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-children/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-children/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-children/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-children/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Niños: las armas de fuego son la causa n.º 1 — MortalityIndex" />
+<meta property="og:description" content="Desde 2020, las muertes por arma de fuego superaron a los choques de vehículos motorizados como la causa de muerte n.º 1 de niños y adolescentes de EE. UU. de 1 a 19 años." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-children/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Niños — MortalityIndex" />
+<meta name="twitter:description" content="Principales causas de muerte en niños de EE. UU. de 1 a 19 años." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Niños — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-children/#article",
+      "headline": "Muerte vs Niños",
+      "description": "Muerte vs Niños. Desde 2020, las armas de fuego son la causa de muerte n.º 1 entre niños y adolescentes de 1 a 19 años en EE. UU., por delante de los choques de vehículos motorizados. En 2023 murieron 3597 niños y adolescentes por heridas de arma de fuego.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-children/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-children/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Niños",
+          "item": "https://mortalityindex.com/es/death-vs-children/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Niños</div>
+    <h1>Las armas de fuego se convirtieron en <span class="mark">la causa de muerte n.º 1 de los niños de EE. UU.</span> en 2020.</h1>
+    <p class="lede">En 2020, las armas de fuego superaron a los choques de vehículos motorizados como la principal causa de muerte entre los estadounidenses de 1 a 19 años.</p>
+    <p class="lede small">
+      Fuentes: CDC WISQARS + WONDER, principales causas por edad, 2023; Goldstick et al., NEJM 2022, «Current Causes of Death in Children and
+      Adolescents in the United States»; análisis de muertes infantiles por arma de fuego de Everytown Research; mortalidad específica por
+      edad del informe «Health at a Glance» de la OCDE.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="chStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Principales causas de muerte, niños de EE. UU. de 1 a 19 años, 2023</h2>
+      <div class="sub">Muertes anuales por causa. Las armas de fuego encabezan la lista. Los choques de vehículos motorizados, en segundo lugar. El cáncer, muy atrás, en tercero.</div>
+    </div>
+    <div id="chCauseBars"></div>
+  </div>
+
+  <p class="lede small">La transición
+      se ha sostenido cada año desde entonces. En 2023 murieron 3597 niños y adolescentes de EE. UU. por heridas de arma de fuego, la cifra
+      más alta de cualquier causa. Los choques de vehículos motorizados sumaron 2816. El cáncer, 1100. El patrón es específico de Estados
+      Unidos. En el resto de los países de la OCDE, las muertes por arma de fuego en el mismo grupo de edad, sumadas todas juntas, son una
+      fracción del total de choques de vehículos motorizados de un solo país par.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes de niños por arma de fuego: 1999 vs 2023</h2>
+      <div class="sub">Niños de EE. UU. de 1 a 19 años, muertes con arma de fuego, por intención. Homicidio, suicidio y no intencional. El total más que se duplicó.</div>
+    </div>
+    <div id="chTrendBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Un orden que no existía hace 15 años</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Armas de fuego superan los choques por 28%</div><div class="ratio">en el grupo de 1 a 19 años</div></div>
+        <div class="body">
+          Las muertes por arma de fuego en el grupo de 1 a 19 años llegaron a 3597 en 2023, frente a 2816 choques de vehículos motorizados.
+          Esa ventaja del 28% se ha sostenido cuatro años seguidos. En 2010, los choques de vehículos eran la causa n.º 1 y las armas de
+          fuego ocupaban el tercer lugar, detrás del cáncer. El reordenamiento refleja tanto el crecimiento absoluto de las muertes
+          infantiles por arma de fuego como décadas de mejoras sostenidas en seguridad vial: cinturones de seguridad, sillas para auto,
+          licencias graduadas y mejor diseño de vehículos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El suicidio adolescente con arma de fuego se triplicó</div><div class="ratio">desde 1999</div></div>
+        <div class="body">
+          El suicidio con arma de fuego en el grupo de 10 a 19 años pasó de unas 650 muertes en 1999 a más de 1200 en 2023. El acceso al
+          arma es el predictor más fuerte que existe. Tener un arma de fuego en el hogar multiplica por cerca de cuatro el riesgo de
+          suicidio adolescente. Las políticas de almacenamiento seguro, en los estados que las adoptaron, se asocian con descensos medibles
+          en el suicidio adolescente con arma de fuego.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">EE. UU. frente a pares de la OCDE: 28x</div><div class="ratio">Grinshteyn y Hemenway</div></div>
+        <div class="body">
+          La mortalidad infantil por arma de fuego en EE. UU. es unas 28 veces el promedio de los países pares. Australia, Canadá, el
+          Reino Unido, Alemania y Francia juntos reportan menos muertes infantiles por arma de fuego que un solo estado mediano de EE. UU.
+          Estados Unidos no es más violento en todas las categorías; el caso atípico es específicamente el de las armas de fuego.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tiroteos escolares: una fracción del total</div><div class="ratio">menos del 1% de las muertes infantiles por arma de fuego</div></div>
+        <div class="body">
+          Los tiroteos escolares dominan la cobertura mediática, pero representan cerca del 1% de las muertes infantiles anuales por arma
+          de fuego en EE. UU. El otro 99% se reparte, a grandes rasgos, en 60% suicidio y 35% homicidio, con el resto por disparos no
+          intencionales. La energía política concentrada en la seguridad escolar deja sin atender a la gran mayoría de esas muertes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:children");
+renderFooter();
+renderLateralNav("lateralNav", "children");
+
+const chStats = [
+  { label: "Muertes por arma de fuego, 1-19 años",           value: "3597", unit: "2023, EE. UU.",                              source: "CDC WONDER" },
+  { label: "Muertes por choques de vehículos, 1-19 años",    value: "2816", unit: "2023, EE. UU.",                              source: "CDC WONDER" },
+  { label: "Razón frente al promedio de países pares de la OCDE", value: "~28x", unit: "EE. UU. frente a pares de ingreso alto", source: "Grinshteyn-Hemenway" },
+  { label: "Suicidio adolescente con arma de fuego, 1999-2023",   value: "~3x",  unit: "aumento",                               source: "CDC WISQARS" }
+];
+
+(function(){
+  const host = document.getElementById("chStats");
+  host.innerHTML = "";
+  chStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Leading causes of death, US kids 1-19, CDC WONDER 2023.
+const chByCause = [
+  { name: "Lesiones por arma de fuego (todas las intenciones)", deaths: 3597, color: "#B91C1C" },
+  { name: "Choques de vehículos motorizados",                   deaths: 2816, color: "#EF4444" },
+  { name: "Cáncer",                                              deaths: 1100, color: "#7C3AED" },
+  { name: "Sobredosis / intoxicación por drogas",                deaths:  990, color: "#F59E0B" },
+  { name: "Asfixia (sin arma de fuego)",                         deaths:  780, color: "#A16207" },
+  { name: "Ahogamiento",                                         deaths:  760, color: "#0EA5E9" },
+  { name: "Anomalías congénitas",                                deaths:  720, color: "#DB2777" },
+  { name: "Enfermedades del corazón",                            deaths:  400, color: "#0891B2" },
+  { name: "Incendio / quemadura",                                deaths:  180, color: "#DC2626" }
+];
+
+// Trend: firearm deaths 1-19 by intent, 1999 vs 2023.
+const chTrend = [
+  { name: "1999, homicidio con arma de fuego",      deaths: 1850, color: "#9CA3AF" },
+  { name: "1999, suicidio con arma de fuego",       deaths:  700, color: "#D1D5DB" },
+  { name: "1999, arma de fuego no intencional",     deaths:  180, color: "#E5E7EB" },
+  { name: "2023, homicidio con arma de fuego",      deaths: 2100, color: "#DC2626" },
+  { name: "2023, suicidio con arma de fuego",       deaths: 1300, color: "#B91C1C" },
+  { name: "2023, arma de fuego no intencional",     deaths:  197, color: "#991B1B" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU., de 1 a 19 años</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("chCauseBars", chByCause);
+renderBarList("chTrendBars", chTrend);
+</script>
+
+</body>
+</html>

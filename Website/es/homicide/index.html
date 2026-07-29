@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="El homicidio mata a cerca de 19 800 estadounidenses al año, una tasa de 5.9 por cada 100 000, entre 4 y 8 veces la de los países pares. Mapas por estado, mapas mundiales y la historia de la caída del crimen en los años noventa y el repunte de 2020." />
+<link rel="canonical" href="https://mortalityindex.com/es/homicide/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/homicide/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/homicide/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/homicide/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Homicidio: 19 800 muertes al año en EE. UU., 4 a 8 veces los países pares — MortalityIndex" />
+<meta property="og:description" content="Dónde mata el homicidio a los estadounidenses, dónde mata en el mundo, y por qué la tasa de EE. UU. es un caso atípico entre las naciones ricas." />
+<meta property="og:url" content="https://mortalityindex.com/es/homicide/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-homicide-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Homicidio: 19 800 muertes al año en EE. UU., 4 a 8 veces los países pares — MortalityIndex" />
+<meta name="twitter:description" content="Mapa de estados de EE. UU., mapa mundial por país, y la demografía del homicidio intencional." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-homicide-es.png?v=1" />
+<title>Homicidio en Estados Unidos y el mundo — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/homicide/#article",
+      "headline": "Homicidio en Estados Unidos y el mundo",
+      "description": "El homicidio mata a cerca de 19 800 estadounidenses al año, una tasa de 5.9 por cada 100 000, entre 4 y 8 veces la de los países pares. Mapas por estado, mapas mundiales y la historia de la caída del crimen en los años noventa y el repunte de 2020.",
+      "image": "https://mortalityindex.com/og/og-homicide-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/homicide/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/homicide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Homicidio en Estados Unidos y el mundo",
+          "item": "https://mortalityindex.com/es/homicide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el homicidio a los estadounidenses</h2>
+      <div class="sub">Víctimas de homicidio por cada 100 000 residentes, por estado (BJS 2023). DC, Nuevo México, Luisiana, Tennessee, Alabama, Mississippi y Missouri encabezan la lista. AK, AZ y HI están suprimidos por BJS por confiabilidad insuficiente.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la tasa de homicidio"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa de homicidio más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Tasa de homicidio más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el homicidio en el mundo</h2>
+      <div class="sub">Homicidios intencionales por cada 100 000 habitantes, año más reciente disponible por país (UNODC 2025). Las Américas dominan la parte alta de la lista: Jamaica, Honduras, Venezuela, Sudáfrica, México y Colombia, con tasas de 4 a 10 veces las de Estados Unidos.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la tasa de homicidio"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa de homicidio más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Tasa de homicidio más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué el homicidio mata como mata</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja el homicidio en el conjunto completo de la violencia y la mortalidad estadounidense</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/firearm-deaths/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">Muertes por armas de fuego</div>
+        <div class="dv-title">Toda la mortalidad por armas de fuego</div>
+        <div class="dv-thesis">Cerca del 42 % de las muertes por armas de fuego en EE. UU. son homicidios; ~55 % son suicidios. La misma arma domina ambas categorías.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/suicide/" style="--dv-accent:#4F46E5;">
+        <div class="dv-kicker">Suicidio</div>
+        <div class="dv-title">Mortalidad por suicidio</div>
+        <div class="dv-thesis">El suicidio mata a cerca de 2.5 veces más estadounidenses que el homicidio, pero recibe una fracción de la cobertura mediática.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/diseases/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">Enfermedades</div>
+        <div class="dv-title">Principales causas de muerte en EE. UU.</div>
+        <div class="dv-thesis">El homicidio ocupa cerca del puesto 15 entre las causas de muerte en EE. UU. Sin embargo, es el mayor caso atípico de EE. UU. frente a los países pares.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:homicide");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+  slug: "homicide",
+  name: "Homicidio",
+  shortName: "Homicidio",
+  icd: "X85–Y09",
+  icdLabel: "ICD-10",
+  icdSuffix: "homicidio intencional (UCR: asesinato y homicidio no negligente)",
+  color: ["#1a0a0a", "#DC2626"],
+  heroH1: "19 800 estadounidenses asesinados por otra persona en 2023.",
+  heroLede: "Una tasa de 5.9 por cada 100 000, por debajo del 6.7 de 2022, pero aún de 4 a 8 veces más alta que la de los países ricos pares. Dentro de EE. UU., el rango es de casi 20&times; entre estados.",
+  heroSmall: "Los mapas de abajo muestran dónde se concentra el homicidio geográficamente. La narrativa debajo cubre la caída de los años noventa, el repunte de 2020, el vínculo con las armas de fuego, y por qué EE. UU. es un caso tan atípico entre los países ricos.",
+  stats: [
+    { label: "Víctimas de homicidio en EE. UU., 2023", value: "19,800", unit: "total estimado (BJS)",           source: "BJS, Victimización por Homicidio 2023" },
+    { label: "Tasa de homicidio en EE. UU., 2023",   value: "5.9",    unit: "por cada 100 000 residentes",            source: "BJS 2023, NCJ 309889" },
+    { label: "Proporción de homicidios en EE. UU. con arma de fuego", value: "~80%", unit: "de los homicidios intencionales",        source: "CDC WONDER / FBI UCR" },
+    { label: "EE. UU. frente a países pares",      value: "4–8×",   unit: "más alto que Reino Unido, Alemania, Japón", source: "UNODC 2025" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "EE. UU. es el caso atípico entre los países ricos",
+      metric: "EE. UU. 5.9 frente a Japón 0.2, Reino Unido 1.1, Alemania 0.9",
+      body: "Los países ricos pares se agrupan por debajo de 2 por cada 100 mil. EE. UU. se ubica en cerca de 5.9, de 4 a 8&times; la tasa de Japón, Alemania, el Reino Unido o Australia. Esta brecha se explica casi por completo por el homicidio con arma de fuego: las tasas de homicidio sin arma de fuego en EE. UU. están mucho más cerca de las de los países pares."
+    },
+    {
+      direction: "under",
+      title: "Centroamérica y el Caribe dominan a nivel mundial",
+      metric: "Jamaica 49, Honduras 31, Colombia 25, México 25",
+      body: "Las tasas de homicidio más altas del planeta se ubican en un cinturón que va de México a Centroamérica y hacia el Caribe, junto con partes del sur de África. Las tasas de Jamaica, Honduras, Sudáfrica y Venezuela son de 20&times; a 50&times; las de Europa Occidental."
+    },
+    {
+      direction: "under",
+      title: "El repunte de 2020, y un retroceso parcial",
+      metric: "2019: 5.0 → 2021: 7.0 → 2023: 5.9",
+      body: "La tasa de homicidio en EE. UU. subió casi un 30 % entre 2019 y 2021, el mayor salto interanual registrado, y desde entonces ha ido bajando lentamente. Las causas siguen en disputa: se han propuesto la disrupción de la pandemia, la reducción de la vigilancia policial, el aumento de las ventas de armas y cambios en el sistema de respuesta del 911."
+    },
+    {
+      direction: "under",
+      title: "La brecha de 20&times; entre estados",
+      metric: "DC 39.0 frente a Utah/Massachusetts 2.0",
+      body: "Dentro de Estados Unidos, las tasas de homicidio abarcan dos órdenes de magnitud. El Distrito de Columbia se ubica cerca de 39 por cada 100 mil, más cerca de El Salvador que de sus estados vecinos. Utah, Massachusetts, Nueva Hampshire, Maine, Iowa y Vermont están todos en 2.5 o menos, comparable con Canadá o Francia."
+    }
+  ],
+  usSource: "Homicidios reportados · BJS 2023",
+  usUnit: "por 100k",
+  usLegendLabel: "Homicidios por cada 100 000 residentes (BJS 2023)",
+  worldRowLabel: "Homicidio",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

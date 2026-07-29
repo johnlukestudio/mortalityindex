@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Rape and sexual assault in the US, 2024 FBI UCR reported rates per 100,000 residents, by state. Alaska reports 122, more than double the next state; Delaware, NJ, and Connecticut report below 18. Heavy caveats on reporting and definition." />
+<link rel="canonical" href="https://mortalityindex.com/rape.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Rape reported to police: Alaska 122 per 100k, almost 8× Delaware | MortalityIndex" />
+<meta property="og:description" content="US state map of rape rates reported to police, 2024 FBI UCR data. Alaska leads by a wide margin; Northeast is lowest. Page carries reporting/definition caveats." />
+<meta property="og:url" content="https://mortalityindex.com/rape.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Rape reported to police: Alaska 122 per 100k, almost 8× Delaware | MortalityIndex" />
+<meta name="twitter:description" content="US state map of rape rates reported to police, 2024 FBI UCR data." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Rape and sexual assault in America | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- METHODOLOGY, placed BEFORE the map, because this crime needs it -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Before you read this map: what it measures, and doesn't</h2>
+      <div class="sub" style="max-width: 820px; line-height: 1.65;">
+        The map below shows <strong>rape offenses reported to police</strong>, per 100,000 residents, using the FBI's revised definition (effective 2013): <em>the penetration, no matter how slight, of the vagina or anus with any body part or object, or oral penetration by a sex organ of another person, without the consent of the victim.</em> The revised definition is gender-neutral and does not require force, replacing the older "forcible rape of a female against her will" wording. It is the definition used by every 2024 figure on this page.
+        <br><br>
+        Two things the map does <strong>not</strong> measure. First, unreported rape, which surveys (NCVS, CDC NISVS) consistently estimate at roughly 2-4× the UCR figure. Second, differences in reporting culture across states. A state with higher trust in police, better victim services, and more aggressive prosecution will record a higher rate even at identical underlying prevalence. Alaska's rank at the top of the map almost certainly reflects both a genuinely higher rate of assault in remote and tribal communities <em>and</em> better victim reporting infrastructure than the national norm. Comparing Alaska to Connecticut as if the two were measuring the same thing is a mistake the map invites and that this note tries to blunt.
+      </div>
+    </div>
+  </div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where rape is reported to police</h2>
+      <div class="sub">Reported rape offenses per 100,000 residents, by state (FBI UCR 2024, revised definition). Alaska (122) reports almost double the next state. Arkansas, Oklahoma, Montana, Colorado, Utah, Wyoming, and Michigan round out the top. Delaware, NJ, Connecticut, and New York report the lowest rates. These are <em>reported</em> rates, not underlying prevalence.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of rape rates reported to police"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest reported rate</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest reported rate</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NO WORLD MAP NOTE -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Why there's no world map on this page</h2>
+      <div class="sub" style="max-width: 820px;">
+        Cross-country comparison of rape rates is the single most misleading crime statistic on the internet. Countries define rape differently (some require force, some include only female victims, some count each act while others count each victim), prosecute differently, and have profoundly different reporting cultures, in many countries reporting rape can cost a victim their family or their safety. A country appearing to have a "low" rape rate often has the worst victim support; a country appearing "high" often has the best. Rather than render a world choropleth that would convey the opposite of what's actually happening, this page stays US-only and uses the narrative below to say what we can say honestly about the global picture.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What the map can and can't tell you</h2>
+      <div class="sub">Four things to hold in mind as you read it</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How sexual violence fits into the rest of the ledger</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="aggravated-assault.html" style="--dv-accent:#B91C1C;">
+        <div class="dv-kicker">AGGRAVATED ASSAULT</div>
+        <div class="dv-title">Aggravated assault</div>
+        <div class="dv-thesis">The non-sexual analogue. Assault and rape both show large state-to-state gaps and both are systematically under-reported to police.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="homicide.html" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDE</div>
+        <div class="dv-title">Homicide</div>
+        <div class="dv-thesis">The only violent crime where the count is close to ground truth, because the victim can't fail to report. A useful contrast to this page.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="crime.html" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">CRIME INDEX</div>
+        <div class="dv-title">All crimes</div>
+        <div class="dv-thesis">Homicide, incarceration, robbery, assault, rape, each with a state map, each sourced to FBI UCR, BJS, UNODC, or the World Prison Brief.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="crime-state-data.js"></script>
+<script src="crime-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("crime:rape");
+renderFooter();
+
+const RAPE_CONFIG = {
+  slug: "rape",
+  name: "Rape / sexual assault",
+  shortName: "Rape",
+  icd: "Part I violent",
+  icdLabel: "FBI UCR",
+  icdSuffix: "rape, revised definition, 2013–present",
+  color: ["#14081a", "#7C3AED"],
+  heroH1: "Alaska reports 122 rapes per 100,000, almost 8× the lowest state.",
+  heroLede: "The FBI UCR 2024 state map of reported rape is unusual among US crime maps: the top is not the Deep South, it is Alaska, followed by Arkansas, Oklahoma, Montana, Colorado, and Utah. The bottom is the Northeast, Delaware, New Jersey, Connecticut, New York. The gap is nearly 8×. But this is a map of <em>what gets reported to police</em>, not a map of underlying prevalence: survey-based estimates (CDC NISVS, NCVS) consistently find rape rates 2-4× the UCR figure nationally, and the ratio varies by state.",
+  heroSmall: "The definitions, the gap between reported rate and true rate, the absence of a world comparison, these are covered in the methodology note above the map and in the four panels below. Read them before drawing conclusions about any one state.",
+  stats: [
+    { label: "Highest state rate (AK)",        value: "122.1",  unit: "reported per 100,000 residents",      source: "FBI UCR 2024" },
+    { label: "Lowest state rate (DE)",         value: "15.7",   unit: "reported per 100,000 residents",      source: "FBI UCR 2024" },
+    { label: "Unweighted state-mean rate",     value: "~41",    unit: "reported per 100,000 residents",      source: "FBI UCR 2024, 51-state mean" },
+    { label: "NCVS / NISVS vs UCR",            value: "2–4×",   unit: "higher than reported rate",           source: "CDC NISVS, BJS NCVS" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "Alaska is the genuine outlier",
+      metric: "AK 122, nearly double the next state (AR 70)",
+      body: "Alaska has by a wide margin the highest reported rape rate in the US, and has for decades. Multiple independent data sources (UCR, NCVS, Alaska Victimization Survey) point the same direction, this is not a reporting artifact. Contributing factors include very high rates of violence against Alaska Native women in remote villages, long distances to law enforcement, and historically poor prosecution follow-through that compounds over years. The state has invested heavily in victim services and tribal policing since the mid-2010s."
+    },
+    {
+      direction: "under",
+      title: "The reporting gap is the biggest methodological caveat on this site",
+      metric: "Reported rate ~ 25–50% of survey-based rate",
+      body: "Rape is the most under-reported violent crime in the US. NCVS (which asks victims directly, including those who never went to police) consistently estimates rape at roughly 2-4× the UCR figure. State-to-state variation in this ratio is large and poorly understood. A state with a higher UCR rate isn't necessarily more dangerous, it might be more willing to record the reports it receives. Any state-vs-state claim off the map above should carry this caveat."
+    },
+    {
+      direction: "under",
+      title: "The 2013 definition change",
+      metric: "Old UCR definition excluded male victims, required force",
+      body: "Prior to 2013, FBI UCR counted only 'forcible rape of a female against her will.' The revised definition (used in all 2024 data above) is gender-neutral, includes oral and anal penetration, and does not require force, only absence of consent. The change roughly doubled the reported count overnight. Historical comparisons across the 2013 boundary are not apples-to-apples; some states transitioned at different rates, which continues to affect time-series analyses."
+    },
+    {
+      direction: "under",
+      title: "Why no cross-country map",
+      metric: "UNODC 'sexual violence' rates span 0.2 to 90 per 100k",
+      body: "Country-level rape rates reported to UNODC vary by a factor of several hundred, almost none of which reflects underlying reality. Sweden's famously high rate is an artifact of counting each act within a continuing abuse relationship as a separate offense. Many countries with rates near zero have reporting cultures where going to police costs victims their safety. A world choropleth would put Sweden near the top and Saudi Arabia near the bottom, which is close to the opposite of what the measure is meant to convey. This page keeps the comparison US-only and leaves the international ranking to specialists who can adjudicate definitions case by case."
+    }
+  ],
+  usSource: "Reported rape · FBI UCR 2024 revised definition",
+  usUnit: "reported per 100k",
+  usLegendLabel: "Reported rape offenses per 100,000 residents (FBI UCR 2024)",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipWorld: true
+};
+
+renderDiseasePage(RAPE_CONFIG);
+</script>
+</body>
+</html>

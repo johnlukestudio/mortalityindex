@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Rural. La penalización de mortalidad rural en EE. UU. ha crecido desde 1980. Más de 180 hospitales rurales han cerrado desde 2005. Los habitantes rurales de EE. UU. registran tasas más altas en 5 de las 10 principales causas de muerte." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-rural/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-rural/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-rural/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-rural/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Rural: la penalización de mortalidad rural sigue creciendo — MortalityIndex" />
+<meta property="og:description" content="Mortalidad rural-urbana según el CDC MMWR. Más de 180 cierres de hospitales rurales. Tasas más altas de sobredosis de opioides, accidentes de tránsito, suicidio y lesiones no intencionales." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-rural/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Rural — MortalityIndex" />
+<meta name="twitter:description" content="La brecha de mortalidad rural-urbana en EE. UU. crece desde 1980." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Rural — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-rural/#article",
+      "headline": "Muerte vs Rural",
+      "description": "Muerte vs Rural. La penalización de mortalidad rural en EE. UU. ha crecido desde 1980. Más de 180 hospitales rurales han cerrado desde 2005. Los habitantes rurales de EE. UU. registran tasas más altas en 5 de las 10 principales causas de muerte.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-rural/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-rural/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Rural",
+          "item": "https://mortalityindex.com/es/death-vs-rural/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Rural vs urbano</div>
+    <h1>La <span class="mark">penalización de mortalidad rural</span> lleva 40 años creciendo.</h1>
+    <p class="lede">En 1980, las tasas de mortalidad por todas las causas en zonas rurales y urbanas de EE. UU. eran casi idénticas.</p>
+    <p class="lede small">
+      Fuentes: CDC MMWR Leading Causes of Death in Nonmetropolitan and Metropolitan Areas (2010-2022), USDA Economic Research Service
+      Rural America at a Glance 2023, Cecil G. Sheps Center Rural Hospital Closures Tracker (University of North Carolina), American
+      Hospital Association Rural Hospital Closure Review 2024. Muertes ajustadas por edad por cada 100 000.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="ruStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Mortalidad rural vs urbana por causa</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, causas principales seleccionadas. Las tasas rurales dominan las líneas de lesiones y de enfermedad cardiovascular.</div>
+    </div>
+    <div id="ruCauseBars"></div>
+  </div>
+
+  <p class="lede small">Para 2019, los estadounidenses rurales morían a tasas ajustadas por edad casi 20%
+      más altas que los residentes urbanos. La brecha sigue ampliándose. Los residentes rurales de EE. UU. hoy registran mayor mortalidad en 5 de las
+      10 principales causas de muerte: enfermedades del corazón, cáncer, lesiones no intencionales, enfermedad respiratoria crónica de las vías bajas y derrame cerebral. Desde 2005,
+      180 hospitales rurales han cerrado por completo, y otros 600 están señalados como en riesgo inminente de cierre según el Cecil G. Sheps Center.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cierres de hospitales rurales desde 2005</h2>
+      <div class="sub">Cierres por año, seguimiento del Sheps Center. Más de 180 hospitales rurales han cerrado desde 2005. Otros 600 están en riesgo inminente.</div>
+    </div>
+    <div id="ruClosureBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La distancia como factor de riesgo de mortalidad</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Mortalidad rural total, 20% por encima de la urbana</div><div class="ratio">830 vs 692 por 100 000</div></div>
+        <div class="body">
+          La tasa de mortalidad rural ajustada por edad por todas las causas del CDC para 2022 es de unos 830 por cada 100 000. La urbana es de unos
+          692. La brecha era insignificante en 1980. El ensanchamiento se explica por la desindustrialización rural, una mayor persistencia del
+          tabaquismo, mayor obesidad, la epidemia de opioides y los cierres de hospitales que aumentaron el tiempo de traslado a la atención de urgencias.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Más de 180 hospitales rurales cerrados</div><div class="ratio">desde 2005</div></div>
+        <div class="body">
+          El Sheps Center de la UNC registra más de 180 cierres de hospitales rurales en EE. UU. desde 2005, 136 de ellos desde 2010. Los cierres se
+          concentran en estados que no ampliaron Medicaid. El tiempo de traslado a la sala de urgencias más cercana se duplicó en muchos condados
+          afectados. El impacto en la mortalidad por derrame cerebral y trauma es inmediato y medible.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes rurales por opioides, 20% por encima de las urbanas</div><div class="ratio">CDC 2022</div></div>
+        <div class="body">
+          La mortalidad rural por sobredosis está ahora unos 20% por encima de la tasa urbana. Los residentes rurales tienen menos acceso a clínicas
+          de metadona y a médicos que recetan buprenorfina, tiempos de respuesta de emergencias médicas más largos y menos programas de intercambio
+          de jeringas. Las líneas de lesiones y sobredosis concentran la mayor parte de la penalización de mortalidad rural.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes por accidentes de tránsito, el doble en zonas rurales</div><div class="ratio">NHTSA 2022</div></div>
+        <div class="body">
+          Los accidentes de tránsito fatales en zonas rurales ocurren a casi el doble de la tasa per cápita urbana. Mayores velocidades, menor uso
+          del cinturón de seguridad, respuesta de emergencias médicas más lenta y flotas de vehículos más antiguos contribuyen todos. Casi la mitad
+          de todas las muertes de tránsito en EE. UU. ocurre en zonas rurales, pese a que estas concentran apenas cerca del 19% de la población.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:rural");
+renderFooter();
+renderLateralNav("lateralNav", "rural");
+
+const ruStats = [
+  { label: "Mortalidad rural total",           value: "830",  unit: "por 100 000, ajustada por edad", source: "CDC WONDER 2022" },
+  { label: "Mortalidad urbana total",          value: "692",  unit: "por 100 000, ajustada por edad", source: "CDC WONDER 2022" },
+  { label: "Cierres de hospitales rurales",    value: "180+", unit: "desde 2005, Sheps Center",       source: "UNC Sheps" },
+  { label: "Población de EE. UU. que es rural", value: "~14%", unit: "Censo 2020",                    source: "Censo / USDA ERS" }
+];
+
+(function(){
+  const host = document.getElementById("ruStats");
+  host.innerHTML = "";
+  ruStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Rural vs urban age-adjusted death rates, per 100k, 2022. CDC WONDER.
+const ruByCause = [
+  { name: "Todas las causas",              rural: 830, urban: 692, color: "#6B7280" },
+  { name: "Enfermedades del corazón",      rural: 198, urban: 158, color: "#EF4444" },
+  { name: "Cáncer",                        rural: 160, urban: 140, color: "#7C3AED" },
+  { name: "Lesiones no intencionales",     rural:  87, urban:  55, color: "#F59E0B" },
+  { name: "EPOC / pulmón crónico",         rural:  53, urban:  32, color: "#A16207" },
+  { name: "Derrame cerebral",              rural:  42, urban:  36, color: "#0EA5E9" },
+  { name: "Suicidio",                      rural:  19, urban:  13, color: "#1E40AF" },
+  { name: "Accidentes de tránsito",        rural:  23, urban:  10, color: "#0891B2" }
+];
+
+// Rural hospital closures by year, Sheps Center data (approximate counts).
+const ruClosures = [
+  { year: "2010",  n: 3,  color: "#F59E0B" },
+  { year: "2012",  n: 6,  color: "#F59E0B" },
+  { year: "2014",  n: 16, color: "#EF4444" },
+  { year: "2016",  n: 14, color: "#EF4444" },
+  { year: "2018",  n: 14, color: "#DC2626" },
+  { year: "2020",  n: 19, color: "#B91C1C" },
+  { year: "2022",  n:  9, color: "#991B1B" },
+  { year: "2023",  n:  6, color: "#7F1D1D" }
+];
+
+function renderCauseBars() {
+  const container = document.getElementById("ruCauseBars");
+  container.innerHTML = "";
+  const max = d3.max(ruByCause, d => d.rural);
+  ruByCause.forEach(d => {
+    const ruralWidth = 5 + (d.rural / max) * 92;
+    const urbanWidth = 5 + (d.urban / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${ruralWidth}%; background:${d.color}; margin-bottom:4px;">
+          <span>rural ${d.rural}</span>
+        </div>
+        <div class="fpd-bar" style="width:${urbanWidth}%; background:#9CA3AF;">
+          <span>urbano ${d.urban}</span>
+        </div>
+      </div>
+      <div class="score">+${((d.rural - d.urban) / d.urban * 100).toFixed(0)}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderClosureBars() {
+  const container = document.getElementById("ruClosureBars");
+  container.innerHTML = "";
+  const max = d3.max(ruClosures, d => d.n);
+  ruClosures.forEach(d => {
+    const width = 5 + (d.n / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.year}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.n} cierres de hospitales rurales</span>
+        </div>
+      </div>
+      <div class="score">${d.n}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCauseBars();
+renderClosureBars();
+</script>
+
+</body>
+</html>

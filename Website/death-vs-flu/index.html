@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="US seasonal flu deaths, 2010-11 through 2024-25. CDC burden estimates show a typical season kills between 12,000 and 52,000 Americans. The flu quietly outkills homicide almost every year and gets a fraction of the coverage." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-flu/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-flu/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-flu/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-flu/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Flu: 15 seasons of quiet US flu deaths — MortalityIndex" />
+<meta property="og:description" content="CDC estimates the flu kills between 12,000 and 52,000 Americans in a typical season. It outkills homicide almost every year, and almost nobody covers it." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-flu/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Flu: 15 seasons of quiet US flu deaths — MortalityIndex" />
+<meta name="twitter:description" content="CDC estimates the flu kills between 12,000 and 52,000 Americans in a typical season. It outkills homicide almost every year." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Flu: 15 seasons of quiet US flu deaths — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .flu-chart-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 8px 10px;
+    margin-top: 10px;
+  }
+  .flu-chart-wrap svg { display: block; width: 100%; height: auto; }
+  .flu-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .flu-chart-wrap .axis path,
+  .flu-chart-wrap .axis line { stroke: #E4DED2; }
+  .flu-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .flu-chart-wrap .grid path { stroke: transparent; }
+  .flu-bar { fill: #60A5FA; transition: fill 0.15s; }
+  .flu-bar.peak { fill: #F59E0B; }
+  .flu-bar.trough { fill: #34D399; }
+  .flu-bar.preliminary { fill: #A78BFA; }
+  .flu-bar.suppressed { fill: #E4DED2; stroke: #3a3e47; stroke-dasharray: 3,2; }
+  .flu-bar:hover { fill: #1E1B18; }
+  .flu-value-label { fill: #3A342D; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+  .flu-season-label { fill: #8C8478; font-size: 10px; }
+  .flu-avg-line { stroke: #C33A34; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
+  .flu-avg-label { fill: #C33A34; font-size: 11px; font-weight: 700; }
+  .flu-callout {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 14px;
+  }
+  .flu-callout .card {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .flu-callout .card.peak { border-left: 3px solid #F59E0B; }
+  .flu-callout .card.trough { border-left: 3px solid #34D399; }
+  .flu-callout .card.prelim { border-left: 3px solid #A78BFA; }
+  .flu-callout .card .label { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-callout .card .value { color: #1E1B18; font-weight: 800; font-size: 22px; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .flu-callout .card .season { color: #3A342D; font-size: 13px; font-weight: 600; }
+  .flu-callout .card .body { color: #3A342D; font-size: 12px; line-height: 1.5; margin-top: 6px; }
+
+  .flu-comp-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .flu-comp-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 90px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #15171e;
+    font-size: 13px;
+  }
+  .flu-comp-row:last-child { border-bottom: none; }
+  .flu-comp-row .n { color: #f3f4f6; font-weight: 600; }
+  .flu-comp-row .bar-wrap {
+    height: 22px; background: #15171e; border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .flu-comp-row .bar {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, #4b5563, #6b7280);
+  }
+  .flu-comp-row.flu .bar { background: linear-gradient(90deg, #60A5FA, #3B82F6); }
+  .flu-comp-row .v {
+    color: #3A342D; font-variant-numeric: tabular-nums;
+    font-weight: 700; text-align: right;
+  }
+  .flu-comp-row.flu .v { color: #60A5FA; }
+
+  .flu-history-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 12px;
+  }
+  .flu-history-grid .h-card {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 16px;
+    position: relative;
+  }
+  .flu-history-grid .h-year { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-history-grid .h-event { color: #1E1B18; font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
+  .flu-history-grid .h-deaths { color: #C33A34; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .flu-history-grid .h-body { color: #3A342D; font-size: 12.5px; line-height: 1.55; }
+
+  @media (max-width: 740px) {
+    .flu-callout { grid-template-columns: 1fr; }
+    .flu-history-grid { grid-template-columns: 1fr; }
+    .flu-comp-row { grid-template-columns: 110px 1fr 70px; font-size: 12px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-flu/#article",
+      "headline": "Death vs Flu: 15 seasons of quiet US flu deaths",
+      "description": "US seasonal flu deaths, 2010-11 through 2024-25. CDC burden estimates show a typical season kills between 12,000 and 52,000 Americans. The flu quietly outkills homicide almost every year and gets a fraction of the coverage.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-flu/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-flu/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Flu: 15 seasons of quiet US flu deaths",
+          "item": "https://mortalityindex.com/death-vs-flu/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs &middot; Flu</div>
+    <h1>A typical season kills <span class="mark">30,000</span>+ Americans. Almost nobody covers it.</h1>
+    <p class="lede">CDC estimates the flu kills between 12,000 and 52,000 Americans in any given season.</p>
+    <p class="lede small">
+      Data: CDC Estimated Flu Disease Burden, 2010-11 through 2024-25 seasons (2024-25 preliminary, subject to revision in 2027). No estimate was published for 2020-21 because pandemic mitigations drove hospitalization below the threshold CDC uses to model seasonal burden. Historical figures: CDC 1918 commemoration page, CDC 2009 H1N1 Pandemic summary.
+    </p>
+  </header>
+
+  <!-- HERO: Year-by-year bar chart -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US flu deaths, last 15 seasons</h2>
+      <div class="sub">Each bar is a full flu season (October&ndash;May), per CDC burden estimate. The dashed line is the 14-season average, excluding 2020-21 which has no estimate because COVID mitigations suppressed hospitalization below the modeling threshold.</div>
+    </div>
+    <div class="flu-chart-wrap">
+      <svg id="fluYearChart" aria-label="US flu deaths by season"></svg>
+    </div>
+
+    <div class="flu-callout">
+      <div class="card peak">
+        <div class="label">Worst season in the set</div>
+        <div class="value">52,000</div>
+        <div class="season">2017-18</div>
+        <div class="body">A high-severity H3N2-dominant season. Revised down from an initial CDC estimate of 79,400. Hospitalization rates were the highest since CDC began tracking burden in 2010.</div>
+      </div>
+      <div class="card trough">
+        <div class="label">Quietest season on record</div>
+        <div class="value">6,300</div>
+        <div class="season">2021-22</div>
+        <div class="body">Masking, school closures, and circulating COVID-19 collapsed flu transmission. The 2020-21 season has no published estimate at all, hospitalization fell below the floor CDC's model needs to produce a number.</div>
+      </div>
+      <div class="card prelim">
+        <div class="label">Most recent (preliminary)</div>
+        <div class="value">45,000</div>
+        <div class="season">2024-25</div>
+        <div class="body">High-severity season, per CDC's classification. 790 pediatric deaths, the highest toll for children since the 2009 H1N1 pandemic. Figures are preliminary and will finalize in 2027.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lede small">Across the last 15 CDC-measured seasons, the average is about 31,000 deaths a year. That is roughly 1.6&times; US homicide, and about two thirds of US firearm deaths. A bad flu year outkills a typical year of drug-overdose coverage; a mild one barely makes it into a chyron.</p>
+
+  <!-- COMPARISON: flu vs other US annual death tolls -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>A typical flu season, vs other US causes of death (per year)</h2>
+      <div class="sub">Average flu season sits between homicide and firearm deaths. A severe flu season (2017-18, 2024-25) exceeds US motor-vehicle deaths and approaches 50% of firearm deaths.</div>
+    </div>
+    <div class="flu-comp-wrap" id="fluCompare"></div>
+  </div>
+
+  <!-- HISTORICAL -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The three pandemics CDC actually models</h2>
+      <div class="sub">For 15 seasons the flu kills tens of thousands quietly. Once in a lifetime, it does what COVID did.</div>
+    </div>
+    <div class="flu-history-grid">
+      <div class="h-card">
+        <div class="h-year">1918-19</div>
+        <div class="h-event">H1N1 &ldquo;Spanish flu&rdquo;</div>
+        <div class="h-deaths">~675,000</div>
+        <div class="h-body">
+          US deaths, per CDC. Worldwide deaths estimated at 50 million. The US population was ~103M, so ~0.65% of Americans died, the equivalent scale today would be about 2.2 million deaths in a single year.
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-year">2009-10</div>
+        <div class="h-event">H1N1 &ldquo;swine flu&rdquo; pandemic</div>
+        <div class="h-deaths">~12,500</div>
+        <div class="h-body">
+          CDC's final estimate of US deaths from the 2009 H1N1pdm09 pandemic was 12,469 (95% CI 8,868&ndash;18,306) in the first year. For comparison, this was a lighter US death toll than the next year's ordinary flu season.
+        </div>
+      </div>
+      <div class="h-card">
+        <div class="h-year">2020-24</div>
+        <div class="h-event">COVID-19, for scale</div>
+        <div class="h-deaths">~1,200,000</div>
+        <div class="h-body">
+          Cumulative US COVID-19 deaths, 2020 through 2024, per CDC NCHS. Roughly 2&times; the 1918 flu toll in absolute numbers, though under half on a population-adjusted basis. Included here as the only modern pandemic event that can rescale the chart above.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE: anomalies / framing -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why flu is a quiet killer</h2>
+      <div class="sub">Four structural reasons the coverage-to-death ratio stays low</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Chronic, seasonal, not novel</div><div class="ratio">Same story, every winter</div></div>
+        <div class="body">
+          Flu is not news in the way that an outbreak is news. It arrives on a schedule, peaks in late December or January, fades by April. Newsrooms reserve pandemic-grade coverage for the non-repeating story, which means a 40,000-death flu year reads to an editor like a 40,000-death flu year did last winter.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">The victims are mostly old</div><div class="ratio">~70-90% over 65</div></div>
+        <div class="body">
+          In a typical season, 70 to 90 percent of US flu deaths are among people 65 and over. The same demographic skew that suppresses heart-disease coverage suppresses flu coverage: mortality among the elderly is treated by both news outlets and readers as closer to baseline than mortality among younger victims.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">The counts are estimates, not bodies</div><div class="ratio">Model, not morgue</div></div>
+        <div class="body">
+          CDC does not count US flu deaths directly. It models them from hospitalization data because the vast majority of flu deaths are never lab-confirmed, they are coded as pneumonia, respiratory failure, or cardiac events in older patients. That produces credible ranges rather than tight counts, which does not play well in headlines.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">It&#39;s treatable, so it feels optional</div><div class="ratio">Vaccination is under 50%</div></div>
+        <div class="body">
+          US seasonal flu vaccination coverage has hovered around 45-50% in adults. CDC estimates flu vaccination prevents several thousand deaths a year even at those coverage levels. Because a vaccine exists and a large share of deaths are in principle preventable, the remaining deaths don&#39;t read as a public-health failure so much as a personal-choice outcome.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pandemic asymmetry narrative -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The pandemic asymmetry</h2>
+      <div class="sub">What COVID-era mitigations did to seasonal flu</div>
+    </div>
+    <p style="color:#3A342D; font-size:14px; line-height:1.65; margin:8px 0 0;">
+      The 2020-21 season is the only season since CDC began publishing burden estimates where no estimate was published at all. Masking, distancing, school closures, travel restrictions, and possibly viral interference from SARS-CoV-2 drove influenza hospitalization below the threshold CDC's model requires. The following 2021-22 season came in at 6,300 estimated deaths, roughly an order of magnitude below a typical year. Whatever combination of measures achieved that pattern, the observable effect is that ordinary flu deaths are not inevitable. They are what happens at current-policy baseline.
+    </p>
+    <p style="color:#3A342D; font-size:14px; line-height:1.65; margin:10px 0 0;">
+      The 2024-25 preliminary count of 45,000 is back in line with a normal-to-high-severity season, suggesting that the temporary COVID-era suppression of flu has fully worn off. Pediatric deaths (790 confirmed by modeling, 290 reported to CDC as of Feb 14, 2026) are the highest since 2009. None of this is a headline, either.
+    </p>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:flu");
+renderFooter();
+renderLateralNav("lateralNav", "flu");
+
+// ------------------------------------------------------------------
+// Data: CDC burden estimates, 2010-11 through 2024-25
+// Source: CDC Estimated Flu Disease Burden, data-vis hub
+// ------------------------------------------------------------------
+const fluSeasons = [
+  { season: "2010-11", deaths: 37000 },
+  { season: "2011-12", deaths: 12000 },
+  { season: "2012-13", deaths: 43000 },
+  { season: "2013-14", deaths: 38000 },
+  { season: "2014-15", deaths: 51000 },
+  { season: "2015-16", deaths: 23000 },
+  { season: "2016-17", deaths: 38000 },
+  { season: "2017-18", deaths: 52000, kind: "peak" },
+  { season: "2018-19", deaths: 28000 },
+  { season: "2019-20", deaths: 20000 },
+  { season: "2020-21", deaths: null, kind: "suppressed" },
+  { season: "2021-22", deaths: 6300, kind: "trough" },
+  { season: "2022-23", deaths: 21000 },
+  { season: "2023-24", deaths: 28000 },
+  { season: "2024-25", deaths: 45000, kind: "preliminary" }
+];
+
+// Average of seasons with an estimate, treat 2021-22 as a valid (not excluded) point,
+// but annotate the line as a 14-season average.
+const known = fluSeasons.filter(s => s.deaths != null);
+const avg = Math.round(d3.mean(known, d => d.deaths));
+
+// ------------------------------------------------------------------
+// Year-by-year bar chart
+// ------------------------------------------------------------------
+function drawFluYearChart() {
+  const svg = d3.select("#fluYearChart");
+  svg.selectAll("*").remove();
+
+  const wrap = svg.node().parentElement;
+  const W = wrap.clientWidth || 800;
+  const H = 380;
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet");
+
+  const margin = { top: 28, right: 20, bottom: 52, left: 56 };
+  const iw = W - margin.left - margin.right;
+  const ih = H - margin.top - margin.bottom;
+
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleBand()
+    .domain(fluSeasons.map(d => d.season))
+    .range([0, iw])
+    .padding(0.22);
+
+  const maxY = 60000; // fixed so pandemic-year comparison reads cleanly
+  const y = d3.scaleLinear().domain([0, maxY]).range([ih, 0]);
+
+  // Grid
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).ticks(6).tickSize(-iw).tickFormat(""));
+
+  // Avg line
+  g.append("line")
+    .attr("class", "flu-avg-line")
+    .attr("x1", 0).attr("x2", iw)
+    .attr("y1", y(avg)).attr("y2", y(avg));
+  g.append("text")
+    .attr("class", "flu-avg-label")
+    .attr("x", iw - 4).attr("y", y(avg) - 6)
+    .attr("text-anchor", "end")
+    .text(`14-season average ≈ ${(avg / 1000).toFixed(0)},000`);
+
+  // Bars
+  g.selectAll(".flu-bar")
+    .data(fluSeasons)
+    .join("rect")
+    .attr("class", d => `flu-bar ${d.kind || ""}`)
+    .attr("x", d => x(d.season))
+    .attr("width", x.bandwidth())
+    .attr("y", d => d.deaths == null ? y(2000) : y(d.deaths))
+    .attr("height", d => d.deaths == null ? (ih - y(2000)) : (ih - y(d.deaths)))
+    .on("mousemove", (event, d) => {
+      const t = d.deaths == null
+        ? `<b>${d.season}</b><br>No CDC estimate published<br><span style="color:#8C8478">hospitalization below model threshold</span>`
+        : `<b>${d.season}</b><br>${d3.format(",")(d.deaths)} US flu deaths${d.kind === "preliminary" ? "<br><span style='color:#A78BFA'>preliminary</span>" : ""}`;
+      tooltip.innerHTML = t;
+      tooltip.style.display = "block";
+      tooltip.style.left = (event.pageX + 12) + "px";
+      tooltip.style.top = (event.pageY + 12) + "px";
+    })
+    .on("mouseleave", () => { tooltip.style.display = "none"; });
+
+  // Value labels above bars (only for actual estimates)
+  g.selectAll(".flu-value-label")
+    .data(fluSeasons.filter(d => d.deaths != null))
+    .join("text")
+    .attr("class", "flu-value-label")
+    .attr("x", d => x(d.season) + x.bandwidth() / 2)
+    .attr("y", d => y(d.deaths) - 6)
+    .text(d => `${(d.deaths / 1000).toFixed(d.deaths < 10000 ? 1 : 0)}k`);
+
+  // "n/a" for 2020-21
+  g.append("text")
+    .attr("class", "flu-value-label")
+    .attr("x", x("2020-21") + x.bandwidth() / 2)
+    .attr("y", y(2000) - 6)
+    .style("fill", "#8C8478")
+    .text("n/a");
+
+  // X axis
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x))
+    .selectAll("text")
+    .attr("transform", "rotate(-30)")
+    .attr("text-anchor", "end")
+    .attr("dx", "-0.6em")
+    .attr("dy", "0.3em")
+    .attr("class", "flu-season-label");
+
+  // Y axis
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(6).tickFormat(d => d === 0 ? "0" : `${d / 1000}k`));
+
+  // Y label
+  svg.append("text")
+    .attr("x", -(H / 2)).attr("y", 14)
+    .attr("transform", "rotate(-90)")
+    .attr("text-anchor", "middle")
+    .style("fill", "#8C8478")
+    .style("font-size", "11px")
+    .text("US deaths (CDC burden estimate)");
+}
+drawFluYearChart();
+window.addEventListener("resize", drawFluYearChart);
+
+// ------------------------------------------------------------------
+// Comparison chart: flu vs other causes of death (per year)
+// ------------------------------------------------------------------
+const compareData = [
+  { name: "Heart disease",        deaths: 702000, note: "2023, CDC NCHS" },
+  { name: "Cancer",               deaths: 609000, note: "2023, CDC NCHS" },
+  { name: "COVID-19",             deaths:  76000, note: "2023, CDC NCHS" },
+  { name: "Drug overdose",        deaths: 105000, note: "2023, CDC NCHS" },
+  { name: "Firearm deaths",       deaths:  47000, note: "2023, CDC WISQARS" },
+  { name: "Motor-vehicle",        deaths:  43000, note: "2023, CDC WISQARS" },
+  { name: "Flu (severe season)",  deaths:  52000, note: "2017-18 CDC est.", flu: true },
+  { name: "Flu (typical season)", deaths:  31000, note: "14-season avg",    flu: true },
+  { name: "Homicide",             deaths:  19800, note: "2023, CDC NCHS" }
+];
+
+function drawComparison() {
+  const wrap = document.getElementById("fluCompare");
+  const maxV = d3.max(compareData, d => d.deaths);
+  wrap.innerHTML = compareData
+    .sort((a, b) => b.deaths - a.deaths)
+    .map(d => {
+      const pct = Math.max(2, (d.deaths / maxV) * 100);
+      return `
+        <div class="flu-comp-row ${d.flu ? "flu" : ""}">
+          <div class="n">${d.name}</div>
+          <div class="bar-wrap"><div class="bar" style="width:${pct}%"></div></div>
+          <div class="v">${d3.format(",")(d.deaths)}</div>
+        </div>
+      `;
+    }).join("");
+}
+drawComparison();
+</script>
+
+</body>
+</html>

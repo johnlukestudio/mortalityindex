@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="US research and charity funding per death for each leading cause. The ratio runs from $830 per COPD (lung disease) death to over $30 million per terrorism death. Full index with CDC + NIH data." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-funding/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-funding/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-funding/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-funding/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Funding: Research dollars per American life lost — MortalityIndex" />
+<meta property="og:description" content="US research and charity funding per death for each leading cause. The ratio runs from $830 per COPD (lung disease) death to over $30 million per terrorism death. Full index with CDC + NIH data." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-funding/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-funding.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Funding: Research dollars per American life lost — MortalityIndex" />
+<meta name="twitter:description" content="US research and charity funding per death for each leading cause. The ratio runs from $830 per COPD (lung disease) death to over $30 million per terrorism death. Full index with CDC + NIH data." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-funding.png?v=1" />
+<title>Death vs Funding: Research dollars per American life lost — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-funding/#article",
+      "headline": "Death vs Funding: Research dollars per American life lost",
+      "description": "US research and charity funding per death for each leading cause. The ratio runs from $830 per COPD (lung disease) death to over $30 million per terrorism death. Full index with CDC + NIH data.",
+      "image": "https://mortalityindex.com/og/og-death-vs-funding.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-funding/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-funding/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Funding: Research dollars per American life lost",
+          "item": "https://mortalityindex.com/death-vs-funding/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · Funding</div>
+    <h1>How much is each <span class="mark">life</span> funded for?</h1>
+    <p class="lede">Divide each cause's annual US funding by its annual death count and you get a single, uncomfortable number:
+      dollars allocated per American life lost.</p>
+    <p class="lede small">
+      Bar length uses a log scale because the range spans five orders of magnitude. Linear bars would collapse everything under terrorism into an invisible sliver.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Deaths &middot; Funding</h2>
+      <div class="sub">Each cause is drawn twice, sized by US deaths and by US funding. The lines connect the same cause across both columns. Where they run flat, the money follows the body count. Where they swing, it doesn't. <a href="/death-vs-money-vs-media/" style="color:#F59E0B;">Add the news-coverage column &rarr;</a></div>
+    </div>
+    <div class="controls" id="fpdSortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+    </div>
+    <svg class="bubble-chart" id="fpdBubbles" aria-label="Deaths and Funding bubble chart"></svg>
+  </div>
+
+  <p class="lede small">The ratio ranges from under $1,000 for COPD (lung disease) deaths to over $30,000,000 per
+      US terrorism death. The same society, funding prevention in wildly uneven ways.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dollars funded per death</h2>
+      <div class="sub">Sorted highest to lowest. Red marks over-funding relative to deaths caused (rare but high-attention events).</div>
+    </div>
+    <div id="fpd"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Four stories inside the data</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">HIV/AIDS: the legacy engine</div><div class="ratio">$700k</div></div>
+        <div class="body">
+          Per death, HIV/AIDS raises roughly $700,000, more than any other disease. About $3.5B a year flows against roughly
+          5,000 annual US deaths. Much of this is a success story: antiretrovirals turned HIV from fatal to manageable,
+          and deaths collapsed while the funding infrastructure built in the 1980s and 90s stayed in place. But it also shows
+          how durable advocacy shapes budgets for decades. COPD, which kills 30 times as many Americans, gets under 1% of the per-death rate.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Rare high-fear events</div><div class="ratio">$20M+</div></div>
+        <div class="body">
+          Terrorism, plane crashes, and shark attacks all cost millions per death in federal research and response spending.
+          These are events society collectively decides are unacceptable at any rate. The per-death math is extreme because the denominators
+          are tiny, but the underlying story is that we fund prevention for things that frighten us disproportionately to their toll.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">COPD: the cheapest death</div><div class="ratio">$830</div></div>
+        <div class="body">
+          COPD and chronic lower respiratory disease kill about 145,000 Americans per year, making it the fourth-leading cause of death.
+          It gets roughly $120M in annual funding, about $830 per death. Smoking stigma, a slow progression, and no celebrity champion
+          have kept it perpetually underfunded. A single dose of a breakthrough cancer drug can cost more than a COPD patient's entire lifetime research allocation.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Firearms: the missing research</div><div class="ratio">$1,500</div></div>
+        <div class="body">
+          The Dickey Amendment effectively froze federal firearm injury research for over two decades. Even after it was partially
+          unblocked in 2019, the base is tiny: about $70M a year against nearly 47,000 firearm deaths. That is $1,500 per death,
+          roughly 500 times less than what Alzheimer's gets per death. The research capacity still hasn't recovered.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:funding");
+renderFooter();
+renderLateralNav("lateralNav", "funding");
+
+// ---------- Deaths | Funding 2-column bubble chart ----------
+let fpdSort = "deaths";
+function renderFpdBubbles() {
+  renderBubbles(document.getElementById("fpdBubbles"), causes, {
+    sort: fpdSort,
+    columns: ["deaths", "funding"]
+  });
+}
+document.querySelectorAll("#fpdSortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#fpdSortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    fpdSort = btn.dataset.sort;
+    renderFpdBubbles();
+  });
+});
+renderFpdBubbles();
+window.addEventListener("resize", renderFpdBubbles);
+
+function renderFundingPerDeath() {
+  const container = document.getElementById("fpd");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.perDeath - a.perDeath);
+  const maxLog = Math.log10(d3.max(sorted, d => d.perDeath));
+  const minLog = Math.log10(d3.min(sorted, d => d.perDeath));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.perDeath) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    const amount = d.perDeath >= 1_000_000
+      ? "$" + (d.perDeath / 1_000_000).toFixed(1) + "M"
+      : d.perDeath >= 1000
+        ? "$" + Math.round(d.perDeath / 1000) + "k"
+        : "$" + Math.round(d.perDeath);
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};" title="${amount} per death">
+          <span>${d3.format(",")(d.deaths)} deaths · ${fmt$(d.funding)}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+renderFundingPerDeath();
+</script>
+
+</body>
+</html>

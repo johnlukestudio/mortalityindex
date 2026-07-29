@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16181d"/>
+      <stop offset="100%" stop-color="#0a0b0e"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+      .num  { font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Top brand bar -->
+  <text x="60" y="64" class="sans" font-weight="900" font-size="28" letter-spacing="-1">
+    <tspan fill="#e9eaee">Mortality</tspan><tspan fill="#e63946">Index</tspan>
+  </text>
+  <text x="1140" y="64" class="sans" font-weight="500" font-size="13" fill="#8b93a1"
+        text-anchor="end" letter-spacing="2.5">MORTALITYINDEX.COM</text>
+
+  <line x1="60" y1="92" x2="1140" y2="92" stroke="#2a2d35" stroke-width="1"/>
+
+  <!-- Hero headline -->
+  <text x="60" y="172" class="sans" font-weight="800" font-size="56" fill="#ffffff" letter-spacing="-1.8">
+    What kills Americans,
+  </text>
+  <text x="60" y="232" class="sans" font-weight="800" font-size="56" letter-spacing="-1.8">
+    <tspan fill="#8b93a1">and what gets the </tspan><tspan fill="#e63946">news</tspan><tspan fill="#8b93a1">.</tspan>
+  </text>
+
+  <!-- Column headers -->
+  <text x="580" y="316" class="sans" font-weight="700" font-size="13" fill="#8b93a1"
+        text-anchor="end" letter-spacing="2.5">US DEATHS, 2023</text>
+  <text x="620" y="316" class="sans" font-weight="700" font-size="13" fill="#8b93a1"
+        letter-spacing="2.5">SHARE OF NEWS COVERAGE</text>
+
+  <!-- Center divider -->
+  <line x1="600" y1="336" x2="600" y2="566" stroke="#2a2d35" stroke-width="1"/>
+
+  <!-- Row 1: Terrorism (y center ~ 380) -->
+  <text x="60" y="378" class="sans" font-weight="700" font-size="16" fill="#e9eaee" letter-spacing="2">TERRORISM</text>
+  <text x="580" y="378" class="sans num" font-weight="800" font-size="32" fill="#ffffff" text-anchor="end">16</text>
+  <text x="620" y="378" class="sans num" font-weight="800" font-size="32" fill="#e63946">35.6%</text>
+  <!-- bars: scale 8px per 1% of total -->
+  <rect x="577" y="392" width="3" height="6" rx="1" fill="#e9eaee" opacity="0.85"/>
+  <rect x="620" y="392" width="285" height="6" rx="1" fill="#e63946"/>
+
+  <!-- Row 2: Homicide (y center ~ 450) -->
+  <text x="60" y="448" class="sans" font-weight="700" font-size="16" fill="#e9eaee" letter-spacing="2">HOMICIDE</text>
+  <text x="580" y="448" class="sans num" font-weight="800" font-size="32" fill="#ffffff" text-anchor="end">24,849</text>
+  <text x="620" y="448" class="sans num" font-weight="800" font-size="32" fill="#e63946">22.8%</text>
+  <rect x="572" y="462" width="8" height="6" rx="1" fill="#e9eaee" opacity="0.85"/>
+  <rect x="620" y="462" width="182" height="6" rx="1" fill="#e63946"/>
+
+  <!-- Row 3: Heart disease (y center ~ 520) -->
+  <text x="60" y="518" class="sans" font-weight="700" font-size="16" fill="#e9eaee" letter-spacing="2">HEART DISEASE</text>
+  <text x="580" y="518" class="sans num" font-weight="800" font-size="32" fill="#ffffff" text-anchor="end">683,491</text>
+  <text x="620" y="518" class="sans num" font-weight="800" font-size="32" fill="#8b93a1">2.5%</text>
+  <rect x="400" y="532" width="180" height="6" rx="1" fill="#e9eaee" opacity="0.85"/>
+  <rect x="620" y="532" width="20" height="6" rx="1" fill="#8b93a1"/>
+
+  <!-- Footer -->
+  <text x="60" y="600" class="sans" font-weight="500" font-size="13" fill="#8b93a1" letter-spacing="0.5">
+    CDC mortality data. News coverage from Shen et al. analysis of major US newspapers.
+  </text>
+</svg>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Reversibilidad de las políticas. Causas de muerte en las que una ley o regulación específica de EE. UU. cambió la mortalidad de forma medible: cinturones de seguridad, gasolina con plomo, el acuerdo MSA del tabaco, la terapia antirretroviral combinada, los calendarios de vacunación, el acceso a la naloxona." />
+<link rel="canonical" href="https://mortalityindex.com/es/policy-reversibility/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/policy-reversibility/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/policy-reversibility/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/policy-reversibility/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Reversibilidad de las políticas: causas que respondieron a una sola ley — MortalityIndex" />
+<meta property="og:description" content="Cuando la política pública movió la aguja de la mortalidad: cinturones de seguridad, plomo, tabaco, VIH, vacunas, naloxona." />
+<meta property="og:url" content="https://mortalityindex.com/es/policy-reversibility/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Reversibilidad de las políticas — MortalityIndex" />
+<meta name="twitter:description" content="Cambios en la mortalidad de EE. UU. atribuibles a políticas públicas específicas." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Reversibilidad de las políticas — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/policy-reversibility/#article",
+      "headline": "Reversibilidad de las políticas",
+      "description": "Reversibilidad de las políticas. Causas de muerte en las que una ley o regulación específica de EE. UU. cambió la mortalidad de forma medible: cinturones de seguridad, gasolina con plomo, el acuerdo MSA del tabaco, la terapia antirretroviral combinada, los calendarios de vacunación, el acceso a la naloxona.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/policy-reversibility/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/policy-reversibility/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reversibilidad de las políticas",
+          "item": "https://mortalityindex.com/es/policy-reversibility/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Reversibilidad de las políticas</div>
+    <h1>Curvas de mortalidad que <span class="mark">se doblaron</span> cuando se firmó una ley.</h1>
+    <p class="lede">La mayoría de las tendencias de mortalidad se mueven despacio.</p>
+    <p class="lede small">
+      Fuentes: Grosse et al., Environ Health Perspect 2002 (reducciones de plomo en sangre); Dee NBER 1999 y NHTSA DOT HS 811 346
+      (efectos de la MLDA 21); Palella et al., NEJM 1998 (terapia combinada); NCI SEER y CDC MMWR 65(44) (prevalencia de tabaquismo en EE. UU.);
+      Rees et al., AEJ 2019 (leyes de acceso a la naloxona); NTSA FARS 2000-2023; CDC NCHS Final Data 1990-2022.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="prStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Antes y después: muertes anuales en EE. UU., antes y después de la política</h2>
+      <div class="sub">Políticas seleccionadas cuando la literatura revisada por pares atribuye un cambio de mortalidad a la intervención.</div>
+    </div>
+    <div id="prBars"></div>
+  </div>
+
+  <p class="lede small">Pero una lista corta de causas ha respondido de forma visible a una sola ley o a un solo acto
+      regulatorio. La Ley de Aire Limpio de 1970 y la eliminación gradual de la gasolina con plomo, completada en 1986, redujeron
+      el plomo en sangre de la población en cerca de un 90 % hacia el año 2000. La Ley Nacional de Edad Mínima para Beber de 1984
+      se asocia con unas 900 muertes menos al año en accidentes de tránsito entre conductores de 18 a 20 años en EE. UU. La
+      introducción de la terapia antirretroviral combinada en 1996 redujo la mortalidad por sida en EE. UU. en un 47 % en dos años.
+      El Acuerdo Marco del Tabaco (Tobacco Master Settlement Agreement) de 1998 y la regulación posterior de la FDA ayudaron a
+      bajar el tabaquismo en adultos de EE. UU. del 24 % al 11 % en 25 años. La ola de leyes de acceso a la naloxona de 2014 y el
+      recontrol de precursores del fentanilo por parte de la FDA impulsaron reversiones de sobredosis medibles, aunque desiguales,
+      en estados específicos.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Parte de la mortalidad es elástica a la política pública</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Plomo: el experimento natural más limpio</div><div class="ratio">1976-2000</div></div>
+        <div class="body">
+          La Ley de Aire Limpio de 1970, sumada a la eliminación final de la gasolina con plomo en 1986, redujo el plomo en sangre
+          de la población de EE. UU. en cerca de un 90 % entre 1976 y 2000 (NHANES). El descenso se correlaciona con grandes
+          mejoras en el CI infantil medido y con reducciones posteriores del crimen violento (Reyes, QJE 2007). El envenenamiento
+          por plomo hoy es raro en términos de mortalidad absoluta, pero sigue siendo el ejemplo canónico de una toxina cuya
+          exposición se revirtió por regulación y no por medicina.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">VIH: un salto brusco gracias a una sola clase de fármacos</div><div class="ratio">-47% en 2 años</div></div>
+        <div class="body">
+          Las muertes por sida en EE. UU. alcanzaron un pico de 50 877 en 1995. La terapia antirretroviral combinada llegó en 1996.
+          Para 1998, las muertes por sida en EE. UU. habían caído a 17 047. Ninguna enfermedad infecciosa de EE. UU. registra un
+          descenso de dos años tan pronunciado en la historia moderna. El acceso al tratamiento antirretroviral es hoy el
+          predictor dominante de la mortalidad por VIH en el mundo; la curva de EE. UU. entre 1995 y 1998 es la primera inflexión
+          de esa historia.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tabaco: una victoria lenta y acumulativa</div><div class="ratio">24% → 11.5% adultos</div></div>
+        <div class="body">
+          El Acuerdo Marco de 1998, las alzas de impuestos especiales estatales, la Ley de Prevención del Tabaquismo Familiar de
+          2009 y las leyes acumuladas de aire interior libre de humo bajaron la prevalencia de tabaquismo en adultos de EE. UU. de
+          cerca del 24 % en 1998 a cerca del 11,5 % hacia 2023. La mortalidad por cáncer de pulmón ajustada por edad en hombres de
+          EE. UU. cayó de 91 por 100 000 en 1990 a 46 por 100 000 en 2020. El tabaco sigue siendo la causa prevenible n.º 1 de
+          muerte en EE. UU., así que la victoria de la política pública es real pero incompleta.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Cinturones de seguridad y MLDA 21: ahorro anual constante</div><div class="ratio">Atribución de la NHTSA</div></div>
+        <div class="body">
+          La NHTSA atribuye a los cinturones de seguridad el haber salvado unas 14 955 vidas en EE. UU. en 2017, y a los sistemas
+          de retención infantil unas 528 ese mismo año, y calcula que la ley MLDA-21 ha salvado cerca de 32 500 vidas en EE. UU.
+          desde 1975. No son choques puntuales, sino beneficios anuales constantes. Son los ejemplos más claros en EE. UU. de
+          intervenciones de regulación conductual cuyos efectos en la mortalidad persisten durante décadas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:policy-reversibility");
+renderFooter();
+
+const prStats = [
+  { label: "Muertes por sida en EE. UU., 1995 → 1998",     value: "-66%",    unit: "terapia antirretroviral combinada",  source: "CDC" },
+  { label: "Tabaquismo en adultos de EE. UU., 1998 → 2023", value: "-52%",   unit: "24% → 11.5% de prevalencia",     source: "NCHS" },
+  { label: "Plomo en sangre en EE. UU., 1976 → 2000",      value: "-90%",    unit: "eliminación de la gasolina con plomo", source: "NHANES" },
+  { label: "Vidas salvadas en EE. UU. (acumulado), MLDA 21",    value: "32,500",  unit: "desde 1975, NHTSA",                    source: "NHTSA" }
+];
+
+(function(){
+  const host = document.getElementById("prStats");
+  host.innerHTML = "";
+  prStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Each row: a specific policy, peak US deaths associated with the problem it addressed, and post-policy US deaths.
+const prPolicies = [
+  { name: "Muertes por sida · antes de los antirretrovirales (1995) frente a después (1998)", pre: 50877, post: 17047, color: "#7F1D1D",
+    note: "Terapia antirretroviral combinada, 1996" },
+  { name: "Muertes por vehículos de motor · 1972 frente a 1992 (tras la llegada del cinturón de seguridad)", pre: 54589, post: 39250, color: "#B91C1C",
+    note: "Leyes estatales de cinturón de seguridad desde 1984; norma 208 de la NHTSA" },
+  { name: "Cáncer de pulmón (hombres) · tasa ajustada por edad, 1990 frente a 2020",     pre: 91,    post: 46,    color: "#DC2626",
+    note: "por 100 000; impulsado por el MSA de 1998 y la política de tabaco acumulada", unit: "por 100 000" },
+  { name: "Mortalidad infantil · 1960 frente a 2022 (por 1000 nacidos vivos)", pre: 26, post: 5.6, color: "#EF4444",
+    note: "vacunación, pautas de sueño seguro, atención prenatal, programa WIC", unit: "por 1000" },
+  { name: "Homicidio · pico de 1991 frente a mínimo de 2014 (tasa por 100 000)",   pre: 9.8,  post: 4.4, color: "#F59E0B",
+    note: "Ley del Crimen de 1994, la hipótesis plomo-crimen, cambios en la vigilancia policial", unit: "por 100 000" },
+  { name: "Muertes por conducir ebrio · 1982 frente a 2022",           pre: 21113, post: 13524, color: "#F97316",
+    note: "MLDA 21 (1984); leyes de límite de alcoholemia 0.08 (BAC), 2000-2005", unit: "muertes" }
+];
+
+function renderBeforeAfter(containerId, rows) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  rows.forEach(r => {
+    const maxVal = Math.max(r.pre, r.post);
+    const wPre = 5 + (r.pre / maxVal) * 80;
+    const wPost = 5 + (r.post / maxVal) * 80;
+    const pct = Math.round(((r.post - r.pre) / r.pre) * 100);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.gridTemplateColumns = "260px 1fr 1fr 90px";
+    const fmtUnit = r.unit || "muertes";
+    row.innerHTML = `
+      <div class="name" style="color:${r.color}">${r.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${wPre}%; background:${r.color}; opacity:0.55;">
+          <span>${d3.format(",")(r.pre)} ${fmtUnit} antes</span>
+        </div>
+      </div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${wPost}%; background:${r.color};">
+          <span>${d3.format(",")(r.post)} ${fmtUnit} después</span>
+        </div>
+      </div>
+      <div class="score" style="color:#10B981">${pct}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBeforeAfter("prBars", prPolicies);
+</script>
+
+</body>
+</html>

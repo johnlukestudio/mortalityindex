@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Pharmaceutical Revenue. US drug industry revenue by therapeutic area compared against the deaths those drugs are meant to prevent. Oncology $103B, cardiovascular $42B." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-pharma/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-pharma/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-pharma/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-pharma/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Pharma Revenue: who profits from which deaths — MortalityIndex" />
+<meta property="og:description" content="The flip side of the funding page. For every American who dies of a given cause, how much the US drug industry earns treating it." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-pharma/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Pharma Revenue — MortalityIndex" />
+<meta name="twitter:description" content="Therapeutic-area revenue per death. Cancer is a $100B industry; firearm deaths are a $0 industry." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Pharmaceutical Revenue — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-pharma/#article",
+      "headline": "Death vs Pharmaceutical Revenue",
+      "description": "Death vs Pharmaceutical Revenue. US drug industry revenue by therapeutic area compared against the deaths those drugs are meant to prevent. Oncology $103B, cardiovascular $42B.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-pharma/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-pharma/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Pharmaceutical Revenue",
+          "item": "https://mortalityindex.com/death-vs-pharma/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Pharma Revenue</div>
+    <h1>Who <span class="mark">profits</span> from each death.</h1>
+    <p class="lede">The research-funding page asked how much we spend trying to prevent each cause of death.</p>
+    <p class="lede small">
+      Revenue figures: IQVIA Institute, US therapeutic-area invoice prices, 2023. Revenue-per-death is a rough construct, multiple
+      drugs often address a single cause and many drugs address conditions that do not kill their patients. The page maps therapeutic
+      areas to the closest MortalityIndex cause category for comparison.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US pharmaceutical revenue, by therapeutic area</h2>
+      <div class="sub">Annual invoice-price revenue. Oncology leads, followed by diabetes and autoimmune. Violence-related deaths produce no drug market at all.</div>
+    </div>
+    <div id="pharmaBars"></div>
+  </div>
+
+  <p class="lede small">This page asks the inverse: how much the
+      drug industry earns treating it. US oncology drug revenue runs about $103 billion a year, diabetes $85 billion, cardiovascular
+      $42 billion. Some causes produce enormous therapeutic markets. Others (suicide, firearms, motor-vehicle deaths) produce almost
+      nothing, which turns out to matter a lot for who ends up studying them.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Revenue per death</h2>
+      <div class="sub">How much drug revenue is generated for every American who dies of the cause that therapeutic area addresses.</div>
+    </div>
+    <div id="pharmaPerDeath"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The market follows survivors, not the dead</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Diabetes, $900k of drug revenue per death</div><div class="ratio">$85B industry</div></div>
+        <div class="body">
+          Diabetes kills about 94,000 Americans a year but generates $85 billion in annual US drug revenue, roughly $900,000 per eventual
+          death. The reason is simple: insulin, metformin, GLP-1 agonists, and newer therapies treat tens of millions of living patients,
+          not just those who ultimately die of the disease. The industry is enormous partly because it is successful.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Oncology, $166k per cancer death</div><div class="ratio">$103B industry</div></div>
+        <div class="body">
+          Cancer kills 620,000 Americans and generates $103 billion in US oncology drug revenue, an industry several times the size of
+          the NCI's $7.6 billion research budget. Recent checkpoint inhibitors and cell therapies routinely exceed $150,000 per treatment
+          course, which shifts a large share of the revenue to a small number of patients in advanced disease.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Opioid addiction treatment, $76k per death</div><div class="ratio">$8B industry</div></div>
+        <div class="body">
+          Naltrexone, buprenorphine, methadone, and naloxone combined generate roughly $8 billion in US annual revenue, against 105,000
+          overdose deaths. Per death, that is about $76,000, a tiny fraction of what the diabetes market produces. The addiction-treatment
+          market is small partly because it is politically contested and partly because the marginal profit is low.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicide, firearm, homicide, near-zero drug markets</div><div class="ratio">minimal</div></div>
+        <div class="body">
+          Violent and intentional deaths produce almost no pharmaceutical revenue, the industry sells antidepressants and antipsychotics
+          adjacent to suicide prevention but not for the act itself. This is one reason firearm and homicide research budgets are so small.
+          There is no corporate constituency with a financial incentive to study the problem, and government has not filled the gap.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:pharma");
+renderFooter();
+renderLateralNav("lateralNav", "pharma");
+
+function renderPharmaBars() {
+  const container = document.getElementById("pharmaBars");
+  container.innerHTML = "";
+  const items = [...pharmaRevenue].sort((a, b) => b.rev - a.rev);
+  const max = d3.max(items, d => d.rev);
+  items.forEach(d => {
+    const width = 5 + (d.rev / max) * 92;
+    const amount = "$" + d.rev + "B";
+    const deathsRef = d.causeIds.length
+      ? d.causeIds.map(id => {
+          const c = causes.find(x => x.id === id);
+          return c ? c.deaths : 0;
+        }).reduce((a, b) => a + b, 0)
+      : 0;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.area}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${deathsRef ? d3.format(",")(deathsRef) + " annual US deaths" : "Not directly linked to a mortality category"}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPharmaPerDeath() {
+  const container = document.getElementById("pharmaPerDeath");
+  container.innerHTML = "";
+  const items = pharmaRevenue
+    .filter(d => d.causeIds.length > 0)
+    .map(d => {
+      const totalDeaths = d.causeIds.map(id => {
+        const c = causes.find(x => x.id === id);
+        return c ? c.deaths : 0;
+      }).reduce((a, b) => a + b, 0);
+      return { ...d, deaths: totalDeaths, perDeath: (d.rev * 1_000_000_000) / Math.max(1, totalDeaths) };
+    })
+    .sort((a, b) => b.perDeath - a.perDeath);
+  const max = d3.max(items, d => d.perDeath);
+  items.forEach(d => {
+    const width = 5 + (d.perDeath / max) * 92;
+    const val = d.perDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(1) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.area}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>$${d.rev}B revenue, ${d3.format(",")(d.deaths)} deaths</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderPharmaBars();
+renderPharmaPerDeath();
+</script>
+
+</body>
+</html>

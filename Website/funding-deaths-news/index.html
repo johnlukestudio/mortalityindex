@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The flagship view: every major US cause of death drawn three times. By research funding. By actual deaths. By news coverage. The lines connect the same cause across all three columns. Source: CDC NVSS, NIH RCDC, ProPublica Nonprofit Explorer, Shen et al. 2018." />
+<link rel="canonical" href="https://mortalityindex.com/funding-deaths-news/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/funding-deaths-news/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/funding-deaths-news/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/funding-deaths-news/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Funding · Deaths · News coverage — MortalityIndex" />
+<meta property="og:description" content="Every major US cause of death drawn three times: funding, deaths, news. The lines tell the story." />
+<meta property="og:url" content="https://mortalityindex.com/funding-deaths-news/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-funding-deaths-news.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Funding · Deaths · News coverage — MortalityIndex" />
+<meta name="twitter:description" content="Every major US cause of death drawn three times: funding, deaths, news." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-funding-deaths-news.png?v=1" />
+<title>Funding · Deaths · News coverage — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* Page-specific editorial tweaks. Site-wide editorial system is in styles.css. */
+  .fdn-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; margin-top: 36px;
+  }
+  .fdn-strip .item { background: var(--bg); padding: 28px 28px 30px; }
+  .fdn-strip .num {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.02em;
+    font-size: clamp(34px, 3.5vw, 54px); color: var(--accent); line-height: 1;
+    font-feature-settings: "tnum" 1;
+  }
+  .fdn-strip .label { color: var(--ink); font-size: 14px; font-weight: 600; margin-top: 14px; }
+  .fdn-strip .sub { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+  @media (max-width: 880px) { .fdn-strip { grid-template-columns: 1fr; } }
+
+  .fdn-flagship-card .chart-title h2 {
+    font-size: clamp(28px, 3vw, 42px) !important;
+    line-height: 1.15 !important;
+  }
+  .fdn-flagship-card { position: relative; padding: 56px 56px 64px !important; }
+  .fdn-flagship-card::before {
+    content: "Flagship"; position: absolute; top: 28px; right: 32px;
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700;
+  }
+  @media (max-width: 720px) { .fdn-flagship-card { padding: 32px 24px 36px !important; } }
+
+  .fdn-reading {
+    margin: 80px 0 0;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 96px; align-items: start;
+  }
+  .fdn-reading h2 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(36px, 4vw, 64px); line-height: 1.1; margin: 0;
+  }
+  .fdn-reading .body { font-size: 17px; line-height: 1.7; color: var(--ink-soft); max-width: 720px; }
+  .fdn-reading .body p { margin: 0 0 20px; }
+  .fdn-reading .body p:first-child::first-letter {
+    font-family: var(--display); font-weight: 800; color: var(--accent);
+    font-size: 84px; line-height: 0.85; float: left; margin: 6px 12px 0 0;
+  }
+  .fdn-reading .body strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 980px) { .fdn-reading { grid-template-columns: 1fr; gap: 32px; } }
+
+  .fdn-findings { margin-top: 80px; }
+  .fdn-findings .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media (max-width: 980px) { .fdn-findings .grid { grid-template-columns: 1fr; gap: 16px; } }
+  .fdn-finding { border-top: 1px solid var(--line); padding-top: 28px; }
+  .fdn-finding .ratio {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.025em;
+    font-size: clamp(40px, 4.5vw, 72px); color: var(--accent); line-height: 1;
+    font-feature-settings: "tnum" 1;
+  }
+  .fdn-finding .title {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.015em;
+    font-size: 22px; color: var(--ink); margin: 18px 0 10px; line-height: 1.25;
+  }
+  .fdn-finding .body { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+
+  .fdn-method {
+    margin-top: 80px;
+    padding: 40px 44px;
+    border: 1px solid var(--line); border-radius: 18px;
+    background: linear-gradient(180deg, #121620 0%, #EDE8DE 100%);
+  }
+  .fdn-method h3 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: 28px; margin: 0 0 18px;
+  }
+  .fdn-method p { color: var(--ink-soft); font-size: 15px; line-height: 1.65; margin: 0 0 14px; max-width: 920px; }
+  .fdn-method em { color: var(--ink); font-style: italic; }
+
+  .fdn-eyebrow {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+  }
+  .fdn-eyebrow::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/funding-deaths-news/#article",
+      "headline": "Funding · Deaths · News coverage",
+      "description": "The flagship view: every major US cause of death drawn three times. By research funding. By actual deaths. By news coverage. The lines connect the same cause across all three columns. Source: CDC NVSS, NIH RCDC, ProPublica Nonprofit Explorer, Shen et al. 2018.",
+      "image": "https://mortalityindex.com/og/og-funding-deaths-news.png",
+      "inLanguage": "en",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/funding-deaths-news/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/funding-deaths-news/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Funding · Deaths · News coverage",
+          "item": "https://mortalityindex.com/funding-deaths-news/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page">
+    <div class="kicker">The flagship view</div>
+    <h1>Funding<span class="mark"> · </span>Deaths<span class="mark"> · </span>News coverage.</h1>
+    <p class="lede">
+      Every major US cause of death drawn three times. Sized by <strong>research funding</strong>,
+      by <strong>actual deaths</strong>, and by <strong>news coverage</strong>. Where the lines run parallel,
+      the story is honest. Where they run diagonal, it is not.
+    </p>
+
+    <div class="fdn-strip">
+      <div class="item"><div class="num">$48B</div><div class="label">NIH research funding · FY2024</div><div class="sub">Plus disease-specific philanthropy, FAA / NHTSA / DHS</div></div>
+      <div class="item"><div class="num">3.1M</div><div class="label">US deaths · 2023</div><div class="sub">CDC NVSS final mortality</div></div>
+      <div class="item"><div class="num">25×</div><div class="label">Homicide's coverage-to-death ratio</div><div class="sub">News share / death share, Shen et al. 2018</div></div>
+    </div>
+  </header>
+
+  <div class="chart-card fdn-flagship-card">
+    <div class="chart-title">
+      <h2>Three views of the same body count.</h2>
+      <div class="sub">Circle area is proportional to value within each column. Lines connect the same cause across all three.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+      <a class="btn primary" href="/cancer-subtypes/" style="margin-left:auto;">Drill into cancer subtypes →</a>
+    </div>
+    <svg class="bubble-chart" id="bubbles"></svg>
+  </div>
+
+  <section class="fdn-reading">
+    <div>
+      <div class="fdn-eyebrow">How to read this</div>
+      <h2>Diagonal lines are arguments.</h2>
+    </div>
+    <div class="body">
+      <p>Each row is one cause of death. The same cause is plotted three times: how much money it gets, how many people it kills, and how often it makes the news. The line through the three columns is what tells you the story.</p>
+      <p>A horizontal line means the three are in proportion. The cause is funded as much as it kills, and covered as much as it kills. <strong>This is rare.</strong></p>
+      <p>A line that drops sharply from "deaths" to "news" means a cause is being ignored. A line that rises sharply means a cause is being amplified. The largest disparities tend to be the most policy-relevant ones.</p>
+      <p>Click any cause to pin it. Hover to trace it. Use the sort controls to re-rank by funding or news; the lines re-fan, and the asymmetries re-organize.</p>
+    </div>
+  </section>
+
+  <section class="fdn-findings">
+    <div class="fdn-eyebrow">What the chart says, in three numbers</div>
+    <div class="grid">
+      <div class="fdn-finding">
+        <div class="ratio">25×</div>
+        <div class="title">Homicide is over-covered, 25 to 1.</div>
+        <div class="body">Homicide accounts for ~0.7% of US deaths but roughly 18% of cause-of-death news coverage. The ratio has been roughly stable since the 1990s, despite homicide rates falling.</div>
+      </div>
+      <div class="fdn-finding">
+        <div class="ratio">$830</div>
+        <div class="title">COPD gets $830 per death.</div>
+        <div class="body">Chronic lower respiratory disease kills 145,000 Americans a year. NIH research funding works out to <strong>under a thousand dollars per death</strong>. Terrorism gets roughly $30 million per death.</div>
+      </div>
+      <div class="fdn-finding">
+        <div class="ratio">2.5%</div>
+        <div class="title">Heart disease gets 2.5% of the coverage.</div>
+        <div class="body">It kills about <strong>30%</strong> of us. The two numbers should be roughly the same. They aren't.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fdn-method">
+    <h3>Methodology</h3>
+    <p><strong>Deaths.</strong> CDC National Vital Statistics System (NVSS) final mortality, 2023 (the latest fully reported year). Categories follow CDC's broad cause-of-death groupings.</p>
+    <p><strong>Funding.</strong> NIH categorical research spending from the FY2024 RCDC table, blended with major disease-specific philanthropy from ProPublica's Nonprofit Explorer (Form 990 filings for the American Cancer Society, AHA, Komen, the Alzheimer's Association, and peers). Federal non-NIH research is added where relevant: NHTSA for road, FAA for aviation, DHS for terrorism.</p>
+    <p><strong>News coverage.</strong> Cause-of-death share of news coverage from <em>Shen, Marshall, Kennedy &amp; Greene-Smith (2018) "Death: Reality vs. Reported,"</em> as summarized by Our World in Data. Categories that emerged or shifted after 2018 (e.g. fentanyl-specific overdose) are estimated and labeled.</p>
+    <p><strong>What we don't do.</strong> We don't synthesize values to make the chart "feel right." If a cause isn't represented in the funding or coverage data sets, we leave it out rather than impute. Every figure is traceable to its source.</p>
+  </section>
+
+  <div class="mi-section-head">
+    <h2>Read deeper.</h2>
+    <div class="sub">The same gap, from three angles.</div>
+  </div>
+  <div class="dv-grid">
+    <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946">
+      <div class="dv-kicker">Funding</div>
+      <div class="dv-title">Five orders of magnitude in <strong>research dollars per death.</strong></div>
+      <div class="dv-thesis">From COPD's $830 per death to terrorism's $30M, the funding gap quantified cause by cause.</div>
+      <div class="dv-arrow">Open Death vs Funding  →</div>
+    </a>
+    <a class="dv-card" href="/death-vs-news/" style="--dv-accent:#F59E0B">
+      <div class="dv-kicker">News coverage</div>
+      <div class="dv-title">Heart disease kills 30%, gets <strong>2.5% of the coverage.</strong></div>
+      <div class="dv-thesis">News share vs death share for every major cause. The quiet killers get the remainder.</div>
+      <div class="dv-arrow">Open Death vs News  →</div>
+    </a>
+    <a class="dv-card" href="/death-vs-money-vs-media/" style="--dv-accent:#8B5CF6">
+      <div class="dv-kicker">3-way map</div>
+      <div class="dv-title">The <strong>2D map</strong> of funding-to-death and coverage-to-death.</div>
+      <div class="dv-thesis">Plots every major cause on two axes. Four quadrants of American attention.</div>
+      <div class="dv-arrow">Open the 3-way map  →</div>
+    </a>
+    <a class="dv-card" href="/anomalies/" style="--dv-accent:#EC4899">
+      <div class="dv-kicker">Anomalies</div>
+      <div class="dv-title">Every cause, ranked by <strong>coverage-to-death mismatch.</strong></div>
+      <div class="dv-thesis">The leaderboard of what we over- and under-report. Updated each pull.</div>
+      <div class="dv-arrow">Open Anomalies  →</div>
+    </a>
+    <a class="dv-card" href="/atlas/" style="--dv-accent:#3B82F6">
+      <div class="dv-kicker">The Atlas</div>
+      <div class="dv-title">Seven forces, 34 years, <strong>one map.</strong></div>
+      <div class="dv-thesis">Life expectancy, air pollution, GDP, heat, homicide, work hours, mortality. Indexed and overlaid.</div>
+      <div class="dv-arrow">Open the Atlas  →</div>
+    </a>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:money-vs-media");
+renderFooter();
+
+let mainSort = "deaths";
+function renderMain() {
+  renderBubbles(document.getElementById("bubbles"), causes, {
+    sort: mainSort,
+    onDrill: (d) => { if (d.id === "cancer") window.location.href = "/cancer-subtypes/"; }
+  });
+}
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mainSort = btn.dataset.sort;
+    renderMain();
+  });
+});
+renderMain();
+window.addEventListener("resize", renderMain);
+</script>
+
+</body>
+</html>

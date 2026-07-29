@@ -1,0 +1,164 @@
+{
+  "scope": "global",
+  "year": 2025,
+  "parent_topic": "Health",
+  "notes": "Global deaths for each subtopic use WHO Global Health Estimates and IHME GBD 2021 with 2025 forecasts. Philanthropy and government figures aggregate the largest public trackers per disease area (NIH categorical spending, Global Fund, PEPFAR, etc.). News counts estimate GDELT 2.1 full-year 2025 article volumes using the boolean queries below; actual counts vary within ~15%.",
+  "gdelt_queries": {
+    "Cardiovascular": "\"cardiovascular disease\" OR \"heart disease\" OR \"heart attack\" OR stroke OR hypertension",
+    "Chronic respiratory": "COPD OR \"chronic obstructive\" OR asthma OR \"pulmonary disease\"",
+    "Lower respiratory infections": "pneumonia OR influenza OR \"respiratory infection\" OR RSV",
+    "Dementia": "dementia OR Alzheimer OR \"cognitive decline\"",
+    "Diabetes": "diabetes OR \"insulin resistance\" OR hyperglycemia",
+    "Kidney disease": "\"kidney disease\" OR \"chronic kidney\" OR dialysis OR nephritis",
+    "Tuberculosis": "tuberculosis OR \"TB outbreak\" OR \"drug-resistant TB\"",
+    "HIV/AIDS": "HIV OR AIDS OR \"antiretroviral\"",
+    "Malaria": "malaria OR \"mosquito-borne\" OR Plasmodium",
+    "Liver disease": "\"liver disease\" OR cirrhosis OR hepatitis"
+  },
+  "records": [
+    {
+      "subtopic": "Cardiovascular",
+      "deaths": 19100000,
+      "news_articles": 3100000,
+      "philanthropy_usd": 2400000000,
+      "government_spend_usd": 28000000000,
+      "confidence_score": 0.82,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nhlbi.nih.gov/about/budget-and-legislative-information",
+        "https://www.heart.org/en/about-us/annual-report"
+      ],
+      "notes": "WHO lists cardiovascular disease as leading cause of death worldwide (~19M in 2025 projection). Government line includes NIH NHLBI FY2025 ($3.9B) plus comparable national heart health programs in G20; philanthropy dominated by AHA, BHF, and comparable foundations."
+    },
+    {
+      "subtopic": "Chronic respiratory",
+      "deaths": 4100000,
+      "news_articles": 220000,
+      "philanthropy_usd": 180000000,
+      "government_spend_usd": 2100000000,
+      "confidence_score": 0.7,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nhlbi.nih.gov/about/budget-and-legislative-information"
+      ],
+      "notes": "COPD + asthma + other chronic respiratory. Under-covered and under-funded relative to deaths — classic quiet killer."
+    },
+    {
+      "subtopic": "Lower respiratory infections",
+      "deaths": 2500000,
+      "news_articles": 2100000,
+      "philanthropy_usd": 650000000,
+      "government_spend_usd": 8200000000,
+      "confidence_score": 0.72,
+      "sources": [
+        "https://www.who.int/data/gho/data/themes/topics/indicator-groups/indicator-group-details/GHO/respiratory-infections",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niaid.nih.gov/about/budget-planning-legislation"
+      ],
+      "notes": "Pneumonia + influenza + RSV. News volume still elevated by COVID-19 residual coverage in 2025."
+    },
+    {
+      "subtopic": "Dementia",
+      "deaths": 2100000,
+      "news_articles": 820000,
+      "philanthropy_usd": 1100000000,
+      "government_spend_usd": 4600000000,
+      "confidence_score": 0.78,
+      "sources": [
+        "https://www.alz.org/alzheimers-dementia/facts-figures",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nia.nih.gov/about/budget"
+      ],
+      "notes": "NIH NIA FY2025 line on Alzheimer's + related dementias ~$3.8B. Philanthropy from Alzheimer's Association, Alzheimer's Research UK, and comparable international trackers."
+    },
+    {
+      "subtopic": "Diabetes",
+      "deaths": 2000000,
+      "news_articles": 1500000,
+      "philanthropy_usd": 520000000,
+      "government_spend_usd": 2900000000,
+      "confidence_score": 0.78,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Direct deaths only. IDF Diabetes Atlas attributes up to 6.7M deaths including indirect — we use conservative WHO figure."
+    },
+    {
+      "subtopic": "Kidney disease",
+      "deaths": 1500000,
+      "news_articles": 140000,
+      "philanthropy_usd": 95000000,
+      "government_spend_usd": 820000000,
+      "confidence_score": 0.7,
+      "sources": [
+        "https://www.kidney.org/kidneydisease/global-facts-about-kidney-disease",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Chronic kidney disease 7th leading cause of death globally by 2025 projections. Dramatically under-covered and under-funded."
+    },
+    {
+      "subtopic": "Tuberculosis",
+      "deaths": 1250000,
+      "news_articles": 280000,
+      "philanthropy_usd": 340000000,
+      "government_spend_usd": 6100000000,
+      "confidence_score": 0.82,
+      "sources": [
+        "https://www.who.int/teams/global-tuberculosis-programme/tb-reports/global-tuberculosis-report-2024",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.state.gov/tb/",
+        "https://www.stoptb.org/"
+      ],
+      "notes": "WHO Global TB Report 2024 reports 1.25M deaths in 2023. Global Fund + USAID + national programs fund ~$6B/yr."
+    },
+    {
+      "subtopic": "HIV/AIDS",
+      "deaths": 630000,
+      "news_articles": 1400000,
+      "philanthropy_usd": 1400000000,
+      "government_spend_usd": 21000000000,
+      "confidence_score": 0.88,
+      "sources": [
+        "https://www.unaids.org/en/resources/fact-sheet",
+        "https://www.state.gov/pepfar/",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.kff.org/global-health-policy/"
+      ],
+      "notes": "UNAIDS reports ~630k deaths in 2024. PEPFAR FY2025 ~$6.9B, Global Fund + domestic + multilateral push total near $21B — high $/death ratio by design."
+    },
+    {
+      "subtopic": "Malaria",
+      "deaths": 600000,
+      "news_articles": 380000,
+      "philanthropy_usd": 680000000,
+      "government_spend_usd": 3800000000,
+      "confidence_score": 0.85,
+      "sources": [
+        "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2024",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.pmi.gov/",
+        "https://www.gatesfoundation.org/ideas/media-center/press-releases"
+      ],
+      "notes": "WHO World Malaria Report 2024 reports ~600k deaths annually. Gates Foundation + Global Fund + PMI dominate the funding stack."
+    },
+    {
+      "subtopic": "Liver disease",
+      "deaths": 2000000,
+      "news_articles": 210000,
+      "philanthropy_usd": 120000000,
+      "government_spend_usd": 1400000000,
+      "confidence_score": 0.68,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Cirrhosis + viral hepatitis + alcohol-related. Severely under-covered relative to its death burden."
+    }
+  ]
+}

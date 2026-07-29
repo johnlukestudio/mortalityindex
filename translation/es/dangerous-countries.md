@@ -1,0 +1,28 @@
+# /dangerous-countries/
+
+- **SEO title:** Los países más peligrosos, de dos formas | MortalityIndex
+- **SEO description:** Los países más peligrosos del mundo, medidos de dos formas: homicidio intencional (UNODC) y muertes de tránsito (WHO). El lugar más letal depende por completo de la amenaza. Cada cifra citada.
+- **Social title:** Los lugares más peligrosos para estar vivo | MortalityIndex
+- **Social description:** El homicidio se concentra en el Caribe y América Latina. Las muertes de tránsito, en el África subsahariana y el Sudeste Asiático. Un país a salvo de una puede ser letal en la otra.
+- **Kicker:** El mundo · Peligro
+- **H1:** Los lugares más peligrosos para estar vivo.
+- **Lede:** Pregunta cuál es el país más letal y la respuesta honesta es: depende de a qué le temas.
+- **H2:** Muertes por violencia y por el tránsito, por cada 100 000 personas
+- **Sub:** Dos lentes sobre el peligro nacional. Cambia entre ellos y el mapa del mundo se vuelve a dibujar.
+- **Button:** Por homicidio UNODC
+- **Button:** Por muertes de tránsito WHO
+- **Lede:** La violencia y el tránsito dibujan dos mapas distintos. El homicidio intencional se concentra en el Caribe y América Latina, donde Jamaica, Ecuador y Haití superan los 40 asesinatos por cada 100 000. La muerte de tránsito se concentra en otra parte por completo: el África subsahariana y el Sudeste Asiático, donde Zimbabue, la República Democrática del Congo y Vietnam pierden más gente en la carretera que la que la mayoría de los países pierde por homicidio. Una nación puede estar cerca de la cima de una lista y cerca del fondo de la otra. No hay un solo ranking del peligro, solo un ranking por amenaza.
+- **H2:** Dos mapas distintos del peligro
+- **Sub:** Homicidio en el eje horizontal, muertes de tránsito en el vertical, para los países medidos en ambos. El lugar donde queda un país te dice qué amenaza domina.
+- **Lede:** Estados Unidos queda casi exactamente en la mira: una tasa de homicidio cercana al promedio mundial y una tasa de muertes de tránsito también cercana. Ordinario para los estándares globales, y un caso atípico para los del mundo rico, porque todos los demás países ricos aquí se agrupan en la esquina segura, con menos de tres muertes por cada 100 000 en la carretera y cerca de una por homicidio. China es la división más marcada de todas: cerca del fondo de la lista de homicidios y cerca de la mitad de la de tránsito. Estar a salvo de un tipo de muerte no te dice casi nada sobre el otro.
+- **Toggle:** Ver la tabla de datos completa
+- **H2:** Sigue explorando
+- **Sub:** Más del mundo, mapeado por cómo muere.
+- **Link title:** El Atlas →
+- **Link desc:** Siete capas globales en un mapa mundial.
+- **Link title:** Homicidio, de cerca →
+- **Link desc:** EE. UU. a 4–8× sus países pares.
+- **Link title:** Medio de transporte →
+- **Link desc:** Motocicleta vs avión: una diferencia de 3000×.
+- **Link title:** El Mapa de Reemplazo →
+- **Link desc:** Qué poblaciones se están reduciendo.

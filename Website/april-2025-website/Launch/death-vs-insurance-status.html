@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Insurance Status. Being uninsured in the US is associated with 25,000 to 45,000 excess deaths per year. Medicaid expansion states show measurable mortality improvements over non-expansion states." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-insurance-status.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Insurance Status: the mortality cost of being uninsured | MortalityIndex" />
+<meta property="og:description" content="IOM 2002, Wilper 2009, and Medicaid-expansion quasi-experimental evidence on coverage and death." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-insurance-status.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Insurance Status | MortalityIndex" />
+<meta name="twitter:description" content="The mortality cost of being uninsured in the US." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Insurance Status | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Insurance Status</div>
+    <h1>Being uninsured kills <span class="mark">about 30,000</span> Americans a year.</h1>
+    <p class="lede">
+      The Institute of Medicine's 2002 report estimated 18,000 excess deaths a year among uninsured US adults. Wilper and coauthors'
+      2009 American Journal of Public Health study, using NHANES follow-up, put the figure at about 45,000. The Sommers, Baicker,
+      and Epstein 2012 NEJM study of three state Medicaid expansions found a 6.1% mortality decline in expansion counties relative
+      to controls. Since the ACA's 2014 Medicaid expansion, quasi-experimental studies consistently find lower all-cause mortality
+      in expansion states. The mid-range estimate: being uninsured is associated with roughly 25,000 to 45,000 preventable US deaths
+      per year.
+    </p>
+    <p class="lede small">
+      Sources: IOM "Care Without Coverage: Too Little, Too Late" 2002, Wilper et al AJPH 2009 "Health Insurance and Mortality in US
+      Adults", Sommers et al NEJM 2012 "Mortality and Access to Care among Adults after State Medicaid Expansions", Miller et al
+      QJE 2021 "Medicaid and Mortality: New Evidence from Linked Survey and Administrative Data", KFF coverage trends 2023.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="insStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Estimated annual US excess deaths from uninsurance</h2>
+      <div class="sub">Published estimates by study. All measure excess mortality among uninsured US adults 18-64.</div>
+    </div>
+    <div id="insStudyBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Medicaid expansion vs non-expansion states</h2>
+      <div class="sub">Adult mortality difference after 2014 ACA Medicaid expansion. Expansion states saw lower all-cause mortality.</div>
+    </div>
+    <div id="insStateBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Coverage is a mortality variable, not just a financial one</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~30,000 excess deaths a year</div><div class="ratio">mid-range estimate</div></div>
+        <div class="body">
+          Across IOM 2002, Wilper 2009, and the Miller 2021 QJE Medicaid-mortality panel, the consensus estimate for US excess
+          deaths associated with uninsurance ranges from 25,000 to 45,000 adults a year. For scale, that is in the same order
+          of magnitude as all US motor-vehicle deaths or all US firearm suicides.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Medicaid expansion cut mortality</div><div class="ratio">Miller QJE 2021</div></div>
+        <div class="body">
+          Miller, Johnson, and Wherry's 2021 Quarterly Journal of Economics paper used linked Census-IRS-death records to show
+          that ACA Medicaid expansion reduced all-cause adult mortality by 0.13 percentage points, with larger effects for older
+          adults and those with chronic conditions. The authors estimate 19,200 averted deaths among 55-64 year olds from 2014 to 2017.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Coverage gaps concentrate in 10 states</div><div class="ratio">KFF 2023</div></div>
+        <div class="body">
+          As of 2024, 10 US states have not adopted ACA Medicaid expansion. Uninsured rates in those states run 2 to 3 times the
+          expansion-state average. The "coverage gap" population, adults below the poverty line in non-expansion states who earn
+          too little to qualify for marketplace subsidies, is about 1.5 million people, concentrated in Texas, Florida, Georgia,
+          and Mississippi.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Hospital closures follow non-expansion</div><div class="ratio">Sheps Center UNC</div></div>
+        <div class="body">
+          Rural hospital closures since 2010 have concentrated in non-Medicaid-expansion states. The Sheps Center at UNC reports
+          that 75% of closed rural hospitals since 2013 are in non-expansion states. Hospital closure is an independent risk
+          factor for local mortality, particularly for time-sensitive conditions like heart attack, stroke, and trauma.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:insurance-status");
+renderFooter();
+renderLateralNav("lateralNav", "insurance-status");
+
+const insStats = [
+  { label: "IOM 2002 estimate",           value: "18,000",   unit: "annual excess US deaths",     source: "IOM 2002" },
+  { label: "Wilper 2009 estimate",        value: "44,800",   unit: "annual excess US deaths",     source: "AJPH 2009" },
+  { label: "Medicaid-expansion effect",   value: "0.13 pp",  unit: "lower all-cause mortality",   source: "Miller QJE 2021" },
+  { label: "States without expansion",    value: "10",       unit: "as of 2024",                  source: "KFF" }
+];
+
+(function(){
+  const host = document.getElementById("insStats");
+  host.innerHTML = "";
+  insStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Published estimates of US excess deaths from uninsurance, annual.
+const insStudies = [
+  { name: "Wilper et al (AJPH 2009)",           deaths: 44800, color: "#7F1D1D" },
+  { name: "Dor et al (Urban Institute 2008)",    deaths: 35327, color: "#B91C1C" },
+  { name: "Woolhandler / Himmelstein 2017",      deaths: 29000, color: "#DC2626" },
+  { name: "IOM Care Without Coverage 2002",      deaths: 18000, color: "#EF4444" },
+  { name: "KFF / Commonwealth synthesis 2020",   deaths: 26000, color: "#F59E0B" }
+];
+
+// Mortality gap after 2014 Medicaid expansion. Annual all-cause deaths per 100k adults 20-64.
+const insStates = [
+  { name: "Expansion states, 2014-2017 avg",    rate: 320, color: "#065F46" },
+  { name: "Non-expansion states, 2014-2017",    rate: 362, color: "#DC2626" },
+  { name: "Expansion 55-64 cohort",             rate: 740, color: "#059669" },
+  { name: "Non-expansion 55-64 cohort",         rate: 846, color: "#B91C1C" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => (b.deaths ?? b.rate) - (a.deaths ?? a.rate));
+  const max = d3.max(sorted, d => d.deaths ?? d.rate);
+  sorted.forEach(d => {
+    const val = d.deaths ?? d.rate;
+    const width = 5 + (val / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(val)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(val)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("insStudyBars", insStudies, v => d3.format(",")(v), "annual US deaths");
+renderBarList("insStateBars", insStates,  v => d3.format(",")(v), "per 100,000 adults 20-64");
+</script>
+
+</body>
+</html>

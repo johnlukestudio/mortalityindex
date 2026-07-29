@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MortalityIndex — What Actually Kills Americans vs. What Gets the News</title>
+<meta name="description" content="MortalityIndex visualizes the gap between what actually kills Americans, what gets news coverage, and what gets research funding. CDC death data, NIH funding, and news coverage, side by side." />
+<meta name="keywords" content="mortality statistics, CDC death data, NIH funding, news coverage disparity, leading causes of death, data visualization, public health" />
+<meta name="author" content="John-Luke" />
+<meta name="theme-color" content="#0e0f12" />
+<link rel="canonical" href="https://mortalityindex.com/" />
+
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="MortalityIndex — What Actually Kills Americans vs. What Gets the News" />
+<meta property="og:description" content="What ends American lives looks almost nothing like what ends up on the news or what gets funding. See the gap, visualized." />
+<meta property="og:url" content="https://mortalityindex.com/" />
+<meta property="og:image" content="https://mortalityindex.com/og-image.png?v=2" />
+<meta property="og:image:secure_url" content="https://mortalityindex.com/og-image.png?v=2" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MortalityIndex. What actually ends human lives looks almost nothing like what we talk about." />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MortalityIndex — Deaths vs. News vs. Funding" />
+<meta name="twitter:description" content="What actually kills Americans vs. what gets the news. A data visualization of the attention gap." />
+<meta name="twitter:image" content="https://mortalityindex.com/og-image.png?v=2" />
+<meta name="twitter:image:alt" content="MortalityIndex. What actually ends human lives looks almost nothing like what we talk about." />
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">US · latest full-year data</div>
+    <h1><span class="mark">Mortality</span>Index</h1>
+    <p class="lede">
+      What actually ends American lives looks almost nothing like what ends up on the news, or what gets funding.
+      Each cause below is drawn three times: sized by <strong>total US funding</strong>, by <strong>actual deaths</strong>,
+      and by <strong>news coverage</strong>. The lines show where those three pictures diverge.
+    </p>
+    <p class="lede small">
+      Deaths are from the CDC's National Vital Statistics System (2023 data).
+      Funding blends NIH categorical research spending (FY2024 RCDC table) with major disease-specific charitable giving
+      from ProPublica's Nonprofit Explorer (Form 990 filings for ACS, AHA, Komen, Alzheimer's Association and peers),
+      plus federal non-NIH research from NHTSA, FAA and DHS where relevant.
+      News coverage shares come from Shen et al. (2018), <em>Death: Reality vs. Reported</em>, as summarized by Our World in Data,
+      with post-2018 categories estimated and labeled.
+    </p>
+    <div class="hint">Hover a circle to trace one cause across all three columns. Click to pin. Dashed circles can be drilled into.</div>
+  </header>
+
+  <div class="carousel" id="statCarousel" aria-label="Disparity highlights">
+    <button class="carousel-arrow prev" aria-label="Previous stat">‹</button>
+    <div class="carousel-track"></div>
+    <button class="carousel-arrow next" aria-label="Next stat">›</button>
+    <div class="carousel-dots"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Funding · Deaths · News coverage</h2>
+      <div class="sub">Circle area is proportional to value within each column</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+      <a class="btn primary" href="cancer-subtypes.html" style="margin-left:auto;">Explore cancer subtypes →</a>
+    </div>
+    <svg class="bubble-chart" id="bubbles"></svg>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("home");
+renderFooter();
+initCarousel("statCarousel", disparityStats);
+
+let mainSort = "deaths";
+function renderMain() {
+  renderBubbles(document.getElementById("bubbles"), causes, {
+    sort: mainSort,
+    onDrill: (d) => { if (d.id === "cancer") window.location.href = "cancer-subtypes.html"; }
+  });
+}
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mainSort = btn.dataset.sort;
+    renderMain();
+  });
+});
+renderMain();
+window.addEventListener("resize", renderMain);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Air Pollution. PM2.5 attributable US deaths run around 100,000 to 140,000 a year, more than homicide, motor-vehicle crashes, and firearm suicides combined." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-air-pollution.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Air Pollution: the silent leading accidental killer | MortalityIndex" />
+<meta property="og:description" content="Health Effects Institute and Global Burden of Disease US PM2.5 deaths, by source and by condition triggered." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-air-pollution.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Air Pollution | MortalityIndex" />
+<meta name="twitter:description" content="US PM2.5 attributable mortality, by source and by disease." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Air Pollution | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Air Pollution</div>
+    <h1>The air kills more than <span class="mark">homicide, crashes, and firearm suicide combined</span>.</h1>
+    <p class="lede">
+      Fine particulate matter, PM2.5, is the biggest environmental killer in the United States. Estimates vary by method, but the central
+      range is roughly 100,000 to 140,000 attributable US deaths a year. Homicide is about 25,000. Motor-vehicle crashes are about 42,000.
+      Firearm suicide is about 27,000. Air pollution kills more than all three added together, every year, in a country where air quality
+      is supposed to be a solved problem.
+    </p>
+    <p class="lede small">
+      Sources: Health Effects Institute State of Global Air 2023, IHME Global Burden of Disease 2019 US extract, Thurston et al American
+      Journal of Respiratory and Critical Care Medicine 2020, EPA Second Prospective Study of the Clean Air Act. Point estimate used here:
+      ~107,000 US PM2.5-attributable deaths a year, consistent with Thurston et al, with a plausible range of 85,000 to 200,000 depending
+      on exposure-response model.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="apStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where the PM2.5 comes from</h2>
+      <div class="sub">Attributable US deaths by emission source. Traffic, power generation, and residential combustion lead. Wildfire smoke is the fastest-rising category.</div>
+    </div>
+    <div id="apSourceBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What air pollution actually kills people with</h2>
+      <div class="sub">PM2.5 does not appear on death certificates. It shows up as heart attack, stroke, lung cancer, and COPD. Estimated share of attributable deaths by cause.</div>
+    </div>
+    <div id="apCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A rounding error on the news, a six-digit number in the ledger</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~107,000 deaths a year</div><div class="ratio">vs ~25k homicides</div></div>
+        <div class="body">
+          The central PM2.5 mortality estimate is roughly four times the US homicide count and more than double the motor-vehicle crash
+          count. Coverage is inverted: homicide runs nightly on local news, air pollution deaths appear in journals. The disease pathway
+          is slow, per-death attribution is statistical, and cameras do not show up at the scene of a heart attack triggered by particulate.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Wildfire smoke, now 10 to 20k</div><div class="ratio">doubled since 2010</div></div>
+        <div class="body">
+          Western wildfire smoke used to be a regional summer problem. It is now a national mortality driver. Canadian smoke pushed New
+          York City's AQI above 400 for multiple days in 2023. Modeled PM2.5 from US wildfires rose from roughly 20% of Western particulate
+          in 2010 to over 50% in 2020. Deaths attributable to smoke-only exposure are tracking upward.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Traffic proximity doubles risk</div><div class="ratio">HEI Panel 17</div></div>
+        <div class="body">
+          HEI's long-term near-roadway panel found living within 300m of a major highway is associated with measurably higher rates of
+          cardiovascular death, childhood asthma, and low birth weight. The US has an estimated 45 million people living in that zone.
+          Zoning and freeway routing decisions made in the 1950s remain the single biggest determinant of who breathes the most traffic
+          particulate today.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Disparity: Black and low-income disproportionately exposed</div><div class="ratio">1.5x average</div></div>
+        <div class="body">
+          PM2.5 exposure in the US is not evenly distributed. Published EPA and EPA-Harvard work puts Black Americans' average PM2.5
+          exposure roughly 1.5 times the national mean, and low-income census tracts 1.3 times. The attributable-mortality gap is not
+          about smoking rates or diet. It is about where power plants and major freight corridors were built.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:airpollution");
+renderFooter();
+renderLateralNav("lateralNav", "airpollution");
+
+const apStats = [
+  { label: "US PM2.5-attributable deaths",    value: "~107k",   unit: "annual, central estimate",         source: "Thurston et al 2020" },
+  { label: "EPA PM2.5 standard",              value: "9.0",     unit: "µg/m³ annual, revised 2024",       source: "EPA NAAQS" },
+  { label: "Population living near highway",  value: "~45M",    unit: "within 300m, elevated risk",       source: "HEI Panel 17" },
+  { label: "Wildfire-smoke PM2.5 in US West", value: "~50%",    unit: "of regional total, up from ~20%",  source: "Burke et al PNAS 2021" }
+];
+
+(function(){
+  const host = document.getElementById("apStats");
+  host.innerHTML = "";
+  apStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Attributable US deaths by source, central estimates. Sums to ~107k.
+const apBySource = [
+  { name: "On-road transportation",      deaths: 22000, color: "#EF4444" },
+  { name: "Power generation",            deaths: 17000, color: "#F59E0B" },
+  { name: "Wildfires (direct)",          deaths: 15000, color: "#B91C1C" },
+  { name: "Industrial + commercial",     deaths: 14000, color: "#0891B2" },
+  { name: "Residential (stoves, heat)",  deaths: 13000, color: "#7C3AED" },
+  { name: "Agriculture + ammonia",       deaths: 12000, color: "#059669" },
+  { name: "Construction + dust",         deaths:  6000, color: "#A16207" },
+  { name: "Shipping + rail",             deaths:  5000, color: "#6B7280" },
+  { name: "Aviation",                    deaths:  3000, color: "#1E40AF" }
+];
+
+// PM2.5 attributable share by underlying condition (GBD 2019 US mix).
+const apByCause = [
+  { name: "Ischemic heart disease",    deaths: 45000, color: "#DC2626" },
+  { name: "Stroke",                    deaths: 18000, color: "#0EA5E9" },
+  { name: "Lung cancer",               deaths: 14000, color: "#B91C1C" },
+  { name: "COPD + chronic lung",       deaths: 13000, color: "#F59E0B" },
+  { name: "Lower respiratory infection", deaths: 9000, color: "#7C3AED" },
+  { name: "Type 2 diabetes",           deaths:  4500, color: "#059669" },
+  { name: "Neonatal + birth outcomes", deaths:  3500, color: "#DB2777" }
+];
+
+function renderBarList(containerId, items, unit) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} US deaths per year</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("apSourceBars", apBySource);
+renderBarList("apCauseBars", apByCause);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Cuidados al final de la vida. Cerca del 25 % del gasto de Medicare durante toda la vida se destina al último año de vida. Costo médico del último año por causa frente al gasto en prevención." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-end-of-life/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Cuidados al final de la vida: 25 % de Medicare en el último año — MortalityIndex" />
+<meta property="og:description" content="Cerca del 25 % de todo el gasto de Medicare ocurre en el último año de vida. Compara el costo médico del último año por causa frente a lo que gastamos en prevención." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-end-of-life/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Cuidados al final de la vida — MortalityIndex" />
+<meta name="twitter:description" content="Donde la cuenta del último año se encuentra con el presupuesto de prevención." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Cuidados al final de la vida — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-end-of-life/#article",
+      "headline": "Muerte vs Cuidados al final de la vida",
+      "description": "Muerte vs Cuidados al final de la vida. Cerca del 25 % del gasto de Medicare durante toda la vida se destina al último año de vida. Costo médico del último año por causa frente al gasto en prevención.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-end-of-life/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-end-of-life/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Cuidados al final de la vida",
+          "item": "https://mortalityindex.com/es/death-vs-end-of-life/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Cuidados al final de la vida</div>
+    <h1>Cerca del <span class="mark">25 %</span> de Medicare se gasta en el último año de vida.</h1>
+    <p class="lede">Medicare paga cerca de 2,9 millones de muertes estadounidenses al año.</p>
+    <p class="lede small">
+      Fuentes: Kaiser Family Foundation, Dartmouth Atlas of Health Care, tablas de inscripción y gasto de Medicare de los CMS. La cifra del 25 %
+      es un promedio entre los beneficiarios de Medicare fallecidos; la distribución está muy sesgada hacia la derecha, con las muertes en cuidados intensivos costando de 3 a 4 veces más.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="eolStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Gasto médico del último año frente a financiamiento de investigación, por causa</h2>
+      <div class="sub">Barra izquierda: gasto del último año de vida para todas las muertes de esta causa, en EE. UU., al año. Barra derecha: financiamiento de investigación para la misma causa.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="eolTotal">Ordenar por gasto del último año</button>
+      <button class="btn" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="eolPerDeath">Ordenar por gasto por muerte</button>
+    </div>
+    <div id="eolBars"></div>
+  </div>
+
+  <p class="lede small">Los análisis de Kaiser Family Foundation y Dartmouth Atlas llegan una y otra vez a
+      la misma cifra: cerca de una cuarta parte de todos los dólares de Medicare van a beneficiarios en sus últimos doce meses de vida, y cerca de una
+      décima parte en el último mes. Por beneficiario fallecido, eso equivale a unos 80 000 dólares gastados en el último año de vida. Frente a eso, el
+      presupuesto federal total de investigación para prevenir las muertes de la próxima cohorte es una fracción de la cuenta del último año.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Proporción prevención-tratamiento</h2>
+      <div class="sub">Por cada dólar de financiamiento de investigación, cuántos dólares ya gastamos pagando los últimos doce meses de la enfermedad.</div>
+    </div>
+    <div id="eolRatio"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Pagar el problema en lugar de resolverlo</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Alzhéimer, la larga despedida</div><div class="ratio">~$140k/muerte</div></div>
+        <div class="body">
+          116 000 muertes al año, cada una precedida por un último año que incluye cuidado custodial, estadías en residencias geriátricas y hospicio.
+          La cuenta del último año por muerte de alzhéimer ronda los 140 000 dólares, la más alta de la lista. El financiamiento de investigación del
+          alzhéimer es de unos 3700 millones de dólares al año. El país ya gasta más de cuatro veces esa cantidad cada año solo en los últimos doce meses.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Cáncer, $120k por último año</div><div class="ratio">~$75B/año</div></div>
+        <div class="body">
+          620 000 muertes multiplicadas por unos 120 000 dólares de cuidado del último año de vida cada una. La cuenta nacional del último año solo
+          para las muertes por cáncer ronda los 75 000 millones de dólares, casi el doble de todo el presupuesto de investigación del NIH, de 48 000
+          millones. Proporción investigación-cuenta del último año: cerca de 1 a 10.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Sobredosis y homicidio, el extremo casi en cero</div><div class="ratio">~$5k/muerte</div></div>
+        <div class="body">
+          Estas muertes ocurren rápido, casi siempre fuera de los sistemas hospitalarios. Los costos médicos del último año son mínimos, entre 5000
+          y 10 000 dólares por muerte. El peso económico de estas causas recae casi por completo en ingresos perdidos, recaudación fiscal perdida y
+          gasto en justicia penal, no en cuidados al final de la vida. Eso cambia dónde realmente rendirían los dólares de prevención.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Enfermedad renal, la diálisis como partida permanente</div><div class="ratio">~$120k/muerte</div></div>
+        <div class="body">
+          58 000 muertes por enfermedad renal al año, pero el costo del último año de vida lo impulsa la diálisis, que suele extenderse durante años
+          antes de la muerte. El gasto del último año por muerte ronda los 120 000 dólares. El financiamiento de investigación renal es de unos
+          770 millones, una de las brechas prevención-tratamiento más amplias del sitio.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:end-of-life");
+renderFooter();
+renderLateralNav("lateralNav", "end-of-life");
+
+// Stat strip
+(function(){
+  const host = document.getElementById("eolStats");
+  host.innerHTML = "";
+  const stats = [
+    { label: "$ de Medicare en el último año de vida",   value: "~25%",  unit: "parte del gasto de por vida",           source: "KFF / Dartmouth" },
+    { label: "$ de Medicare en el último mes de vida",   value: "~10%",  unit: "parte del gasto de por vida",           source: "KFF / Dartmouth" },
+    { label: "Gasto promedio del último año por fallecido", value: "~$80k", unit: "beneficiarios de Medicare",          source: "CMS / KFF" },
+    { label: "Gasto total de Medicare en EE. UU., año fiscal 2023", value: "$839B", unit: "todos los beneficiarios, todas las causas", source: "CMS" }
+  ];
+  stats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+let eolSort = "eolTotal";
+
+function renderEolBars() {
+  const container = document.getElementById("eolBars");
+  container.innerHTML = "";
+  const sortKey = { eolTotal: "eolTotal", deaths: "deaths", eolPerDeath: "eolPerDeath" }[eolSort];
+  const items = [...causes].filter(c => c.eolTotal > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const max = d3.max(items, d => d.eolTotal);
+  const min = Math.max(1, d3.min(items, d => d.eolTotal));
+  const maxLog = Math.log10(max);
+  const minLog = Math.log10(min);
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.eolTotal)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const bn = d.eolTotal / 1000;
+    const amount = bn >= 10 ? "$" + bn.toFixed(0) + "B" : bn >= 1 ? "$" + bn.toFixed(1) + "B" : "$" + Math.round(d.eolTotal) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes, $${d3.format(",")(d.eolPerDeath)} en el último año, $${d.funding}M en investigación</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderRatio() {
+  const container = document.getElementById("eolRatio");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.eolTotal > 0 && c.funding > 0).map(c => ({
+    ...c,
+    ratio: c.eolTotal / c.funding
+  })).sort((a, b) => b.ratio - a.ratio);
+  const max = d3.max(items, d => d.ratio);
+  items.forEach(d => {
+    const width = 5 + (d.ratio / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>$${(d.eolTotal/1000).toFixed(1)}B en el último año, $${d.funding}M en investigación</span>
+        </div>
+      </div>
+      <div class="score">${Math.round(d.ratio)}x</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    eolSort = btn.dataset.sort;
+    renderEolBars();
+  });
+});
+
+renderEolBars();
+renderRatio();
+</script>
+
+</body>
+</html>

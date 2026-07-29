@@ -1,0 +1,1982 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="La causa número uno de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que sale en las noticias. Dos personas mueren cada segundo, 62 millones al año. Míralo en vivo y luego ve la brecha completa. Datos de CDC, WHO, IHME, ONU y NIH, sin editar." />
+<link rel="canonical" href="https://mortalityindex.com/es/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="MortalityIndex: de lo que hablamos frente a lo que de verdad nos mata" />
+<meta property="og:description" content="La principal causa de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que tememos. Dos muertes por segundo, 62 millones al año." />
+<meta property="og:url" content="https://mortalityindex.com/es/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-home-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MortalityIndex: de lo que hablamos frente a lo que de verdad nos mata" />
+<meta name="twitter:description" content="La principal causa de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que tememos." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-home-es.png?v=1" />
+<title>MortalityIndex — Lo que de verdad acaba con las vidas humanas</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- Corsario Variable (display titles) via Adobe Fonts -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin />
+<link rel="stylesheet" href="https://use.typekit.net/kdx4ebb.css" />
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+
+<style>
+  /* ============================================================
+     MortalityIndex — Paper edition (home only)
+     Other pages remain on the dark editorial system in styles.css.
+     ============================================================ */
+  :root {
+    --paper: #EDE8DE;
+    --paper-shade: #E4DED2;
+    --paper-warm: #F4EFE6;
+    --ink: #1E1B18;
+    --ink-soft: #3A342D;
+    --ink-medium: #6A6459;
+    --muted: #8C8478;
+    --line: #C6BEAF;
+    --line-soft: #D6CFC0;
+    --accent: #C33A34;
+    --accent-hover: #A22E28;
+    --map: #B4AC98;
+    --map-line: #8C8478;
+    --card-bg: #F4EFE6;
+    --card-border: #CFC6B5;
+    /* Leading-cause choropleth palette — muted risograph earth tones on cream */
+    --cause-cardio: #A84B32;   /* burnt sienna — the dominant killer */
+    --cause-cancer: #4C5D6E;   /* slate — the high-income north */
+    --cause-infect: #C08A2E;   /* ochre — the communicable band */
+    --cause-none:   #CFC7B6;   /* dimmed / no-data */
+    --display: "corsario-variable", "Fraunces", Georgia, "Times New Roman", serif;
+    --grotesque: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * , *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--grotesque);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* ---------- NAV BAR ------------------------------------------- */
+  .p-nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 40px;
+    background: rgba(237, 232, 222, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(198, 190, 175, 0.5);
+  }
+  .p-brand { display: inline-flex; align-items: center; color: var(--ink); line-height: 0; }
+  .p-brand-logo { height: 36px; width: auto; display: block; }
+
+  .p-nav-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+  }
+  .p-nav-link {
+    position: relative;
+    padding: 8px 16px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-soft);
+    background: transparent; border: none; cursor: pointer;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: color 0.15s, background 0.15s;
+    font-family: inherit;
+  }
+  .p-nav-link:hover { color: var(--ink); }
+  .p-nav-link.is-active {
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 0 0 1px rgba(198,190,175,0.4);
+  }
+  .p-nav-link .caret { width: 10px; height: 10px; opacity: 0.55; }
+  .p-nav-search {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    background: transparent; border: none; cursor: pointer;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px; font-weight: 500;
+    margin-left: 4px;
+    font-family: inherit;
+  }
+  .p-nav-search:hover { color: var(--ink); }
+  .p-nav-search svg { width: 14px; height: 14px; }
+  .p-nav-search .kbd {
+    font-family: var(--grotesque);
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    color: var(--ink-medium);
+  }
+  .p-nav-link.is-open { color: var(--ink); background: var(--paper); box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 0 0 1px rgba(198,190,175,0.4); }
+  .p-nav-link.is-open .caret { transform: rotate(180deg); }
+  .p-nav-link .caret { transition: transform 0.2s; }
+
+  /* ---------- MEGA DROPDOWN ------------------------------------- */
+  .p-mega-root {
+    position: fixed; top: 79px; left: 0; right: 0;
+    z-index: 95;
+    pointer-events: none;
+  }
+  .p-mega {
+    position: absolute; top: 0; left: 0; right: 0;
+    background: var(--paper-warm);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 24px 48px rgba(30,27,24,0.10);
+    padding: 44px 56px 52px;
+    opacity: 0; transform: translateY(-10px);
+    transition: opacity 0.22s, transform 0.22s;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .p-mega.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
+  .p-mega-grid {
+    max-width: 1500px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.15fr repeat(var(--cols, 4), 1fr);
+    gap: 48px;
+  }
+  .p-mega-feature { border-right: 1px solid var(--line); padding-right: 40px; }
+  .p-mega-feature .k {
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium);
+  }
+  .p-mega-feature .k::before {
+    content: ""; display: inline-block; width: 22px; height: 1px; background: var(--accent);
+    margin-right: 10px; vertical-align: middle;
+  }
+  .p-mega-feature h3 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: 30px; line-height: 1.06; color: var(--ink);
+    margin: 16px 0 12px;
+  }
+  .p-mega-feature p { font-size: 13.5px; line-height: 1.55; color: var(--ink-medium); margin: 0 0 20px; }
+  .p-mega-feature .cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    border-bottom: 1px solid var(--accent); padding-bottom: 4px;
+    transition: gap 0.15s;
+  }
+  .p-mega-feature .cta:hover { gap: 12px; }
+  .p-mega-col h4 {
+    font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
+    color: var(--ink-medium);
+    margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+  .p-mega-col ul { list-style: none; margin: 0; padding: 0; }
+  .p-mega-col li { margin: 0 0 12px; }
+  .p-mega-col li a { display: block; line-height: 1.22; }
+  .p-mega-col .il {
+    display: block;
+    font-family: var(--display); font-size: 15px; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--ink);
+    transition: color 0.15s;
+  }
+  .p-mega-col .id { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .p-mega-col li a:hover .il { color: var(--accent); }
+  @media (max-width: 1100px) {
+    .p-mega-grid { grid-template-columns: repeat(3, 1fr); }
+    .p-mega-feature { grid-column: 1 / -1; border-right: none; padding-right: 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  }
+
+  /* ---------- HERO STAGE ---------------------------------------- */
+  .p-stage {
+    min-height: 100vh;
+    padding: 104px 56px 32px;
+    display: grid;
+    grid-template-columns: minmax(400px, 40%) 1fr;
+    gap: 56px;
+    position: relative;
+    align-items: center;
+  }
+
+  /* Left column — headline + counter */
+  .p-left { display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+  .p-kicker-bars { display: flex; gap: 8px; margin-bottom: 22px; align-items: center; }
+  .p-kicker-bars span { height: 8px; border-radius: 0; display: block; background: var(--line); opacity: 0.45; }
+  .p-kicker-bars span:nth-child(1) { width: 48px; background: var(--ink-medium); }
+  .p-kicker-bars span:nth-child(2) { width: 20px; }
+  .p-kicker-bars span:nth-child(3) { width: 14px; }
+  .p-kicker-bars span:nth-child(4) { width: 40px; background: var(--ink-medium); }
+  .p-kicker-bars span:nth-child(5) { width: 12px; }
+  .p-kicker-bars span:nth-child(6) { width: 18px; }
+  .p-kicker-bars span:nth-child(7) { width: 34px; background: var(--ink-medium); }
+
+  .p-headline {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(38px, 4.2vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin: 0 0 24px;
+    max-width: 620px;
+  }
+  .p-kicker {
+    font-family: var(--grotesque);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink-medium);
+    margin-bottom: 40px;
+  }
+
+  /* Global counter card */
+  .p-counter {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 0;
+    padding: 24px 28px 26px;
+    max-width: 460px;
+    position: relative;
+  }
+  .p-counter-mark {
+    display: inline-block; width: 10px; height: 10px;
+    background: var(--accent); border-radius: 0;
+    margin-bottom: 12px;
+  }
+  .p-counter-label {
+    color: var(--ink-medium);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+    line-height: 1.4; margin-bottom: 6px; max-width: 360px;
+  }
+  .p-counter-num {
+    font-family: var(--display);
+    font-size: clamp(72px, 8vw, 128px);
+    font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
+    color: var(--ink); font-feature-settings: "tnum" 1, "lnum" 1;
+    margin: 2px 0 14px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  }
+  .p-counter-num::after {
+    content: ""; display: inline-block; width: 60px; height: 1px;
+    background: var(--line); margin-bottom: 12px; flex: 0 0 auto;
+  }
+  .p-counter-rate {
+    font-family: var(--grotesque);
+    font-size: 13.5px; color: var(--ink-medium); line-height: 1.5;
+  }
+  .p-counter-rate strong { color: var(--ink); font-weight: 700; }
+  .p-counter-rate .sep { color: var(--muted); margin: 0 6px; }
+  .p-counter-coda {
+    display: block; margin-top: 12px;
+    color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: -0.005em;
+  }
+
+  /* ---------- RIGHT — leading-cause globe ----------------------- */
+  .p-right {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px;
+  }
+  .p-globe {
+    position: relative;
+    width: min(500px, 42vw, 54vh);
+    aspect-ratio: 1 / 1;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    flex: 0 0 auto;
+  }
+  .p-globe:active { cursor: grabbing; }
+  .p-globe svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .p-globe .g-sphere-edge { fill: none; stroke: var(--line); stroke-width: 1; opacity: 0.55; }
+  .p-globe .g-graticule { fill: none; stroke: var(--line-soft); stroke-width: 0.4; opacity: 0.45; }
+  .p-globe .g-halo { fill: none; stroke: var(--map); stroke-width: 4; opacity: 0.08; filter: blur(4px); }
+  .p-globe .g-country {
+    stroke: var(--paper);
+    stroke-width: 0.35;
+    stroke-opacity: 0.5;
+    fill-opacity: 0.9;
+    transition: fill-opacity 0.25s, fill 0.4s;
+    cursor: pointer;
+  }
+  .p-globe .g-country.is-dim { fill: var(--cause-none) !important; fill-opacity: 0.4; }
+  .p-globe .g-country.is-hi { fill-opacity: 1; stroke: var(--ink); stroke-opacity: 0.5; stroke-width: 0.6; }
+
+  /* Spin hint */
+  .p-globe-hint {
+    position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
+    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+    color: var(--muted); opacity: 0.7;
+    display: inline-flex; align-items: center; gap: 8px;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .p-globe-hint svg { width: 13px; height: 13px; }
+  .p-globe.dragged .p-globe-hint { opacity: 0; }
+
+  /* Legend = interactive filter */
+  .p-legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center;
+  }
+  .p-legend-item {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 8px 14px 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper-warm);
+    cursor: pointer;
+    font-family: var(--grotesque);
+    font-size: 12px; font-weight: 500;
+    color: var(--ink-soft);
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .p-legend-item:hover { border-color: var(--muted); }
+  .p-legend-item .sw { width: 11px; height: 11px; border-radius: 0; flex: 0 0 auto; }
+  .p-legend-item .ct {
+    font-family: var(--display);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-medium); font-size: 11px; font-weight: 600;
+    margin-left: 2px;
+  }
+  .p-legend-item.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .p-legend-item.is-active .ct { color: var(--paper-shade); }
+
+  .p-globe-caption {
+    max-width: 560px; text-align: center;
+    font-family: var(--display);
+    font-size: clamp(15px, 1.35vw, 19px);
+    line-height: 1.4; letter-spacing: -0.005em;
+    color: var(--ink-soft);
+  }
+  .p-globe-caption strong { color: var(--accent); font-weight: 700; }
+  .p-globe-source {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+    color: var(--muted); text-align: center;
+  }
+
+  /* Country tooltip */
+  .p-tip {
+    position: fixed; z-index: 300;
+    pointer-events: none;
+    background: var(--ink); color: var(--paper);
+    border-radius: 0;
+    padding: 10px 13px;
+    font-family: var(--grotesque);
+    box-shadow: 0 8px 28px rgba(30,27,24,0.28);
+    opacity: 0; transform: translateY(4px);
+    transition: opacity 0.12s, transform 0.12s;
+    max-width: 240px;
+  }
+  .p-tip.show { opacity: 1; transform: translateY(0); }
+  .p-tip .tc { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 3px; }
+  .p-tip .tl { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--paper-shade); }
+  .p-tip .tl .sw { width: 9px; height: 9px; border-radius: 0; flex: 0 0 auto; }
+
+  /* ---------- BOTTOM STRIP — flagship teaser -------------------- */
+  .p-methodology {
+    margin: 0 56px;
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+  .p-methodology .body {
+    font-family: var(--grotesque);
+    font-size: 14px; line-height: 1.6; color: var(--ink-medium);
+    max-width: 900px;
+  }
+  .p-methodology .body strong { color: var(--ink); font-weight: 700; }
+  .p-methodology .sources {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent);
+    font-family: var(--grotesque);
+    font-size: 13px; font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--accent);
+    transition: gap 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .p-methodology .sources:hover { gap: 12px; color: var(--accent-hover); border-color: var(--accent-hover); }
+  .p-methodology .sources .arrow-icon {
+    width: 14px; height: 14px;
+    border: 1px solid currentColor; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 3px;
+  }
+
+  /* ---------- SECOND ACT — THE GAP (bump chart) ---------------- */
+  .p-gap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 88px 56px 96px;
+  }
+  .p-gap-kicker {
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium); margin-bottom: 22px;
+    display: inline-flex; align-items: center;
+  }
+  .p-gap-kicker::before {
+    content: ""; display: inline-block; width: 28px; height: 1px;
+    background: var(--accent); margin-right: 12px;
+  }
+  .p-gap-head h2 {
+    font-family: var(--display);
+    font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(30px, 3.6vw, 54px);
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 0 0 22px;
+    max-width: 900px;
+  }
+  .p-gap-head p {
+    font-family: var(--grotesque);
+    font-size: 16px; line-height: 1.6;
+    color: var(--ink-medium);
+    max-width: 640px;
+    margin: 0 0 8px;
+  }
+  .p-gap-head p strong { color: var(--ink); font-weight: 600; }
+
+  .p-gap-chart {
+    position: relative;
+    margin: 40px 0 0;
+  }
+  .p-gap-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .gap-colhead {
+    font-family: var(--grotesque);
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    fill: var(--ink);
+  }
+  .gap-colsub {
+    font-family: var(--grotesque);
+    font-size: 10.5px; font-weight: 500;
+    letter-spacing: 0.04em;
+    fill: var(--muted);
+  }
+  .gap-line {
+    fill: none;
+    stroke: rgba(30,27,24,0.24);
+    stroke-width: 1.5;
+    transition: stroke 0.25s, stroke-width 0.2s, opacity 0.2s;
+  }
+  .gap-line.hi-over  { stroke: var(--accent); stroke-width: 2.6; }
+  .gap-line.hi-under { stroke: var(--ink); stroke-width: 2.6; }
+  /* invisible wide hover target riding each line */
+  .gap-line, .gap-dot, .gap-label, .gap-callout { pointer-events: none; }
+  .gap-hit { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; pointer-events: stroke; }
+  /* while hovering any line, dim the rest (direct class) and
+     emphasise the one under the cursor */
+  .gap-line.is-dim    { opacity: 0.14 !important; }
+  .gap-dot.is-dim     { opacity: 0.18 !important; }
+  .gap-label.is-dim,
+  .gap-callout.is-dim { opacity: 0.3 !important; }
+  .gap-line.is-hover {
+    opacity: 1 !important;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+  .gap-line.is-hover.hi-over  { stroke: var(--accent); }
+  .gap-dot.is-hover  { opacity: 1 !important; }
+  .gap-label.is-hover {
+    opacity: 1 !important;
+    fill: var(--ink); font-weight: 700;
+  }
+  .gap-callout.is-hover { opacity: 1 !important; }
+  .gap-dot {
+    fill: rgba(30,27,24,0.3);
+    stroke: var(--paper); stroke-width: 1.25;
+    transition: fill 0.3s;
+  }
+  .gap-dot.hi-over  { fill: var(--accent); }
+  .gap-dot.hi-under { fill: var(--ink); }
+  .gap-label {
+    font-family: var(--grotesque);
+    font-size: 12px; font-weight: 500;
+    fill: var(--ink-medium);
+  }
+  .gap-label.hi-over  { fill: var(--accent); font-weight: 700; }
+  .gap-label.hi-under { fill: var(--ink); font-weight: 700; }
+  .gap-callout {
+    font-family: var(--display);
+    font-size: 13px; font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .gap-callout.hi-over  { fill: var(--accent); }
+  .gap-callout.hi-under { fill: var(--ink); }
+
+  .p-gap-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .p-gap-legend {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--ink-medium);
+  }
+  .p-gap-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .p-gap-legend .sw { width: 16px; height: 3px; border-radius: 0; }
+  .p-gap-legend .sw.over  { background: var(--accent); }
+  .p-gap-legend .sw.under { background: var(--ink); }
+  .p-gap-legend .sw.rest  { background: rgba(30,27,24,0.2); }
+  .p-gap-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent);
+    font-family: var(--grotesque);
+    font-size: 13px; font-weight: 600;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--accent);
+    transition: gap 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .p-gap-cta:hover { gap: 12px; color: var(--accent-hover); border-color: var(--accent-hover); }
+  .p-gap-replay {
+    background: transparent; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--ink-medium); font-family: var(--grotesque);
+    font-size: 12px; font-weight: 500; padding: 7px 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .p-gap-replay:hover { border-color: var(--muted); color: var(--ink); }
+  .p-gap-replay svg { width: 13px; height: 13px; }
+
+  /* Source line under the chart */
+  .p-gap-cite {
+    margin-top: 20px;
+    font-size: 12px; line-height: 1.5;
+    color: var(--muted);
+  }
+  .p-gap-cite a {
+    color: var(--ink-medium);
+    border-bottom: 1px solid var(--line);
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .p-gap-cite a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Full data table (disclosure) */
+  .p-gap-data { margin-top: 36px; border-top: 1px solid var(--line); }
+  .p-gap-data summary {
+    list-style: none; cursor: pointer;
+    padding: 18px 0 2px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .p-gap-data summary::-webkit-details-marker { display: none; }
+  .p-gap-data summary::before {
+    content: "+"; color: var(--accent); font-weight: 700; font-size: 15px; line-height: 1;
+  }
+  .p-gap-data[open] summary::before { content: "\2212"; }
+  .p-gap-data summary:hover { color: var(--ink); }
+  .p-gap-data-wrap { overflow-x: auto; padding: 18px 0 4px; }
+  .p-gap-data table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .p-gap-data th {
+    font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+    color: var(--muted); text-align: right;
+    padding: 0 0 12px; border-bottom: 1px solid var(--line);
+  }
+  .p-gap-data th:first-child { text-align: left; }
+  .p-gap-data td {
+    padding: 10px 0; text-align: right;
+    border-bottom: 1px solid rgba(198,190,175,0.4);
+    font-family: var(--display); font-variant-numeric: tabular-nums;
+    font-size: 14px; color: var(--ink-soft);
+  }
+  .p-gap-data td:first-child {
+    text-align: left; font-weight: 600; color: var(--ink); padding-right: 20px;
+  }
+  .p-gap-data td .u { color: var(--muted); font-size: 11px; font-family: var(--grotesque); }
+  .p-gap-data tr.over td:first-child { color: var(--accent); }
+  .p-gap-data tr.under td:first-child { color: var(--ink); }
+  .p-gap-data tbody tr:hover td { background: rgba(30,27,24,0.03); }
+
+  /* Line hover tooltip */
+  .gap-tip {
+    position: fixed; z-index: 300; pointer-events: none;
+    background: var(--ink); color: var(--paper);
+    padding: 13px 15px 12px;
+    box-shadow: 0 10px 30px rgba(30,27,24,0.30);
+    min-width: 208px;
+    opacity: 0; transform: translateY(5px);
+    transition: opacity 0.12s, transform 0.12s;
+  }
+  .gap-tip.show { opacity: 1; transform: none; }
+  .gap-tip .tc {
+    font-family: var(--display); font-weight: 600; font-size: 16px;
+    letter-spacing: -0.01em; margin-bottom: 9px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .gap-tip .tc .cdot { width: 9px; height: 9px; flex: 0 0 auto; }
+  .gap-tip .tr {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 22px;
+    padding: 3px 0; font-size: 12px;
+  }
+  .gap-tip .tr .k { color: var(--paper-shade); letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; font-weight: 600; }
+  .gap-tip .tr .v { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gap-tip .tm {
+    margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(244,239,230,0.18);
+    font-size: 11.5px; line-height: 1.4; color: var(--paper-shade);
+  }
+  .gap-tip .tm strong { color: var(--paper); font-weight: 700; }
+
+  @media (max-width: 720px) {
+    .p-gap { padding: 64px 20px 72px; }
+    .p-gap-chart svg { min-width: 560px; }
+    .p-gap-chart { overflow-x: auto; }
+  }
+
+  /* ---------- BOTTOM ACCENTS ------------------------------------ */
+  .p-scroll-cue {
+    position: fixed; bottom: 56px; left: 40px; z-index: 90;
+    color: var(--ink-medium);
+    background: transparent; border: none; cursor: pointer; padding: 6px;
+    animation: bob 2.2s ease-in-out infinite;
+  }
+  .p-scroll-cue:hover { color: var(--ink); }
+  .p-scroll-cue svg { width: 20px; height: 20px; display: block; transition: transform 0.3s ease; }
+  .p-scroll-cue.up { animation: none; }
+  .p-scroll-cue.up svg { transform: rotate(180deg); }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  .p-studio {
+    position: fixed; bottom: 28px; right: 40px; z-index: 90;
+    color: var(--ink-medium);
+    display: inline-flex; transition: color 0.18s;
+  }
+  .p-studio:hover { color: var(--accent); }
+  .p-studio-logo { height: 26px; width: auto; display: block; }
+  /* hide the floating studio mark once the footer is in view (no overlap) */
+  body.foot-visible .p-studio { opacity: 0; pointer-events: none; }
+  .p-studio { transition: color 0.18s, opacity 0.3s; }
+
+  /* ---------- MINIMAL FOOTER ---------- */
+  .p-foot {
+    position: relative; z-index: 2;
+    border-top: 1px solid var(--line);
+    padding: 28px 56px;
+    background: var(--paper-shade);
+  }
+  .p-foot-inner {
+    max-width: 1500px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px; flex-wrap: wrap;
+  }
+  .p-foot-brand { line-height: 0; display: inline-flex; color: var(--ink); }
+  .p-foot-brand img { height: 24px; width: auto; display: block; }
+  .p-foot-links {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    font-family: var(--grotesque); font-size: 13px; font-weight: 500;
+  }
+  .p-foot-links a { color: var(--ink-medium); transition: color 0.15s; }
+  .p-foot-links a:hover { color: var(--accent); }
+  .p-foot-meta {
+    display: inline-flex; align-items: center; gap: 18px;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.02em;
+  }
+  .p-foot-studio {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--ink-medium); transition: color 0.18s;
+  }
+  .p-foot-studio:hover { color: var(--accent); }
+  .p-foot-studio svg { height: 18px; width: auto; }
+
+  /* ---------- THIRD ACT — CASE STUDY ---------- */
+  .p-case {
+    max-width: 1240px; margin: 0 auto;
+    padding: 96px 56px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 720px) { .p-case { padding: 64px 20px; } }
+  .p-case-kicker {
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium); margin-bottom: 22px; display: inline-flex; align-items: center;
+  }
+  .p-case-kicker::before {
+    content: ""; display: inline-block; width: 28px; height: 1px;
+    background: var(--accent); margin-right: 12px;
+  }
+  .p-case h2 {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(30px, 4.2vw, 60px); line-height: 1.04; color: var(--ink);
+    margin: 0 0 22px; max-width: 18ch;
+  }
+  .p-case h2 .mark { color: var(--accent); }
+  .p-case-lede {
+    font-family: var(--grotesque); font-size: 17px; line-height: 1.6;
+    color: var(--ink-soft); max-width: 640px; margin: 0;
+  }
+  .p-case-body {
+    display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 72px;
+    align-items: center; margin-top: 56px;
+  }
+  @media (max-width: 900px) { .p-case-body { grid-template-columns: 1fr; gap: 44px; } }
+
+  /* proportion viz */
+  .cs-row { margin-bottom: 30px; }
+  .cs-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+    margin-bottom: 10px;
+  }
+  .cs-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium);
+  }
+  .cs-num {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; color: var(--ink); font-size: 22px;
+  }
+  .cs-track {
+    height: 46px; background: var(--paper-shade);
+    border: 1px solid var(--card-border); position: relative; overflow: hidden;
+  }
+  .cs-fill {
+    height: 100%; width: 0;
+    transition: width 1.3s cubic-bezier(.66,0,.16,1);
+  }
+  .cs-fill.deaths { background: var(--ink); }
+  .cs-fill.news { background: var(--accent); }
+  .p-case.in .cs-fill.deaths { width: 0.8%; }
+  .p-case.in .cs-fill.news { width: 22.8%; }
+  /* keep the tiny deaths sliver findable */
+  .cs-track.tiny .cs-fill.deaths { min-width: 4px; }
+
+  .cs-multiplier {
+    margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line);
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .cs-multiplier .x {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.03em;
+    font-size: clamp(48px, 7vw, 88px); color: var(--accent); line-height: 0.9;
+    font-feature-settings: "tnum" 1;
+  }
+  .cs-multiplier .t {
+    font-family: var(--grotesque); font-size: 14px; line-height: 1.45; color: var(--ink-soft);
+    max-width: 260px;
+  }
+  .cs-multiplier .t strong { color: var(--ink); font-weight: 600; }
+
+  .p-case-prose p {
+    font-family: var(--grotesque); font-size: 16px; line-height: 1.7;
+    color: var(--ink-soft); margin: 0 0 20px; max-width: 480px;
+  }
+  .p-case-prose p strong { color: var(--ink); font-weight: 600; }
+  .p-case-prose .cs-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); padding: 10px 0; border-bottom: 1px solid var(--accent);
+    transition: gap 0.18s, color 0.18s; margin-top: 8px;
+  }
+  .p-case-prose .cs-link:hover { gap: 15px; color: var(--accent-hover); border-color: var(--accent-hover); }
+  @media (max-width: 720px) {
+    .p-foot { padding: 24px 20px; }
+    .p-foot-inner { justify-content: flex-start; }
+  }
+
+  /* ---------- RESPONSIVE ---------------------------------------- */
+  @media (max-width: 1200px) {
+    .p-stage { grid-template-columns: 1fr; gap: 48px; padding: 100px 40px 84px; }
+    .p-left { min-height: 0; }
+    .p-right { min-height: 0; }
+    .p-globe { width: min(480px, 88%); }
+  }
+  @media (max-width: 720px) {
+    .p-nav { padding: 16px 20px; flex-wrap: wrap; gap: 12px; }
+    .p-nav-pill { padding: 4px; overflow-x: auto; max-width: 100%; }
+    .p-nav-link { padding: 6px 10px; font-size: 12px; }
+    .p-nav-search span:not(.kbd) { display: none; }
+    .p-nav-search .kbd { display: none; }
+    .p-stage { padding: 96px 20px 84px; }
+    .p-headline { font-size: 34px; }
+    .p-counter-num { font-size: 68px; }
+    .p-counter-num::after { display: none; }
+    .p-scroll-cue, .p-studio { display: none; }
+    .p-methodology { grid-template-columns: 1fr; }
+    .p-legend-item { font-size: 11px; padding: 7px 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .p-scroll-cue { animation: none; }
+  }
+
+  /* ---------- INTRO CHOREOGRAPHY -------------------------------- */
+  /* Initial hidden states, only while html.intro is set (added by an
+     early inline script, wide screens + motion-OK only). Adding
+     html.go flips everything to its resting, visible state with
+     per-element transition-delays set in JS for the stagger. */
+  html.intro .p-globe { opacity: 0; }
+  html.intro .p-headline { visibility: hidden; }
+  html.intro .p-headline .w {
+    display: inline-block;
+    opacity: 0; transform: translateY(0.55em);
+    will-change: opacity, transform;
+  }
+  html.intro .p-kicker-bars,
+  html.intro .p-kicker,
+  html.intro .p-counter,
+  html.intro .p-globe-hint,
+  html.intro .p-legend,
+  html.intro .p-globe-caption,
+  html.intro .p-globe-source {
+    opacity: 0; transform: translateY(16px);
+  }
+  html.intro.go .p-headline .w {
+    opacity: 1; transform: none;
+    transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+  }
+  html.intro.go .p-kicker-bars,
+  html.intro.go .p-kicker,
+  html.intro.go .p-counter,
+  html.intro.go .p-globe-hint,
+  html.intro.go .p-legend,
+  html.intro.go .p-globe-caption,
+  html.intro.go .p-globe-source {
+    opacity: 1; transform: none;
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(.2,.7,.2,1);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mortalityindex.com/#org",
+      "name": "MortalityIndex",
+      "url": "https://mortalityindex.com/",
+      "logo": "https://mortalityindex.com/mi-logo.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mortalityindex.com/#site",
+      "name": "MortalityIndex",
+      "url": "https://mortalityindex.com/es/",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://mortalityindex.com/#org"
+      },
+      "description": "Cada causa de muerte, medida de tres formas: por financiamiento de investigación, por las vidas que se cobra, por la cobertura mediática. Cada cifra citada."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/#article",
+      "headline": "MortalityIndex — Lo que de verdad acaba con las vidas humanas",
+      "description": "La causa número uno de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que sale en las noticias. Dos personas mueren cada segundo, 62 millones al año. Míralo en vivo y luego ve la brecha completa. Datos de CDC, WHO, IHME, ONU y NIH, sin editar.",
+      "image": "https://mortalityindex.com/og/og-home-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<script>
+  // Gate the intro before first paint: only wide screens + motion-OK.
+  // Adds html.intro so the hero starts hidden with zero flash of content.
+  (function () {
+    try {
+      var ok = !matchMedia("(prefers-reduced-motion: reduce)").matches && window.innerWidth > 1024;
+      if (ok) document.documentElement.classList.add("intro");
+    } catch (e) {}
+  })();
+</script>
+
+<a href="#main" class="skip-link" style="position:absolute;left:-9999px;">Saltar al contenido principal</a>
+
+<!-- =========== NAV =========== -->
+<nav class="p-nav" role="navigation" aria-label="Principal">
+  <a class="p-brand" href="/es/" aria-label="Inicio de MortalityIndex">
+    <img class="p-brand-logo" src="/mi-logo.svg" alt="MortalityIndex" width="172" height="36" />
+  </a>
+
+  <div class="p-nav-pill" role="menubar">
+    <a class="p-nav-link is-active" href="/es/" role="menuitem" aria-current="page">Inicio</a>
+    <button class="p-nav-link" data-mega="death-vs" aria-haspopup="true" aria-expanded="false">
+      <span>Muerte vs</span>
+      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="p-nav-link" data-mega="diseases" aria-haspopup="true" aria-expanded="false">
+      <span>Enfermedades</span>
+      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="p-nav-link" data-mega="crime" aria-haspopup="true" aria-expanded="false">
+      <span>Crimen</span>
+      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="p-nav-link" data-mega="deep-dives" aria-haspopup="true" aria-expanded="false">
+      <span>Análisis a fondo</span>
+      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="p-nav-search" aria-label="Buscar en el sitio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Buscar</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mega dropdown panels (rendered by JS from MEGA data) -->
+<div class="p-mega-root" id="megaRoot"></div>
+
+<!-- =========== HERO STAGE =========== -->
+<main id="main" class="p-stage">
+
+  <!-- LEFT — headline + counter -->
+  <section class="p-left">
+    <div>
+      <h1 class="p-headline">Lo que de verdad acaba con las vidas humanas no se parece casi en nada a aquello de lo que hablamos.</h1>
+      <div class="p-kicker">Global · Muerte real, datos reales</div>
+    </div>
+
+    <div class="p-counter" aria-live="polite">
+      <span class="p-counter-mark" aria-hidden="true"></span>
+      <div class="p-counter-label">Personas que han muerto en el mundo desde que abriste esta página</div>
+      <div class="p-counter-num" id="miGlobalCounter">0</div>
+      <div class="p-counter-rate">
+        ≈ <strong>2 por segundo</strong> <span class="sep">·</span>
+        <strong>170 000</strong> al día <span class="sep">·</span>
+        <strong>62 millones</strong> al año.
+      </div>
+      <span class="p-counter-coda">Nunca verás sus nombres.</span>
+    </div>
+  </section>
+
+  <!-- RIGHT — leading-cause-of-death globe -->
+  <section class="p-right" aria-label="Principal causa de muerte por país">
+    <div class="p-globe" id="pGlobe">
+      <svg viewBox="-320 -320 640 640" preserveAspectRatio="xMidYMid meet" role="img"
+           aria-label="Globo giratorio: cada país coloreado según su principal causa de muerte.">
+        <circle class="g-halo" r="290" cx="0" cy="0"/>
+        <path id="gGraticule" class="g-graticule"/>
+        <g id="gCountries"></g>
+        <circle class="g-sphere-edge" cx="0" cy="0" r="280"/>
+      </svg>
+      <div class="p-globe-hint" id="pGlobeHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Arrastra para girar
+      </div>
+    </div>
+
+    <div class="p-legend" id="pLegend" role="group" aria-label="Filtrar el globo por causa">
+      <button class="p-legend-item" data-cause="cardio">
+        <span class="sw" style="background:var(--cause-cardio)"></span>
+        Cardiovascular <span class="ct" data-count="cardio">—</span>
+      </button>
+      <button class="p-legend-item" data-cause="cancer">
+        <span class="sw" style="background:var(--cause-cancer)"></span>
+        Cáncer <span class="ct" data-count="cancer">—</span>
+      </button>
+      <button class="p-legend-item" data-cause="infect">
+        <span class="sw" style="background:var(--cause-infect)"></span>
+        Infecciosas <span class="ct" data-count="infect">—</span>
+      </button>
+    </div>
+
+    <p class="p-globe-caption">
+      La causa número uno de muerte en cada país es una de estas tres.
+      <strong>No el terrorismo. No el homicidio. Ninguna de las cosas que nos enseñaron a temer.</strong>
+    </p>
+    <div class="p-globe-source">Principal causa de muerte por país · IHME Global Burden of Disease 2019 · Categorías agrupadas</div>
+  </section>
+
+</main>
+
+<!-- BRIDGE STRIP — flagship teaser -->
+<div class="p-methodology">
+  <p class="body">
+    MortalityIndex dibuja cada causa tres veces: por el <strong>financiamiento de investigación</strong>, por las <strong>muertes reales</strong>
+    y por la <strong>cobertura mediática</strong>. Las líneas conectan la misma causa en las tres.
+    Donde corren paralelas, la historia es honesta. Donde corren en diagonal, no lo es.
+  </p>
+  <a class="sources" href="/es/funding-deaths-news/">
+    <span class="arrow-icon">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l4 3-4 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    Abrir la vista insignia
+  </a>
+</div>
+
+<!-- =========== SECOND ACT — THE GAP =========== -->
+<section class="p-gap" id="theGap">
+  <div class="p-gap-head">
+    <div class="p-gap-kicker">La brecha</div>
+    <h2>Lo que financiamos, y lo que tememos, tiene poco que ver con lo que nos mata.</h2>
+    <p>
+      Cada causa de muerte, dibujada tres veces. Por los <strong>dólares de investigación</strong> que recibe.
+      Por las <strong>vidas</strong> que se cobra. Por su <strong>tajada en las noticias</strong>.
+      Si el mundo fuera honesto, cada línea correría plana a lo largo de las tres columnas.
+      Mira lo que pasa en cambio.
+    </p>
+  </div>
+
+  <div class="p-gap-chart" id="gapChart">
+    <svg id="gapSvg" viewBox="0 0 1120 640" role="img"
+         aria-label="Gráfico de líneas que conecta cada causa de muerte según financiamiento de investigación, muertes reales y cobertura mediática. Las líneas se abren en un caos diagonal, mostrando que el financiamiento y la cobertura casi nunca coinciden con la mortalidad."></svg>
+    <div class="gap-tip" id="gapTip" aria-hidden="true">
+      <div class="tc"><span class="cdot" id="gapTipDot"></span><span id="gapTipName"></span></div>
+      <div class="tr"><span class="k">Financiamiento</span><span class="v" id="gapTipFund"></span></div>
+      <div class="tr"><span class="k">Muertes</span><span class="v" id="gapTipDeath"></span></div>
+      <div class="tr"><span class="k">Noticias</span><span class="v" id="gapTipNews"></span></div>
+      <div class="tm" id="gapTipNote"></div>
+    </div>
+  </div>
+
+  <p class="p-gap-cite">
+    Fuentes: <a href="/es/funding-deaths-news/">muertes de CDC NVSS 2023</a> ·
+    financiamiento de NIH RCDC FY2024 + ProPublica Nonprofit Explorer ·
+    cobertura mediática de Shen et&nbsp;al. (2018) <em>Death: Reality vs. Reported</em>.
+    <a href="/es/funding-deaths-news/">Metodología completa y las 18 causas &rarr;</a>
+  </p>
+
+  <div class="p-gap-foot">
+    <div class="p-gap-legend">
+      <span><span class="sw over"></span>Sobrecubierto — lo que tememos</span>
+      <span><span class="sw under"></span>Los asesinos silenciosos — lo que de verdad nos mata</span>
+      <span><span class="sw rest"></span>Todo lo demás</span>
+      <span style="opacity:0.8"><span class="sw" style="width:11px;height:11px;border-radius:50%;background:rgba(30,27,24,0.3)"></span>El tamaño del círculo = el valor en esa columna</span>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <button class="p-gap-replay" id="gapReplay" aria-label="Repetir animación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Repetir
+      </button>
+      <a class="p-gap-cta" href="/es/funding-deaths-news/">Ver las 18 causas &rarr;</a>
+    </div>
+  </div>
+
+  <details class="p-gap-data" id="gapData" open>
+    <summary>Todas las cifras &middot; cada causa, cada columna</summary>
+    <div class="p-gap-data-wrap"></div>
+  </details>
+</section>
+
+<!-- THIRD ACT — case study -->
+<section class="p-case" id="theCase">
+  <div class="p-case-head">
+    <div class="p-case-kicker">Caso de estudio · Una causa, de cerca</div>
+    <h2>El homicidio es la historia que <span class="mark">no podemos dejar de contar</span>.</h2>
+    <p class="p-case-lede">
+      Es vívido, local y barato de filmar. Por eso llena las noticias muy por encima de lo que en
+      realidad acaba con una vida. Aquí está la brecha, para una sola causa.
+    </p>
+  </div>
+
+  <div class="p-case-body">
+    <div class="p-case-viz" aria-label="Homicidio: 0.8% de las muertes en EE. UU., 22.8% de la cobertura mediática sobre mortalidad">
+      <div class="cs-row">
+        <div class="cs-top"><span class="cs-label">Proporción de muertes en EE. UU.</span><span class="cs-num">0.8%</span></div>
+        <div class="cs-track tiny"><div class="cs-fill deaths"></div></div>
+      </div>
+      <div class="cs-row">
+        <div class="cs-top"><span class="cs-label">Proporción de la cobertura mediática sobre mortalidad</span><span class="cs-num">22.8%</span></div>
+        <div class="cs-track"><div class="cs-fill news"></div></div>
+      </div>
+      <div class="cs-multiplier">
+        <div class="x">25&times;</div>
+        <div class="t">Más cobertura de la que justificaría su proporción de muertes. <strong>El caso canónico de la heurística de disponibilidad.</strong></div>
+      </div>
+    </div>
+
+    <div class="p-case-prose">
+      <p>
+        En 2023, el homicidio se cobró unas <strong>24 800</strong> vidas estadounidenses, cerca de una
+        muerte por cada 125. Las enfermedades del corazón se cobraron <strong>683 000</strong>, casi una
+        de cada tres. Y aun así el homicidio acapara casi una cuarta parte de toda la cobertura sobre
+        causas de muerte, y las enfermedades del corazón reciben dos y medio por ciento.
+      </p>
+      <p>
+        La razón no es una conspiración. Es un reflejo. Un asesinato es una escena: un lugar, un
+        rostro, un equipo de cámaras que puede llegar antes de las seis. Un infarto es una lenta
+        acumulación de martes. Uno está hecho para las noticias. El otro es lo que de verdad nos mata.
+      </p>
+      <p>
+        El homicidio es el ejemplo más ruidoso, no el único. El terrorismo, los accidentes de avión y
+        los ataques de tiburón repiten la misma jugada con proporciones aún más extremas, mientras que
+        los asesinos silenciosos, la sobredosis, la enfermedad hepática, los peatones, nunca son
+        tendencia.
+      </p>
+      <a class="cs-link" href="/es/anomalies/">Ver cada causa, clasificada por el desajuste &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Minimal footer -->
+<footer class="p-foot">
+  <div class="p-foot-inner">
+    <a class="p-foot-brand" href="/es/" aria-label="Inicio de MortalityIndex">
+      <img src="/mi-logo.svg" alt="MortalityIndex" width="200" height="42" />
+    </a>
+    <nav class="p-foot-links" aria-label="Pie de página">
+      <a href="/es/about/">Manifiesto</a>
+      <a href="/es/funding-deaths-news/">La Brecha</a>
+      <a href="/es/atlas/">Atlas</a>
+      <a href="/es/anomalies/">Anomalías</a>
+      <a href="/es/all/">Todas las páginas</a>
+      <a href="/es/cite/">Fuentes</a>
+    </nav>
+    <div class="p-foot-meta">
+      <span>&copy; 2026 MortalityIndex</span>
+      <a class="p-foot-studio" href="https://johnluke.com" target="_blank" rel="noopener" aria-label="Hecho por John Luke Studio">
+        Hecho por
+        <svg viewBox="0 0 53 53" fill="none" aria-hidden="true">
+          <path d="M29.0752 7.51074H34.3993V44.4133H29.0752V7.51074Z" fill="currentColor"/>
+          <path d="M18.2969 7.51074H23.621V44.4133H18.2969V7.51074Z" fill="currentColor"/>
+          <path d="M45.1791 44.4124H39.8555V33.0596H45.1791V44.4124Z" fill="currentColor"/>
+          <path d="M12.8344 44.4124H7.51074V33.0596H12.8344V44.4124Z" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Country tooltip -->
+<div class="p-tip" id="pTip" aria-hidden="true">
+  <div class="tc" id="pTipCountry"></div>
+  <div class="tl"><span class="sw" id="pTipSw"></span><span id="pTipCause"></span></div>
+</div>
+
+<!-- Bottom accents -->
+<button class="p-scroll-cue" id="scrollCue" aria-label="Bajar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12l7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<a class="p-studio" href="https://johnluke.com" target="_blank" rel="noopener" aria-label="Hecho por John Luke Studio">
+  <svg class="p-studio-logo" xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none" aria-hidden="true">
+    <path d="M29.0752 7.51074H34.3993V44.4133H29.0752V7.51074Z" fill="currentColor"/>
+    <path d="M18.2969 7.51074H23.621V44.4133H18.2969V7.51074Z" fill="currentColor"/>
+    <path d="M45.1791 44.4124H39.8555V33.0596H45.1791V44.4124Z" fill="currentColor"/>
+    <path d="M12.8344 44.4124H7.51074V33.0596H12.8344V44.4124Z" fill="currentColor"/>
+  </svg>
+</a>
+
+<div id="below-fold"></div>
+
+<script>
+  // Live global counter. UN WPP 2024 annual total, distributed across seconds.
+  (function globalCounter() {
+    const SEC_PER_YEAR = 365.25 * 24 * 60 * 60;
+    const rate = 62000000 / SEC_PER_YEAR;
+    const el = document.getElementById("miGlobalCounter");
+    const t0 = performance.now();
+    let last = -1;
+    function tick() {
+      const asInt = Math.floor(((performance.now() - t0) / 1000) * rate);
+      if (asInt !== last) { last = asInt; el.textContent = String(asInt).padStart(2, "0"); }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  // Scroll cue: points down at the top, flips up once you're past the fold.
+  (function scrollCue() {
+    const cue = document.getElementById("scrollCue");
+    if (!cue) return;
+    function update() {
+      const past = window.scrollY > window.innerHeight * 0.6;
+      cue.classList.toggle("up", past);
+      cue.setAttribute("aria-label", past ? "Volver arriba" : "Bajar");
+    }
+    cue.addEventListener("click", () => {
+      if (cue.classList.contains("up")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        const target = document.getElementById("theGap") || document.getElementById("below-fold");
+        (target || document.body).scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+
+    // Hide the floating studio mark once the minimal footer is on screen.
+    const foot = document.querySelector(".p-foot");
+    if (foot && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        document.body.classList.toggle("foot-visible", entries[0].isIntersecting);
+      }, { threshold: 0.05 }).observe(foot);
+    }
+
+    // Case-study proportion bars fill when scrolled into view.
+    const caseEl = document.getElementById("theCase");
+    if (caseEl && "IntersectionObserver" in window) {
+      const co = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { caseEl.classList.add("in"); co.unobserve(caseEl); } });
+      }, { threshold: 0.3 });
+      co.observe(caseEl);
+    } else if (caseEl) {
+      caseEl.classList.add("in");
+    }
+  })();
+
+  // -----------------------------------------------------------------
+  // Leading-cause-of-death globe
+  //   d3-geo orthographic + world-atlas TopoJSON.
+  //   Each country tinted by its #1 cause of death (grouped category),
+  //   per IHME Global Burden of Disease 2019. The whole planet resolves
+  //   to just three killers — that silence is the argument.
+  // -----------------------------------------------------------------
+  (async function globe() {
+    if (typeof d3 === "undefined" || typeof topojson === "undefined") return;
+
+    const CAUSE_COLOR = {
+      cardio: getComputedStyle(document.documentElement).getPropertyValue("--cause-cardio").trim(),
+      cancer: getComputedStyle(document.documentElement).getPropertyValue("--cause-cancer").trim(),
+      infect: getComputedStyle(document.documentElement).getPropertyValue("--cause-infect").trim(),
+    };
+    const CAUSE_LABEL = {
+      cardio: "Enfermedad cardiovascular",
+      cancer: "Cáncer",
+      infect: "Enfermedad infecciosa y transmisible",
+    };
+
+    // ISO 3166-1 numeric → leading-cause category.
+    // Anything not listed defaults to cardiovascular (true for the large
+    // majority of countries). Cancer set = high-income countries where
+    // neoplasms have overtaken CVD. Infect set = the sub-Saharan
+    // communicable band + a few. Borderline countries kept conservative.
+    const set = (s) => new Set(s.trim().split(/\s+/));
+    const CANCER = set(`
+      124 392 410 036 554 528 250 724 826 208 056 705 442 702 620 372 578 352 192
+    `);
+    const INFECT = set(`
+      566 180 231 834 404 800 508 450 120 384 562 854 466 454 894 716 148 706 728
+      324 204 108 646 694 430 768 140 178 024 288 686 478 270 624 232 426 748 072
+      516 266 226 262 174 598
+    `);
+    function pad3(n){ return String(n).padStart(3, "0"); }
+    function causeFor(id){
+      const k = pad3(id);
+      if (CANCER.has(k)) return "cancer";
+      if (INFECT.has(k)) return "infect";
+      return "cardio";
+    }
+
+    const gCountries = d3.select("#gCountries");
+    const gGraticule = d3.select("#gGraticule");
+
+    let rotation = [-10, -12, 0];
+    const projection = d3.geoOrthographic().scale(280).translate([0, 0]).rotate(rotation).clipAngle(90);
+    const pathGen = d3.geoPath(projection);
+
+    const graticule = d3.geoGraticule().step([20, 20])();
+    gGraticule.datum(graticule).attr("d", pathGen);
+
+    let world;
+    try {
+      world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json());
+    } catch (e) { console.warn("world-atlas fetch failed", e); return; }
+    const countries = topojson.feature(world, world.objects.countries).features;
+
+    // Tag each feature with its cause + draw
+    countries.forEach(f => { f.__cause = causeFor(f.id); });
+
+    const counts = { cardio: 0, cancer: 0, infect: 0 };
+    countries.forEach(f => { counts[f.__cause]++; });
+    Object.keys(counts).forEach(k => {
+      const el = document.querySelector(`.ct[data-count="${k}"]`);
+      if (el) el.textContent = counts[k];
+    });
+
+    const paths = gCountries.selectAll("path")
+      .data(countries)
+      .join("path")
+      .attr("class", "g-country")
+      .attr("fill", d => CAUSE_COLOR[d.__cause])
+      .attr("d", pathGen);
+
+    // Signal the intro choreography that the globe is fully drawn.
+    window.dispatchEvent(new Event("globe:ready"));
+
+    function redraw() {
+      projection.rotate(rotation);
+      paths.attr("d", pathGen);
+      gGraticule.attr("d", pathGen);
+    }
+
+    // ---- Auto-rotate (pauses on interaction / hover) ----
+    let lastT = performance.now();
+    let paused = false, resumeAt = 0;
+    function tick(t) {
+      const dt = t - lastT; lastT = t;
+      if (paused && t >= resumeAt) paused = false;
+      if (!paused) {
+        rotation[0] += dt * 0.011;
+        if (rotation[0] >= 360) rotation[0] -= 360;
+        redraw();
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // ---- Drag to spin ----
+    const globeEl = document.getElementById("pGlobe");
+    let dragStart = null, rotStart = null;
+    const xy = e => e.touches && e.touches[0]
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+      : { x: e.clientX, y: e.clientY };
+    function down(e){ dragStart = xy(e); rotStart = [...rotation]; paused = true; globeEl.classList.add("dragged"); }
+    function move(e){
+      if (!dragStart) return;
+      const p = xy(e);
+      rotation[0] = rotStart[0] + (p.x - dragStart.x) / 3;
+      rotation[1] = Math.max(-90, Math.min(90, rotStart[1] - (p.y - dragStart.y) / 3));
+      redraw();
+      e.preventDefault();
+    }
+    function up(){ if (!dragStart) return; dragStart = rotStart = null; resumeAt = performance.now() + 2500; }
+    globeEl.addEventListener("mousedown", down);
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+    globeEl.addEventListener("touchstart", down, { passive: false });
+    window.addEventListener("touchmove", move, { passive: false });
+    window.addEventListener("touchend", up);
+
+    // ---- Hover tooltip + pause while inspecting ----
+    const tip = document.getElementById("pTip");
+    const tipCountry = document.getElementById("pTipCountry");
+    const tipCause = document.getElementById("pTipCause");
+    const tipSw = document.getElementById("pTipSw");
+    paths
+      .on("mouseenter", function (event, d) {
+        paused = true;
+        d3.select(this).classed("is-hi", true);
+        tipCountry.textContent = d.properties && d.properties.name ? d.properties.name : "—";
+        tipCause.textContent = CAUSE_LABEL[d.__cause];
+        tipSw.style.background = CAUSE_COLOR[d.__cause];
+        tip.classList.add("show");
+      })
+      .on("mousemove", function (event) {
+        const pad = 16;
+        let x = event.clientX + pad, y = event.clientY + pad;
+        const r = tip.getBoundingClientRect();
+        if (x + r.width > window.innerWidth) x = event.clientX - r.width - pad;
+        if (y + r.height > window.innerHeight) y = event.clientY - r.height - pad;
+        tip.style.left = x + "px"; tip.style.top = y + "px";
+      })
+      .on("mouseleave", function () {
+        d3.select(this).classed("is-hi", false);
+        tip.classList.remove("show");
+        resumeAt = performance.now() + 1200;
+      });
+
+    // ---- Legend as filter ----
+    let activeFilter = null;
+    document.querySelectorAll(".p-legend-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const cause = btn.dataset.cause;
+        if (activeFilter === cause) {
+          activeFilter = null;
+          document.querySelectorAll(".p-legend-item").forEach(b => b.classList.remove("is-active"));
+          paths.classed("is-dim", false);
+        } else {
+          activeFilter = cause;
+          document.querySelectorAll(".p-legend-item").forEach(b => b.classList.toggle("is-active", b === btn));
+          paths.classed("is-dim", d => d.__cause !== cause);
+        }
+      });
+    });
+  })();
+
+  // -----------------------------------------------------------------
+  // SECOND ACT — "The Gap" bump chart
+  //   Three columns (Funding · Deaths · News). Each cause is a line
+  //   through its rank in each metric. Reveal: lines start flat in
+  //   death-order, then Funding + News snap to their real ranks and
+  //   the lines fan into diagonal chaos. Flat = honest; diagonal = lie.
+  //   Figures mirror data.js (CDC NVSS 2023 deaths, NIH+charity+federal
+  //   research $M/yr, Shen et al. 2018 news share).
+  // -----------------------------------------------------------------
+  (function theGap() {
+    const svg = d3.select("#gapSvg");
+    if (svg.empty()) return;
+
+    // Curated 12 of the 18 causes — enough to tell the story cleanly.
+    const DATA = [
+      { id:"heart",    name:"Enfermedades del corazón",   deaths:683491, funding:2500, news:2.5,  tag:"under" },
+      { id:"cancer",   name:"Cáncer",                     deaths:619876, funding:9000, news:14,   tag:"" },
+      { id:"stroke",   name:"Derrame cerebral",           deaths:166852, funding:470,  news:1.0,  tag:"" },
+      { id:"alz",      name:"Alzhéimer",                  deaths:116022, funding:4250, news:1.5,  tag:"" },
+      { id:"overdose", name:"Sobredosis de drogas",       deaths:105007, funding:915,  news:3,    tag:"" },
+      { id:"diabetes", name:"Diabetes",                   deaths:94445,  funding:1600, news:1,    tag:"" },
+      { id:"suicide",  name:"Suicidio",                   deaths:49476,  funding:240,  news:10.8, tag:"" },
+      { id:"firearm",  name:"Muertes por armas de fuego", deaths:46728,  funding:70,   news:9,    tag:"" },
+      { id:"mvc",      name:"Vehículos de motor",         deaths:40901,  funding:1000, news:2.5,  tag:"" },
+      { id:"homicide", name:"Homicidio",                  deaths:24849,  funding:130,  news:22.8, tag:"over" },
+      { id:"terror",   name:"Terrorismo",                 deaths:16,     funding:500,  news:35.6, tag:"over" },
+      { id:"plane",    name:"Accidentes aéreos",          deaths:10,     funding:200,  news:0.8,  tag:"" },
+    ];
+
+    const W = 1120, H = 640;
+    const N = DATA.length;
+    const colX = { funding: 250, deaths: 560, news: 870 };
+    const topY = 118, botY = 596;
+    const rowH = (botY - topY) / (N - 1);
+    const yFor = rank => topY + rank * rowH;
+
+    // rank each metric (0 = highest value = top)
+    function rankBy(key) {
+      const order = [...DATA].sort((a, b) => b[key] - a[key]);
+      const map = {};
+      order.forEach((d, i) => { map[d.id] = i; });
+      return map;
+    }
+    const rF = rankBy("funding"), rD = rankBy("deaths"), rN = rankBy("news");
+    DATA.forEach(d => {
+      d.yF = yFor(rF[d.id]); d.yD = yFor(rD[d.id]); d.yN = yFor(rN[d.id]);
+    });
+
+    // Circle size encodes VALUE within each column (area ∝ magnitude).
+    // Each column scaled to its own max, so you read the mismatch twice:
+    // by the line's slope, and by how the circle grows or vanishes.
+    const MIN_R = 3, MAX_R = 17;
+    const sizeF = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.funding)]).range([MIN_R, MAX_R]);
+    const sizeD = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.deaths)]).range([MIN_R, MAX_R]);
+    const sizeN = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.news)]).range([MIN_R, MAX_R]);
+    const fmt = n => n >= 1000 ? d3.format(",")(Math.round(n)) : n;
+
+    // ---- Full data table (all figures, sorted by deaths) ----
+    (function buildTable() {
+      const wrap = document.querySelector("#gapData .p-gap-data-wrap");
+      if (!wrap) return;
+      const rows = [...DATA].sort((a, b) => b.deaths - a.deaths);
+      wrap.innerHTML = `
+        <table>
+          <thead><tr>
+            <th>Causa</th>
+            <th>Financiamiento de investigación</th>
+            <th>Muertes en EE. UU., 2023</th>
+            <th>Cobertura mediática</th>
+          </tr></thead>
+          <tbody>${rows.map(d => `
+            <tr class="${d.tag}">
+              <td>${d.name}</td>
+              <td>$${fmt(d.funding)}M <span class="u">/ año</span></td>
+              <td>${fmt(d.deaths)}</td>
+              <td>${d.news}<span class="u">%</span></td>
+            </tr>`).join("")}</tbody>
+        </table>`;
+    })();
+
+    // ---- Static scaffold: column headers + baselines ----
+    const heads = [
+      { x: colX.funding, t: "Financiamiento", s: "$ de investigación / año" },
+      { x: colX.deaths,  t: "Muertes",  s: "EE. UU., 2023" },
+      { x: colX.news,    t: "Noticias",    s: "% de cobertura" },
+    ];
+    heads.forEach(h => {
+      svg.append("line").attr("x1", h.x).attr("x2", h.x).attr("y1", topY - 22).attr("y2", botY + 22)
+        .attr("stroke", "var(--line)").attr("stroke-width", 1);
+      svg.append("text").attr("class", "gap-colhead").attr("x", h.x).attr("y", 58).attr("text-anchor", "middle").text(h.t.toUpperCase());
+      svg.append("text").attr("class", "gap-colsub").attr("x", h.x).attr("y", 76).attr("text-anchor", "middle").text(h.s);
+    });
+
+    // ---- Lines + dots + labels ----
+    const line = d3.line().curve(d3.curveMonotoneX);
+    // Draw muted first, highlighted last (on top)
+    const ordered = [...DATA].sort((a, b) => (a.tag ? 1 : 0) - (b.tag ? 1 : 0));
+
+    const nodes = ordered.map(d => {
+      const cls = d.tag === "over" ? "hi-over" : d.tag === "under" ? "hi-under" : "";
+      const path = svg.append("path").attr("class", "gap-line " + cls);
+      const dotF = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeF(d.funding)).attr("cx", colX.funding);
+      const dotD = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeD(d.deaths)).attr("cx", colX.deaths);
+      const dotN = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeN(d.news)).attr("cx", colX.news);
+      dotF.append("title").text(`${d.name} · $${fmt(d.funding)}M de investigación / año`);
+      dotD.append("title").text(`${d.name} · ${fmt(d.deaths)} muertes en EE. UU. (2023)`);
+      dotN.append("title").text(`${d.name} · ${d.news}% de la cobertura mediática sobre mortalidad`);
+      // left label (name) rides the funding dot; callout rides the news dot
+      const label = svg.append("text").attr("class", "gap-label " + cls)
+        .attr("x", colX.funding - 26).attr("text-anchor", "end").attr("dy", "0.32em").text(d.name);
+      let callout = null;
+      if (d.tag === "over" || d.tag === "under") {
+        callout = svg.append("text").attr("class", "gap-callout " + cls)
+          .attr("x", colX.news + 26).attr("text-anchor", "start").attr("dy", "0.32em")
+          .text(`${d.news}% de cobertura`);
+      }
+      return { d, path, dotF, dotD, dotN, label, callout };
+    });
+
+    // Wide, invisible hover targets — appended on top so every line
+    // (including the faint grey ones) is easy to grab.
+    nodes.forEach(n => { n.hit = svg.append("path").attr("class", "gap-hit"); });
+
+    function render(fFrac, nFrac) {
+      // fFrac/nFrac: 0 = flat (at deaths-y), 1 = real rank-y
+      nodes.forEach(n => {
+        const yF = n.d.yD + (n.d.yF - n.d.yD) * fFrac;
+        const yN = n.d.yD + (n.d.yN - n.d.yD) * nFrac;
+        const yD = n.d.yD;
+        const dStr = line([[colX.funding, yF], [colX.deaths, yD], [colX.news, yN]]);
+        n.path.attr("d", dStr);
+        if (n.hit) n.hit.attr("d", dStr);
+        n.dotF.attr("cy", yF); n.dotD.attr("cy", yD); n.dotN.attr("cy", yN);
+        n.label.attr("y", yF);
+        if (n.callout) n.callout.attr("y", yN);
+      });
+    }
+
+    // start flat
+    render(0, 0);
+
+    // ---- Hover: reveal any line's details + quantities ----
+    const totalDeaths = d3.sum(DATA, x => x.deaths);
+    const chartEl = document.getElementById("gapChart");
+    const tip = document.getElementById("gapTip");
+    const tEl = {
+      name: document.getElementById("gapTipName"),
+      dot: document.getElementById("gapTipDot"),
+      fund: document.getElementById("gapTipFund"),
+      death: document.getElementById("gapTipDeath"),
+      news: document.getElementById("gapTipNews"),
+      note: document.getElementById("gapTipNote"),
+    };
+    const nodeColor = d => d.tag === "over" ? "#C33A34"
+      : d.tag === "under" ? "#1E1B18" : "rgba(30,27,24,0.55)";
+    const bignum = x =>
+      x >= 1000 ? "over 1,000" :
+      x >= 100  ? String(Math.round(x / 10) * 10) :
+      x >= 10   ? String(Math.round(x)) :
+                  x.toFixed(1);
+    function noteFor(d) {
+      const deathPct = d.deaths / totalDeaths * 100;
+      const ratio = d.news / Math.max(deathPct, 1e-4);
+      if (ratio >= 1.6) return `Recibe <strong>${bignum(ratio)}×</strong> más cobertura que su proporción de muertes.`;
+      if (ratio <= 0.6) return `Mata <strong>${bignum(1 / ratio)}×</strong> más de lo que sugiere su cobertura.`;
+      return `La cobertura coincide, más o menos, con su número de muertes.`;
+    }
+    function showTip(n) {
+      tEl.name.textContent = n.d.name;
+      tEl.dot.style.background = nodeColor(n.d);
+      tEl.fund.textContent = `$${fmt(n.d.funding)}M / año`;
+      tEl.death.textContent = fmt(n.d.deaths);
+      tEl.news.textContent = `${n.d.news}%`;
+      tEl.note.innerHTML = noteFor(n.d);
+      tip.classList.add("show");
+    }
+    function moveTip(event) {
+      const pad = 16, r = tip.getBoundingClientRect();
+      let x = event.clientX + pad, y = event.clientY + pad;
+      if (x + r.width > window.innerWidth) x = event.clientX - r.width - pad;
+      if (y + r.height > window.innerHeight) y = event.clientY - r.height - pad;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+    function setDim(state) {
+      nodes.forEach(m => {
+        m.path.classed("is-dim", state);
+        m.dotF.classed("is-dim", state);
+        m.dotD.classed("is-dim", state);
+        m.dotN.classed("is-dim", state);
+        m.label.classed("is-dim", state);
+        if (m.callout) m.callout.classed("is-dim", state);
+      });
+    }
+    function clearHover(n) {
+      n.path.classed("is-hover", false);
+      n.dotF.classed("is-hover", false);
+      n.dotD.classed("is-hover", false);
+      n.dotN.classed("is-hover", false);
+      n.label.classed("is-hover", false);
+      if (n.callout) n.callout.classed("is-hover", false);
+    }
+    nodes.forEach(n => {
+      n.hit
+        .on("mouseenter", function () {
+          setDim(true);            // dim everything…
+          // …then un-dim + emphasise the hovered line
+          n.path.classed("is-dim", false).classed("is-hover", true).raise();
+          n.hit.raise();
+          n.dotF.classed("is-dim", false).classed("is-hover", true).raise();
+          n.dotD.classed("is-dim", false).classed("is-hover", true).raise();
+          n.dotN.classed("is-dim", false).classed("is-hover", true).raise();
+          n.label.classed("is-dim", false).classed("is-hover", true);
+          if (n.callout) n.callout.classed("is-dim", false).classed("is-hover", true);
+          showTip(n);
+        })
+        .on("mousemove", moveTip)
+        .on("mouseleave", function () {
+          setDim(false);
+          clearHover(n);
+          tip.classList.remove("show");
+        });
+    });
+
+    const easeInOut = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
+    let animId = null;
+    function play() {
+      if (animId) cancelAnimationFrame(animId);
+      const t0 = performance.now();
+      const HOLD = 550;         // hold flat so "honest = flat" registers
+      const FUND_DUR = 900;
+      const NEWS_DELAY = 400;   // news starts partway through funding
+      const NEWS_DUR = 1000;
+      render(0, 0);
+      function step(now) {
+        const t = now - t0;
+        const fp = Math.min(1, Math.max(0, (t - HOLD) / FUND_DUR));
+        const np = Math.min(1, Math.max(0, (t - HOLD - NEWS_DELAY) / NEWS_DUR));
+        render(easeInOut(fp), easeInOut(np));
+        if (t < HOLD + NEWS_DELAY + NEWS_DUR + 60) animId = requestAnimationFrame(step);
+      }
+      animId = requestAnimationFrame(step);
+    }
+
+    // Play once when scrolled into view
+    let played = false;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !played) { played = true; play(); }
+      });
+    }, { threshold: 0.4 });
+    io.observe(document.getElementById("theGap"));
+
+    // Replay button
+    const replay = document.getElementById("gapReplay");
+    if (replay) replay.addEventListener("click", play);
+  })();
+
+  // -----------------------------------------------------------------
+  // MEGA DROPDOWN — data-driven, paper-styled, sharp corners
+  // -----------------------------------------------------------------
+  (function mega() {
+    const I = (label, href, desc) => ({ label, href, desc });
+    const MEGA = {
+      "death-vs": {
+        feature: { k: "Empieza aquí", h: "La brecha narrativa, en todas sus formas.",
+          p: "Más de veinte páginas que comparan cómo muere Estados Unidos con cómo lo financia, lo cubre, lo llora y lo cuenta.",
+          cta: { label: "Todas las comparaciones", href: "/es/death-vs/" } },
+        cols: [
+          { head: "La brecha narrativa", items: [
+            I("Financiamiento", "/es/death-vs-funding/", "qué financiamos vs qué nos mata"),
+            I("Cobertura mediática", "/es/death-vs-news/", "cobertura vs proporción de muertes"),
+            I("Dinero vs Medios", "/es/death-vs-money-vs-media/", "3 vías: muertes, $, cobertura"),
+            I("Las Anomalías", "/es/anomalies/", "cada causa clasificada por el desajuste"),
+          ]},
+          { head: "Asesinos silenciosos", items: [
+            I("Contaminación del aire", "/es/death-vs-air-pollution/", "~107k muertes al año en EE. UU. por PM2.5"),
+            I("Alcohol", "/es/death-vs-alcohol/", "178k muertes en EE. UU., CDC ARDI"),
+            I("Obesidad", "/es/death-vs-obesity/", "42.4% de adultos, ~300k muertes en exceso"),
+            I("Tabaco", "/es/death-vs-tobacco/", "480k muertes, aún la #1 prevenible"),
+            I("Soledad", "/es/death-vs-loneliness/", "29% de riesgo de mortalidad"),
+          ]},
+          { head: "Huella económica", items: [
+            I("El valor de una vida", "/es/death-vs-value-of-life/", "el costo económico de cada causa"),
+            I("Ingresos perdidos", "/es/death-vs-earnings/", "años laborales perdidos"),
+            I("Cuidados al final de la vida", "/es/death-vs-end-of-life/", "Medicare en los últimos 12 meses"),
+            I("Ingresos farmacéuticos", "/es/death-vs-pharma/", "quién se beneficia de cada causa"),
+            I("Gasto federal", "/es/death-vs-federal-spending/", "$ de investigación vs el presupuesto"),
+          ]},
+          { head: "Demografía", items: [
+            I("Nacimientos", "/es/death-vs-births/", "vidas que empiezan vs vidas que terminan"),
+            I("Aborto", "/es/death-vs-abortion/", "1.03M vs 3.6M (EE. UU. 2023)"),
+            I("Género", "/es/death-vs-gender/", "hombres y mujeres mueren de cosas distintas"),
+            I("Mortalidad infantil", "/es/death-vs-infant/", "el doble que los países ricos"),
+            I("El Mapa de Reemplazo", "/es/replacement/", "fecundidad por encima y por debajo de 2.1"),
+          ]},
+          { head: "Geografía y tiempo", items: [
+            I("Por estado", "/es/death-vs-state/", "la variación entre los 50 estados"),
+            I("Por condado", "/es/death-vs-county/", "3 000 condados, un mapa"),
+            I("Rural vs urbano", "/es/death-vs-rural/", "la brecha geográfica"),
+            I("1900 vs hoy", "/es/death-vs-1900/", "infecciones antes, crónicas ahora"),
+            I("El Atlas", "/es/atlas/", "siete fuerzas, 34 años"),
+          ]},
+        ],
+      },
+      "diseases": {
+        feature: { k: "Por causa", h: "Las enfermedades que de verdad matan.",
+          p: "Análisis a fondo por causa, según muertes en EE. UU. Los asesinos lentos, crónicos y ordinarios que nunca son tendencia.",
+          cta: { label: "Todas las enfermedades", href: "/es/diseases/" } },
+        cols: [
+          { head: "Crónicas", items: [
+            I("Enfermedades del corazón", "/es/heart-disease/", "702k/año, la #1 en EE. UU."),
+            I("Cáncer", "/es/cancer/", "609k/año"),
+            I("Derrame cerebral", "/es/stroke/", "167k/año"),
+            I("Alzhéimer", "/es/alzheimers/", "116k/año"),
+            I("Diabetes", "/es/diabetes/", "94k/año"),
+            I("EPOC", "/es/copd/", "145k/año"),
+          ]},
+          { head: "Lesiones y violencia", items: [
+            I("Sobredosis de drogas", "/es/drug-overdose/", "105k/año"),
+            I("Suicidio", "/es/suicide/", "49k/año"),
+            I("Muertes por armas de fuego", "/es/firearm-deaths/", "47k/año, todas las intenciones"),
+            I("Vehículos de motor", "/es/motor-vehicle/", "41k/año"),
+          ]},
+          { head: "Al detalle", items: [
+            I("Subtipos de cáncer", "/es/cancer-subtypes/", "la misma brecha, un nivel más abajo"),
+            I("Subtipos de enfermedades del corazón", "/es/heart-disease-subtypes/", "lo que esconde «enfermedad del corazón»"),
+            I("Subtipos de sobredosis", "/es/overdose-subtypes/", "el fentanilo y el resto"),
+            I("Armas de fuego, a fondo", "/es/firearm-dissected/", "suicidio vs homicidio"),
+          ]},
+        ],
+      },
+      "crime": {
+        feature: { k: "El índice del miedo", h: "Lo que tememos, junto a lo que ocurre.",
+          p: "Cada página de crimen, clasificada. Las categorías que llenan las noticias, medidas contra las muertes que en verdad causan.",
+          cta: { label: "Todos los crímenes", href: "/es/crime/" } },
+        cols: [
+          { head: "Violento", items: [
+            I("Homicidio", "/es/homicide/", "25× sobrecubierto"),
+            I("Agresión con agravantes", "/es/aggravated-assault/", ""),
+            I("Violación", "/es/rape/", ""),
+            I("Robo con violencia", "/es/robbery/", ""),
+          ]},
+          { head: "Contra la propiedad", items: [
+            I("Robo a domicilio", "/es/burglary/", ""),
+            I("Robo de vehículos", "/es/motor-vehicle-theft/", ""),
+            I("Delitos de drogas", "/es/drug-offenses/", ""),
+          ]},
+          { head: "Sistema", items: [
+            I("Encarcelamiento", "/es/incarceration/", "5.2× la tasa de las democracias pares"),
+            I("Muertes por armas de fuego", "/es/firearm-deaths/", "11.7× la mediana de los países pares"),
+          ]},
+        ],
+      },
+      "deep-dives": {
+        feature: { k: "Las lecturas largas", h: "Las piezas que no caben en un gráfico.",
+          p: "Anomalías, obituarios y los mapas que replantean toda la pregunta.",
+          cta: { label: "Las Anomalías", href: "/es/anomalies/" } },
+        cols: [
+          { head: "Ensayos", items: [
+            I("Las Anomalías", "/es/anomalies/", "cada causa clasificada por el desajuste"),
+            I("El obituario de 20 años", "/es/twenty-year-obituary/", "a quiénes perdimos, y cómo lo contamos"),
+            I("Reversibilidad de las políticas", "/es/policy-reversibility/", "las leyes que movieron la curva"),
+          ]},
+          { head: "Mapas", items: [
+            I("El Atlas", "/es/atlas/", "siete fuerzas, 34 años"),
+            I("El Mapa de Reemplazo", "/es/replacement/", "quién se reduce, quién crece"),
+            I("Cobertura de datos", "/es/coverage/", "cada fuente, cada vacío"),
+          ]},
+          { head: "Referencia", items: [
+            I("Financiamiento · Muertes · Noticias", "/es/funding-deaths-news/", "el gráfico insignia"),
+            I("Fuentes y metodología", "/es/cite/", "cada cifra, citada"),
+            I("Todas las páginas", "/es/all/", "el índice completo"),
+          ]},
+        ],
+      },
+    };
+
+    const root = document.getElementById("megaRoot");
+    if (!root) return;
+
+    // Render every panel
+    Object.entries(MEGA).forEach(([key, m]) => {
+      const panel = document.createElement("div");
+      panel.className = "p-mega";
+      panel.dataset.mega = key;
+      panel.style.setProperty("--cols", m.cols.length);
+      panel.innerHTML = `
+        <div class="p-mega-grid">
+          <div class="p-mega-feature">
+            <div class="k">${m.feature.k}</div>
+            <h3>${m.feature.h}</h3>
+            <p>${m.feature.p}</p>
+            <a class="cta" href="${m.feature.cta.href}">${m.feature.cta.label} &rarr;</a>
+          </div>
+          ${m.cols.map(c => `
+            <div class="p-mega-col">
+              <h4>${c.head}</h4>
+              <ul>${c.items.map(it => `
+                <li><a href="${it.href}"><span class="il">${it.label}</span>${it.desc ? `<span class="id">${it.desc}</span>` : ""}</a></li>
+              `).join("")}</ul>
+            </div>`).join("")}
+        </div>`;
+      root.appendChild(panel);
+    });
+
+    const triggers = [...document.querySelectorAll(".p-nav-link[data-mega]")];
+    const panels = [...root.querySelectorAll(".p-mega")];
+    let openKey = null, closeTimer = null;
+
+    function open(key) {
+      clearTimeout(closeTimer);
+      openKey = key;
+      triggers.forEach(t => { const on = t.dataset.mega === key; t.classList.toggle("is-open", on); t.setAttribute("aria-expanded", on); });
+      panels.forEach(p => p.classList.toggle("is-open", p.dataset.mega === key));
+    }
+    function close() {
+      openKey = null;
+      triggers.forEach(t => { t.classList.remove("is-open"); t.setAttribute("aria-expanded", "false"); });
+      panels.forEach(p => p.classList.remove("is-open"));
+    }
+    function scheduleClose() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 180); }
+
+    triggers.forEach(t => {
+      const key = t.dataset.mega;
+      t.addEventListener("click", (e) => { e.stopPropagation(); openKey === key ? close() : open(key); });
+      t.addEventListener("mouseenter", () => open(key));
+      t.addEventListener("mouseleave", scheduleClose);
+    });
+    panels.forEach(p => {
+      p.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+      p.addEventListener("mouseleave", scheduleClose);
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".p-mega") && !e.target.closest(".p-nav-link[data-mega]")) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  })();
+
+  // -----------------------------------------------------------------
+  // INTRO CHOREOGRAPHY
+  //   Globe enters big + centered, revolving, then travels to its
+  //   resting spot in the right column while the headline types in
+  //   word-by-word and every element settles into place.
+  // -----------------------------------------------------------------
+  (function intro() {
+    const html = document.documentElement;
+    if (!html.classList.contains("intro")) return; // reduced motion / mobile → no intro
+
+    const globe = document.querySelector(".p-globe");
+    const headline = document.querySelector(".p-headline");
+    if (!globe || !headline) { html.classList.remove("intro"); return; }
+
+    // Split headline into word spans for the staggered "type in".
+    const words = headline.textContent.trim().split(/\s+/);
+    headline.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(" ");
+    const wordEls = [...headline.querySelectorAll(".w")];
+    // Stagger each word; headline can now be revealed (words still hidden by CSS).
+    wordEls.forEach((el, i) => { el.style.transitionDelay = (i * 0.045) + "s"; });
+    headline.style.visibility = "visible";
+
+    // Stagger delays for the surrounding elements (start as globe settles).
+    const stagger = [
+      [".p-kicker-bars", 0.15],
+      [".p-kicker", 0.9],
+      [".p-counter", 1.05],
+      [".p-legend", 1.25],
+      [".p-globe-caption", 1.4],
+      [".p-globe-source", 1.5],
+      [".p-globe-hint", 1.7],
+    ];
+    stagger.forEach(([sel, d]) => {
+      const el = document.querySelector(sel);
+      if (el) el.style.transitionDelay = d + "s";
+    });
+
+    function bigTransform() {
+      const r = globe.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = window.innerWidth / 2 - cx;
+      const dy = window.innerHeight / 2 - cy;
+      const scale = Math.min(
+        (window.innerWidth * 0.6) / r.width,
+        (window.innerHeight * 0.82) / r.height
+      );
+      return { t: `translate(${dx}px, ${dy}px) scale(${scale})` };
+    }
+
+    let started = false;
+    function run() {
+      if (started) return; started = true;
+
+      const big = bigTransform().t;
+      globe.style.zIndex = "60";
+      globe.style.transition = "none";
+      globe.style.transform = big;
+      globe.getBoundingClientRect();               // reflow
+      // fade the big globe in
+      globe.style.transition = "opacity 0.7s ease-out";
+      globe.style.opacity = "1";
+
+      // Hold big + revolving, then travel to resting position.
+      setTimeout(() => {
+        globe.style.transition = "transform 1.6s cubic-bezier(.66,0,.16,1), opacity 0.6s";
+        globe.style.transform = "none";
+        // Reveal all the typography as the globe travels.
+        html.classList.add("go");
+        // Cleanup once the globe has landed.
+        setTimeout(() => {
+          html.classList.remove("intro", "go");
+          globe.style.transition = "";
+          globe.style.transform = "";
+          globe.style.opacity = "";
+          globe.style.zIndex = "";
+          wordEls.forEach(el => { el.style.transitionDelay = ""; });
+          stagger.forEach(([sel]) => { const el = document.querySelector(sel); if (el) el.style.transitionDelay = ""; });
+        }, 1750);
+      }, 850);
+    }
+
+    // Start once the globe is fully drawn (or a safety fallback).
+    let ran = false;
+    const go = () => { if (ran) return; ran = true; run(); };
+    window.addEventListener("globe:ready", go, { once: true });
+    setTimeout(go, 1800); // fallback if topology is slow / fails
+
+    // Absolute safety: never leave the page stuck hidden.
+    setTimeout(() => { html.classList.remove("intro"); }, 7000);
+  })();
+</script>
+
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+</body>
+</html>

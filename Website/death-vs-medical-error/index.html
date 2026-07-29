@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Medical Error. Johns Hopkins 2016 put US medical-error deaths at ~251,000 a year. IOM 1999 put it at 44,000 to 98,000. James 2013 at 210,000 to 400,000. Methodology is contested; the range is large." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-medical-error/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-medical-error/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-medical-error/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-medical-error/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Medical Error: the ghost column of US mortality — MortalityIndex" />
+<meta property="og:description" content="IOM 1999, James 2013, Makary & Daniel 2016. Medical-error death-estimate range and why ICD coding makes it invisible." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-medical-error/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Medical Error — MortalityIndex" />
+<meta name="twitter:description" content="The US death ledger's largest uncertainty range." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Medical Error — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-medical-error/#article",
+      "headline": "Death vs Medical Error",
+      "description": "Death vs Medical Error. Johns Hopkins 2016 put US medical-error deaths at ~251,000 a year. IOM 1999 put it at 44,000 to 98,000. James 2013 at 210,000 to 400,000. Methodology is contested; the range is large.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-medical-error/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-medical-error/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Medical Error",
+          "item": "https://mortalityindex.com/death-vs-medical-error/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Medical Error</div>
+    <h1>If the <span class="mark">Johns Hopkins number</span> is right, it is the #3 cause.</h1>
+    <p class="lede">The US death ledger has one very large uncertainty band, and this is it.</p>
+    <p class="lede small">
+      Sources: Institute of Medicine "To Err Is Human" 1999, James Journal of Patient Safety 2013, Makary & Daniel BMJ 2016, Shojania
+      & Dixon-Woods BMJ response 2017 (methodological critique), Leapfrog Hospital Safety Grade 2023, AHRQ National Scorecard on
+      Hospital-Acquired Conditions 2022.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="meStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Major published US estimates</h2>
+      <div class="sub">Annual medical-error deaths by study, with methodology notes. The range is two orders of magnitude wide.</div>
+    </div>
+    <div id="meEstimateBars"></div>
+  </div>
+
+  <p class="lede small">Makary and Daniel's 2016 BMJ paper, the widely-cited
+      Johns Hopkins estimate, puts US medical-error deaths at about 251,000 a year. James's 2013 Journal of Patient Safety estimate
+      ranges from 210,000 to 400,000. The 1999 Institute of Medicine report "To Err Is Human" put it at 44,000 to 98,000. Critics of
+      the higher numbers argue they double-count and mis-attribute. Whatever the true figure, it is almost certainly in the six digits,
+      and none of it appears on a death certificate as "medical error" because ICD-10 has no such code.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What kind of error</h2>
+      <div class="sub">Category breakdown from AHRQ and James 2013. Diagnostic errors and hospital-acquired infections are the two biggest buckets.</div>
+    </div>
+    <div id="meTypeBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A cause of death that the system cannot see</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">No ICD-10 code for medical error</div><div class="ratio">structural blind spot</div></div>
+        <div class="body">
+          CDC mortality statistics are built from death certificates, which record the physiological cause (pulmonary embolism, sepsis,
+          respiratory failure) rather than the preventable antecedent (missed DVT diagnosis, untreated infection, ventilator setting).
+          The WHO's ICD-10 system simply has no code for "medical error caused this death." That is the single biggest reason
+          medical-error mortality never appears in the CDC top-10 list, even if it belongs there.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">~160k Medicare hospital-acquired deaths</div><div class="ratio">AHRQ 2022</div></div>
+        <div class="body">
+          AHRQ's 2022 National Scorecard found hospital-acquired conditions (HACs) in Medicare declined from 145 per 1,000 discharges
+          in 2014 to 98 per 1,000 in 2020, preventing an estimated 16,000 deaths that year. The total HAC-associated death count was
+          still about 160,000 in 2020. HACs are a subset of medical error, and Medicare is a subset of patients.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Diagnostic error alone: ~80k deaths</div><div class="ratio">BMJ Quality 2020</div></div>
+        <div class="body">
+          A 2020 BMJ Quality & Safety analysis estimated about 371,000 diagnostic-error-associated deaths and permanent disabilities in
+          the US each year, with roughly 80,000 deaths attributable to missed, delayed, or wrong diagnosis. Five conditions account for
+          40% of serious harms: stroke, sepsis, pneumonia, venous thromboembolism, and lung cancer.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Leapfrog A-rated hospitals</div><div class="ratio">29% get A, 5% get F</div></div>
+        <div class="body">
+          Leapfrog grades US hospitals A through F on patient-safety measures twice a year. In spring 2023, 29% of rated hospitals got
+          an A, 27% a B, 34% a C, 8% a D, and 5% an F. The mortality-difference estimate between an A and a D hospital for the same
+          procedure is roughly 2x. The grades are public; the mortality gap per admission is published; insurers steer by it less than
+          price.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:medical-error");
+renderFooter();
+renderLateralNav("lateralNav", "medical-error");
+
+const meStats = [
+  { label: "Johns Hopkins estimate",     value: "~251k",  unit: "Makary & Daniel BMJ 2016",           source: "BMJ" },
+  { label: "IOM 'To Err Is Human' 1999", value: "44-98k", unit: "seminal low-end estimate",           source: "IOM" },
+  { label: "James 2013 range",           value: "210-400k", unit: "preventable in-hospital deaths",   source: "J Patient Safety" },
+  { label: "ICD-10 codes for med error", value: "0",       unit: "structural invisibility",           source: "WHO / CDC" }
+];
+
+(function(){
+  const host = document.getElementById("meStats");
+  host.innerHTML = "";
+  meStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Major published US medical-error death estimates.
+const meEstimates = [
+  { name: "James 2013 (upper)",          deaths: 400000, color: "#B91C1C", note: "Global Trigger Tool extrapolation" },
+  { name: "Makary & Daniel 2016 (JHU)",  deaths: 251000, color: "#EF4444", note: "BMJ, 5-year study synthesis" },
+  { name: "James 2013 (lower)",          deaths: 210000, color: "#F59E0B", note: "GTT lower bound" },
+  { name: "AHRQ HAC-associated 2020",    deaths: 160000, color: "#DB2777", note: "Medicare HAC deaths only" },
+  { name: "Diagnostic error 2020",       deaths:  80000, color: "#7C3AED", note: "BMJ Q&S, missed dx" },
+  { name: "IOM 1999 (upper)",            deaths:  98000, color: "#0891B2", note: "To Err Is Human upper" },
+  { name: "IOM 1999 (lower)",            deaths:  44000, color: "#059669", note: "To Err Is Human lower" }
+];
+
+// Share breakdown by error category, estimated.
+const meTypes = [
+  { name: "Diagnostic errors",                  deaths: 80000, color: "#7C3AED" },
+  { name: "Hospital-acquired infections",       deaths: 75000, color: "#EF4444" },
+  { name: "Medication errors (inpatient)",      deaths: 30000, color: "#F59E0B" },
+  { name: "Surgical complications",             deaths: 28000, color: "#0891B2" },
+  { name: "Ventilator / line events",           deaths: 22000, color: "#DC2626" },
+  { name: "Falls and pressure injuries",        deaths: 10000, color: "#A16207" },
+  { name: "Other adverse events",               deaths:  6000, color: "#6B7280" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const note = d.note || `${d3.format(",")(d.deaths)} US deaths`;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${note}</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("meEstimateBars", meEstimates);
+renderBarList("meTypeBars", meTypes);
+</script>
+
+</body>
+</html>

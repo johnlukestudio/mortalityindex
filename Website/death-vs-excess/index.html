@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Excess. Excess US deaths above the pre-COVID trend peaked at 20% in 2021. Even in 2023, US deaths ran above the 2015-2019 trend. Not all excess is COVID." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-excess/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-excess/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-excess/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-excess/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Excess: the US ledger, 2020 to 2024 — MortalityIndex" />
+<meta property="og:description" content="Excess US mortality above pre-COVID trend. CDC and HMD estimates by year and cause." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-excess/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Excess — MortalityIndex" />
+<meta name="twitter:description" content="US excess mortality 2020-2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Excess — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-excess/#article",
+      "headline": "Death vs Excess",
+      "description": "Death vs Excess. Excess US deaths above the pre-COVID trend peaked at 20% in 2021. Even in 2023, US deaths ran above the 2015-2019 trend. Not all excess is COVID.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-excess/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-excess/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Excess",
+          "item": "https://mortalityindex.com/death-vs-excess/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Excess</div>
+    <h1>The US is still running <span class="mark">above its pre-COVID baseline.</span></h1>
+    <p class="lede">Excess mortality counts deaths above what would be expected given the pre-pandemic trend.</p>
+    <p class="lede small">
+      Sources: CDC NCHS Excess Deaths Associated with COVID-19 series, Human Mortality Database STMF, Msemburi et al Nature 2023
+      global excess mortality, CDC WONDER cause-specific 2015-2023, Woolf et al JAMA 2021 "Excess Deaths from COVID-19 and Other
+      Causes in the US".
+    </p>
+  </header>
+
+  <div class="dx-stats" id="exStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US excess deaths by year, 2020-2024</h2>
+      <div class="sub">Estimated US deaths above the 2015-2019 baseline, CDC NCHS and HMD STMF.</div>
+    </div>
+    <div id="exYearBars"></div>
+  </div>
+
+  <p class="lede small">For the US, excess deaths peaked in
+      2021 at roughly 610,000 above baseline, about a 20% increase on the 2015-2019 average. In 2022 excess deaths ran about
+      300,000. In 2023 the figure fell to roughly 100,000 but remained positive. Not all excess is COVID: about 70 to 80% was
+      attributed to COVID-19 at peak, with the remainder tied to deferred care, overdose, cardiovascular disease, and diabetes.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>2021 excess deaths by cause</h2>
+      <div class="sub">Decomposition of the 610,000 US excess deaths in 2021 by attributed cause category.</div>
+    </div>
+    <div id="exCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The bill came in parts that were not all infectious</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">COVID: 70-80% of peak excess</div><div class="ratio">Woolf JAMA 2021</div></div>
+        <div class="body">
+          COVID-19 accounted for about 460,000 of the 610,000 US excess deaths in 2021, or roughly 75%. The remaining 150,000 were
+          attributed to other causes: drug overdose, alcohol, heart disease, and diabetes, with deferred-care effects on chronic
+          disease management visible in the data. Pandemic mortality is not only the direct viral toll.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Life expectancy dropped 2.4 years</div><div class="ratio">2019 to 2021</div></div>
+        <div class="body">
+          US life expectancy at birth fell from 78.8 years in 2019 to 76.4 in 2021, the largest two-year drop in the modern US
+          vital-statistics era. Most peer OECD countries lost less than one year over the same period. By 2023, US life
+          expectancy recovered to 78.4, still below the 2019 peak and a larger deficit than peer countries.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Overdose kept rising through pandemic</div><div class="ratio">109,000 in 2022</div></div>
+        <div class="body">
+          US drug overdose deaths rose from 70,600 in 2019 to 107,000 in 2022, a 52% increase. Fentanyl is the dominant driver.
+          Overdose deaths continued rising throughout and after the pandemic and are a major component of sustained US excess
+          mortality in 2022-2023, independent of COVID-19.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">2023 excess still positive</div><div class="ratio">~100,000 above baseline</div></div>
+        <div class="body">
+          By 2023, US deaths came in roughly 100,000 above the 2015-2019 trend line. That is substantially smaller than peak years
+          but still material. Overdose, firearm deaths, and lingering cardiovascular effects in the post-COVID population explain
+          most of the residual excess. The US is not fully back to its pre-pandemic baseline, even before demographic aging is
+          accounted for.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:excess");
+renderFooter();
+renderLateralNav("lateralNav", "excess");
+
+const exStats = [
+  { label: "Peak annual excess (2021)",        value: "~610k", unit: "US deaths above baseline",   source: "CDC NCHS" },
+  { label: "2023 residual excess",             value: "~100k", unit: "US deaths above baseline",   source: "HMD STMF" },
+  { label: "Life expectancy drop 2019-2021",   value: "-2.4y", unit: "at birth",                   source: "NCHS" },
+  { label: "COVID share of 2021 excess",       value: "~75%",  unit: "of 610k",                    source: "Woolf JAMA" }
+];
+
+(function(){
+  const host = document.getElementById("exStats");
+  host.innerHTML = "";
+  exStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US excess deaths by year, vs 2015-2019 baseline, CDC NCHS + HMD STMF.
+const exYear = [
+  { name: "2020",  deaths: 522000, color: "#B91C1C" },
+  { name: "2021",  deaths: 610000, color: "#7F1D1D" },
+  { name: "2022",  deaths: 300000, color: "#DC2626" },
+  { name: "2023",  deaths: 100000, color: "#EF4444" },
+  { name: "2024 (prelim)", deaths: 60000, color: "#F59E0B" }
+];
+
+// 2021 excess cause decomposition. Woolf JAMA 2021 and CDC WONDER.
+const exCause = [
+  { name: "COVID-19 (direct)",             deaths: 460000, color: "#7F1D1D" },
+  { name: "Heart disease",                 deaths:  44000, color: "#B91C1C" },
+  { name: "Drug overdose",                 deaths:  28000, color: "#DC2626" },
+  { name: "Alzheimer's / dementia",        deaths:  25000, color: "#EF4444" },
+  { name: "Diabetes",                      deaths:  22000, color: "#F59E0B" },
+  { name: "Alcohol-related",               deaths:  15000, color: "#A16207" },
+  { name: "Other / undetermined",          deaths:  16000, color: "#6B7280" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} US excess deaths</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("exYearBars",  exYear);
+renderBarList("exCauseBars", exCause);
+</script>
+
+</body>
+</html>

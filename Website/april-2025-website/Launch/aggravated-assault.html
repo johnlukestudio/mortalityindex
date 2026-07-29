@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Aggravated assault in the US, 2024 FBI UCR rates per 100,000 residents, by state. New Mexico, Alaska, Tennessee, DC, and Arkansas lead. Maine, New Hampshire, and Connecticut are lowest. A 10.7× gap across states." />
+<link rel="canonical" href="https://mortalityindex.com/aggravated-assault.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Aggravated assault: 10.7× state gap | MortalityIndex" />
+<meta property="og:description" content="US state map of aggravated assault rates, 2024 FBI UCR data. Southwest and Gulf states lead; New England is lowest." />
+<meta property="og:url" content="https://mortalityindex.com/aggravated-assault.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Aggravated assault: 10.7× state gap | MortalityIndex" />
+<meta name="twitter:description" content="US state map of aggravated assault rates, 2024 FBI UCR data." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Aggravated assault in America | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where aggravated assault concentrates</h2>
+      <div class="sub">Aggravated assaults per 100,000 residents, by state (FBI UCR 2024). New Mexico, Alaska, Tennessee, DC, and Arkansas sit above 460. Maine, New Hampshire, and Connecticut are below 80, a nearly 11× gap across US states.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of aggravated assault rates"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest assault rate</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest assault rate</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY / NO WORLD MAP -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Why there's no world map on this page</h2>
+      <div class="sub" style="max-width: 760px;">
+        UNODC publishes country-level assault rates, but the underlying definitions diverge wildly, some countries count only attacks causing grievous bodily harm, others count any assault reported to police, and reporting rates themselves are a function of trust in the police more than the underlying rate of violence. For homicide the body count is unambiguous; for assault it is not. Rather than show a world choropleth that would be more misleading than illuminating, this page stays US-only. The FBI UCR definition used in the state map above is: <em>unlawful attack by one person upon another for the purpose of inflicting severe or aggravated bodily injury, usually accompanied by the use of a weapon or other means likely to produce death or great bodily harm.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why aggravated assault lands the way it does</h2>
+      <div class="sub">Four forces behind the map above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How assault fits into the rest of US violence</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="homicide.html" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDE</div>
+        <div class="dv-title">Homicide</div>
+        <div class="dv-thesis">The lethal end of the assault scale. Roughly 1 in every 40 aggravated assaults results in a death, and the same state map pattern shows up for both.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="firearm-deaths.html" style="--dv-accent:#EF4444;">
+        <div class="dv-kicker">FIREARM DEATHS</div>
+        <div class="dv-title">Firearm deaths</div>
+        <div class="dv-thesis">About a quarter of US aggravated assaults involve a firearm. When a gun is present, the chance of death climbs sharply.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="crime.html" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">CRIME INDEX</div>
+        <div class="dv-title">All crimes</div>
+        <div class="dv-thesis">Homicide, incarceration, robbery, assault, rape, each with a state map, each sourced to FBI UCR, BJS, UNODC, or the World Prison Brief.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="crime-state-data.js"></script>
+<script src="crime-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("crime:aggravated-assault");
+renderFooter();
+
+const ASSAULT_CONFIG = {
+  slug: "aggravated_assault",
+  name: "Aggravated assault",
+  shortName: "Assault",
+  icd: "Part I violent",
+  icdLabel: "FBI UCR",
+  icdSuffix: "assault with intent to cause serious injury (usually with a weapon)",
+  color: ["#1a0a0a", "#B91C1C"],
+  heroH1: "New Mexico reports 587 aggravated assaults per 100,000, 11× Maine's rate.",
+  heroLede: "In FBI UCR 2024, every US state reports an aggravated assault rate. New Mexico, Alaska, Tennessee, DC, and Arkansas sit above 460 per 100,000 residents. Maine, New Hampshire, and Connecticut are below 80. The national pattern mirrors homicide, a Southwest / Gulf / Deep South belt of high rates set against a New England floor, but the scale of the gap is larger, because non-lethal assaults are far more common than killings.",
+  heroSmall: "The map below shows where aggravated assault concentrates. The narrative underneath covers why the same states lead both maps, the role of firearms, and why the UCR-NCVS gap means the map understates what's actually happening on the ground.",
+  stats: [
+    { label: "Highest state rate (NM)",        value: "587.5",  unit: "per 100,000 residents",               source: "FBI UCR 2024" },
+    { label: "Lowest state rate (ME)",         value: "55.0",   unit: "per 100,000 residents",               source: "FBI UCR 2024" },
+    { label: "Unweighted state-mean rate",     value: "~252",   unit: "per 100,000 residents",               source: "FBI UCR 2024, 51-state mean" },
+    { label: "Gap across US states",           value: "10.7×",  unit: "between highest and lowest",          source: "FBI UCR 2024" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "The same belt shows up again",
+      metric: "NM 587 · AK 513 · TN 488 · DC 463 · AR 463 · LA 436",
+      body: "The top of the assault map is the same region that tops the homicide map: Louisiana, Tennessee, Arkansas, New Mexico, DC. The relationship is mechanical, assault is what homicide looks like when the victim survives. States with high non-lethal violent-crime rates almost invariably also have high homicide rates, because the underlying assault rate and the case-fatality rate both push in the same direction."
+    },
+    {
+      direction: "under",
+      title: "The New England floor",
+      metric: "Maine 55 · NH 62 · Connecticut 77 · Rhode Island 99",
+      body: "The bottom of the map is New England plus a handful of Mountain West states (Wyoming, Utah) and Hawaii. These states report aggravated assault rates at roughly 1/10th those of the top of the map, comparable to rates in Western Europe. Both higher trust in institutions (so more reporting) and genuinely lower assault rates contribute; disentangling them is hard."
+    },
+    {
+      direction: "under",
+      title: "The UCR-NCVS gap",
+      metric: "UCR captures ~40-50% of actual aggravated assaults (NCVS)",
+      body: "The FBI UCR number is <em>assaults reported to police</em>. The National Crime Victimization Survey asks victims directly, and typically finds roughly twice the rate UCR does. State-level gaps come partly from real differences in violence and partly from differences in reporting culture. The map is directionally correct about which states are high and low, but it is not the true rate."
+    },
+    {
+      direction: "under",
+      title: "The weapon factor",
+      metric: "Firearm share of US aggravated assault: ~26% (UCR 2023)",
+      body: "About a quarter of US aggravated assaults involve a firearm; roughly a third involve personal weapons (fists, feet); the rest involve knives, blunt objects, or vehicles. State variation in gun prevalence drives part of the state variation in the map above, the top-rate states are also high-firearm states, but the correlation is weaker than for homicide, because most assaults do not kill."
+    }
+  ],
+  usSource: "Reported aggravated assaults · FBI UCR 2024",
+  usUnit: "per 100k",
+  usLegendLabel: "Aggravated assaults per 100,000 residents (FBI UCR 2024)",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipWorld: true
+};
+
+renderDiseasePage(ASSAULT_CONFIG);
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Peatones. Las muertes de peatones en EE. UU. llegaron a 7522 en 2022, la cifra más alta en 40 años. EE. UU. es un caso atípico en seguridad peatonal: la tasa per cápita es de 2 a 5 veces la de los países pares." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-pedestrian/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-pedestrian/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-pedestrian/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-pedestrian/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Peatones: máximo de 40 años — MortalityIndex" />
+<meta property="og:description" content="Muertes de peatones en EE. UU., comparación con países pares, efecto del tamaño de los vehículos." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-pedestrian/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Peatones — MortalityIndex" />
+<meta name="twitter:description" content="Muertes de peatones en EE. UU. en máximo de 40 años." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Peatones — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-pedestrian/#article",
+      "headline": "Muerte vs Peatones",
+      "description": "Muerte vs Peatones. Las muertes de peatones en EE. UU. llegaron a 7522 en 2022, la cifra más alta en 40 años. EE. UU. es un caso atípico en seguridad peatonal: la tasa per cápita es de 2 a 5 veces la de los países pares.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-pedestrian/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-pedestrian/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Peatones",
+          "item": "https://mortalityindex.com/es/death-vs-pedestrian/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Peatones</div>
+    <h1>Las muertes de peatones en EE. UU. alcanzan un <span class="mark">máximo de 40 años.</span></h1>
+    <p class="lede">7522 peatones murieron atropellados por vehículos motorizados en EE. UU. en 2022, la cifra más alta desde 1981 y un aumento del 80 % desde el mínimo de 4109 en 2009.</p>
+    <p class="lede small">
+      Fuentes: GHSA Pedestrian Traffic Fatalities 2023 Preliminary, NHTSA FARS 2022 Pedestrian Overview, IIHS Vehicle Size and
+      Pedestrian Injury 2022, Tyndall Journal of Safety Research 2021 sobre la altura del capó de las SUV, OECD International
+      Transport Forum Road Safety Annual Report 2023.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="pdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes de peatones en EE. UU., por década</h2>
+      <div class="sub">NHTSA FARS, total de muertes de peatones en EE. UU. en hitos de cinco años. 2022 es el pico de 40 años.</div>
+    </div>
+    <div id="pdYearBars"></div>
+  </div>
+
+  <p class="lede small">El aumento revierte décadas de mejora en EE. UU. y va en dirección contraria a la de todos los países pares.
+      Mientras que las muertes totales de tránsito en EE. UU. se han mantenido más o menos estables desde 2010, las muertes de
+      peatones y ciclistas subieron con fuerza. El aumento coincide con que la participación de las SUV y camionetas ligeras en
+      las ventas de vehículos nuevos en EE. UU. pasó del 48 % en 2010 al 79 % en 2022.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes de peatones por millón de habitantes, 2022</h2>
+      <div class="sub">Comparación entre países de la OCDE / ITF. EE. UU. registra de 2 a 5 veces la tasa de los países pares.</div>
+    </div>
+    <div id="pdCountryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La reversión está impulsada por los vehículos y es específica de EE. UU.</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Aumento del 80 % desde 2009</div><div class="ratio">4109 a 7522</div></div>
+        <div class="body">
+          Las muertes de peatones en EE. UU. subieron de 4109 en 2009 a 7522 en 2022, un aumento del 80 %. Las muertes de
+          ocupantes de vehículos en el mismo período subieron cerca de un 30 %. Los peatones absorbieron la parte
+          desproporcionada. El aumento es anterior al cambio en los patrones de manejo por la pandemia de 2020 y ha continuado
+          hasta 2023.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Altura del capó de camionetas y SUV</div><div class="ratio">IIHS 2022</div></div>
+        <div class="body">
+          La investigación de IIHS encontró que los vehículos con capós de más de 40 pulgadas tienen un 45 % más de
+          probabilidad de matar a un peatón en un choque que los vehículos con capós más bajos. La participación de las SUV y
+          camionetas ligeras en las ventas de vehículos nuevos en EE. UU. subió del 48 % en 2010 al 79 % en 2022. Tyndall y
+          coautores calculan que solo el cambio en la mezcla de vehículos explica cerca de 1100 muertes adicionales de peatones
+          al año en EE. UU.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los países pares van en la dirección contraria</div><div class="ratio">OECD ITF 2023</div></div>
+        <div class="body">
+          Entre 2010 y 2022, la tasa de muertes de peatones per cápita bajó un 41 % en Alemania, un 35 % en Francia, un 27 % en
+          el Reino Unido y un 40 % en Japón. En el mismo período, la de EE. UU. subió un 60 %. EE. UU. tiene la tasa de muertes
+          de peatones per cápita más alta de cualquier país de ingreso alto de la OCDE.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las muertes se concentran de noche</div><div class="ratio">NHTSA FARS 2022</div></div>
+        <div class="body">
+          Cerca del 75 % de las muertes de peatones en EE. UU. ocurre de noche, frente a cerca del 60 % en 1980. La calidad del
+          alumbrado público, la ropa reflectante y el diseño de los faros del vehículo influyen. IIHS encontró que los
+          vehículos con faros mal calificados por IIHS están vinculados a tasas de choques nocturnos con peatones notablemente
+          más altas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:pedestrian");
+renderFooter();
+renderLateralNav("lateralNav", "pedestrian");
+
+const pdStats = [
+  { label: "Muertes de peatones en EE. UU., 2022", value: "7,522", unit: "máximo de 40 años",       source: "NHTSA FARS" },
+  { label: "Año mínimo, 2009",                value: "4,109", unit: "punto más bajo",             source: "NHTSA FARS" },
+  { label: "Muertes de peatones ocurridas de noche", value: "75%", unit: "2022",                   source: "NHTSA FARS" },
+  { label: "Participación de las SUV en ventas nuevas de EE. UU.", value: "79%", unit: "2022 (48% en 2010)", source: "IIHS / BEA" }
+];
+
+(function(){
+  const host = document.getElementById("pdStats");
+  host.innerHTML = "";
+  pdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US pedestrian deaths at five-year milestones, NHTSA FARS.
+const pdByYear = [
+  { name: "1980",  deaths: 7974, color: "#6B7280" },
+  { name: "1990",  deaths: 6482, color: "#9CA3AF" },
+  { name: "2000",  deaths: 4763, color: "#D1D5DB" },
+  { name: "2009",  deaths: 4109, color: "#E5E7EB" },
+  { name: "2015",  deaths: 5495, color: "#F59E0B" },
+  { name: "2019",  deaths: 6283, color: "#EF4444" },
+  { name: "2021",  deaths: 7388, color: "#DC2626" },
+  { name: "2022",  deaths: 7522, color: "#B91C1C" }
+];
+
+// Pedestrian deaths per million population, 2022, OECD ITF.
+const pdCountry = [
+  { name: "Noruega",       rate:  3.1, color: "#065F46" },
+  { name: "Países Bajos",  rate:  3.7, color: "#047857" },
+  { name: "Suecia",        rate:  4.0, color: "#059669" },
+  { name: "Alemania",      rate:  4.5, color: "#10B981" },
+  { name: "Reino Unido",   rate:  5.5, color: "#0891B2" },
+  { name: "Francia",       rate:  6.6, color: "#1E40AF" },
+  { name: "Japón",         rate:  7.2, color: "#7C3AED" },
+  { name: "Canadá",        rate:  9.0, color: "#A16207" },
+  { name: "EE. UU. (2022)",rate: 22.6, color: "#B91C1C" }
+];
+
+function renderBarList(containerId, items, key, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b[key] - a[key]);
+  const max = d3.max(sorted, d => d[key]);
+  sorted.forEach(d => {
+    const width = 5 + (d[key] / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d[key])} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d[key])}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("pdYearBars",    pdByYear, "deaths", v => d3.format(",")(v), "peatones muertos");
+renderBarList("pdCountryBars", pdCountry,"rate",   v => v.toFixed(1),       "por millón");
+</script>
+
+</body>
+</html>

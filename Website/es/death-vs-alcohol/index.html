@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Alcohol. El sistema Alcohol-Related Disease Impact (ARDI) del CDC atribuye al alcohol cerca de 178 000 muertes al año en EE. UU. Más que todas las drogas ilícitas juntas." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-alcohol/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-alcohol/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-alcohol/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-alcohol/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Alcohol: 178 000 muertes al año en EE. UU. — MortalityIndex" />
+<meta property="og:description" content="Muertes atribuibles al alcohol según el CDC ARDI, crónicas y agudas. Ingresos de la industria y recaudación fiscal. Lo que dice el balance." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-alcohol/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Alcohol — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad atribuible al alcohol en EE. UU., por causa." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Alcohol — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-alcohol/#article",
+      "headline": "Muerte vs Alcohol",
+      "description": "Muerte vs Alcohol. El sistema Alcohol-Related Disease Impact (ARDI) del CDC atribuye al alcohol cerca de 178 000 muertes al año en EE. UU. Más que todas las drogas ilícitas juntas.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-alcohol/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-alcohol/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Alcohol",
+          "item": "https://mortalityindex.com/es/death-vs-alcohol/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Alcohol</div>
+    <h1><span class="mark">178 000</span> estadounidenses al año, un producto legal.</h1>
+    <p class="lede">El alcohol mata a cerca de 178 000 estadounidenses al año, de forma directa o como causa contribuyente.</p>
+    <p class="lede small">
+      Fuentes: actualización 2020-2021 del sistema Alcohol-Related Disease Impact (ARDI) del CDC, National Institute on Alcohol Abuse and
+      Alcoholism (NIAAA), Distilled Spirits Council, recaudación de impuestos especiales del US Treasury (TTB), carga de cáncer atribuible
+      al alcohol de la American Association for Cancer Research. Las cifras de ARDI usan la metodología revisada de 2022, que incluye
+      muertes por causa contribuyente.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="alcStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Con qué mata el alcohol, en realidad</h2>
+      <div class="sub">Desglose de las muertes atribuibles al alcohol por causa. La enfermedad crónica explica la mayoría; los eventos agudos completan el resto.</div>
+    </div>
+    <div id="alcCauseBars"></div>
+  </div>
+
+  <p class="lede small">Eso es más que todas las drogas ilícitas juntas,
+      y la brecha se está ampliando. Cerca de la mitad del total proviene de enfermedad crónica, como enfermedad hepática, cáncer
+      atribuible al alcohol y efectos cardiovasculares. La otra mitad proviene de eventos agudos: intoxicaciones, choques, caídas y
+      violencia bajo los efectos del alcohol. La industria genera cerca de 260 000 millones de dólares al año en ingresos minoristas en
+      EE. UU. y paga cerca de 17 000 millones de dólares en impuestos especiales federales y estatales.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Alcohol frente a otras categorías de drogas</h2>
+      <div class="sub">Muertes anuales atribuibles en EE. UU. El alcohol supera a la sobredosis, por más de lo que muchos suponen.</div>
+    </div>
+    <div id="alcVsDrugBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Legal no significa bajo riesgo</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">178k muertes vs 107k por sobredosis</div><div class="ratio">67% más</div></div>
+        <div class="body">
+          La crisis de sobredosis genera cobertura noticiosa cada noche. El alcohol genera anuncios en el Super Bowl. El alcohol mata
+          a cerca de un 67 % más de estadounidenses al año que todas las sobredosis de drogas combinadas, incluido el fentanilo. La
+          diferencia en el discurso público no es proporcional a la diferencia en el número de muertos. El alcohol es acumulativo y
+          lento; el fentanilo es agudo y fotogénico.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">~20k muertes por cáncer atribuibles</div><div class="ratio">7 cánceres confirmados</div></div>
+        <div class="body">
+          La IARC clasifica al alcohol como carcinógeno humano del Grupo 1. Siete cánceres tienen un vínculo causal confirmado: mama,
+          hígado, colorrectal, esófago, boca, faringe y laringe. Cerca de 20 000 muertes anuales por cáncer en EE. UU. son atribuibles
+          al alcohol, más de la mitad por cáncer de mama y colorrectal. Pocos consumidores saben que existe el vínculo con el cáncer
+          de mama, y las etiquetas de los productos no lo mencionan.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">De 20 a 64 años carga el peso agudo</div><div class="ratio">~80% de las muertes agudas</div></div>
+        <div class="body">
+          Las muertes agudas atribuibles al alcohol, como choques, intoxicaciones, caídas y homicidios, se concentran en adultos en
+          edad laboral. Cerca del 80 % de las muertes agudas por alcohol ocurren entre los 20 y los 64 años. La edad mediana de
+          muerte por causas relacionadas con el alcohol es de 15 a 20 años menor que la de la mortalidad por todas las causas. Los
+          años de vida perdidos se acumulan.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">$17B en impuestos, $260B en venta minorista</div><div class="ratio">~6,5% de impuestos</div></div>
+        <div class="body">
+          Los impuestos especiales federales y estatales sobre el alcohol recaudan cerca de 17 000 millones de dólares al año. Los
+          ingresos minoristas del alcohol en EE. UU. rondan los 260 000 millones de dólares. El impuesto especial no se ha indexado
+          de forma significativa a la inflación desde 1991, así que la tasa real sobre una unidad de alcohol ha caído cerca de un
+          45 % en las últimas tres décadas. Todo modelo del NIAAA que pone precio a los costos externos sitúa el costo social real
+          del alcohol por encima de los 250 000 millones de dólares al año, muy por encima de la recaudación por impuestos especiales.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:alcohol");
+renderFooter();
+renderLateralNav("lateralNav", "alcohol");
+
+const alcStats = [
+  { label: "Muertes en EE. UU. atribuibles al alcohol", value: "~178k",  unit: "anual, ARDI 2020-2021",     source: "CDC ARDI" },
+  { label: "Cánceres atribuibles al alcohol",           value: "~20k",   unit: "muertes, 7 sitios de cáncer", source: "IARC, NIH" },
+  { label: "Ingresos minoristas del alcohol en EE. UU.", value: "$260B", unit: "anual",                      source: "IWSR, DISCUS" },
+  { label: "Impuestos especiales federales + estatales", value: "$17B",  unit: "recaudación anual",          source: "TTB, informes estatales" }
+];
+
+(function(){
+  const host = document.getElementById("alcStats");
+  host.innerHTML = "";
+  alcStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Alcohol-attributable US deaths by cause. Central estimates. Sums to ~178k.
+const alcByCause = [
+  { name: "Enfermedad hepática (cirrosis, EHA)",          deaths: 38000, color: "#B91C1C" },
+  { name: "Cánceres atribuibles al alcohol",              deaths: 20000, color: "#7C3AED" },
+  { name: "Enfermedad cardiovascular (neta)",             deaths: 25000, color: "#EF4444" },
+  { name: "Intoxicación y sobredosis",                    deaths: 18000, color: "#F59E0B" },
+  { name: "Choques de vehículos (vinculados al alcohol)", deaths: 13500, color: "#0891B2" },
+  { name: "Caídas y ahogamientos",                        deaths: 12000, color: "#6B7280" },
+  { name: "Suicidios (vinculados al alcohol)",            deaths: 11000, color: "#1E40AF" },
+  { name: "Homicidios (vinculados al alcohol)",           deaths:  7500, color: "#DB2777" },
+  { name: "Otras crónicas (digestivas, endocrinas, neurológicas)", deaths: 17000, color: "#059669" },
+  { name: "Otras agudas (incendios, exposición)",         deaths:  6000, color: "#A16207" },
+  { name: "Relacionadas con el alcohol, fetales e infantiles",     deaths:  1000, color: "#DC2626" }
+];
+
+// Alcohol vs other drug-category deaths, annual US.
+const alcVsDrug = [
+  { name: "Alcohol (todas las causas)",              deaths: 178000, color: "#B91C1C" },
+  { name: "Tabaco (para comparación)",                deaths: 480000, color: "#4B5563" },
+  { name: "Toda sobredosis de drogas (incl. fentanilo)", deaths: 107000, color: "#7C3AED" },
+  { name: "Sobredosis de opioides (subconjunto)",     deaths:  81000, color: "#F59E0B" },
+  { name: "Sobredosis de cocaína",                    deaths:  28000, color: "#0891B2" },
+  { name: "Sobredosis de metanfetamina",              deaths:  33000, color: "#DB2777" },
+  { name: "Sobredosis de benzodiacepinas",            deaths:  11000, color: "#059669" }
+];
+
+function renderBarList(containerId, items, opts) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU. al año</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("alcCauseBars", alcByCause);
+renderBarList("alcVsDrugBars", alcVsDrug);
+</script>
+
+</body>
+</html>

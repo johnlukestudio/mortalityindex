@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Policy reversibility. Causes of death where a specific US law or regulation measurably changed mortality: seat belts, leaded gasoline, tobacco MSA, HIV combination therapy, vaccine schedules, naloxone access." />
+<link rel="canonical" href="https://mortalityindex.com/policy-reversibility/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/policy-reversibility/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/policy-reversibility/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/policy-reversibility/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Policy reversibility: causes that responded to one specific law — MortalityIndex" />
+<meta property="og:description" content="When policy moved the mortality needle: seatbelts, lead, tobacco, HIV, vaccines, naloxone." />
+<meta property="og:url" content="https://mortalityindex.com/policy-reversibility/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Policy reversibility — MortalityIndex" />
+<meta name="twitter:description" content="US mortality changes attributable to specific policies." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Policy reversibility — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/policy-reversibility/#article",
+      "headline": "Policy reversibility",
+      "description": "Policy reversibility. Causes of death where a specific US law or regulation measurably changed mortality: seat belts, leaded gasoline, tobacco MSA, HIV combination therapy, vaccine schedules, naloxone access.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/policy-reversibility/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/policy-reversibility/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Policy reversibility",
+          "item": "https://mortalityindex.com/policy-reversibility/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Deep dive · Policy reversibility</div>
+    <h1>Mortality curves that <span class="mark">bent</span> when a law was signed.</h1>
+    <p class="lede">Most mortality trends move slowly.</p>
+    <p class="lede small">
+      Sources: Grosse et al Environ Health Perspect 2002 (blood-lead reductions); Dee NBER 1999 and NHTSA DOT HS 811 346
+      (MLDA 21 effects); Palella et al NEJM 1998 (combination therapy); NCI SEER and CDC MMWR 65(44) (US smoking prevalence);
+      Rees et al AEJ 2019 (naloxone access laws); NTSA FARS 2000-2023; CDC NCHS Final Data 1990-2022.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="prStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Before and after: US deaths per year, pre- vs post-policy</h2>
+      <div class="sub">Policies selected where peer-reviewed literature attributes a mortality shift to the intervention.</div>
+    </div>
+    <div id="prBars"></div>
+  </div>
+
+  <p class="lede small">But a short list of causes has responded visibly to a single piece of legislation or a
+      single regulatory act. The 1970 Clean Air Act and the 1986 phase-out of leaded gasoline cut population blood lead roughly
+      90% by 2000. The 1984 National Minimum Drinking Age Act is associated with about 900 fewer US annual traffic deaths among
+      drivers 18-20. The 1996 introduction of combination antiretroviral therapy cut US AIDS mortality 47% in two years. The
+      1998 Tobacco Master Settlement Agreement and subsequent FDA regulation helped drive US adult smoking from 24% to 11%
+      over 25 years. The 2014 Naloxone Access Act wave and FDA rescheduling of fentanyl precursors drove layered but measurable
+      overdose reversals in specific states.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Some mortality is policy-elastic</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Lead: the cleanest natural experiment</div><div class="ratio">1976-2000</div></div>
+        <div class="body">
+          The 1970 Clean Air Act plus the 1986 final phase-out of leaded gasoline cut US population blood lead by about 90%
+          between 1976 and 2000 (NHANES). The decline correlates with large improvements in measured childhood IQ and later
+          reductions in violent crime (Reyes QJE 2007). Lead poisoning is now rare in absolute mortality terms but remains the
+          canonical example of a toxin whose exposure was reversed by regulation rather than by medicine.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">HIV: a step-change from one drug class</div><div class="ratio">-47% in 2 years</div></div>
+        <div class="body">
+          US AIDS deaths peaked at 50,877 in 1995. Combination antiretroviral therapy arrived in 1996. By 1998, US AIDS deaths
+          had fallen to 17,047. No US infectious disease has recorded a sharper two-year decline in modern history. ART
+          availability is now the single dominant predictor of HIV mortality worldwide; the US curve from 1995 to 1998 is the
+          first inflection of that story.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tobacco: a slow, compounding win</div><div class="ratio">24% \u2192 11.5% adults</div></div>
+        <div class="body">
+          The 1998 Master Settlement Agreement, state-level excise tax increases, the 2009 Family Smoking Prevention Act, and
+          accumulated clean-indoor-air laws drove US adult smoking prevalence from about 24% in 1998 to about 11.5% by 2023.
+          Age-adjusted lung cancer mortality in US men has fallen from 91 per 100,000 in 1990 to 46 per 100,000 in 2020. Tobacco
+          remains the #1 preventable US cause of death, so the policy win is real but incomplete.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Seat belts and MLDA 21: steady annualized savings</div><div class="ratio">NHTSA attribution</div></div>
+        <div class="body">
+          NHTSA attributes about 14,955 US lives saved in 2017 to seat belts and about 528 to child restraints that year, and
+          estimates the MLDA-21 law has saved roughly 32,500 US lives since 1975. These are not one-time shocks but steady
+          annualized benefits. They are the clearest US examples of behavioral-regulation interventions whose mortality effects
+          persist over decades.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:policy-reversibility");
+renderFooter();
+
+const prStats = [
+  { label: "US AIDS deaths, 1995 \u2192 1998",     value: "-66%",    unit: "combination ART",              source: "CDC" },
+  { label: "US adult smoking, 1998 \u2192 2023",   value: "-52%",    unit: "24% \u2192 11.5% prevalence",  source: "NCHS" },
+  { label: "US blood lead, 1976 \u2192 2000",      value: "-90%",    unit: "leaded gasoline phase-out",    source: "NHANES" },
+  { label: "Cumulative US lives saved, MLDA 21",   value: "32,500",  unit: "since 1975, NHTSA",            source: "NHTSA" }
+];
+
+(function(){
+  const host = document.getElementById("prStats");
+  host.innerHTML = "";
+  prStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Each row: a specific policy, peak US deaths associated with the problem it addressed, and post-policy US deaths.
+const prPolicies = [
+  { name: "AIDS deaths \u00b7 pre-ART (1995) vs post (1998)",      pre: 50877, post: 17047, color: "#7F1D1D",
+    note: "Combination antiretroviral therapy, 1996" },
+  { name: "Motor-vehicle deaths \u00b7 1972 vs 1992 (post seatbelt rollout)", pre: 54589, post: 39250, color: "#B91C1C",
+    note: "State seat-belt laws 1984 onward; NHTSA rule 208" },
+  { name: "Lung cancer (men) \u00b7 1990 vs 2020 age-adj rate",     pre: 91,    post: 46,    color: "#DC2626",
+    note: "per 100k; driven by 1998 MSA and cumulative tobacco policy", unit: "per 100,000" },
+  { name: "Infant mortality \u00b7 1960 vs 2022 (per 1k live births)", pre: 26, post: 5.6, color: "#EF4444",
+    note: "immunization, safe sleep guidance, prenatal care, WIC", unit: "per 1,000" },
+  { name: "Homicide \u00b7 1991 peak vs 2014 trough (rate per 100k)",   pre: 9.8,  post: 4.4, color: "#F59E0B",
+    note: "1994 Crime Bill, lead-crime hypothesis, policing shifts", unit: "per 100,000" },
+  { name: "Drunk-driving fatalities \u00b7 1982 vs 2022",           pre: 21113, post: 13524, color: "#F97316",
+    note: "MLDA 21 (1984); 0.08 BAC laws 2000-2005", unit: "deaths" }
+];
+
+function renderBeforeAfter(containerId, rows) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  rows.forEach(r => {
+    const maxVal = Math.max(r.pre, r.post);
+    const wPre = 5 + (r.pre / maxVal) * 80;
+    const wPost = 5 + (r.post / maxVal) * 80;
+    const pct = Math.round(((r.post - r.pre) / r.pre) * 100);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.gridTemplateColumns = "260px 1fr 1fr 90px";
+    const fmtUnit = r.unit || "deaths";
+    row.innerHTML = `
+      <div class="name" style="color:${r.color}">${r.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${wPre}%; background:${r.color}; opacity:0.55;">
+          <span>${d3.format(",")(r.pre)} ${fmtUnit} before</span>
+        </div>
+      </div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${wPost}%; background:${r.color};">
+          <span>${d3.format(",")(r.post)} ${fmtUnit} after</span>
+        </div>
+      </div>
+      <div class="score" style="color:#10B981">${pct}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBeforeAfter("prBars", prPolicies);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Ingresos farmacéuticos. Los ingresos de la industria farmacéutica de EE. UU. por área terapéutica, comparados con las muertes que esos fármacos buscan prevenir. Oncología, 103 000 millones de dólares; cardiovascular, 42 000 millones." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-pharma/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-pharma/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-pharma/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-pharma/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Ingresos farmacéuticos: quién lucra con cada muerte — MortalityIndex" />
+<meta property="og:description" content="El reverso de la página de financiamiento. Por cada estadounidense que muere de una causa determinada, cuánto gana la industria farmacéutica de EE. UU. tratándola." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-pharma/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Ingresos farmacéuticos — MortalityIndex" />
+<meta name="twitter:description" content="Ingresos por área terapéutica, por muerte. El cáncer es una industria de 100 000 millones de dólares; las muertes por armas de fuego, una industria de 0 dólares." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Ingresos farmacéuticos — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-pharma/#article",
+      "headline": "Muerte vs Ingresos farmacéuticos",
+      "description": "Muerte vs Ingresos farmacéuticos. Los ingresos de la industria farmacéutica de EE. UU. por área terapéutica, comparados con las muertes que esos fármacos buscan prevenir. Oncología, 103 000 millones de dólares; cardiovascular, 42 000 millones.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-pharma/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-pharma/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Ingresos farmacéuticos",
+          "item": "https://mortalityindex.com/es/death-vs-pharma/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Ingresos farmacéuticos</div>
+    <h1>Quién <span class="mark">lucra</span> con cada muerte.</h1>
+    <p class="lede">La página de financiamiento de investigación preguntaba cuánto gastamos tratando de prevenir cada causa de muerte.</p>
+    <p class="lede small">
+      Cifras de ingresos: IQVIA Institute, precios de factura por área terapéutica en EE. UU., 2023. Los ingresos por muerte son una construcción
+      aproximada: muchos fármacos abordan una sola causa y muchos otros tratan afecciones que no matan a sus pacientes. La página asigna cada área
+      terapéutica a la categoría de causa de MortalityIndex más cercana para la comparación.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Ingresos farmacéuticos en EE. UU., por área terapéutica</h2>
+      <div class="sub">Ingresos anuales a precio de factura. La oncología lidera, seguida de diabetes y enfermedades autoinmunes. Las muertes relacionadas con violencia no generan ningún mercado farmacéutico.</div>
+    </div>
+    <div id="pharmaBars"></div>
+  </div>
+
+  <p class="lede small">Esta página plantea lo inverso: cuánto gana la industria farmacéutica tratándola. Los ingresos por fármacos oncológicos en
+      EE. UU. rondan los 103 000 millones de dólares al año, diabetes 85 000 millones, cardiovascular 42 000 millones. Algunas causas generan
+      mercados terapéuticos enormes. Otras (suicidio, armas de fuego, accidentes de vehículos de motor) casi no generan nada, lo cual resulta muy
+      relevante para saber quién termina estudiándolas.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Ingresos por muerte</h2>
+      <div class="sub">Cuántos ingresos farmacéuticos se generan por cada estadounidense que muere de la causa que atiende esa área terapéutica.</div>
+    </div>
+    <div id="pharmaPerDeath"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El mercado sigue a los sobrevivientes, no a los muertos</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Diabetes, $900k de ingresos farmacéuticos por muerte</div><div class="ratio">Industria de $85B</div></div>
+        <div class="body">
+          La diabetes mata a unos 94 000 estadounidenses al año, pero genera 85 000 millones de dólares en ingresos farmacéuticos anuales en
+          EE. UU., cerca de 900 000 dólares por cada muerte eventual. La razón es simple: la insulina, la metformina, los agonistas de GLP-1 y las
+          terapias más nuevas tratan a decenas de millones de pacientes vivos, no solo a quienes terminan muriendo de la enfermedad. La industria
+          es enorme en parte porque tiene éxito.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Oncología, $166k por muerte de cáncer</div><div class="ratio">Industria de $103B</div></div>
+        <div class="body">
+          El cáncer mata a 620 000 estadounidenses y genera 103 000 millones de dólares en ingresos por fármacos oncológicos en EE. UU., una
+          industria varias veces más grande que el presupuesto de investigación de 7600 millones del NCI. Los inhibidores de puntos de control y
+          las terapias celulares recientes superan de forma habitual los 150 000 dólares por ciclo de tratamiento, lo que traslada una gran parte
+          del ingreso a un número reducido de pacientes con enfermedad avanzada.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tratamiento de la adicción a opioides, $76k por muerte</div><div class="ratio">Industria de $8B</div></div>
+        <div class="body">
+          La naltrexona, la buprenorfina, la metadona y la naloxona combinadas generan cerca de 8000 millones de dólares en ingresos anuales en
+          EE. UU., frente a 105 000 muertes por sobredosis. Por muerte, eso equivale a unos 76 000 dólares, una fracción mínima de lo que produce
+          el mercado de la diabetes. El mercado del tratamiento de la adicción es pequeño en parte porque es políticamente conflictivo y en parte
+          porque el margen de ganancia es bajo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicidio, armas de fuego, homicidio: mercados farmacéuticos casi nulos</div><div class="ratio">mínimo</div></div>
+        <div class="body">
+          Las muertes violentas e intencionales casi no generan ingresos farmacéuticos: la industria vende antidepresivos y antipsicóticos
+          vinculados a la prevención del suicidio, pero no para el acto en sí. Esta es una de las razones por las que los presupuestos de
+          investigación sobre armas de fuego y homicidio son tan pequeños. No existe un actor corporativo con incentivo financiero para estudiar
+          el problema, y el gobierno no ha llenado ese vacío.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:pharma");
+renderFooter();
+renderLateralNav("lateralNav", "pharma");
+
+// pharmaRevenue (data.js) carries English therapeutic-area labels; translate
+// for display only, leave the shared array untouched.
+const esArea = {
+  "Oncology": "Oncología",
+  "Diabetes": "Diabetes",
+  "Autoimmune": "Enfermedades autoinmunes",
+  "Cardiovascular": "Cardiovascular",
+  "Mental health": "Salud mental",
+  "Respiratory": "Respiratorio",
+  "HIV antivirals": "Antivirales para el VIH",
+  "Neurology (Alz etc)": "Neurología (alzhéimer, etc.)",
+  "Opioid / addiction": "Opioides / adicción"
+};
+
+function renderPharmaBars() {
+  const container = document.getElementById("pharmaBars");
+  container.innerHTML = "";
+  const items = [...pharmaRevenue].sort((a, b) => b.rev - a.rev);
+  const max = d3.max(items, d => d.rev);
+  items.forEach(d => {
+    const width = 5 + (d.rev / max) * 92;
+    const amount = "$" + d.rev + "B";
+    const deathsRef = d.causeIds.length
+      ? d.causeIds.map(id => {
+          const c = causes.find(x => x.id === id);
+          return c ? c.deaths : 0;
+        }).reduce((a, b) => a + b, 0)
+      : 0;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esArea[d.area] || d.area}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${deathsRef ? d3.format(",")(deathsRef) + " muertes anuales en EE. UU." : "No está vinculada directamente a una categoría de mortalidad"}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPharmaPerDeath() {
+  const container = document.getElementById("pharmaPerDeath");
+  container.innerHTML = "";
+  const items = pharmaRevenue
+    .filter(d => d.causeIds.length > 0)
+    .map(d => {
+      const totalDeaths = d.causeIds.map(id => {
+        const c = causes.find(x => x.id === id);
+        return c ? c.deaths : 0;
+      }).reduce((a, b) => a + b, 0);
+      return { ...d, deaths: totalDeaths, perDeath: (d.rev * 1_000_000_000) / Math.max(1, totalDeaths) };
+    })
+    .sort((a, b) => b.perDeath - a.perDeath);
+  const max = d3.max(items, d => d.perDeath);
+  items.forEach(d => {
+    const width = 5 + (d.perDeath / max) * 92;
+    const val = d.perDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(1) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esArea[d.area] || d.area}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>$${d.rev}B de ingresos, ${d3.format(",")(d.deaths)} muertes</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderPharmaBars();
+renderPharmaPerDeath();
+</script>
+
+</body>
+</html>

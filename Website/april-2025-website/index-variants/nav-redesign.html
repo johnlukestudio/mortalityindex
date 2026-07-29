@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MortalityIndex · Nav redesign</title>
+<meta name="theme-color" content="#0e0f12" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0e0f12;
+    --panel: #16181d;
+    --ink: #e9eaee;
+    --ink-soft: #c9cdd6;
+    --muted: #8b93a1;
+    --line: #2a2d35;
+    --line-soft: #1d2230;
+    --accent: #e63946;
+    --display: "Fraunces", Georgia, serif;
+    --grotesque: "Inter", system-ui, sans-serif;
+    --grain: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/></svg>");
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--grotesque); -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: var(--grain); opacity: 0.4;
+    pointer-events: none; z-index: 1; mix-blend-mode: overlay;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .stage {
+    position: relative; z-index: 2;
+    padding: 64px 0 120px;
+  }
+  .stage-label {
+    max-width: 1500px; margin: 0 auto 18px;
+    padding: 0 32px;
+    color: var(--muted);
+    font-size: 11px; letter-spacing: 0.28em; font-weight: 600;
+    text-transform: uppercase;
+  }
+  .stage-label::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+  .stage-frame {
+    position: relative;
+    background:
+      radial-gradient(80% 100% at 50% 0%, rgba(230,57,70,0.04) 0%, transparent 60%),
+      linear-gradient(180deg, #0d0e12 0%, #0a0b0e 100%);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    margin-bottom: 96px;
+    overflow: hidden;
+  }
+  .stage-frame.tall { min-height: 720px; }
+  .stage-content {
+    padding: 48px 32px 64px;
+    color: var(--muted);
+    font-family: var(--display); font-size: 18px; max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* ============================================================
+     NAV — editorial system
+     Hairline shell, large display brand, restrained links.
+     ============================================================ */
+  .ed-nav {
+    position: relative;
+    display: flex; align-items: center;
+    padding: 22px 32px;
+    background: rgba(14, 15, 18, 0.72);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    z-index: 80;
+    gap: 40px;
+  }
+  .ed-nav .brand {
+    font-family: var(--display); font-weight: 700;
+    font-size: 22px; letter-spacing: -0.02em;
+    color: var(--ink); white-space: nowrap;
+  }
+  .ed-nav .brand .red { color: var(--accent); }
+
+  .ed-nav .links {
+    display: flex; gap: 4px; align-items: center;
+    margin-left: 24px;
+  }
+  .ed-nav .link {
+    position: relative;
+    padding: 10px 18px;
+    font-family: var(--grotesque);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+    background: transparent; border: none; cursor: pointer;
+    transition: color 0.18s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .ed-nav .link:hover { color: var(--ink); }
+  .ed-nav .link .caret {
+    width: 10px; height: 10px; opacity: 0.65;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .ed-nav .link.is-open { color: var(--ink); }
+  .ed-nav .link.is-open .caret { transform: rotate(180deg); opacity: 1; }
+  .ed-nav .link.is-active::after {
+    content: ""; position: absolute;
+    left: 18px; right: 18px; bottom: -1px;
+    height: 1px; background: var(--accent);
+  }
+  .ed-nav .link.is-open::after {
+    content: ""; position: absolute;
+    left: 18px; right: 18px; bottom: -1px;
+    height: 2px; background: var(--accent);
+  }
+
+  .ed-nav .right {
+    margin-left: auto; display: flex; gap: 12px; align-items: center;
+  }
+  .ed-nav .search {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    cursor: pointer;
+    background: transparent;
+    transition: border-color 0.18s, color 0.18s;
+  }
+  .ed-nav .search:hover { color: var(--ink); border-color: #3a3d46; }
+  .ed-nav .search svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .ed-nav .search .kbd {
+    color: var(--muted); font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border: 1px solid var(--line); border-radius: 4px;
+  }
+  .ed-nav .ghost-cta {
+    color: var(--accent); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 9px 14px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.18s;
+  }
+  .ed-nav .ghost-cta:hover { border-color: var(--accent); }
+
+  /* ============================================================
+     MEGA MENU — drops from the nav with editorial layout.
+     Hairline rule above content, generous whitespace, six columns.
+     ============================================================ */
+  .ed-mega {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: rgba(10, 11, 14, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    z-index: 75;
+    padding: 56px 32px 64px;
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s;
+  }
+  .ed-nav.is-mega-open .ed-mega { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+  .ed-mega-grid {
+    max-width: 1500px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr repeat(5, 1fr);
+    gap: 56px;
+  }
+  .ed-mega-feature {
+    border-right: 1px solid var(--line);
+    padding-right: 40px;
+  }
+  .ed-mega-feature .kicker {
+    font-size: 10px; letter-spacing: 0.28em; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .ed-mega-feature .kicker::before {
+    content: ""; display: inline-block; width: 24px; height: 1px;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
+  }
+  .ed-mega-feature h3 {
+    font-family: var(--display); font-weight: 600;
+    font-size: 36px; line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 18px 0 14px;
+  }
+  .ed-mega-feature p {
+    color: var(--ink-soft); font-size: 14px; line-height: 1.55;
+    margin: 0 0 22px;
+  }
+  .ed-mega-feature .cta {
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .ed-mega-col h4 {
+    font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.28em; font-weight: 700;
+    color: var(--muted); text-transform: uppercase;
+    margin: 0 0 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ed-mega-col ul { list-style: none; padding: 0; margin: 0; }
+  .ed-mega-col li { margin: 0 0 14px; }
+  .ed-mega-col li a {
+    display: block; line-height: 1.25;
+  }
+  .ed-mega-col .it-label {
+    font-family: var(--display);
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.01em;
+    transition: color 0.18s;
+  }
+  .ed-mega-col .it-desc {
+    font-size: 12px; color: var(--muted); margin-top: 2px;
+    line-height: 1.4;
+  }
+  .ed-mega-col li:hover .it-label { color: var(--accent); }
+
+  /* ============================================================
+     SEARCH MODAL — calmer, editorial
+     ============================================================ */
+  .ed-search {
+    position: absolute; inset: 0;
+    background: rgba(6, 7, 10, 0.78);
+    backdrop-filter: blur(14px);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 96px 24px;
+    z-index: 200;
+  }
+  .ed-search-dialog {
+    width: 100%; max-width: 720px;
+    background: #0c0d11;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  }
+  .ed-search-input-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 24px 28px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ed-search-input-row svg { width: 20px; height: 20px; color: var(--muted); }
+  .ed-search-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--ink); font-family: var(--display);
+    font-size: 22px; font-weight: 500; letter-spacing: -0.005em;
+    padding: 0;
+  }
+  .ed-search-input::placeholder { color: var(--muted); }
+  .ed-search-close-kbd {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.06em;
+    padding: 4px 9px;
+    border: 1px solid var(--line); border-radius: 5px;
+    font-family: var(--grotesque);
+  }
+  .ed-search-results { padding: 8px 8px 12px; max-height: 60vh; overflow-y: auto; }
+  .ed-search-result {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .ed-search-result.is-active,
+  .ed-search-result:hover { background: rgba(230, 57, 70, 0.08); }
+  .ed-search-result-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ed-search-result .title {
+    font-family: var(--display);
+    font-size: 17px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .ed-search-result.is-active .title,
+  .ed-search-result:hover .title { color: var(--accent); }
+  .ed-search-result .desc {
+    color: var(--muted); font-size: 12px;
+  }
+  .ed-search-result .section {
+    color: var(--muted); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ed-search-hint {
+    display: flex; gap: 22px; flex-wrap: wrap;
+    padding: 14px 24px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.04em;
+  }
+  .ed-search-hint kbd {
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 2px 6px; margin: 0 4px;
+    font-family: var(--grotesque);
+    color: var(--ink-soft); font-size: 10px;
+    background: rgba(0,0,0,0.3);
+  }
+
+  /* Mobile preview frame */
+  .ed-mobile-frame {
+    width: 380px; max-width: 100%; margin: 32px auto;
+    border: 1px solid var(--line); border-radius: 24px;
+    overflow: hidden; background: var(--bg);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .ed-mobile-frame .ed-nav { padding: 18px 20px; gap: 14px; }
+  .ed-mobile-frame .ed-nav .brand { font-size: 18px; }
+  .ed-mobile-frame .ed-nav .links,
+  .ed-mobile-frame .ed-nav .search,
+  .ed-mobile-frame .ed-nav .ghost-cta { display: none; }
+  .ed-mobile-frame .ed-nav .right { margin-left: auto; }
+  .ed-mobile-burger {
+    width: 40px; height: 40px;
+    border: 1px solid var(--line); border-radius: 10px;
+    display: inline-flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+    background: transparent; cursor: pointer;
+  }
+  .ed-mobile-burger span { display: block; width: 18px; height: 1.5px; background: var(--ink-soft); border-radius: 2px; }
+  .ed-mobile-drawer {
+    padding: 24px 22px 32px;
+    border-top: 1px solid var(--line);
+  }
+  .ed-mobile-section {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .ed-mobile-section:last-child { border-bottom: none; }
+  .ed-mobile-section h5 {
+    font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.28em; font-weight: 700;
+    color: var(--muted); text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .ed-mobile-section a {
+    display: block; padding: 8px 0;
+    font-family: var(--display); font-size: 18px; font-weight: 600;
+    color: var(--ink); letter-spacing: -0.01em;
+  }
+  .ed-mobile-section a.with-desc { margin-bottom: 6px; }
+  .ed-mobile-section .desc { color: var(--muted); font-size: 12px; line-height: 1.4; padding: 0 0 6px; }
+
+  @media (max-width: 1100px) {
+    .ed-mega-grid { grid-template-columns: 1fr 1fr 1fr; gap: 36px; }
+    .ed-mega-feature { grid-column: 1 / -1; padding-right: 0; border-right: none; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     STATE 1 — Default (closed)
+     ====================================================== -->
+<div class="stage">
+  <div class="stage-label">State 01 · Default</div>
+  <div class="stage-frame">
+    <nav class="ed-nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="/"><span class="red">Mortality</span><span>Index</span></a>
+      <div class="links">
+        <a class="link is-active" href="/" aria-current="page">Home</a>
+        <button class="link"><span>Death vs</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Diseases</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Crime</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Atlas</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="right">
+        <a class="ghost-cta" href="/cite.html">Sources</a>
+        <button class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </div>
+    </nav>
+    <div class="stage-content">
+      Hairline rule beneath the bar. Active link signaled by a 1px accent underline. Dropdown links carry a quiet caret. The brand is editorial Fraunces; everything else is Inter at 13px.
+    </div>
+  </div>
+
+<!-- ======================================================
+     STATE 2 — Mega menu open (Death vs)
+     ====================================================== -->
+  <div class="stage-label">State 02 · Mega menu open · Death vs</div>
+  <div class="stage-frame tall">
+    <nav class="ed-nav is-mega-open" role="navigation" aria-label="Primary">
+      <a class="brand" href="/"><span class="red">Mortality</span><span>Index</span></a>
+      <div class="links">
+        <a class="link" href="/">Home</a>
+        <button class="link is-open"><span>Death vs</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Diseases</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Crime</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Atlas</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="right">
+        <a class="ghost-cta" href="/cite.html">Sources</a>
+        <button class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </div>
+
+      <!-- Mega panel -->
+      <div class="ed-mega" role="menu" aria-label="Death vs">
+        <div class="ed-mega-grid">
+
+          <div class="ed-mega-feature">
+            <div class="kicker">Begin here</div>
+            <h3>The narrative gap, every way it bends.</h3>
+            <p>Twenty pages comparing how America dies to how America covers, funds, mourns, and counts those deaths. Pick a thread; every page is one specific disparity, drawn with real data.</p>
+            <a class="cta" href="/death-vs.html">Open all comparisons →</a>
+          </div>
+
+          <div class="ed-mega-col">
+            <h4>The narrative gap</h4>
+            <ul>
+              <li><a href="/death-vs-funding.html"><div class="it-label">Funding</div><div class="it-desc">what we fund vs what kills us</div></a></li>
+              <li><a href="/death-vs-news.html"><div class="it-label">News Coverage</div><div class="it-desc">media show vs what kills</div></a></li>
+              <li><a href="/death-vs-money-vs-media.html"><div class="it-label">Money vs Media</div><div class="it-desc">3-way: deaths, $, coverage</div></a></li>
+              <li><a href="/anomalies.html"><div class="it-label">The Anomalies</div><div class="it-desc">every cause ranked by mismatch</div></a></li>
+            </ul>
+          </div>
+
+          <div class="ed-mega-col">
+            <h4>Quiet killers</h4>
+            <ul>
+              <li><a href="/death-vs-air-pollution.html"><div class="it-label">Air Pollution</div><div class="it-desc">~107k US PM2.5 deaths a year</div></a></li>
+              <li><a href="/death-vs-alcohol.html"><div class="it-label">Alcohol</div><div class="it-desc">178k US deaths, CDC ARDI</div></a></li>
+              <li><a href="/death-vs-obesity.html"><div class="it-label">Obesity</div><div class="it-desc">42.4% adults, ~300k excess</div></a></li>
+              <li><a href="/death-vs-loneliness.html"><div class="it-label">Loneliness</div><div class="it-desc">29% mortality risk</div></a></li>
+              <li><a href="/death-vs-tobacco.html"><div class="it-label">Tobacco</div><div class="it-desc">480k US deaths, still #1</div></a></li>
+            </ul>
+          </div>
+
+          <div class="ed-mega-col">
+            <h4>Economic footprint</h4>
+            <ul>
+              <li><a href="/death-vs-medical-spend.html"><div class="it-label">Medical Spend</div><div class="it-desc">dollars spent dying</div></a></li>
+              <li><a href="/death-vs-value-of-life.html"><div class="it-label">Value of a Life</div><div class="it-desc">economic cost of each cause</div></a></li>
+              <li><a href="/death-vs-earnings.html"><div class="it-label">Lost Earnings</div><div class="it-desc">working years forgone</div></a></li>
+              <li><a href="/death-vs-end-of-life.html"><div class="it-label">End-of-Life Care</div><div class="it-desc">Medicare in the final 12 months</div></a></li>
+              <li><a href="/death-vs-pharma.html"><div class="it-label">Pharma Revenue</div><div class="it-desc">who profits from each cause</div></a></li>
+            </ul>
+          </div>
+
+          <div class="ed-mega-col">
+            <h4>Demographics</h4>
+            <ul>
+              <li><a href="/death-vs-births.html"><div class="it-label">New Births</div><div class="it-desc">lives starting vs ending</div></a></li>
+              <li><a href="/death-vs-abortion.html"><div class="it-label">Abortion</div><div class="it-desc">1.03M vs 3.6M (US 2023)</div></a></li>
+              <li><a href="/death-vs-gender.html"><div class="it-label">Gender</div><div class="it-desc">men and women die differently</div></a></li>
+              <li><a href="/death-vs-infant.html"><div class="it-label">Infant Mortality</div><div class="it-desc">2× the wealthy-country average</div></a></li>
+              <li><a href="/death-vs-maternal.html"><div class="it-label">Maternal</div><div class="it-desc">32.9 per 100k, rising</div></a></li>
+            </ul>
+          </div>
+
+          <div class="ed-mega-col">
+            <h4>Geography &amp; time</h4>
+            <ul>
+              <li><a href="/death-vs-state.html"><div class="it-label">By State</div><div class="it-desc">50-state mortality spread</div></a></li>
+              <li><a href="/death-vs-county.html"><div class="it-label">By County</div><div class="it-desc">3,000 counties, one map</div></a></li>
+              <li><a href="/death-vs-rural.html"><div class="it-label">Rural vs Urban</div><div class="it-desc">the geography gap</div></a></li>
+              <li><a href="/death-vs-1900.html"><div class="it-label">1900 vs Today</div><div class="it-desc">infections then, chronic now</div></a></li>
+              <li><a href="/death-vs-decade.html"><div class="it-label">The Decade</div><div class="it-desc">2015–2024 in one chart</div></a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+    <div class="stage-content">
+      Mega menu drops from a 1px hairline. The first column is a featured "begin here" — display headline, two-line pitch, accent CTA. The other five columns each carry a category label in tracked caps and four to five items, with a Fraunces label and an Inter description. Items hover to accent red.
+    </div>
+  </div>
+
+<!-- ======================================================
+     STATE 3 — Search modal open
+     ====================================================== -->
+  <div class="stage-label">State 03 · Search modal · ⌘K</div>
+  <div class="stage-frame tall">
+    <nav class="ed-nav" role="navigation" aria-label="Primary">
+      <a class="brand" href="/"><span class="red">Mortality</span><span>Index</span></a>
+      <div class="links">
+        <a class="link" href="/">Home</a>
+        <button class="link"><span>Death vs</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Diseases</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Crime</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="link"><span>Atlas</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="right">
+        <a class="ghost-cta" href="/cite.html">Sources</a>
+        <button class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </div>
+
+      <div class="ed-search">
+        <div class="ed-search-dialog">
+          <div class="ed-search-input-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input class="ed-search-input" placeholder="Search MortalityIndex…" value="fund" />
+            <span class="ed-search-close-kbd">esc</span>
+          </div>
+          <div class="ed-search-results">
+            <div class="ed-search-result is-active">
+              <div class="ed-search-result-main">
+                <div class="title">Death vs Funding</div>
+                <div class="desc">What we fund vs what kills us · ratio runs 5 orders of magnitude</div>
+              </div>
+              <div class="section">Death vs</div>
+            </div>
+            <div class="ed-search-result">
+              <div class="ed-search-result-main">
+                <div class="title">Funding · Deaths · News coverage</div>
+                <div class="desc">The flagship 3-way bubble chart, on the home page</div>
+              </div>
+              <div class="section">Site</div>
+            </div>
+            <div class="ed-search-result">
+              <div class="ed-search-result-main">
+                <div class="title">Death vs Federal Spending</div>
+                <div class="desc">Research dollars vs the rest of the federal budget</div>
+              </div>
+              <div class="section">Death vs</div>
+            </div>
+            <div class="ed-search-result">
+              <div class="ed-search-result-main">
+                <div class="title">Funding vs Deaths</div>
+                <div class="desc">Older bubble bar; redirected to Death vs Funding</div>
+              </div>
+              <div class="section">Site</div>
+            </div>
+          </div>
+          <div class="ed-search-hint">
+            <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+            <span><kbd>↵</kbd> Open</span>
+            <span><kbd>esc</kbd> Close</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="stage-content">
+      Calmer modal: editorial input typeface (Fraunces, 22px), result titles in display serif, sections in tracked caps. Active result tinted accent-red. Hint row reads as a small editorial caption.
+    </div>
+  </div>
+
+<!-- ======================================================
+     STATE 4 — Mobile drawer
+     ====================================================== -->
+  <div class="stage-label">State 04 · Mobile · Drawer open</div>
+  <div class="stage-frame">
+    <div class="ed-mobile-frame">
+      <nav class="ed-nav" role="navigation" aria-label="Primary">
+        <a class="brand" href="/"><span class="red">Mortality</span><span>Index</span></a>
+        <div class="right">
+          <button class="ed-mobile-burger" aria-expanded="true" aria-label="Close menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <div class="ed-mobile-drawer">
+        <div class="ed-mobile-section">
+          <a href="/">Home</a>
+        </div>
+        <div class="ed-mobile-section">
+          <h5>Death vs</h5>
+          <a class="with-desc" href="/death-vs-funding.html">Funding</a>
+          <div class="desc">What we fund vs what kills us</div>
+          <a class="with-desc" href="/death-vs-news.html">News coverage</a>
+          <div class="desc">Media share vs death share</div>
+          <a class="with-desc" href="/death-vs-money-vs-media.html">Money vs Media</a>
+          <div class="desc">3-way: deaths, $, coverage</div>
+          <a class="with-desc" href="/death-vs.html">All comparisons</a>
+        </div>
+        <div class="ed-mobile-section">
+          <h5>Diseases</h5>
+          <a href="/heart-disease.html">Heart disease</a>
+          <a href="/cancer.html">Cancer</a>
+          <a href="/drug-overdose.html">Drug overdose</a>
+          <a href="/diseases.html">All diseases</a>
+        </div>
+        <div class="ed-mobile-section">
+          <h5>Crime</h5>
+          <a href="/firearm-deaths.html">Firearm deaths</a>
+          <a href="/homicide.html">Homicide</a>
+          <a href="/incarceration.html">Incarceration</a>
+          <a href="/crime.html">All crime</a>
+        </div>
+        <div class="ed-mobile-section">
+          <h5>The site</h5>
+          <a href="/atlas.html">The Atlas</a>
+          <a href="/anomalies.html">Anomalies</a>
+          <a href="/coverage.html">Data coverage</a>
+          <a href="/cite.html">Sources</a>
+        </div>
+      </div>
+    </div>
+    <div class="stage-content">
+      On mobile the mega menu collapses to a stacked drawer. Section labels in tracked caps; first item under each gets a description, the rest are clean labels. No hamburger animation gymnastics — just a 1px box that flips state.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Share of US deaths vs share of newspaper coverage, by cause. Homicide, terrorism, and shark attacks absorb orders of magnitude more attention than their body counts warrant." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-news/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-news/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-news/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-news/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs News Coverage: Why the media covers homicide 25× more than heart disease — MortalityIndex" />
+<meta property="og:description" content="Share of US deaths vs share of newspaper coverage, by cause. Homicide, terrorism, and shark attacks absorb orders of magnitude more attention than their body counts warrant." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-news/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-news.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs News Coverage: Why the media covers homicide 25× more than heart disease — MortalityIndex" />
+<meta name="twitter:description" content="Share of US deaths vs share of newspaper coverage, by cause. Homicide, terrorism, and shark attacks absorb orders of magnitude more attention than their body counts warrant." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-news.png?v=1" />
+<title>Death vs News Coverage: Why the media covers homicide 25× more than heart disease — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-news/#article",
+      "headline": "Death vs News Coverage: Why the media covers homicide 25× more than heart disease",
+      "description": "Share of US deaths vs share of newspaper coverage, by cause. Homicide, terrorism, and shark attacks absorb orders of magnitude more attention than their body counts warrant.",
+      "image": "https://mortalityindex.com/og/og-death-vs-news.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-news/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-news/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs News Coverage: Why the media covers homicide 25× more than heart disease",
+          "item": "https://mortalityindex.com/death-vs-news/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · News Coverage</div>
+    <h1>What the news <span class="mark">shows</span> vs what the news <span class="mark">is</span>.</h1>
+    <p class="lede">Major newspapers devote a share of their mortality coverage to each cause of death.</p>
+    <p class="lede small">
+      News-share figures adapted from Shen et al. (2018), <em>Death: Reality vs. Reported</em>, summarized by Our World in Data,
+      with post-2018 categories estimated and labeled. The original study used New York Times and Guardian article databases.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Deaths &middot; News coverage</h2>
+      <div class="sub">Each cause is drawn twice, sized by US deaths and by its share of news coverage. Lines connect the same cause across both columns. Where they run flat, attention matches reality. Where they swing, it doesn't. <a href="/death-vs-money-vs-media/" style="color:#F59E0B;">Add the funding column &rarr;</a></div>
+    </div>
+    <div class="controls" id="newsBubbleSortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+    </div>
+    <svg class="bubble-chart" id="newsBubbles" aria-label="Deaths and News coverage bubble chart"></svg>
+  </div>
+
+  <p class="lede small">That share almost never matches the
+      share of Americans who actually die of that cause. Homicide is covered twenty-five times more than its death toll would warrant.
+      Heart disease, which ends one in three American lives, gets about 2.5% of the coverage.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Share of deaths vs share of news coverage</h2>
+      <div class="sub">Left: percentage of US deaths caused by each. Right: estimated percentage of mortality-related news coverage.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+    </div>
+    <div id="dualBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Who owns the headlines</h2>
+      <div class="sub">Four forces that decide which deaths we hear about</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Vivid, rare, politically potent</div><div class="ratio">Terrorism</div></div>
+        <div class="body">
+          Terrorism kills roughly a dozen Americans a year and commands about 35% of mortality-related newspaper coverage. It is
+          the purest expression of the availability heuristic. We overweight what is horrifying, photographable, and ideologically
+          charged, and underweight what is chronic and quiet.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Locally cheap to cover</div><div class="ratio">Homicide</div></div>
+        <div class="body">
+          Homicide makes up less than one percent of US deaths but over 22% of mortality coverage. Local-news economics carry most
+          of the explanation: homicide is cheap to cover, algorithmically sticky, and reliably holds attention. "If it bleeds, it leads"
+          is not a cliché but a measurable distortion of public perception.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Chronic, slow, ordinary</div><div class="ratio">Heart disease</div></div>
+        <div class="body">
+          The leading cause of death in America, covered at an estimated 2.5% of mortality coverage. Chronic, slow-moving and diffuse,
+          heart disease has none of the narrative features that drive news attention. It has also no ribbon color, no celebrity walkathon,
+          and no viral campaign.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Stigmatized</div><div class="ratio">COPD</div></div>
+        <div class="body">
+          COPD (lung disease) kills 145,000 Americans a year and gets well under 1% of mortality-related coverage. The story is not only that it's
+          chronic; it's that smoking stigma suppresses advocacy and media sympathy. The same pattern dampens coverage of lung cancer
+          and (in a different way) overdose deaths.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Want the full mismatch index?</h2>
+      <div class="sub">Every cause ranked by how over- or under-covered it is</div>
+    </div>
+    <p style="color:#c9cdd6; font-size:14px; margin:8px 0 14px;">
+      The Anomalies deep dive sorts every cause by its log-ratio of news share to death share. The full leaderboard of over- and under-covered killers.
+    </p>
+    <a class="btn primary" href="/anomalies/">Open The Anomalies →</a>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:news");
+renderFooter();
+renderLateralNav("lateralNav", "news");
+
+// ---------- Deaths | News 2-column bubble chart ----------
+let newsBubbleSort = "deaths";
+function renderNewsBubbles() {
+  renderBubbles(document.getElementById("newsBubbles"), causes, {
+    sort: newsBubbleSort,
+    columns: ["deaths", "news"]
+  });
+}
+document.querySelectorAll("#newsBubbleSortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#newsBubbleSortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    newsBubbleSort = btn.dataset.sort;
+    renderNewsBubbles();
+  });
+});
+renderNewsBubbles();
+window.addEventListener("resize", renderNewsBubbles);
+
+let newsSort = "deaths";
+
+function renderDual() {
+  const sortKey = newsSort === "deaths" ? "deathShare" : "newsShareNorm";
+  const items = [...causes].sort((a, b) => b[sortKey] - a[sortKey]).map(c => ({
+    id: c.id, name: c.name, color: c.color,
+    left: c.deathShare * 100,
+    right: c.newsShareNorm * 100
+  }));
+  renderDualBars("dualBars", items, {
+    units: { left: "Share of US deaths (%)", right: "Share of news coverage (%)" },
+    fmt: {
+      left: v => v.toFixed(2) + "%",
+      right: v => v.toFixed(2) + "%"
+    }
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    newsSort = btn.dataset.sort;
+    renderDual();
+  });
+});
+
+renderDual();
+</script>
+
+</body>
+</html>

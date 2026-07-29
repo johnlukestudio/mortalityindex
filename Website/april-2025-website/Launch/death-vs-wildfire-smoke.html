@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Wildfire Smoke. Wildfire PM2.5 is attributed to 4,000 to 9,200 US deaths per year in peer-reviewed mortality studies. The 2023 Canadian smoke episode pushed NYC to worst-in-world air quality." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-wildfire-smoke.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Wildfire Smoke: a cross-continental killer | MortalityIndex" />
+<meta property="og:description" content="Published PM2.5-attributable mortality from US and Canadian wildfire smoke." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-wildfire-smoke.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Wildfire Smoke | MortalityIndex" />
+<meta name="twitter:description" content="US wildfire PM2.5 attributable mortality." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Wildfire Smoke | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Wildfire Smoke</div>
+    <h1>Wildfire smoke kills <span class="mark">4,000 to 9,000</span> Americans a year.</h1>
+    <p class="lede">
+      Fine particulate matter from wildfire smoke is attributable to between 4,000 and 9,200 US deaths per year in peer-reviewed
+      PM2.5-mortality studies. Wildfire smoke now accounts for up to 50% of total PM2.5 exposure in the western US and contributes
+      measurably to air-pollution mortality nationwide. The June 2023 Canadian wildfire smoke episode drove New York City to worst-in-world
+      air quality briefly, and produced a measurable spike in asthma-related emergency visits from Maine to Washington DC.
+    </p>
+    <p class="lede small">
+      Sources: Burke et al PNAS 2021 "The Changing Risk and Burden of Wildfire in the United States", Childs et al Environmental
+      Science & Technology 2022, Ford et al GeoHealth 2018, Xu et al Lancet Planetary Health 2020 global wildfire-smoke mortality,
+      California Air Resources Board 2023 summary, EPA AirNow 2023 Canadian smoke episode.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="wfStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US wildfire-smoke attributable deaths, published estimates</h2>
+      <div class="sub">Annual mortality attributed to wildfire PM2.5, selected studies 2018-2023.</div>
+    </div>
+    <div id="wfStudyBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Wildfire contribution to PM2.5, selected US regions</h2>
+      <div class="sub">Share of annual average PM2.5 attributable to wildfires. Western US now dominates.</div>
+    </div>
+    <div id="wfRegionBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The air-quality trend is reversing decades of EPA progress</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Wildfire PM2.5 reversed the trend</div><div class="ratio">Burke PNAS 2021</div></div>
+        <div class="body">
+          Between 1990 and 2015, US PM2.5 concentrations fell by about 40%, driven by Clean Air Act implementation on power plants
+          and vehicles. Since 2016, wildfire smoke has reversed that trend across much of the western US. In 2020 and 2021, several
+          Western states recorded the highest annual PM2.5 levels in two decades, almost entirely from fire.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Cross-continental reach</div><div class="ratio">June 2023 Canadian smoke</div></div>
+        <div class="body">
+          The June 2023 Canadian wildfire smoke plume traveled over 2,000 km and drove PM2.5 in New York City to 484 on the AQI
+          scale, making it briefly the worst-air-quality major city in the world. Emergency-department asthma visits spiked across
+          the Northeast. A single upwind fire season can affect half the US population.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">PM2.5 from fire is more toxic</div><div class="ratio">Aguilera et al Nature 2021</div></div>
+        <div class="body">
+          Per microgram, wildfire PM2.5 appears to drive more respiratory hospitalization than equivalent mass from urban sources.
+          Aguilera and coauthors' 2021 Nature Communications paper using Southern California data found wildfire PM2.5 was 4 to 10
+          times more associated with respiratory admissions than background PM2.5.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Season lengthening 5-7 weeks</div><div class="ratio">Westerling Science 2006+</div></div>
+        <div class="body">
+          The US western fire season has lengthened by roughly 5 to 7 weeks since the 1980s. Mean wildfire season length in large
+          Western forests has grown from about 138 days in 1973 to 222 days in recent years. Longer fire seasons translate to more
+          smoke-exposure-days downwind each year.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:wildfire-smoke");
+renderFooter();
+renderLateralNav("lateralNav", "wildfire-smoke");
+
+const wfStats = [
+  { label: "US attributable deaths, annual",  value: "~6,000", unit: "mid-range estimate",        source: "Burke PNAS 2021" },
+  { label: "Wildfire share of Western PM2.5", value: "~50%",   unit: "peak fire year",            source: "Childs EST 2022" },
+  { label: "NYC AQI peak, June 7 2023",       value: "484",    unit: "worst in world that hour",  source: "EPA AirNow" },
+  { label: "Fire season lengthening",         value: "+5-7wk", unit: "since 1980s",               source: "Westerling" }
+];
+
+(function(){
+  const host = document.getElementById("wfStats");
+  host.innerHTML = "";
+  wfStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const wfStudies = [
+  { name: "Xu et al Lancet Planet Health 2020",     deaths: 9200, color: "#7F1D1D" },
+  { name: "Burke et al PNAS 2021",                  deaths: 8200, color: "#991B1B" },
+  { name: "Ford et al GeoHealth 2018",              deaths: 4700, color: "#B91C1C" },
+  { name: "Childs et al EST 2022",                  deaths: 4500, color: "#DC2626" },
+  { name: "Fann et al STOTEN 2018",                 deaths: 4100, color: "#EF4444" }
+];
+
+const wfRegion = [
+  { name: "Western US peak year",        pct: 50, color: "#7F1D1D" },
+  { name: "Pacific Northwest avg",       pct: 35, color: "#B91C1C" },
+  { name: "Northern Rockies avg",        pct: 30, color: "#DC2626" },
+  { name: "California annual avg",       pct: 25, color: "#EF4444" },
+  { name: "Upper Midwest",               pct: 12, color: "#F59E0B" },
+  { name: "Northeast 2023 episode",      pct: 22, color: "#A16207" },
+  { name: "Southeast baseline",          pct:  5, color: "#6B7280" }
+];
+
+function renderBarList(containerId, items, key, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b[key] - a[key]);
+  const max = d3.max(sorted, d => d[key]);
+  sorted.forEach(d => {
+    const width = 5 + (d[key] / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d[key])} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d[key])}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("wfStudyBars",  wfStudies, "deaths", v => d3.format(",")(v), "annual US deaths");
+renderBarList("wfRegionBars", wfRegion,  "pct",    v => v + "%",            "of PM2.5 from fire");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Pedestrian. US pedestrian deaths hit 7,522 in 2022, the highest in 40 years. The US is an outlier on pedestrian safety: deaths per capita are 2 to 5 times peer countries." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-pedestrian.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Pedestrian: 40-year high | MortalityIndex" />
+<meta property="og:description" content="US pedestrian deaths, peer-country comparison, vehicle-size effect." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-pedestrian.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Pedestrian | MortalityIndex" />
+<meta name="twitter:description" content="US pedestrian deaths at 40-year high." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Pedestrian | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Pedestrian</div>
+    <h1>US pedestrian deaths are at a <span class="mark">40-year high.</span></h1>
+    <p class="lede">
+      7,522 US pedestrians were killed by motor vehicles in 2022, the highest number since 1981 and an 80% increase from the 2009
+      trough of 4,109. The rise reverses decades of US improvement and moves in the opposite direction of every peer country. While
+      overall US traffic deaths have been roughly flat since 2010, pedestrian and bicyclist deaths have climbed sharply. The rise
+      coincides with SUV and light-truck share of US new vehicle sales moving from 48% in 2010 to 79% in 2022.
+    </p>
+    <p class="lede small">
+      Sources: GHSA Pedestrian Traffic Fatalities 2023 Preliminary, NHTSA FARS 2022 Pedestrian Overview, IIHS Vehicle Size and
+      Pedestrian Injury 2022, Tyndall Journal of Safety Research 2021 on SUV hood-height, OECD International Transport Forum Road
+      Safety Annual Report 2023.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="pdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US pedestrian deaths, by decade</h2>
+      <div class="sub">NHTSA FARS, total US pedestrian deaths at five-year milestones. 2022 is the 40-year peak.</div>
+    </div>
+    <div id="pdYearBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Pedestrian deaths per million population, 2022</h2>
+      <div class="sub">OECD / ITF cross-country comparison. US runs 2 to 5 times peer countries.</div>
+    </div>
+    <div id="pdCountryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The reversal is vehicle-driven and US-specific</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">80% increase since 2009</div><div class="ratio">4,109 to 7,522</div></div>
+        <div class="body">
+          US pedestrian deaths rose from 4,109 in 2009 to 7,522 in 2022, an 80% increase. Overall vehicle occupant deaths over the
+          same period rose by about 30%. Pedestrians absorbed the disproportionate share. The increase predates the 2020 pandemic
+          driving-pattern shift and has continued through 2023.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Light truck / SUV hood height</div><div class="ratio">IIHS 2022</div></div>
+        <div class="body">
+          IIHS research found vehicles with hood heights over 40 inches are 45% more likely to kill pedestrians in a crash than
+          vehicles with lower hoods. US SUV and light-truck share of new vehicle sales rose from 48% in 2010 to 79% in 2022.
+          Tyndall and coauthors estimate roughly 1,100 additional annual US pedestrian deaths are attributable to vehicle-mix
+          shift alone.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Peer countries moving the other way</div><div class="ratio">OECD ITF 2023</div></div>
+        <div class="body">
+          Between 2010 and 2022, pedestrian deaths per capita fell in Germany by 41%, France by 35%, UK by 27%, and Japan by 40%.
+          Over the same period the US rose by 60%. The US has the highest pedestrian-death rate per capita of any OECD high-income
+          country.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Deaths concentrate after dark</div><div class="ratio">NHTSA FARS 2022</div></div>
+        <div class="body">
+          About 75% of US pedestrian deaths occur after dark, up from roughly 60% in 1980. Street lighting quality, reflective
+          clothing, and vehicle headlight design all matter. IIHS found vehicles with poor IIHS-rated headlights are linked to
+          measurably higher nighttime pedestrian crash rates.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:pedestrian");
+renderFooter();
+renderLateralNav("lateralNav", "pedestrian");
+
+const pdStats = [
+  { label: "US pedestrian deaths 2022",       value: "7,522", unit: "40-year high",               source: "NHTSA FARS" },
+  { label: "Trough year 2009",                value: "4,109", unit: "low point",                  source: "NHTSA FARS" },
+  { label: "Share of pedestrian deaths at night", value: "75%", unit: "2022",                     source: "NHTSA FARS" },
+  { label: "SUV share of US new sales",       value: "79%",   unit: "2022 (was 48% in 2010)",     source: "IIHS / BEA" }
+];
+
+(function(){
+  const host = document.getElementById("pdStats");
+  host.innerHTML = "";
+  pdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US pedestrian deaths at five-year milestones, NHTSA FARS.
+const pdByYear = [
+  { name: "1980",  deaths: 7974, color: "#6B7280" },
+  { name: "1990",  deaths: 6482, color: "#9CA3AF" },
+  { name: "2000",  deaths: 4763, color: "#D1D5DB" },
+  { name: "2009",  deaths: 4109, color: "#E5E7EB" },
+  { name: "2015",  deaths: 5495, color: "#F59E0B" },
+  { name: "2019",  deaths: 6283, color: "#EF4444" },
+  { name: "2021",  deaths: 7388, color: "#DC2626" },
+  { name: "2022",  deaths: 7522, color: "#B91C1C" }
+];
+
+// Pedestrian deaths per million population, 2022, OECD ITF.
+const pdCountry = [
+  { name: "Norway",     rate:  3.1, color: "#065F46" },
+  { name: "Netherlands",rate:  3.7, color: "#047857" },
+  { name: "Sweden",     rate:  4.0, color: "#059669" },
+  { name: "Germany",    rate:  4.5, color: "#10B981" },
+  { name: "UK",         rate:  5.5, color: "#0891B2" },
+  { name: "France",     rate:  6.6, color: "#1E40AF" },
+  { name: "Japan",      rate:  7.2, color: "#7C3AED" },
+  { name: "Canada",     rate:  9.0, color: "#A16207" },
+  { name: "US (2022)",  rate: 22.6, color: "#B91C1C" }
+];
+
+function renderBarList(containerId, items, key, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b[key] - a[key]);
+  const max = d3.max(sorted, d => d[key]);
+  sorted.forEach(d => {
+    const width = 5 + (d[key] / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d[key])} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d[key])}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("pdYearBars",    pdByYear, "deaths", v => d3.format(",")(v), "pedestrians killed");
+renderBarList("pdCountryBars", pdCountry,"rate",   v => v.toFixed(1),       "per million");
+</script>
+
+</body>
+</html>

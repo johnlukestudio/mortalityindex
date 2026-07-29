@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="EE. UU. mantiene presas a cerca de 1,9 millones de personas en prisiones y cárceles, una tasa de 542 por cada 100 000, la más alta de cualquier país importante y de 5 a 16 veces la de sus países pares democráticos. Mapas estatales, mapas mundiales, y por qué EE. UU. es la anomalía global del encarcelamiento." />
+<link rel="canonical" href="https://mortalityindex.com/es/incarceration/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/incarceration/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/incarceration/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/incarceration/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Encarcelamiento: EE. UU. 542 por 100 000 frente a Japón 33, Alemania 71 — MortalityIndex" />
+<meta property="og:description" content="Dónde encierra EE. UU. a la gente, dónde lo hace el mundo, y por qué EE. UU. es la anomalía global del encarcelamiento." />
+<meta property="og:url" content="https://mortalityindex.com/es/incarceration/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Encarcelamiento: EE. UU. 542 por 100 000 frente a Japón 33, Alemania 71 — MortalityIndex" />
+<meta name="twitter:description" content="Mapa estatal de EE. UU., mapa mundial por país, y la mayor anomalía EE. UU.-vs-mundo del sitio." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Encarcelamiento en Estados Unidos y el mundo — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/incarceration/#article",
+      "headline": "Encarcelamiento en Estados Unidos y el mundo",
+      "description": "EE. UU. mantiene presas a cerca de 1,9 millones de personas en prisiones y cárceles, una tasa de 542 por cada 100 000, la más alta de cualquier país importante y de 5 a 16 veces la de sus países pares democráticos. Mapas estatales, mapas mundiales, y por qué EE. UU. es la anomalía global del encarcelamiento.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/incarceration/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/incarceration/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Encarcelamiento en Estados Unidos y el mundo",
+          "item": "https://mortalityindex.com/es/incarceration/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde encierra Estados Unidos a la gente</h2>
+      <div class="sub">Reclusos sentenciados bajo jurisdicción estatal o federal, por cada 100 000 residentes, 2023 (BJS, Prisoners in 2023, tabla 7). Mississippi, Luisiana, Arkansas y Oklahoma encabezan la lista, todos por encima de 500. Massachusetts, Maine, Rhode Island y Vermont están todos por debajo de 125. DC queda excluido: desde 2001, los reclusos por delito grave de DC están bajo custodia de la Oficina Federal de Prisiones, así que DC no tiene una tasa estatal en esta serie.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de las tasas de encarcelamiento"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Tasa más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde encierra el mundo a la gente</h2>
+      <div class="sub">Población carcelaria por cada 100 000 residentes, año más reciente disponible por país (World Prison Brief 2018-2026). Esta cifra incluye tanto a los reclusos sentenciados como a los detenidos en espera de juicio. El Salvador encabeza la lista con 1 659, tras la expansión de megaprisiones de la era Bukele. EE. UU. está en 542, la tasa más alta de cualquier democracia importante y 5-16× más que sus países pares entre las naciones ricas.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de las tasas de población carcelaria"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Tasa más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- Methodology note -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Por qué los dos mapas no coinciden en la cifra de EE. UU.</h2>
+      <div class="sub" style="max-width: 760px;">
+        El mapa estatal de EE. UU. usa <strong>BJS</strong>, reclusos sentenciados en prisión estatal o federal, por cada 100 000 residentes. Total de EE. UU.: 360.
+        El mapa mundial usa <strong>World Prison Brief</strong>, el estándar internacional, que también cuenta a los internos de cárceles locales y a los detenidos en espera de juicio. Total de EE. UU.: 542.
+        Ambas cifras son correctas; miden cosas ligeramente distintas. La cifra del mapa mundial es la que permite comparar a EE. UU. con otros países, porque cada país reporta a la WPB una única «tasa de población carcelaria» que incluye a todos los que el Estado mantiene bajo custodia.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué EE. UU. encarcela a tanta gente</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja el encarcelamiento en el crimen y la mortalidad de EE. UU.</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/homicide/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDIO</div>
+        <div class="dv-title">Homicidio</div>
+        <div class="dv-thesis">La tasa de homicidio en EE. UU. (5,9 por 100 000) es 4-8&times; la de sus países pares. Cerca del 80 % de los homicidios en EE. UU. involucran un arma de fuego.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/drug-overdose/" style="--dv-accent:#A855F7;">
+        <div class="dv-kicker">SOBREDOSIS DE DROGAS</div>
+        <div class="dv-title">Sobredosis de drogas</div>
+        <div class="dv-thesis">105 000 muertes por sobredosis al año en EE. UU. La guerra contra las drogas construyó buena parte del sistema penitenciario estadounidense; el fentanilo es el frente actual.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/crime/" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">ÍNDICE DE CRIMEN</div>
+        <div class="dv-title">Todos los delitos</div>
+        <div class="dv-thesis">Ocho delitos, cada uno con un mapa de estados de EE. UU. y un mapa mundial por país. Homicidio y encarcelamiento ya están disponibles; el resto está en construcción.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:incarceration");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+  slug: "incarceration",
+  name: "Encarcelamiento",
+  shortName: "Encarcelamiento",
+  icd: "",
+  icdLabel: "",
+  icdSuffix: "reclusos sentenciados + detenidos en espera de juicio (por cada 100 000 residentes)",
+  color: ["#1a1a0a", "#D97706"],
+  heroH1: "1,9 millones de estadounidenses tras las rejas, 542 por cada 100 000.",
+  heroLede: "EE. UU. tiene la tasa de encarcelamiento más alta de cualquier democracia importante: 5&times; la de Canadá, 8&times; la de Alemania, 16&times; la de Japón. Dentro de EE. UU., el rango es de casi 7&times; entre estados: Mississippi mantiene a 652 por cada 100 000; Massachusetts, a 96.",
+  heroSmall: "Los mapas de abajo muestran dónde encierra EE. UU. a la gente y dónde lo hace el mundo. Debajo de ellos, el análisis narrativo cubre la guerra contra las drogas, los mínimos obligatorios, la prisión preventiva, y por qué El Salvador, y no EE. UU., encabeza ahora el mundo.",
+  stats: [
+    { label: "Tasa de encarcelamiento en EE. UU., 2023",       value: "360",     unit: "reclusos sentenciados por 100k (BJS)",         source: "BJS, Prisoners in 2023" },
+    { label: "Tasa de prisión + cárcel en EE. UU.",            value: "542",     unit: "por 100k (WPB, con preventiva y cárceles)",    source: "World Prison Brief 2023" },
+    { label: "EE. UU. frente a Japón",                         value: "16×",     unit: "tasa más alta (EE. UU. 542 vs. Japón 33)",     source: "WPB 2024" },
+    { label: "Estado más alto (MS) frente al más bajo (MA)",   value: "6.8×",    unit: "brecha en las tasas de encarcelamiento de EE. UU.", source: "BJS 2023, tabla 7" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "EE. UU. es la anomalía entre los países ricos",
+      metric: "EE. UU. 542 frente a Canadá 103, Reino Unido 139, Alemania 71, Japón 33",
+      body: "Toda democracia rica mantiene presas entre 30 y 150 personas por cada 100 000. EE. UU. mantiene 542. La brecha no es por más delito: la tasa de homicidio en EE. UU. es apenas 4-8&times; la de sus países pares, pero la tasa de encarcelamiento es 5-16&times;. La diferencia es de política: condenas largas, mínimos obligatorios, la guerra contra las drogas, uso intensivo de la prisión preventiva, y una economía política que trata la construcción de cárceles como programa de empleo."
+    },
+    {
+      direction: "under",
+      title: "El Salvador ocupa ahora el primer puesto mundial",
+      metric: "El Salvador 1 659 (2024), frente a ~350 en 2019",
+      body: "Desde 2022, el régimen de excepción del presidente Bukele ha dejado cerca de 85 000 salvadoreños arrestados por sospecha de pertenencia a pandillas. El país construyó una megaprisión con capacidad para 40 000 reclusos (el CECOT) y su tasa de encarcelamiento se triplicó con creces en 3 años. El homicidio cayó de forma pronunciada. Grupos de libertades civiles y la CIDH han documentado violaciones masivas al debido proceso."
+    },
+    {
+      direction: "under",
+      title: "La brecha de 6.8&times; entre estados",
+      metric: "Mississippi 652 frente a Massachusetts 96 por 100k",
+      body: "Dentro de EE. UU., el Sur Profundo encarcela a tasas que, si el estado fuera un país, lo ubicarían entre los diez primeros del mundo. Mississippi, Luisiana, Arkansas, Oklahoma y Alabama superan todos los 390. El noreste (MA, ME, RI, VT) se acerca más a Europa Occidental, entre 96 y 124. Esta brecha refleja la legislación de condenas, la historia racial, y qué es lo que cada estado criminaliza con mayor severidad."
+    },
+    {
+      direction: "under",
+      title: "El lento descenso desde el pico de 2007",
+      metric: "Tasa de encarcelamiento en EE. UU.: pico de 506 en 2007 → 360 en 2023 (solo sentenciados, BJS)",
+      body: "La tasa de encarcelamiento en EE. UU. viene cayendo desde 2007, cerca de un 29% desde su pico. La mayor parte del descenso proviene de menores poblaciones carcelarias estatales; las poblaciones federal y de cárceles locales se han mantenido más estables. Entre las razones están la caída del delito, la reforma bipartidista de las condenas (la First Step Act a nivel federal, y reformas a nivel estatal), y un enjuiciamiento más lento de los casos de la guerra contra las drogas. EE. UU. sigue siendo una anomalía enorme, solo que un poco menor que hace 15 años."
+    }
+  ],
+  usSource: "Reclusos sentenciados · BJS 2023",
+  usUnit: "por 100k",
+  usLegendLabel: "Reclusos sentenciados por cada 100 000 residentes (BJS 2023)",
+  worldRowLabel: "Población carcelaria",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Heart disease subtypes. 695,547 US heart disease deaths in 2022 broken into ischemic, hypertensive, heart failure, cardiomyopathy, arrhythmia, and stroke. CDC WONDER ICD-10." />
+<link rel="canonical" href="https://mortalityindex.com/heart-disease-subtypes.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="The 695,000 heart deaths, broken open | MortalityIndex" />
+<meta property="og:description" content="Heart disease is not one disease. Inside the US top killer, subtype by subtype." />
+<meta property="og:url" content="https://mortalityindex.com/heart-disease-subtypes.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Heart disease subtypes | MortalityIndex" />
+<meta name="twitter:description" content="Inside the 695k US heart-disease deaths." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Heart disease subtypes | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Deep dive · Heart disease by subtype</div>
+    <h1>The <span class="mark">695,000</span> heart deaths, broken open.</h1>
+    <p class="lede">
+      Heart disease is the US top killer as one line in a table. Inside that line are five different diseases with five
+      different risk profiles, prevention stories, and treatment regimens. Ischemic heart disease (coronary artery disease and
+      heart attacks) accounts for more than half the bucket. Hypertensive heart disease, heart failure, cardiomyopathy, and
+      arrhythmia make up the rest. Stroke is filed separately in the CDC's major-cause list but shares most of the same risk
+      factors and is shown below for comparison.
+    </p>
+    <p class="lede small">
+      Sources: CDC WONDER Multiple Cause of Death 2022, underlying-cause ICD-10 groupings I20-I25 (ischemic), I11/I13 (hypertensive),
+      I50 (heart failure), I42 (cardiomyopathy), I44-I49 (arrhythmia and conduction), I60-I69 (cerebrovascular / stroke). AHA
+      Heart Disease and Stroke Statistics 2024 Update.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="hdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US deaths by heart-disease subtype, 2022</h2>
+      <div class="sub">CDC WONDER underlying cause, ICD-10 groupings. Stroke shown separately.</div>
+    </div>
+    <div id="hdBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">One bucket, five diseases</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Ischemic is more than half</div><div class="ratio">~54% of heart deaths</div></div>
+        <div class="body">
+          Ischemic heart disease, the umbrella for coronary artery disease, stable angina, and acute myocardial infarction, kills
+          about 375,000 Americans a year. The US age-adjusted ischemic death rate has fallen by roughly two-thirds since 1970,
+          driven by smoking reduction, statins, and improvements in acute revascularization. It remains the single largest US
+          cause of death inside the heart-disease bucket.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart failure is growing</div><div class="ratio">~85k deaths, rising</div></div>
+        <div class="body">
+          Heart failure (ICD-10 I50) is an end-stage syndrome, not a single disease. About 6.7 million US adults carry the
+          diagnosis. Its death toll has risen as more patients survive acute events and live longer with chronic cardiac
+          dysfunction. Five-year mortality after a heart failure diagnosis still runs around 50%, comparable to many cancers.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Sudden cardiac death</div><div class="ratio">~300k a year, AHA</div></div>
+        <div class="body">
+          Sudden cardiac death (SCD), arrest from a ventricular arrhythmia with no advance warning, is estimated by AHA at
+          roughly 300,000 to 450,000 US events a year. SCD cases are distributed across ischemic and non-ischemic subtypes
+          rather than sitting in a single ICD-10 line, so the "arrhythmia" row below undercounts the true population-level
+          incidence of fatal electrical failure.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Stroke is ~163k on its own</div><div class="ratio">separate CDC bucket</div></div>
+        <div class="body">
+          The CDC files cerebrovascular disease (ICD-10 I60-I69) separately from "heart disease" in its major-cause list. That
+          accounting choice matters: stroke is the 5th leading US cause of death as filed, but combined with heart disease the
+          cardiovascular total exceeds 858,000 US deaths, more than cancer and accidents combined. Most stroke shares its risk
+          factors with ischemic heart disease.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("deep-dives:heart-subtypes");
+renderFooter();
+
+const hdStats = [
+  { label: "Total US heart-disease deaths",  value: "695,547",  unit: "2022, CDC WONDER",             source: "CDC 2022" },
+  { label: "Ischemic share",                 value: "54%",      unit: "of the heart-disease bucket",  source: "I20-I25" },
+  { label: "US cerebrovascular deaths",      value: "162,890",  unit: "stroke, filed separately",     source: "I60-I69" },
+  { label: "Combined CVD total",             value: "858,000",  unit: "heart + stroke, US 2022",      source: "AHA 2024" }
+];
+
+(function(){
+  const host = document.getElementById("hdStats");
+  host.innerHTML = "";
+  hdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const hdSubtypes = [
+  { name: "Ischemic heart disease (I20-I25)",   deaths: 375000, color: "#B91C1C", note: "coronary artery disease, MI, angina" },
+  { name: "Stroke / cerebrovascular (I60-I69)", deaths: 162890, color: "#7F1D1D", note: "filed separately by CDC, shown for comparison" },
+  { name: "Hypertensive heart disease (I11/I13)", deaths: 95000, color: "#DC2626", note: "long-term high-BP cardiac damage" },
+  { name: "Heart failure (I50)",                deaths: 85000,  color: "#EF4444", note: "end-stage pump dysfunction" },
+  { name: "Cardiomyopathy (I42)",               deaths: 41000,  color: "#F59E0B", note: "muscle-disease subgroup" },
+  { name: "Arrhythmia and conduction (I44-I49)", deaths: 35000, color: "#F97316", note: "undercount vs true SCD incidence" },
+  { name: "Other heart disease (I30-I41, I51)", deaths: 70000,  color: "#FBBF24", note: "valvular, pericardial, residual" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d.deaths)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("hdBars", hdSubtypes, v => d3.format(",")(v), "US deaths 2022");
+</script>
+
+</body>
+</html>

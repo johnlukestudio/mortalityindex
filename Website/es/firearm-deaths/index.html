@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Dónde se concentran las muertes por armas de fuego en Estados Unidos: encabezan Mississippi, Luisiana, Alabama en homicidio; Wyoming y Montana en suicidio. 70 millones en investigación. Comparación mundial mediante un proxy de violencia interpersonal." />
+<link rel="canonical" href="https://mortalityindex.com/es/firearm-deaths/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/firearm-deaths/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/firearm-deaths/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/firearm-deaths/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muertes por armas de fuego: 47 000 estadounidenses, dos mapas estatales muy distintos — MortalityIndex" />
+<meta property="og:description" content="Mapas estatal y mundial de la mortalidad por armas de fuego. El Sur Profundo encabeza en homicidio; el Oeste Montañoso en suicidio. El financiamiento de investigación por muerte es el más bajo de cualquier causa del top 15." />
+<meta property="og:url" content="https://mortalityindex.com/es/firearm-deaths/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-firearm-deaths-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muertes por armas de fuego: 47 000 estadounidenses, dos mapas estatales muy distintos — MortalityIndex" />
+<meta name="twitter:description" content="Mapas estatal y mundial de la mortalidad por armas de fuego. El Sur Profundo encabeza en homicidio; el Oeste Montañoso en suicidio. El financiamiento de investigación por muerte es el más bajo de cualquier causa del top 15." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-firearm-deaths-es.png?v=1" />
+<title>Muertes por armas de fuego: 47 000 muertes en EE. UU., el 54 % son suicidios — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/firearm-deaths/#article",
+      "headline": "Muertes por armas de fuego: 47 000 muertes en EE. UU., el 54 % son suicidios",
+      "description": "Dónde se concentran las muertes por armas de fuego en Estados Unidos: encabezan Mississippi, Luisiana, Alabama en homicidio; Wyoming y Montana en suicidio. 70 millones en investigación. Comparación mundial mediante un proxy de violencia interpersonal.",
+      "image": "https://mortalityindex.com/og/og-firearm-deaths-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/firearm-deaths/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/firearm-deaths/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muertes por armas de fuego: 47 000 muertes en EE. UU., el 54 % son suicidios",
+          "item": "https://mortalityindex.com/es/firearm-deaths/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde matan las armas de fuego a los estadounidenses</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, por estado (CDC WONDER 2022). La diferencia entre el estado más alto y el más bajo es de cerca de 2×.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la mortalidad por armas de fuego"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde matan las armas de fuego en el mundo</h2>
+      <div class="sub">Muertes estandarizadas por edad por cada 100 000, 2023 (IHME GBD). La diferencia entre el país más alto y el más bajo puede superar 10×.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la mortalidad por armas de fuego"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué las armas de fuego matan como matan</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encajan las armas de fuego en el conjunto completo de la mortalidad estadounidense</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/suicide/" style="--dv-accent:#4F46E5;">
+        <div class="dv-kicker">La mayoría</div>
+        <div class="dv-title"><strong>Suicidio</strong></div>
+        <div class="dv-thesis">El 54 % de las muertes por armas de fuego en EE. UU. son suicidios. El método, no la intención, es la mayor diferencia entre países.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ por muerte</div>
+        <div class="dv-title">Muerte vs <strong>Financiamiento</strong></div>
+        <div class="dv-thesis">El financiamiento de investigación por muerte en armas de fuego está cerca del último lugar entre las causas comparables, un legado de la Enmienda Dickey.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Cobertura vs realidad</div>
+        <div class="dv-title">Muerte vs <strong>Noticias</strong></div>
+        <div class="dv-thesis">El homicidio con arma de fuego recibe una cobertura desproporcionada; el suicidio con arma de fuego, casi ninguna. Juntos forman cerca del 9 % de las noticias sobre mortalidad.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "firearm",
+"name": "Muertes por armas de fuego",
+"shortName": "Armas de fuego",
+"icd": "W32–W34 · X72–X74 · X93–X95",
+"icdSuffix": "todas las intenciones combinadas",
+"color": [
+"#1a0808",
+"#DC2626"
+],
+"heroH1": "47 000 vidas estadounidenses, <span class=\"mark\">dos mapas muy distintos</span>.",
+"heroLede": "Las armas de fuego matan a cerca de <strong>46 700 estadounidenses</strong> al año — un 54 % por suicidio, un 43 % por homicidio, el resto por accidente e intervención policial. Ningún otro par de mapas estatales de este sitio diverge tan marcadamente como el homicidio con arma de fuego (Sur Profundo) y el suicidio con arma de fuego (Oeste Montañoso).",
+"heroSmall": "«Muertes por armas de fuego» combina todas las intenciones (ICD-10 W32–W34 accidental, X72–X74 suicidio, X93–X95 homicidio). Datos por estado: CDC WONDER 2022. El mapa mundial es un <strong>proxy global</strong>: mortalidad por violencia interpersonal estandarizada por edad, IHME GBD 2023 (homicidio por cualquier medio), porque la mortalidad específica por armas de fuego a nivel país no se reporta de forma consistente fuera de EE. UU.",
+"stats": [
+{
+"label": "Muertes en EE. UU. / año",
+"value": "46,728",
+"unit": "54 % suicidio · 43 % homicidio",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "Financiamiento de investigación en EE. UU.",
+"value": "$70M",
+"unit": "NIH $30M + NIJ ~$40M",
+"source": "NIH RCDC 2023 · NIJ 2023"
+},
+{
+"label": "Gasto médico en EE. UU.",
+"value": "$1B",
+"unit": "médico directo, Everytown",
+"source": "Everytown 2022"
+},
+{
+"label": "$ de investigación por muerte",
+"value": "$1,500",
+"unit": "financiamiento de investigación ÷ muertes anuales",
+"source": "Derivado de NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "Dos mapas estatales superpuestos",
+"metric": "MS vs WY",
+"body": "Mississippi (33 por cada 100 000 en total) encabeza la lista, impulsado por el homicidio con arma de fuego. Le sigue Wyoming (27), impulsado casi en su totalidad por el suicidio con arma de fuego. Hawái, Massachusetts y Nueva Jersey están por debajo de 6. El Sur Profundo y el Oeste Montañoso cuentan historias distintas — raza, pobreza y densidad urbana por un lado; ruralidad, sexo masculino, edad avanzada y tenencia de armas por el otro."
+},
+{
+"title": "La mayoría son suicidios",
+"metric": "54%",
+"body": "La mayoría de las muertes por armas de fuego en EE. UU. —el 54 %— son suicidios. Ese dato cambia qué políticas reducirían más el número de muertes: las normas de almacenamiento, los períodos de espera y la reducción de medios letales importan más para la porción de suicidios que para la de homicidios. Ambos lados del debate suelen pasarlo por alto."
+},
+{
+"title": "La era de la Enmienda Dickey",
+"metric": "1996–2019",
+"body": "Desde 1996 hasta 2019, el financiamiento federal para la investigación de lesiones por armas de fuego quedó en la práctica congelado por la Enmienda Dickey. EE. UU. gastó cerca de 100 millones de dólares estudiando las muertes por armas de fuego a lo largo de dos décadas, mientras gastaba miles de millones en problemas de mortalidad de escala comparable. Todavía estamos saliendo de un vacío de datos que tardó 23 años en formarse."
+},
+{
+"title": "El mapa mundial es una aproximación imperfecta",
+"metric": "Aproximado",
+"body": "La mortalidad específica por armas de fuego no se reporta de forma consistente a nivel país en el mundo. El mapa mundial de arriba usa la mortalidad por violencia interpersonal estandarizada por edad (homicidio por cualquier medio) —una medida más limpia y comparable que capta la condición de EE. UU. como caso atípico en homicidio, sin pretender especificidad de arma de fuego. La tasa de EE. UU. supera en un orden de magnitud a la de cualquier país par."
+}
+],
+"usSource": "Ajustada por edad · CDC WONDER 2022",
+"usUnit": "por 100k",
+"usLegendLabel": "Muertes por 100 000 (ajustada por edad)",
+"worldRowLabel": "Armas de fuego"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

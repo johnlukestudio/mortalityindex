@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Homicide kills ~19,800 Americans each year, a rate of 5.9 per 100,000, roughly 4-8x peer countries. State maps, world maps, and the history of the 1990s crime drop and 2020 surge." />
+<link rel="canonical" href="https://mortalityindex.com/homicide.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Homicide: 19,800 US deaths a year, 4-8x peer countries | MortalityIndex" />
+<meta property="og:description" content="Where homicide kills Americans, where it kills the world, and why the US rate is an outlier among wealthy nations." />
+<meta property="og:url" content="https://mortalityindex.com/homicide.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Homicide: 19,800 US deaths a year, 4-8x peer countries | MortalityIndex" />
+<meta name="twitter:description" content="US state map, world country map, and the demography of intentional killing." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Homicide in America and the world | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where homicide kills Americans</h2>
+      <div class="sub">Homicide victimizations per 100,000 residents, by state (BJS 2023). DC, New Mexico, Louisiana, Tennessee, Alabama, Mississippi, and Missouri lead. AK, AZ, and HI are suppressed by BJS due to insufficient reliability.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of homicide rates"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest homicide rate</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest homicide rate</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where homicide kills the world</h2>
+      <div class="sub">Intentional homicides per 100,000 population, most recent year per country (UNODC 2025). The Americas dominate the top of the list, Jamaica, Honduras, Venezuela, South Africa, Mexico, Colombia, at rates 4-10x the United States.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of homicide rates"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest homicide rate</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest homicide rate</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why homicide kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How homicide fits into the full set of American violence and mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="firearm-deaths.html" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">FIREARM DEATHS</div>
+        <div class="dv-title">All firearm mortality</div>
+        <div class="dv-thesis">Roughly 42% of US firearm deaths are homicides; ~55% are suicides. The same weapon dominates both categories.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="suicide.html" style="--dv-accent:#4F46E5;">
+        <div class="dv-kicker">SUICIDE</div>
+        <div class="dv-title">Suicide mortality</div>
+        <div class="dv-thesis">Suicide kills roughly 2.5x more Americans than homicide does, but commands a fraction of the news coverage.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="diseases.html" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">DISEASES</div>
+        <div class="dv-title">Leading causes of US death</div>
+        <div class="dv-thesis">Homicide is around the 15th leading cause of death in the US. It is, however, the biggest US outlier relative to peer countries.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="crime-state-data.js"></script>
+<script src="crime-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="peer-countries.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("crime:homicide");
+renderFooter();
+
+const HOMICIDE_CONFIG = {
+  slug: "homicide",
+  name: "Homicide",
+  shortName: "Homicide",
+  icd: "X85–Y09",
+  icdLabel: "ICD-10",
+  icdSuffix: "intentional homicide (UCR: murder + non-negligent manslaughter)",
+  color: ["#1a0a0a", "#DC2626"],
+  heroH1: "19,800 Americans killed by another person in 2023.",
+  heroLede: "A rate of 5.9 per 100,000, down from 6.7 in 2022 but still 4 to 8 times higher than peer wealthy countries. Inside the US, the range is nearly 20&times; from state to state.",
+  heroSmall: "The maps below show where homicide concentrates geographically. The narrative underneath covers the 1990s decline, the 2020 surge, the firearm link, and why the US is such an outlier among wealthy countries.",
+  stats: [
+    { label: "US homicide victims, 2023", value: "19,800", unit: "estimated total (BJS)",           source: "BJS Homicide Victimization 2023" },
+    { label: "US homicide rate, 2023",   value: "5.9",    unit: "per 100,000 residents",            source: "BJS 2023, NCJ 309889" },
+    { label: "Firearm share of US homicide", value: "~80%", unit: "of intentional killings",        source: "CDC WONDER / FBI UCR" },
+    { label: "US vs peer countries",      value: "4–8×",   unit: "higher than UK, Germany, Japan", source: "UNODC 2025" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "The US is the rich-country outlier",
+      metric: "US 5.9 vs Japan 0.2, UK 1.1, Germany 0.9",
+      body: "Wealthy peers cluster below 2 per 100k. The US sits at roughly 5.9, 4 to 8&times; the rate of Japan, Germany, the UK, or Australia. This gap is almost entirely driven by firearm homicide: non-gun homicide rates in the US are much closer to peer countries."
+    },
+    {
+      direction: "under",
+      title: "Central America and the Caribbean dominate globally",
+      metric: "Jamaica 49, Honduras 31, Colombia 25, Mexico 25",
+      body: "The highest homicide rates on Earth are in a belt running from Mexico through Central America and into the Caribbean, combined with parts of southern Africa. Rates in Jamaica, Honduras, South Africa, and Venezuela run 20&times; to 50&times; those of Western Europe."
+    },
+    {
+      direction: "under",
+      title: "The 2020 surge, and partial retreat",
+      metric: "2019: 5.0 → 2021: 7.0 → 2023: 5.9",
+      body: "The US homicide rate rose nearly 30% from 2019 to 2021, the largest single-year jump on record, then has been slowly declining. Causes remain contested: pandemic disruption, reduced policing, increased gun sales, and changes in the 911-response system have all been proposed."
+    },
+    {
+      direction: "under",
+      title: "The 20&times; state gap",
+      metric: "DC 39.0 vs Utah/Massachusetts 2.0",
+      body: "Inside the United States, homicide rates span two orders of magnitude. The District of Columbia sits near 39 per 100k, closer to El Salvador than to its neighboring states. Utah, Massachusetts, New Hampshire, Maine, Iowa, and Vermont are all at or under 2.5, comparable to Canada or France."
+    }
+  ],
+  usSource: "Reported homicides · BJS 2023",
+  usUnit: "per 100k",
+  usLegendLabel: "Homicides per 100,000 residents (BJS 2023)",
+  worldRowLabel: "Homicide",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD
+};
+
+renderDiseasePage(HOMICIDE_CONFIG);
+</script>
+</body>
+</html>

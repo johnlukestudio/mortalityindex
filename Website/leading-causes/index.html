@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="The single leading cause of death in every US state. Heart disease is #1 in 41 states and DC; cancer has overtaken it in 10, clustered where heart-disease mortality is lowest. Map, real CDC data." />
+<link rel="canonical" href="https://mortalityindex.com/leading-causes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/leading-causes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/leading-causes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/leading-causes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="The leading cause of death in every US state — MortalityIndex" />
+<meta property="og:description" content="Heart disease is #1 in 41 states and DC. Cancer has overtaken it in 10, and they cluster where heart disease kills least." />
+<meta property="og:url" content="https://mortalityindex.com/leading-causes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-leading-causes.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The leading cause of death in every US state — MortalityIndex" />
+<meta name="twitter:description" content="Heart disease #1 in 41 states and DC; cancer in 10. CDC data, mapped." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-leading-causes.png?v=1" />
+<title>The leading cause of death in every US state — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+  .lc-map-wrap { position: relative; margin-top: 8px; }
+  #lcMap { width: 100%; height: auto; display: block; }
+  #lcMap .state { stroke: var(--paper-warm); stroke-width: 0.6; cursor: default; }
+  #lcMap .state.nodata { fill: var(--paper-shade); }
+  #lcMap .state-lab { font-family: var(--grotesque); font-size: 10px; fill: #F4EFE6;
+                      font-weight: 700; paint-order: stroke; text-anchor: middle; pointer-events: none; }
+  .lc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 16px 2px 0;
+               font-family: var(--grotesque); font-size: 13px; color: var(--ink-medium); }
+  .lc-key { display: inline-flex; align-items: center; gap: 8px; }
+  .lc-key .sw { width: 14px; height: 14px; flex: none; }
+  .lc-key b { color: var(--ink); }
+  .lc-src { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin: 14px 2px 0; line-height: 1.5; }
+
+  .lc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+  .lc-chip { font-family: var(--grotesque); font-size: 13px; color: var(--ink); background: var(--paper-warm);
+             border: 1px solid var(--line); padding: 6px 14px; }
+  .lc-chip b { color: #4C5D6E; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/leading-causes/#article",
+      "headline": "The leading cause of death in every US state",
+      "description": "The single leading cause of death in every US state. Heart disease is #1 in 41 states and DC; cancer has overtaken it in 10, clustered where heart-disease mortality is lowest. Map, real CDC data.",
+      "image": "https://mortalityindex.com/og/og-leading-causes.png",
+      "inLanguage": "en",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/leading-causes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/leading-causes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The leading cause of death in every US state",
+          "item": "https://mortalityindex.com/leading-causes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">The map · Leading cause of death</div>
+    <h1>Heart disease leads <span class="mark">almost</span> everywhere.</h1>
+    <p class="lede">In 41 states and DC, the single most common cause of death is heart disease. In ten, cancer has passed it.</p>
+    <p class="lede small">
+      "Leading cause" means the cause with the most deaths, the way the CDC ranks it, by number rather than by rate.
+      Source: CDC / NCHS, leading causes of death by state, 2023&ndash;2024.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The #1 cause of death, state by state</h2>
+      <div class="sub">Two causes account for the top spot in all 51 jurisdictions. Hover any state.</div>
+    </div>
+    <div class="lc-map-wrap">
+      <svg id="lcMap" viewBox="0 0 960 600" role="img"
+           aria-label="US map showing the leading cause of death in each state"></svg>
+    </div>
+    <div class="lc-legend">
+      <span class="lc-key"><span class="sw" style="background:#C33A34"></span><b>Heart disease</b> &middot; 41 jurisdictions</span>
+      <span class="lc-key"><span class="sw" style="background:#4C5D6E"></span><b>Cancer</b> &middot; 10 states</span>
+    </div>
+    <p class="lc-src">
+      Source: CDC / NCHS leading causes of death by state, 2023&ndash;2024. Ranked by number of deaths. Heart disease and cancer together are roughly 42% of all US deaths.
+    </p>
+  </div>
+
+  <p class="lede small">
+    The striking thing is not where cancer leads but why. Heart disease is still the country's number-one killer by a
+    wide margin, so the ten states where cancer has overtaken it are not the sickest states, they are among the
+    healthiest: Colorado, Minnesota, Massachusetts, Washington, Oregon, New Hampshire. As heart-disease deaths fall,
+    cancer is simply the next thing left standing. The map is less a story about cancer rising than about heart disease
+    receding, unevenly, across the country.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The ten states where cancer is #1</h2>
+      <div class="sub">Where heart-disease mortality has dropped far enough for cancer to take the top spot.</div>
+    </div>
+    <div class="lc-chips" id="lcChips"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A national tie between two diseases</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart disease is receding, not gone</div><div class="ratio">still #1 in 41</div></div>
+        <div class="body">
+          Age-adjusted heart-disease death rates have fallen by more than half since 1970, thanks to statins, stents,
+          and the decline of smoking. Where that drop has gone furthest, cancer inherits the top spot. The cancer-first
+          states are a rough leaderboard of cardiovascular progress.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">By count, not by rate</div><div class="ratio">a methodology note</div></div>
+        <div class="body">
+          The CDC ranks the leading cause by raw number of deaths. Rank the same states by age-adjusted rate and the
+          picture shifts, because older states record more heart-disease deaths simply by having more old people. Both
+          views are on the <a href="/heart-disease/">heart disease</a> and <a href="/cancer/">cancer</a> pages.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Two diseases, 42% of all deaths</div><div class="ratio">the rest is a long tail</div></div>
+        <div class="body">
+          No third cause is the leader in any state. Behind the top two, the ranking splinters: overdose, stroke,
+          accidents, Alzheimer's, all of them regionally concentrated. Those maps live across the
+          <a href="/diseases/">diseases</a> section.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:leading-causes");
+renderFooter();
+
+// CDC / NCHS leading cause of death by state, 2023-2024. Heart disease everywhere
+// except these 10 states, where cancer is #1 (ranked by number of deaths).
+const CANCER_STATES = new Set([
+  "Alaska","Colorado","Delaware","Massachusetts","Minnesota",
+  "New Hampshire","North Carolina","Oregon","South Dakota","Washington"
+]);
+const CAUSE = {
+  heart:  { label: "Heart disease", color: "#C33A34" },
+  cancer: { label: "Cancer",        color: "#4C5D6E" }
+};
+const leadingOf = name => CANCER_STATES.has(name) ? "cancer" : "heart";
+
+function renderLeadingMap() {
+  const svg = d3.select("#lcMap");
+  const W = 960, H = 600;
+  const tip = document.getElementById("tooltip");
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+    const states = topojson.feature(us, us.objects.states).features
+      .filter(d => STATE_ABBR[d.properties.name]); // 50 states + DC only
+    const proj = d3.geoAlbersUsa().fitSize([W, H - 10], { type: "FeatureCollection", features: states });
+    const path = d3.geoPath(proj);
+    const g = svg.append("g");
+    g.selectAll("path").data(states).join("path")
+      .attr("class", "state")
+      .attr("d", path)
+      .attr("fill", d => CAUSE[leadingOf(d.properties.name)].color)
+      .on("mousemove", (e, d) => {
+        const c = CAUSE[leadingOf(d.properties.name)];
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${d.properties.name}</strong><br>#1 cause: ${c.label}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+    // small state abbreviations
+    g.selectAll("text").data(states).join("text")
+      .attr("class", "state-lab")
+      .attr("transform", d => { const c = path.centroid(d); return c[0] ? `translate(${c[0]},${c[1] + 3})` : "translate(-99,-99)"; })
+      .text(d => STATE_ABBR[d.properties.name]);
+  });
+}
+
+function renderChips() {
+  document.getElementById("lcChips").innerHTML =
+    [...CANCER_STATES].sort().map(s => `<span class="lc-chip"><b>&#9679;</b> ${s}</span>`).join("");
+}
+
+// state name -> postal abbreviation (for on-map labels)
+const STATE_ABBR = {
+  "Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO",
+  "Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA",
+  "Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY",
+  "Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN",
+  "Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH",
+  "New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH",
+  "Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC",
+  "South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA",
+  "Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"
+};
+
+renderLeadingMap();
+renderChips();
+</script>
+
+</body>
+</html>

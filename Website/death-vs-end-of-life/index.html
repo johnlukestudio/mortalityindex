@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs End-of-Life Care. About 25% of lifetime Medicare dollars are spent in the final year of life. Per-cause final-year medical cost vs prevention spending." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-end-of-life/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-end-of-life/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs End-of-Life Care: 25% of Medicare in the last year — MortalityIndex" />
+<meta property="og:description" content="Roughly 25% of all Medicare spending happens in the last year of life. Compare per-cause final-year medical cost against what we spend on prevention." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-end-of-life/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs End-of-Life Care — MortalityIndex" />
+<meta name="twitter:description" content="Where the final-year bill meets the prevention budget." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs End-of-Life Care — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-end-of-life/#article",
+      "headline": "Death vs End-of-Life Care",
+      "description": "Death vs End-of-Life Care. About 25% of lifetime Medicare dollars are spent in the final year of life. Per-cause final-year medical cost vs prevention spending.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-end-of-life/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-end-of-life/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs End-of-Life Care",
+          "item": "https://mortalityindex.com/death-vs-end-of-life/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, End-of-Life Care</div>
+    <h1>About <span class="mark">25%</span> of Medicare is spent in the last year of life.</h1>
+    <p class="lede">Medicare pays for roughly 2.9 million American deaths a year.</p>
+    <p class="lede small">
+      Sources: Kaiser Family Foundation, Dartmouth Atlas of Health Care, CMS Medicare enrollment and expenditure tables. The 25% figure
+      is a Medicare-decedent average, the distribution is heavily right-skewed, with intensive-care deaths running 3 to 4 times higher.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="eolStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Final-year medical spend vs research funding, by cause</h2>
+      <div class="sub">Left bar: last-year-of-life spend for all deaths of this cause, US, per year. Right bar: research funding on the same cause.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="eolTotal">Order by final-year spend</button>
+      <button class="btn" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="eolPerDeath">Order by spend per death</button>
+    </div>
+    <div id="eolBars"></div>
+  </div>
+
+  <p class="lede small">Kaiser Family Foundation and Dartmouth Atlas analyses keep arriving at
+      the same figure: about a quarter of all Medicare dollars go to beneficiaries in their final twelve months, and about a tenth in the
+      final month. Per decedent, that is roughly $80,000 spent in the last year of life. Against that, the total federal research budget
+      for preventing the next cohort's deaths is a fraction of the final-year bill.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Prevention-to-treatment ratio</h2>
+      <div class="sub">For every $1 of research funding, how many dollars we already spend paying for the disease's final twelve months.</div>
+    </div>
+    <div id="eolRatio"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Paying for the problem instead of solving it</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Alzheimer's, the long goodbye</div><div class="ratio">~$140k/death</div></div>
+        <div class="body">
+          116,000 annual deaths, each preceded by a final year that includes custodial care, nursing-home stays, and hospice. The final-year
+          bill per Alzheimer's death is roughly $140,000, the highest on the list. Alzheimer's research funding is about $3.7 billion a year.
+          The country already spends more than four times that amount every year just on the final twelve months.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Cancer, $120k per final year</div><div class="ratio">~$75B/yr</div></div>
+        <div class="body">
+          620,000 deaths times about $120,000 of last-year-of-life care each. The national final-year bill for cancer deaths alone is roughly
+          $75 billion, close to twice the NIH's entire $48 billion research budget. Research-to-final-year-bill ratio: about 1 to 10.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Overdose and homicide, the near-zero tail</div><div class="ratio">~$5k/death</div></div>
+        <div class="body">
+          These deaths happen fast, usually outside hospital systems. Final-year medical costs are minimal, roughly $5,000 to $10,000 per death.
+          The economic weight of these causes sits almost entirely in lost earnings, lost taxes, and criminal justice spending, not in
+          end-of-life care. That shifts where prevention dollars would actually pay back.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Kidney disease, dialysis as a permanent line item</div><div class="ratio">~$120k/death</div></div>
+        <div class="body">
+          58,000 kidney deaths a year, but the final-year-of-life cost is driven by dialysis, which typically runs for years before death.
+          Per-death final-year spend is around $120,000. Kidney research funding is roughly $770M, one of the widest prevention-to-treatment
+          gaps on the site.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:end-of-life");
+renderFooter();
+renderLateralNav("lateralNav", "end-of-life");
+
+// Stat strip
+(function(){
+  const host = document.getElementById("eolStats");
+  host.innerHTML = "";
+  const stats = [
+    { label: "Medicare $ in last year of life",         value: "~25%",  unit: "share of lifetime spend",      source: "KFF / Dartmouth" },
+    { label: "Medicare $ in last month of life",        value: "~10%",  unit: "share of lifetime spend",      source: "KFF / Dartmouth" },
+    { label: "Average final-year spend per decedent",   value: "~$80k", unit: "Medicare beneficiaries",       source: "CMS / KFF" },
+    { label: "US Medicare total outlays, FY2023",       value: "$839B", unit: "all beneficiaries, all causes", source: "CMS" }
+  ];
+  stats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+let eolSort = "eolTotal";
+
+function renderEolBars() {
+  const container = document.getElementById("eolBars");
+  container.innerHTML = "";
+  const sortKey = { eolTotal: "eolTotal", deaths: "deaths", eolPerDeath: "eolPerDeath" }[eolSort];
+  const items = [...causes].filter(c => c.eolTotal > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const max = d3.max(items, d => d.eolTotal);
+  const min = Math.max(1, d3.min(items, d => d.eolTotal));
+  const maxLog = Math.log10(max);
+  const minLog = Math.log10(min);
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.eolTotal)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const bn = d.eolTotal / 1000;
+    const amount = bn >= 10 ? "$" + bn.toFixed(0) + "B" : bn >= 1 ? "$" + bn.toFixed(1) + "B" : "$" + Math.round(d.eolTotal) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths, $${d3.format(",")(d.eolPerDeath)} per final year, $${d.funding}M research</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderRatio() {
+  const container = document.getElementById("eolRatio");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.eolTotal > 0 && c.funding > 0).map(c => ({
+    ...c,
+    ratio: c.eolTotal / c.funding
+  })).sort((a, b) => b.ratio - a.ratio);
+  const max = d3.max(items, d => d.ratio);
+  items.forEach(d => {
+    const width = 5 + (d.ratio / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>$${(d.eolTotal/1000).toFixed(1)}B final-year spend, $${d.funding}M research</span>
+        </div>
+      </div>
+      <div class="score">${Math.round(d.ratio)}x</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    eolSort = btn.dataset.sort;
+    renderEolBars();
+  });
+});
+
+renderEolBars();
+renderRatio();
+</script>
+
+</body>
+</html>

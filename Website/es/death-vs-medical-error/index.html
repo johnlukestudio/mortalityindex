@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Error médico. Johns Hopkins 2016 situó las muertes por error médico en EE. UU. en ~251 000 al año. El IOM en 1999 las situó entre 44 000 y 98 000. James en 2013, entre 210 000 y 400 000. La metodología es objeto de disputa; el rango es amplio." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-medical-error/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-medical-error/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-medical-error/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-medical-error/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Error médico: la columna fantasma de la mortalidad en EE. UU. — MortalityIndex" />
+<meta property="og:description" content="IOM 1999, James 2013, Makary & Daniel 2016. El rango de estimaciones de muertes por error médico y por qué la codificación ICD lo vuelve invisible." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-medical-error/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Error médico — MortalityIndex" />
+<meta name="twitter:description" content="El rango de incertidumbre más grande del registro de muertes de EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Error médico — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-medical-error/#article",
+      "headline": "Muerte vs Error médico",
+      "description": "Muerte vs Error médico. Johns Hopkins 2016 situó las muertes por error médico en EE. UU. en ~251 000 al año. El IOM en 1999 las situó entre 44 000 y 98 000. James en 2013, entre 210 000 y 400 000. La metodología es objeto de disputa; el rango es amplio.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-medical-error/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-medical-error/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Error médico",
+          "item": "https://mortalityindex.com/es/death-vs-medical-error/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Error médico</div>
+    <h1>Si la <span class="mark">cifra de Johns Hopkins</span> es correcta, es la causa n.º 3.</h1>
+    <p class="lede">El registro de muertes de EE. UU. tiene una franja de incertidumbre muy amplia, y esta es.</p>
+    <p class="lede small">
+      Fuentes: Institute of Medicine «To Err Is Human» 1999, James Journal of Patient Safety 2013, Makary & Daniel BMJ 2016, respuesta
+      de Shojania & Dixon-Woods en BMJ 2017 (crítica metodológica), Leapfrog Hospital Safety Grade 2023, AHRQ National Scorecard on
+      Hospital-Acquired Conditions 2022.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="meStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Principales estimaciones publicadas en EE. UU.</h2>
+      <div class="sub">Muertes anuales por error médico según cada estudio, con notas metodológicas. El rango abarca dos órdenes de magnitud.</div>
+    </div>
+    <div id="meEstimateBars"></div>
+  </div>
+
+  <p class="lede small">El estudio de Makary y Daniel de 2016 en BMJ, la estimación de Johns Hopkins más citada, sitúa las muertes por
+      error médico en EE. UU. en unas 251 000 al año. La estimación de James de 2013 en Journal of Patient Safety va de 210 000 a
+      400 000. El informe del Institute of Medicine de 1999, «To Err Is Human», la situó entre 44 000 y 98 000. Los críticos de las
+      cifras más altas argumentan que duplican el conteo y atribuyen mal la causa. Sea cual sea la cifra real, casi con certeza tiene
+      seis dígitos, y ninguna de esas muertes aparece en un certificado de defunción como «error médico», porque el ICD-10 no tiene
+      ese código.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Qué tipo de error</h2>
+      <div class="sub">Desglose por categoría según AHRQ y James 2013. Los errores diagnósticos y las infecciones intrahospitalarias son las dos categorías más grandes.</div>
+    </div>
+    <div id="meTypeBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Una causa de muerte que el sistema no puede ver</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">No existe código ICD-10 para error médico</div><div class="ratio">punto ciego estructural</div></div>
+        <div class="body">
+          Las estadísticas de mortalidad del CDC se construyen a partir de certificados de defunción, que registran la causa
+          fisiológica (embolia pulmonar, sepsis, insuficiencia respiratoria) y no el antecedente prevenible (una trombosis venosa
+          profunda no diagnosticada, una infección sin tratar, un ajuste de ventilador). El sistema ICD-10 de la OMS simplemente no
+          tiene un código para «esta muerte la causó un error médico». Esa es la razón principal por la que la mortalidad por error
+          médico nunca aparece en la lista de las 10 principales causas del CDC, aunque le correspondería estar ahí.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">~160k muertes intrahospitalarias en Medicare</div><div class="ratio">AHRQ 2022</div></div>
+        <div class="body">
+          El National Scorecard 2022 de AHRQ encontró que las afecciones adquiridas en el hospital (HAC, por su sigla en inglés) en
+          Medicare bajaron de 145 por cada 1000 altas en 2014 a 98 por cada 1000 en 2020, lo que evitó un estimado de 16 000 muertes
+          ese año. Aun así, el total de muertes asociadas a HAC seguía siendo de unas 160 000 en 2020. Las HAC son un subconjunto del
+          error médico, y Medicare es un subconjunto de los pacientes.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Solo el error diagnóstico: ~80k muertes</div><div class="ratio">BMJ Quality 2020</div></div>
+        <div class="body">
+          Un análisis de 2020 en BMJ Quality & Safety estimó unas 371 000 muertes y discapacidades permanentes asociadas a error
+          diagnóstico en EE. UU. cada año, de las cuales cerca de 80 000 muertes son atribuibles a un diagnóstico omitido, tardío o
+          equivocado. Cinco afecciones concentran el 40 % de los daños graves: derrame cerebral, sepsis, neumonía, tromboembolismo
+          venoso y cáncer de pulmón.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Hospitales calificados con A por Leapfrog</div><div class="ratio">29 % obtiene A, 5 % obtiene F</div></div>
+        <div class="body">
+          Leapfrog califica a los hospitales de EE. UU. de A a F en medidas de seguridad del paciente, dos veces al año. En la
+          primavera de 2023, el 29 % de los hospitales calificados obtuvo A, el 27 % B, el 34 % C, el 8 % D y el 5 % F. La diferencia
+          de mortalidad estimada entre un hospital A y uno D para el mismo procedimiento ronda las 2 veces. Las calificaciones son
+          públicas; la brecha de mortalidad por ingreso está publicada; las aseguradoras se guían por ella menos que por el precio.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:medical-error");
+renderFooter();
+renderLateralNav("lateralNav", "medical-error");
+
+const meStats = [
+  { label: "Estimación de Johns Hopkins",  value: "~251k",    unit: "Makary & Daniel BMJ 2016",          source: "BMJ" },
+  { label: "IOM «To Err Is Human» 1999",   value: "44-98k",   unit: "estimación pionera, límite inferior", source: "IOM" },
+  { label: "Rango de James 2013",          value: "210-400k", unit: "muertes hospitalarias prevenibles", source: "J Patient Safety" },
+  { label: "Códigos ICD-10 para error médico", value: "0",    unit: "invisibilidad estructural",         source: "WHO / CDC" }
+];
+
+(function(){
+  const host = document.getElementById("meStats");
+  host.innerHTML = "";
+  meStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Major published US medical-error death estimates.
+const meEstimates = [
+  { name: "James 2013 (límite superior)",  deaths: 400000, color: "#B91C1C", note: "extrapolación del Global Trigger Tool" },
+  { name: "Makary & Daniel 2016 (JHU)",    deaths: 251000, color: "#EF4444", note: "BMJ, síntesis de estudio de 5 años" },
+  { name: "James 2013 (límite inferior)",  deaths: 210000, color: "#F59E0B", note: "límite inferior del GTT" },
+  { name: "AHRQ, asociadas a HAC 2020",    deaths: 160000, color: "#DB2777", note: "solo muertes por HAC en Medicare" },
+  { name: "Error diagnóstico 2020",        deaths:  80000, color: "#7C3AED", note: "BMJ Q&S, diagnóstico omitido" },
+  { name: "IOM 1999 (límite superior)",    deaths:  98000, color: "#0891B2", note: "«To Err Is Human», límite superior" },
+  { name: "IOM 1999 (límite inferior)",    deaths:  44000, color: "#059669", note: "«To Err Is Human», límite inferior" }
+];
+
+// Share breakdown by error category, estimated.
+const meTypes = [
+  { name: "Errores diagnósticos",                  deaths: 80000, color: "#7C3AED" },
+  { name: "Infecciones intrahospitalarias",        deaths: 75000, color: "#EF4444" },
+  { name: "Errores de medicación (hospitalizados)", deaths: 30000, color: "#F59E0B" },
+  { name: "Complicaciones quirúrgicas",            deaths: 28000, color: "#0891B2" },
+  { name: "Eventos de ventilador / vía central",   deaths: 22000, color: "#DC2626" },
+  { name: "Caídas y úlceras por presión",          deaths: 10000, color: "#A16207" },
+  { name: "Otros eventos adversos",                deaths:  6000, color: "#6B7280" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const note = d.note || `${d3.format(",")(d.deaths)} muertes en EE. UU. al año`;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${note}</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("meEstimateBars", meEstimates);
+renderBarList("meTypeBars", meTypes);
+</script>
+
+</body>
+</html>

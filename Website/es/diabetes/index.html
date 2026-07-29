@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Dónde mata la diabetes a los estadounidenses, dónde mata en el mundo. El mapa estatal coincide con la obesidad. Costo total en EE. UU.: 413 000 millones al año. Financiamiento de investigación: 1600 millones al año. La proporción cuenta la historia." />
+<link rel="canonical" href="https://mortalityindex.com/es/diabetes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/diabetes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/diabetes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/diabetes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Diabetes: el mapa de los determinantes sociales — MortalityIndex" />
+<meta property="og:description" content="Dónde mata la diabetes a los estadounidenses y al mundo. El mapa estatal sigue la prevalencia de obesidad; el mapa mundial sigue la transición epidemiológica." />
+<meta property="og:url" content="https://mortalityindex.com/es/diabetes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Diabetes: el mapa de los determinantes sociales — MortalityIndex" />
+<meta name="twitter:description" content="Dónde mata la diabetes a los estadounidenses y al mundo. El mapa estatal sigue la prevalencia de obesidad; el mapa mundial sigue la transición epidemiológica." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Diabetes: 94 000 muertes en EE. UU., 413 000 millones de costo total, un mapa de determinantes sociales — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/diabetes/#article",
+      "headline": "Diabetes: 94 000 muertes en EE. UU., 413 000 millones de costo total, un mapa de determinantes sociales",
+      "description": "Dónde mata la diabetes a los estadounidenses, dónde mata en el mundo. El mapa estatal coincide con la obesidad. Costo total en EE. UU.: 413 000 millones al año. Financiamiento de investigación: 1600 millones al año. La proporción cuenta la historia.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/diabetes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/diabetes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Diabetes: 94 000 muertes en EE. UU., 413 000 millones de costo total, un mapa de determinantes sociales",
+          "item": "https://mortalityindex.com/es/diabetes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata la diabetes a los estadounidenses</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, por estado (CDC WONDER 2022). La diferencia entre el estado más alto y el más bajo es de cerca de 2×.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la mortalidad por diabetes"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata la diabetes en el mundo</h2>
+      <div class="sub">Muertes estandarizadas por edad por cada 100 000, 2023 (IHME GBD). La diferencia entre el país más alto y el más bajo puede superar 10×.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la mortalidad por diabetes"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué la diabetes mata como mata</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja la diabetes en el conjunto completo de la mortalidad estadounidense</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/death-vs-medical-spend/" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Gasto vs prevención</div>
+        <div class="dv-title">Muerte vs <strong>Gasto médico</strong></div>
+        <div class="dv-thesis">413 000 millones de dólares en costos directos e indirectos; 1600 millones en investigación. La proporción invertida cuenta la historia.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ por muerte</div>
+        <div class="dv-title">Muerte vs <strong>Financiamiento</strong></div>
+        <div class="dv-thesis">Dónde se ubica la diabetes en la clasificación de financiamiento por muerte.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/heart-disease/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">El asesino hermano</div>
+        <div class="dv-title">Enfermedades del <strong>corazón</strong></div>
+        <div class="dv-thesis">La diabetes duplica la mortalidad cardiovascular. Las dos enfermedades comparten la misma agenda de prevención.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "diabetes",
+"name": "Diabetes",
+"shortName": "Diabetes",
+"icd": "E10–E14",
+"icdSuffix": "diabetes mellitus (tipo 1 + tipo 2)",
+"color": [
+"#1a1a0a",
+"#F59E0B"
+],
+"heroH1": "El <span class=\"mark\">mapa de determinantes sociales más claro</span> de este sitio.",
+"heroLede": "La diabetes mata a cerca de <strong>94 000 estadounidenses</strong> al año y le cuesta a EE. UU. <strong>413 000 millones de dólares anuales</strong> en atención médica directa más productividad perdida. El mapa estatal coincide casi a la perfección con la obesidad, la pobreza y la prevalencia de enfermedades crónicas.",
+"heroSmall": "«Diabetes» combina el tipo 1 y el tipo 2 (ICD-10 E10–E14). Datos por estado: CDC WONDER 2022, ajustados por edad. Datos mundiales: IHME GBD 2023, estandarizados por edad — capturan la transición epidemiológica en curso en el sur de Asia y Medio Oriente.",
+"stats": [
+{
+"label": "Muertes en EE. UU. / año",
+"value": "94,445",
+"unit": "8.ª causa principal de muerte",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "Financiamiento de investigación en EE. UU.",
+"value": "$1.6B",
+"unit": "NIH $1.2B + ADA + JDRF ~$400M",
+"source": "NIH RCDC 2023 · ADA 2023"
+},
+{
+"label": "Costo total en EE. UU.",
+"value": "$413B",
+"unit": "médico directo + productividad perdida",
+"source": "ADA Economic Costs 2022"
+},
+{
+"label": "$ de investigación por muerte",
+"value": "$16,900",
+"unit": "financiamiento de investigación ÷ muertes anuales",
+"source": "Derivado de NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "La diabetes es un mapa de la obesidad",
+"metric": "2×",
+"body": "Mississippi (39 por 100 000), Virginia Occidental (37), Alabama (35), Luisiana (32) y Oklahoma (32) encabezan el mapa estatal. Minnesota, Massachusetts y Vermont están por debajo de 20. La brecha refleja la prevalencia de obesidad, las tasas de pobreza y las desigualdades en el acceso a los alimentos: los determinantes sociales, hechos visibles."
+},
+{
+"title": "Una enfermedad de los ingresos medios en ascenso",
+"metric": "5×",
+"body": "El mapa mundial responde a la transición epidemiológica. La mortalidad por diabetes hoy alcanza su punto máximo en países de ingreso medio —islas del Pacífico, el Golfo, partes del sur de Asia— donde la dieta se industrializó más rápido de lo que se adaptaron los sistemas de salud. El extremo bajo (Mónaco, Andorra, el norte de Europa) está 5× por debajo del extremo alto."
+},
+{
+"title": "La insulina tiene 100 años. El acceso, no",
+"metric": "$100",
+"body": "La insulina se descubrió en 1921. Un siglo después, el costo de la insulina en EE. UU. puede llegar a 300 dólares por vial sin seguro, aunque fabricarla cuesta apenas unos dólares. Los topes recientes de 35 dólares al mes para Medicare redujeron la brecha, pero no la cerraron. Esta es la rara enfermedad en la que el precio de la atención es, en sí mismo, un motor importante de la mortalidad."
+},
+{
+"title": "La prevención funciona y no se financia",
+"metric": "58%",
+"body": "El Programa de Prevención de la Diabetes del CDC reduce en un 58% la progresión de la prediabetes a la diabetes. Es una intervención poco común en la que la evidencia es sólida, el costo es bajo y la escala es enorme —y aun así llega solo a una pequeña minoría de los estadounidenses elegibles. La investigación financia la cura; el seguro financia el tratamiento; ninguno financia la prevención a gran escala."
+}
+],
+"usSource": "Ajustada por edad · CDC WONDER 2022",
+"usUnit": "por 100k",
+"usLegendLabel": "Muertes por 100 000 (ajustada por edad)",
+"worldRowLabel": "Diabetes"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

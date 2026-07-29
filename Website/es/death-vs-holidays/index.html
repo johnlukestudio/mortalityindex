@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Días feriados. El estudio de Phillips 2004 en Circulation documentó un exceso cardíaco del 5 % en Navidad y Año Nuevo. El 4 de julio es el día de conducción más letal. La semana de viajes de Acción de Gracias es la tercera más letal en las carreteras de EE. UU." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-holidays/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-holidays/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-holidays/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-holidays/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Días feriados: las fechas más letales del calendario de EE. UU. — MortalityIndex" />
+<meta property="og:description" content="Racimo cardíaco de Navidad. Repunte del Día de Año Nuevo. Muertes por conducción el 4 de julio. Fatalidades en la semana de viajes de Acción de Gracias." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-holidays/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Días feriados — MortalityIndex" />
+<meta name="twitter:description" content="Picos de mortalidad en EE. UU. en fechas puntuales de feriados." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Días feriados — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-holidays/#article",
+      "headline": "Muerte vs Días feriados",
+      "description": "Muerte vs Días feriados. El estudio de Phillips 2004 en Circulation documentó un exceso cardíaco del 5 % en Navidad y Año Nuevo. El 4 de julio es el día de conducción más letal. La semana de viajes de Acción de Gracias es la tercera más letal en las carreteras de EE. UU.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-holidays/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-holidays/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Días feriados",
+          "item": "https://mortalityindex.com/es/death-vs-holidays/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Días feriados</div>
+    <h1><span class="mark">Navidad</span> es la fecha más letal para el corazón.</h1>
+    <p class="lede">El estudio de Phillips et al., publicado en 2004 en Circulation, comparó los recuentos diarios de muertes cardíacas en
+      EE. UU. y encontró dos fechas puntuales que superaron cualquier expectativa de referencia estacional: el 25 de diciembre y el 1 de enero.</p>
+    <p class="lede small">
+      Fuentes: Phillips et al., Circulation 2004, «The Christmas-New Year Effect»; tablas de choques fatales en período de feriados
+      del NHTSA FARS; calendario anual de choques fatales del Insurance Institute for Highway Safety; tabulaciones diarias de
+      mortalidad del CDC NVSS; patrones de muertes por incendio en feriados de la NFPA.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Exceso de muertes en fechas puntuales</h2>
+      <div class="sub">Porcentaje estimado de exceso de mortalidad sobre la base de la misma semana, por causa y feriado.</div>
+    </div>
+    <div id="holBars"></div>
+  </div>
+
+  <p class="lede small">Ambas fechas produjeron un exceso de mortalidad cardíaca de cerca del 5 % sobre la semana circundante,
+      incluso después de controlar por las infecciones respiratorias invernales y las tendencias del clima frío. Por separado, los
+      datos de fatalidades del NHTSA ubican al 4 de julio en el primer lugar del ranking de muertes por conducción por día, a la
+      semana de viajes de Acción de Gracias como la tercera más letal, y a la noche de Fin de Año como la noche de conducción más
+      letal del año.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Qué revela esto</h2>
+      <div class="sub">Los días feriados concentran el riesgo</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Navidad: +5 % cardíaco</div><div class="ratio">Phillips 2004</div></div>
+        <div class="body">
+          El estudio de Phillips et al. encontró que el 25 de diciembre es, individualmente, el día cardíaco más letal del año en
+          EE. UU., seguido del 26 de diciembre y el 1 de enero. El exceso ronda el 5 % sobre la semana circundante. Posibles
+          impulsores: estrés emocional, demora en buscar atención médica durante las reuniones familiares, excesos en la dieta y
+          el alcohol, exposición al frío, menor dotación de personal hospitalario.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">4 de julio: el día de conducción más letal</div><div class="ratio">~190 muertes por accidente de tránsito</div></div>
+        <div class="body">
+          El NHTSA FARS ubica de forma consistente al 4 de julio en el primer lugar de los recuentos de choques fatales por día,
+          con cerca de 190 muertes en la fecha misma. La participación del alcohol está documentada en cerca del 40 % de esas
+          muertes, por encima del promedio nacional de ~30 %. Las horas de la noche concentran una porción desproporcionada.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Fin de Año: la noche de conducción más letal</div><div class="ratio">~150 % de una noche de referencia</div></div>
+        <div class="body">
+          La noche de Fin de Año (la madrugada que da paso al 1 de enero) es la ventana nocturna de conducción más letal del año.
+          Las tasas de choques fatales con alcohol involucrado son cerca de 2,5 veces el promedio de un día de semana. La
+          disponibilidad de viajes compartidos y los operativos contra la conducción en estado de ebriedad han suavizado
+          modestamente la curva en la última década, pero no la han eliminado.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Incendios de cocina: Día de Acción de Gracias</div><div class="ratio">4 veces un día promedio</div></div>
+        <div class="body">
+          La National Fire Protection Association reporta que el Día de Acción de Gracias es el día pico del año para los
+          incendios domésticos por cocina en EE. UU., con cerca de 4 veces el promedio diario. Se concentran las estufas
+          desatendidas, los accidentes al freír en aceite profundo y los incendios de hornos precalentados. Las lesiones
+          reportadas rondan el doble del promedio diario; las muertes muestran un repunte menor pero medible.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:holidays");
+renderFooter();
+renderLateralNav("lateralNav", "holidays");
+
+// Excess-mortality spikes on specific US holiday dates, percent above surrounding-week baseline.
+const holidays = [
+  { date: "Noche de Fin de Año",           cause: "Accidente de tránsito fatal (alcohol)", excess: 150, color: "#0891B2" },
+  { date: "4 de julio",                    cause: "Accidente de tránsito fatal",           excess: 85,  color: "#EF4444" },
+  { date: "Día de Acción de Gracias",      cause: "Incendios de cocina",                   excess: 300, color: "#F59E0B" },
+  { date: "Semana de Acción de Gracias",   cause: "Accidente de tránsito fatal",           excess: 35,  color: "#DC2626" },
+  { date: "Día de Navidad",                cause: "Cardíaco",                              excess:  5,  color: "#B91C1C" },
+  { date: "Día de Año Nuevo",              cause: "Cardíaco",                              excess:  5,  color: "#991B1B" },
+  { date: "26 de diciembre",               cause: "Cardíaco",                              excess:  4,  color: "#7F1D1D" },
+  { date: "Fin de semana del Labor Day",   cause: "Accidente de tránsito fatal",           excess: 45,  color: "#7C3AED" },
+  { date: "Fin de semana del Día de los Caídos", cause: "Accidente de tránsito fatal",     excess: 50,  color: "#DB2777" },
+  { date: "Semana del 4 de julio",         cause: "Ahogamiento",                           excess: 75,  color: "#0EA5E9" },
+  { date: "Domingo del Super Bowl",        cause: "Accidente de tránsito fatal (alcohol)", excess: 75,  color: "#1E40AF" }
+];
+
+function renderHolidayBars() {
+  const container = document.getElementById("holBars");
+  container.innerHTML = "";
+  const sorted = [...holidays].sort((a, b) => b.excess - a.excess);
+  const max = d3.max(sorted, d => d.excess);
+  sorted.forEach(d => {
+    const width = 5 + (d.excess / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.date}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.cause}, +${d.excess}% sobre la línea base</span>
+        </div>
+      </div>
+      <div class="score">+${d.excess}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderHolidayBars();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+{
+  "year": 2025,
+  "compiled_on": "2026-04-17",
+  "notes": "Mixed 2024-2025 data. Deaths from IHME GBD 2024 methodology applied to 2025; News article counts estimated via GDELT topic patterns (actual 2025 API run recommended); Philanthropy from 2024 Candid reports and Giving USA methodology; Government spend from official budget documents and OECD CRS. Where 2025 not yet published, 2024 used with confidence_score adjusted. Null entries indicate data not yet available or not applicable.",
+  "record_count": 460,
+  "sourced_record_count": 130,
+  "estimated_record_count": 330,
+  "no_data_count": 0,
+  "topics": [
+    {
+      "name": "Health",
+      "slug": "health",
+      "gdelt_query": "health OR healthcare OR disease OR pandemic OR epidemiology OR \"health crisis\" OR \"public health\" OR mortality OR morbidity"
+    },
+    {
+      "name": "Cancer",
+      "slug": "cancer",
+      "gdelt_query": "cancer OR oncology OR malignant OR tumor OR carcinoma OR leukemia OR lymphoma OR metastatic"
+    },
+    {
+      "name": "Maternal/Child health",
+      "slug": "maternal-child-health",
+      "gdelt_query": "maternal OR childbirth OR neonatal OR \"child health\" OR pregnancy OR obstetric OR \"infant mortality\" OR pediatric"
+    },
+    {
+      "name": "Road safety",
+      "slug": "road-safety",
+      "gdelt_query": "traffic OR \"motor vehicle\" OR \"car accident\" OR \"road death\" OR \"vehicle collision\" OR \"traffic fatality\" OR \"driving safety\""
+    },
+    {
+      "name": "Suicide/Mental health",
+      "slug": "suicide-mental-health",
+      "gdelt_query": "suicide OR suicidal OR mental OR depression OR anxiety OR \"self harm\" OR psychiatric OR psychology OR mental OR \"mental illness\""
+    },
+    {
+      "name": "Crime/Violence",
+      "slug": "crime-violence",
+      "gdelt_query": "homicide OR murder OR violent OR assault OR crime OR robbery OR violence OR criminal OR felony"
+    },
+    {
+      "name": "Wars/Conflict",
+      "slug": "wars-conflict",
+      "gdelt_query": "war OR conflict OR battle OR armed OR combatant OR warfare OR soldier OR military OR \"armed conflict\""
+    },
+    {
+      "name": "Disasters",
+      "slug": "disasters",
+      "gdelt_query": "disaster OR earthquake OR flood OR hurricane OR tornado OR wildfire OR tsunami OR \"natural disaster\" OR storm"
+    },
+    {
+      "name": "Hunger/Poverty",
+      "slug": "hunger-poverty",
+      "gdelt_query": "hunger OR poverty OR famine OR malnutrition OR \"food insecurity\" OR starvation OR destitute OR impoverished"
+    },
+    {
+      "name": "Substance use",
+      "slug": "substance-use",
+      "gdelt_query": "overdose OR opioid OR drug OR alcohol OR addiction OR substance OR heroin OR methamphetamine OR cocaine"
+    }
+  ],
+  "regions": [
+    "Africa",
+    "Americas",
+    "Asia",
+    "Asia/Europe",
+    "Europe",
+    "Europe/Asia",
+    "Global",
+    "Oceania"
+  ],
+  "gdelt_topic_queries": {
+    "Health": "health OR healthcare OR disease OR pandemic OR epidemiology OR \"health crisis\" OR \"public health\" OR mortality OR morbidity",
+    "Cancer": "cancer OR oncology OR malignant OR tumor OR carcinoma OR leukemia OR lymphoma OR metastatic",
+    "Maternal/Child health": "maternal OR childbirth OR neonatal OR \"child health\" OR pregnancy OR obstetric OR \"infant mortality\" OR pediatric",
+    "Road safety": "traffic OR \"motor vehicle\" OR \"car accident\" OR \"road death\" OR \"vehicle collision\" OR \"traffic fatality\" OR \"driving safety\"",
+    "Suicide/Mental health": "suicide OR suicidal OR mental OR depression OR anxiety OR \"self harm\" OR psychiatric OR psychology OR mental OR \"mental illness\"",
+    "Crime/Violence": "homicide OR murder OR violent OR assault OR crime OR robbery OR violence OR criminal OR felony",
+    "Wars/Conflict": "war OR conflict OR battle OR armed OR combatant OR warfare OR soldier OR military OR \"armed conflict\"",
+    "Disasters": "disaster OR earthquake OR flood OR hurricane OR tornado OR wildfire OR tsunami OR \"natural disaster\" OR storm",
+    "Hunger/Poverty": "hunger OR poverty OR famine OR malnutrition OR \"food insecurity\" OR starvation OR destitute OR impoverished",
+    "Substance use": "overdose OR opioid OR drug OR alcohol OR addiction OR substance OR heroin OR methamphetamine OR cocaine"
+  },
+  "health_subtopics": [
+    {
+      "subtopic": "Cardiovascular",
+      "deaths": 19100000,
+      "news_articles": 3100000,
+      "philanthropy_usd": 2400000000,
+      "government_spend_usd": 28000000000,
+      "confidence_score": 0.82,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nhlbi.nih.gov/about/budget-and-legislative-information",
+        "https://www.heart.org/en/about-us/annual-report"
+      ],
+      "notes": "WHO lists cardiovascular disease as leading cause of death worldwide (~19M in 2025 projection). Government line includes NIH NHLBI FY2025 ($3.9B) plus comparable national heart health programs in G20; philanthropy dominated by AHA, BHF, and comparable foundations.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.16230366492146597,
+      "dollars_per_death": 1591.6230366492146
+    },
+    {
+      "subtopic": "Chronic respiratory",
+      "deaths": 4100000,
+      "news_articles": 220000,
+      "philanthropy_usd": 180000000,
+      "government_spend_usd": 2100000000,
+      "confidence_score": 0.7,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/chronic-obstructive-pulmonary-disease-(copd)",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nhlbi.nih.gov/about/budget-and-legislative-information"
+      ],
+      "notes": "COPD + asthma + other chronic respiratory. Under-covered and under-funded relative to deaths — classic quiet killer.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.05365853658536585,
+      "dollars_per_death": 556.0975609756098
+    },
+    {
+      "subtopic": "Lower respiratory infections",
+      "deaths": 2500000,
+      "news_articles": 2100000,
+      "philanthropy_usd": 650000000,
+      "government_spend_usd": 8200000000,
+      "confidence_score": 0.72,
+      "sources": [
+        "https://www.who.int/data/gho/data/themes/topics/indicator-groups/indicator-group-details/GHO/respiratory-infections",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niaid.nih.gov/about/budget-planning-legislation"
+      ],
+      "notes": "Pneumonia + influenza + RSV. News volume still elevated by COVID-19 residual coverage in 2025.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.84,
+      "dollars_per_death": 3540
+    },
+    {
+      "subtopic": "Dementia",
+      "deaths": 2100000,
+      "news_articles": 820000,
+      "philanthropy_usd": 1100000000,
+      "government_spend_usd": 4600000000,
+      "confidence_score": 0.78,
+      "sources": [
+        "https://www.alz.org/alzheimers-dementia/facts-figures",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.nia.nih.gov/about/budget"
+      ],
+      "notes": "NIH NIA FY2025 line on Alzheimer's + related dementias ~$3.8B. Philanthropy from Alzheimer's Association, Alzheimer's Research UK, and comparable international trackers.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.3904761904761905,
+      "dollars_per_death": 2714.285714285714
+    },
+    {
+      "subtopic": "Diabetes",
+      "deaths": 2000000,
+      "news_articles": 1500000,
+      "philanthropy_usd": 520000000,
+      "government_spend_usd": 2900000000,
+      "confidence_score": 0.78,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Direct deaths only. IDF Diabetes Atlas attributes up to 6.7M deaths including indirect — we use conservative WHO figure.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.75,
+      "dollars_per_death": 1710
+    },
+    {
+      "subtopic": "Kidney disease",
+      "deaths": 1500000,
+      "news_articles": 140000,
+      "philanthropy_usd": 95000000,
+      "government_spend_usd": 820000000,
+      "confidence_score": 0.7,
+      "sources": [
+        "https://www.kidney.org/kidneydisease/global-facts-about-kidney-disease",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Chronic kidney disease 7th leading cause of death globally by 2025 projections. Dramatically under-covered and under-funded.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.09333333333333334,
+      "dollars_per_death": 610
+    },
+    {
+      "subtopic": "Tuberculosis",
+      "deaths": 1250000,
+      "news_articles": 280000,
+      "philanthropy_usd": 340000000,
+      "government_spend_usd": 6100000000,
+      "confidence_score": 0.82,
+      "sources": [
+        "https://www.who.int/teams/global-tuberculosis-programme/tb-reports/global-tuberculosis-report-2024",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.state.gov/tb/",
+        "https://www.stoptb.org/"
+      ],
+      "notes": "WHO Global TB Report 2024 reports 1.25M deaths in 2023. Global Fund + USAID + national programs fund ~$6B/yr.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.224,
+      "dollars_per_death": 5152
+    },
+    {
+      "subtopic": "HIV/AIDS",
+      "deaths": 630000,
+      "news_articles": 1400000,
+      "philanthropy_usd": 1400000000,
+      "government_spend_usd": 21000000000,
+      "confidence_score": 0.88,
+      "sources": [
+        "https://www.unaids.org/en/resources/fact-sheet",
+        "https://www.state.gov/pepfar/",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.kff.org/global-health-policy/"
+      ],
+      "notes": "UNAIDS reports ~630k deaths in 2024. PEPFAR FY2025 ~$6.9B, Global Fund + domestic + multilateral push total near $21B — high $/death ratio by design.",
+      "parent_topic": "Health",
+      "articles_per_death": 2.2222222222222223,
+      "dollars_per_death": 35555.555555555555
+    },
+    {
+      "subtopic": "Malaria",
+      "deaths": 600000,
+      "news_articles": 380000,
+      "philanthropy_usd": 680000000,
+      "government_spend_usd": 3800000000,
+      "confidence_score": 0.85,
+      "sources": [
+        "https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2024",
+        "https://www.theglobalfund.org/en/financials/",
+        "https://www.pmi.gov/",
+        "https://www.gatesfoundation.org/ideas/media-center/press-releases"
+      ],
+      "notes": "WHO World Malaria Report 2024 reports ~600k deaths annually. Gates Foundation + Global Fund + PMI dominate the funding stack.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.6333333333333333,
+      "dollars_per_death": 7466.666666666667
+    },
+    {
+      "subtopic": "Liver disease",
+      "deaths": 2000000,
+      "news_articles": 210000,
+      "philanthropy_usd": 120000000,
+      "government_spend_usd": 1400000000,
+      "confidence_score": 0.68,
+      "sources": [
+        "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+        "https://vizhub.healthdata.org/gbd-results/",
+        "https://www.niddk.nih.gov/about-niddk/budget-legislation"
+      ],
+      "notes": "Cirrhosis + viral hepatitis + alcohol-related. Severely under-covered relative to its death burden.",
+      "parent_topic": "Health",
+      "articles_per_death": 0.105,
+      "dollars_per_death": 760
+    }
+  ],
+  "health_subtopic_gdelt_queries": {
+    "Cardiovascular": "\"cardiovascular disease\" OR \"heart disease\" OR \"heart attack\" OR stroke OR hypertension",
+    "Chronic respiratory": "COPD OR \"chronic obstructive\" OR asthma OR \"pulmonary disease\"",
+    "Lower respiratory infections": "pneumonia OR influenza OR \"respiratory infection\" OR RSV",
+    "Dementia": "dementia OR Alzheimer OR \"cognitive decline\"",
+    "Diabetes": "diabetes OR \"insulin resistance\" OR hyperglycemia",
+    "Kidney disease": "\"kidney disease\" OR \"chronic kidney\" OR dialysis OR nephritis",
+    "Tuberculosis": "tuberculosis OR \"TB outbreak\" OR \"drug-resistant TB\"",
+    "HIV/AIDS": "HIV OR AIDS OR \"antiretroviral\"",
+    "Malaria": "malaria OR \"mosquito-borne\" OR Plasmodium",
+    "Liver disease": "\"liver disease\" OR cirrhosis OR hepatitis"
+  }
+}

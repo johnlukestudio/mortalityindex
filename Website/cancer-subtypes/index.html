@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Inside the 619,000 US cancer deaths each year. Every subtype ranked by deaths, research funding, and share of media coverage. The mismatch index, at the subtype level." />
+<link rel="canonical" href="https://mortalityindex.com/cancer-subtypes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/cancer-subtypes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/cancer-subtypes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/cancer-subtypes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Cancer by subtype: Lung cancer kills 3× breast cancer, at a fraction of the coverage" />
+<meta property="og:description" content="Inside the 619,000 US cancer deaths each year. Every subtype ranked by deaths, research funding, and share of media coverage. The mismatch index, at the subtype level." />
+<meta property="og:url" content="https://mortalityindex.com/cancer-subtypes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cancer by subtype: Lung cancer kills 3× breast cancer, at a fraction of the coverage" />
+<meta name="twitter:description" content="Inside the 619,000 US cancer deaths each year. Every subtype ranked by deaths, research funding, and share of media coverage. The mismatch index, at the subtype level." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Cancer by subtype: Lung cancer kills 3× breast cancer, at a fraction of the coverage — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/cancer-subtypes/#article",
+      "headline": "Cancer by subtype: Lung cancer kills 3× breast cancer, at a fraction of the coverage",
+      "description": "Inside the 619,000 US cancer deaths each year. Every subtype ranked by deaths, research funding, and share of media coverage. The mismatch index, at the subtype level.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/cancer-subtypes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/cancer-subtypes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cancer by subtype: Lung cancer kills 3× breast cancer, at a fraction of the coverage",
+          "item": "https://mortalityindex.com/cancer-subtypes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">MortalityIndex · Inside the cancer bubble</div>
+    <h1>The 619,876 <span class="mark">cancer</span> deaths, broken open.</h1>
+    <p class="lede">Cancer is not one disease.</p>
+    <div class="hint">Hover a circle to trace one cancer across all three columns. Click to pin.</div>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Funding · Deaths · News coverage</h2>
+      <div class="sub">Same three-column view, applied to cancer subtypes</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="funding">Order by funding</button>
+      <button class="btn" data-sort="news">Order by news coverage</button>
+    </div>
+    <svg class="bubble-chart" id="cancerBubbles"></svg>
+  </div>
+
+  <p class="lede small">Inside the cancer bubble on the main page, the same mismatch story repeats at a smaller scale.
+      Lung cancer kills roughly three times as many Americans as breast cancer, and receives a fraction of the attention.
+      Pancreatic cancer kills almost as many as colorectal and has one of the lowest survival rates in medicine, yet gets a sliver of the funding.
+      Colors below follow the official awareness ribbon for each type.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The ribbon story</h2>
+      <div class="sub">The cancers you see most often in October are not the cancers that kill the most</div>
+    </div>
+    <div class="anomaly-grid ribbon-story">
+      <div class="anomaly" style="--ribbon:#EC4899">
+        <div class="top"><div class="name">Breast cancer</div><div class="ratio">32% of cancer coverage</div></div>
+        <div class="body">
+          Roughly 43,000 US deaths a year, yet breast cancer commands an estimated 32% of cancer-related news coverage and the
+          largest single pot of cancer charitable giving. Pink October, the NFL's pink-ribbon season, and Susan G. Komen built
+          the most successful disease-awareness brand in American history. The result: faster diagnosis, better treatment, falling mortality.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#D1D5DB">
+        <div class="top"><div class="name">Lung cancer</div><div class="ratio">127,070 deaths</div></div>
+        <div class="body">
+          The deadliest cancer in America, killing roughly three times as many people as breast cancer. It has no major consumer walkathon.
+          Smoking stigma means many patients feel blamed for their own disease, which suppresses advocacy and charitable giving.
+          Funding per death sits below prostate and colorectal despite double the mortality.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#A855F7">
+        <div class="top"><div class="name">Pancreatic cancer</div><div class="ratio">12% 5-yr survival</div></div>
+        <div class="body">
+          About 50,550 US deaths a year with a five-year survival rate near 12%, one of the worst of any common cancer.
+          Funding has grown through the Pancreatic Cancer Action Network, but still trails breast, prostate, and colorectal
+          despite comparable or higher mortality.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#FBBF24">
+        <div class="top"><div class="name">Childhood cancers</div><div class="ratio">14% of cancer coverage</div></div>
+        <div class="body">
+          About 1,800 deaths a year, a fraction of one percent of US cancer deaths. But pediatric cancers command an outsized
+          share of cancer media coverage and philanthropy, which makes sense: society will pay almost any price to save a child.
+          Per-death funding lands near the top of the cancer list.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:cancer");
+renderFooter();
+
+let sort = "deaths";
+function renderCancer() {
+  renderBubbles(document.getElementById("cancerBubbles"), cancerSubtypes, {
+    sort,
+    height: 1100,
+    deathUnit: "US deaths, 2023 (SEER estimated)",
+    fundingUnit: "NCI + cancer charities, approx $M/yr",
+    newsUnit: "Share of cancer coverage, est."
+  });
+}
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    sort = btn.dataset.sort;
+    renderCancer();
+  });
+});
+renderCancer();
+window.addEventListener("resize", renderCancer);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Dónde mata el cáncer a los estadounidenses, dónde mata en el mundo, y cómo el motor de investigación de 9000 millones + los 1250 millones de recaudación del cáncer de mama se comparan con las 127 000 muertes por cáncer de pulmón." />
+<link rel="canonical" href="https://mortalityindex.com/es/cancer/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/cancer/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/cancer/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/cancer/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Cáncer: el segundo mayor asesino de EE. UU., y el financiado de forma más despareja — MortalityIndex" />
+<meta property="og:description" content="Mapa estatal ajustado por edad, mapa mundial, dólares de investigación por muerte y por qué el de mama recibe una quinta parte de la cobertura mientras el de pulmón mata a tres veces más estadounidenses." />
+<meta property="og:url" content="https://mortalityindex.com/es/cancer/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-cancer-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cáncer: el segundo mayor asesino de EE. UU., y el financiado de forma más despareja — MortalityIndex" />
+<meta name="twitter:description" content="Mapa estatal ajustado por edad, mapa mundial, dólares de investigación por muerte y por qué el de mama recibe una quinta parte de la cobertura mientras el de pulmón mata a tres veces más estadounidenses." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-cancer-es.png?v=1" />
+<title>Cáncer: ~620 000 muertes al año en EE. UU., el 14 % de las noticias sobre mortalidad — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/cancer/#article",
+      "headline": "Cáncer: ~620 000 muertes al año en EE. UU., el 14 % de las noticias sobre mortalidad",
+      "description": "Dónde mata el cáncer a los estadounidenses, dónde mata en el mundo, y cómo el motor de investigación de 9000 millones + los 1250 millones de recaudación del cáncer de mama se comparan con las 127 000 muertes por cáncer de pulmón.",
+      "image": "https://mortalityindex.com/og/og-cancer-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/cancer/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/cancer/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cáncer: ~620 000 muertes al año en EE. UU., el 14 % de las noticias sobre mortalidad",
+          "item": "https://mortalityindex.com/es/cancer/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el cáncer a los estadounidenses</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, por estado (CDC WONDER 2022). La diferencia entre el estado más alto y el más bajo es de cerca de 2×.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la mortalidad por cáncer"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el cáncer en el mundo</h2>
+      <div class="sub">Muertes estandarizadas por edad por cada 100 000, 2023 (IHME GBD). La diferencia entre el país más alto y el más bajo puede superar 10×.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la mortalidad por cáncer"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué el cáncer mata como mata</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja el cáncer en el conjunto completo de la mortalidad estadounidense</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/cancer-subtypes/" style="--dv-accent:#EC4899;">
+        <div class="dv-kicker">Dentro de la burbuja</div>
+        <div class="dv-title">Subtipos de <strong>cáncer</strong></div>
+        <div class="dv-thesis">Mama vs pulmón vs páncreas, 18 cánceres clasificados por muertes, financiamiento y cobertura mediática.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ por muerte</div>
+        <div class="dv-title">Muerte vs <strong>Financiamiento</strong></div>
+        <div class="dv-thesis">Dónde se ubica el cáncer en la clasificación de dólares de investigación por cada vida estadounidense perdida.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Cobertura vs realidad</div>
+        <div class="dv-title">Muerte vs <strong>Noticias</strong></div>
+        <div class="dv-thesis">Porcentaje de muertes vs porcentaje de cobertura de mortalidad, causa por causa.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "cancer",
+"name": "Cáncer",
+"shortName": "Cáncer",
+"icd": "C00–D49",
+"icdSuffix": "neoplasias malignas",
+"color": [
+"#180a0e",
+"#C62828"
+],
+"heroH1": "El <span class=\"mark\">segundo mayor asesino</span>, y el financiado de forma más despareja.",
+"heroLede": "El cáncer mata a cerca de <strong>620 000 estadounidenses</strong> cada año. Absorbe el 14 % de la cobertura mediática relacionada con la mortalidad —más que cualquier otra enfermedad— pero la mayor parte de esa atención se concentra en un puñado de subtipos carismáticos.",
+"heroSmall": "«Cáncer» en esta página es el conjunto de todas las neoplasias malignas (ICD-10 C00–D49, más las etapas tempranas D00–D48). Los subtipos se desglosan en la página <a href=\"cancer-subtypes.html\">Subtipos de cáncer</a>. Datos por estado: CDC WONDER 2022, ajustados por edad. Datos mundiales: IHME GBD 2023, estandarizados por edad.",
+"stats": [
+{
+"label": "Muertes en EE. UU. / año",
+"value": "619,876",
+"unit": "~1 cada 51 segundos",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "Financiamiento de investigación en EE. UU.",
+"value": "$9.0B",
+"unit": "NIH NCI $7.6B + ACS $1.4B",
+"source": "NIH RCDC 2023 · ACS 2023"
+},
+{
+"label": "Gasto médico en EE. UU.",
+"value": "$209B",
+"unit": "costo médico directo, todos los cánceres",
+"source": "NCI 2020 (ajustado a 2023)"
+},
+{
+"label": "$ de investigación por muerte",
+"value": "$14,500",
+"unit": "financiamiento de investigación ÷ muertes anuales",
+"source": "Derivado de NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "La única enfermedad con marca propia en las noticias",
+"metric": "14%",
+"body": "El cáncer por sí solo absorbe cerca del 14 % de la cobertura mediática relacionada con la mortalidad en los principales periódicos de EE. UU. Eso se acerca más a su porcentaje de muertes (~23 %) que cualquier otra enfermedad importante, pero la cobertura está dominada por el cáncer de mama, el infantil y el de próstata —que juntos suman menos del 15 % de las muertes por cáncer en EE. UU."
+},
+{
+"title": "El de pulmón mata más, el de mama recauda más",
+"metric": "3×",
+"body": "El cáncer de pulmón mata a 127 000 estadounidenses al año — 3× más que el de mama — y aun así el de mama recibe cerca de 1250 millones de dólares en financiamiento de investigación frente a los ~620 millones del de pulmón. El motor de recaudación del lazo rosa es un logro cívico notable. La brecha del cáncer de pulmón es su costo."
+},
+{
+"title": "El cáncer infantil es pequeño y ruidoso",
+"metric": "14% / 0.3%",
+"body": "Los cánceres infantiles causan ~1800 muertes al año en EE. UU. — el 0,3 % del total de muertes por cáncer — y atraen cerca del 14 % de la cobertura mediática sobre cáncer. Esa proporción no está mal: la muerte de un niño tiene una gravedad singular. Pero es la inversa de la proporción del cáncer adulto para pulmón, colon, hígado y páncreas."
+},
+{
+"title": "Páncreas e hígado todavía no tienen una herramienta que escale",
+"metric": "<12%",
+"body": "La supervivencia a cinco años del cáncer de páncreas es menor al 12 %. El de hígado es similar. Ambos matan a más estadounidenses que la leucemia, pero reciben una fracción de su cobertura mediática y poco de su financiamiento de investigación. El patrón se repite: los cánceres de avance lento, en adultos y difíciles de fotografiar pierden la competencia por la atención."
+}
+],
+"usSource": "Ajustada por edad · CDC WONDER 2022",
+"usUnit": "por 100k",
+"usLegendLabel": "Muertes por 100 000 (ajustada por edad)",
+"worldRowLabel": "Cáncer"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

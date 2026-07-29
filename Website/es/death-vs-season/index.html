@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Estación. El suicidio alcanza su pico en abril y mayo, no en diciembre. Las muertes por gripe llegan a su punto máximo en enero. Los ahogamientos, en julio. La mortalidad en EE. UU. tiene un patrón estacional que la mayoría adivina mal." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-season/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-season/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-season/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-season/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Estación: el calendario que casi todos adivinan mal — MortalityIndex" />
+<meta property="og:description" content="Mortalidad mensual en EE. UU. por causa. Suicidio en primavera, gripe en invierno, ahogamientos en verano, pico cardíaco en Navidad." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-season/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Estación — MortalityIndex" />
+<meta name="twitter:description" content="Patrones estacionales de mortalidad por causa en EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Estación — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .s-row { display:grid; grid-template-columns:minmax(180px, 220px) 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+  .s-row .label { font-weight:600; }
+  .s-bars { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; align-items:end; height:74px; }
+  .s-tick { background:#E5E7EB; border-radius:2px; min-height:4px; }
+  .s-labels { display:grid; grid-template-columns:repeat(12, 1fr); gap:3px; font-size:0.72rem; color:#6B7280; text-align:center; margin-top:4px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-season/#article",
+      "headline": "Muerte vs Estación",
+      "description": "Muerte vs Estación. El suicidio alcanza su pico en abril y mayo, no en diciembre. Las muertes por gripe llegan a su punto máximo en enero. Los ahogamientos, en julio. La mortalidad en EE. UU. tiene un patrón estacional que la mayoría adivina mal.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-season/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-season/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Estación",
+          "item": "https://mortalityindex.com/es/death-vs-season/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Estación</div>
+    <h1>El suicidio alcanza su pico en <span class="mark">primavera</span>, no en diciembre.</h1>
+    <p class="lede">Pregúntale a la gente cuándo alcanza su pico la tasa de suicidio y la mayoría dirá que en las fiestas de diciembre.</p>
+    <p class="lede small">
+      Fuentes: Bridges et al., Psychiatric Services 2018 (estacionalidad del suicidio en EE. UU.), tabulaciones mensuales del National
+      Vital Statistics System del CDC NCHS, vigilancia estacional de CDC FluView, ahogamientos accidentales mensuales de CDC WONDER,
+      Phillips et al., Circulation 2004 (efecto cardíaco de las fiestas). Los valores de abajo son un índice relativo al promedio anual
+      de la causa (100 = mes promedio).
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Índice de mortalidad mensual, EE. UU.</h2>
+      <div class="sub">Frecuencia relativa por mes. 100 = promedio anual de esa causa.</div>
+    </div>
+    <div id="sChart"></div>
+  </div>
+
+  <p class="lede small">Los datos publicados dicen lo contrario. Los datos históricos del NVSS del CDC muestran que las muertes por
+      suicidio en EE. UU. alcanzan su pico en abril y mayo, y diciembre está entre los meses más bajos del año. Las muertes por gripe
+      llegan a su punto máximo en enero. Los ahogamientos, en julio. Las muertes por infarto llegan a su punto máximo en diciembre y
+      enero, impulsadas por la exposición al frío, el estrés de las fiestas y las infecciones respiratorias. El calendario moldea el
+      recuento de muertes, pero la forma suele ser la opuesta a la creencia común.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Biología, clima y ritmo social</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">El suicidio alcanza su pico en abril-mayo</div><div class="ratio">+15% frente a diciembre</div></div>
+        <div class="body">
+          La estacionalidad publicada del suicidio en EE. UU. es contraintuitiva: más alta en primavera, más baja en diciembre. Las
+          teorías van desde cambios en los ritmos de melatonina y serotonina durante el cambio rápido en la duración del día, hasta el
+          contraste social entre una depresión persistente y un clima que mejora. El estereotipo de las fiestas de invierno no está
+          respaldado por los datos de mortalidad.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Gripe + neumonía alcanzan su pico en enero</div><div class="ratio">3x la base de junio</div></div>
+        <div class="body">
+          CDC FluView confirma el pico de enero año tras año. La mortalidad respiratoria por todas las causas en EE. UU. es cerca de
+          3 veces más alta en enero que en junio. El hacinamiento en interiores, el contagio escolar y los niveles más bajos de
+          vitamina D son los impulsores. El envejecimiento poblacional y la eficacia anual de la vacuna hacen variar la altura del
+          pico, pero no su momento.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El ahogamiento alcanza su pico en julio</div><div class="ratio">4x la base de invierno</div></div>
+        <div class="body">
+          Las muertes por ahogamiento accidental alcanzan un pico marcado en julio, y la semana del 4 de julio suele ser la semana más
+          mortal del año. La exposición a piscinas, lagos y el mar aumenta en conjunto. El alcohol está documentado en cerca del 30%
+          de los ahogamientos en adultos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes cardíacas: doble pico de invierno y fiestas</div><div class="ratio">Phillips 2004</div></div>
+        <div class="body">
+          La mortalidad cardíaca alcanza su pico en enero en los datos generales de EE. UU., pero el estudio de Phillips et al. en
+          Circulation 2004 aisló dos picos específicos: el día de Navidad y el día de Año Nuevo muestran, cada uno, cerca de un 5% de
+          exceso de mortalidad cardíaca sobre la semana circundante. La exposición al frío, los excesos alimentarios, el alcohol, el
+          estrés psicológico y la demora en la atención durante las fiestas contribuyen todos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:season");
+renderFooter();
+renderLateralNav("lateralNav", "season");
+
+const seasonCauses = [
+  { name: "Infarto (IM)",                    color: "#EF4444",
+    m: [120, 108, 102,  96,  92,  88,  90,  92,  94, 100, 108, 122] },
+  { name: "Gripe + neumonía",                color: "#F59E0B",
+    m: [225, 175, 120,  80,  60,  50,  50,  55,  60,  80, 110, 155] },
+  { name: "Suicidio",                        color: "#1E40AF",
+    m: [ 92,  96, 102, 115, 118, 108, 102,  99,  98,  97,  90,  88] },
+  { name: "Ahogamiento (accidental)",        color: "#0EA5E9",
+    m: [ 45,  50,  65,  85, 120, 165, 215, 180, 110,  75,  50,  45] },
+  { name: "Homicidio (arma de fuego)",       color: "#B91C1C",
+    m: [ 95,  90,  92,  98, 105, 115, 125, 120, 110, 100,  95, 105] },
+  { name: "Exposición al frío (hipotermia)", color: "#0891B2",
+    m: [240, 210, 150,  70,  25,  10,   8,   8,  20,  55, 135, 200] },
+  { name: "Exposición al calor",             color: "#DC2626",
+    m: [  5,   5,  10,  30,  75, 160, 230, 210, 120,  40,  10,   5] }
+];
+
+const months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+
+function renderSeason() {
+  const host = document.getElementById("sChart");
+  host.innerHTML = "";
+  seasonCauses.forEach(c => {
+    const max = Math.max(...c.m);
+    const bars = c.m.map(v => `<div class="s-tick" style="height:${(v / max) * 100}%; background:${c.color}; opacity:${Math.min(1, v/max + 0.25)};"></div>`).join("");
+    const peak = months[c.m.indexOf(max)];
+    const row = document.createElement("div");
+    row.className = "s-row";
+    row.innerHTML = `
+      <div class="label" style="color:${c.color}">${c.name} <span style="display:block;font-size:0.7rem;color:#6B7280;font-weight:400">pico: ${peak}</span></div>
+      <div>
+        <div class="s-bars">${bars}</div>
+        <div class="s-labels">${months.map(m => `<span>${m}</span>`).join("")}</div>
+      </div>
+    `;
+    host.appendChild(row);
+  });
+}
+
+renderSeason();
+</script>
+
+</body>
+</html>

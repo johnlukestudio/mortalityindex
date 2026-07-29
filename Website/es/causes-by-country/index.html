@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="El lugar donde naces decide qué te mata. Elige un país y ve las principales causas de muerte de los países de su nivel de ingreso, según las Estimaciones de Salud Global de la WHO. Las enfermedades transmisibles dominan en los países más pobres; las crónicas, en los más ricos." />
+<link rel="canonical" href="https://mortalityindex.com/es/causes-by-country/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/causes-by-country/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/causes-by-country/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/causes-by-country/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="El lugar donde naces decide qué te mata — MortalityIndex" />
+<meta property="og:description" content="Las principales causas de muerte, por nivel de ingreso del país. La infección mata a los pobres; la enfermedad crónica, a los ricos. Estimaciones de Salud Global de la WHO." />
+<meta property="og:url" content="https://mortalityindex.com/es/causes-by-country/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-causes-by-country-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="El lugar donde naces decide qué te mata — MortalityIndex" />
+<meta name="twitter:description" content="Las principales causas de muerte, por nivel de ingreso del país. Estimaciones de Salud Global de la WHO, 2019." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-causes-by-country-es.png?v=1" />
+<title>El lugar donde naces decide qué te mata — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* ---- Causes by country (page-specific) ---- */
+  .cbc-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+              margin: 4px 0 0; }
+  .cbc-pick label { font-family: var(--grotesque); font-size: 13px; font-weight: 600;
+              letter-spacing: 0.02em; color: var(--ink-medium); }
+  .cbc-select { position: relative; max-width: 100%; min-width: 0; }
+  .cbc-select select {
+    appearance: none; -webkit-appearance: none;
+    font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.01em;
+    color: var(--ink); background: var(--paper-warm);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 46px 10px 22px; cursor: pointer; line-height: 1.1;
+    box-sizing: border-box; max-width: 100%;
+  }
+  @media (max-width: 480px) {
+    .cbc-pick { width: 100%; }
+    .cbc-select { flex: 1 1 100%; }
+    .cbc-select select { width: 100%; font-size: 18px; padding: 10px 40px 10px 16px; }
+  }
+  .cbc-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cbc-select::after {
+    content: "\25BE"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: var(--accent); font-size: 14px;
+  }
+
+  /* selected-country hero profile */
+  .cbc-profile { border: 1px solid var(--line); background: var(--paper-warm);
+                 margin-top: 22px; padding: 26px 28px 30px; }
+  .cbc-prof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px;
+                   padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .cbc-prof-tier { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2.6vw, 30px);
+                   letter-spacing: -0.02em; color: var(--ink); }
+  .cbc-prof-tier .em { color: var(--accent); }
+  .cbc-prof-sum { font-family: var(--grotesque); font-size: 13px; color: var(--ink-medium);
+                  margin-left: auto; }
+
+  .cbc-list { list-style: none; margin: 0; padding: 0; }
+  .cbc-item { display: grid; grid-template-columns: 30px 10px 1fr auto; align-items: center;
+              gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .cbc-item:last-child { border-bottom: none; }
+  .cbc-rank { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--muted);
+              font-feature-settings: "tnum" 1; text-align: right; }
+  .cbc-swatch { width: 10px; height: 24px; flex: none; }
+  .cbc-cause { font-family: var(--grotesque); font-size: 16px; color: var(--ink); line-height: 1.2; }
+  .cbc-tag { font-family: var(--grotesque); font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+             text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* legend */
+  .cbc-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 2px 0; }
+  .cbc-leg { display: inline-flex; align-items: center; gap: 8px; font-family: var(--grotesque);
+             font-size: 12.5px; color: var(--ink-medium); }
+  .cbc-leg .sw { width: 12px; height: 12px; flex: none; }
+
+  /* four-column comparison matrix */
+  .cbc-matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+                background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+  .cbc-col { background: var(--paper); padding: 18px 16px 16px; }
+  .cbc-col.on { background: var(--paper-warm); box-shadow: inset 0 0 0 2px var(--accent); }
+  .cbc-col h3 { font-family: var(--grotesque); font-size: 12px; font-weight: 700;
+                letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+                margin: 0 0 4px; }
+  .cbc-col .mix { font-family: var(--grotesque); font-size: 11.5px; color: var(--muted);
+                 margin: 0 0 14px; line-height: 1.4; }
+  .cbc-mrow { display: grid; grid-template-columns: 16px 6px 1fr; align-items: center;
+              gap: 8px; padding: 5px 0; }
+  .cbc-mrank { font-family: var(--grotesque); font-size: 11px; color: var(--muted); text-align: right;
+               font-feature-settings: "tnum" 1; }
+  .cbc-mbar { width: 6px; height: 16px; flex: none; }
+  .cbc-mcause { font-family: var(--grotesque); font-size: 12.5px; color: var(--ink-soft);
+                line-height: 1.25; }
+  @media (max-width: 900px) { .cbc-matrix { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) {
+    .cbc-matrix { grid-template-columns: 1fr; }
+    .cbc-prof-sum { margin-left: 0; width: 100%; }
+    .cbc-item { grid-template-columns: 26px 10px 1fr; }
+    .cbc-tag { grid-column: 3; grid-row: 2; }
+  }
+
+  .cbc-source { font-family: var(--grotesque); font-size: 12px; color: var(--muted);
+                margin: 16px 2px 0; line-height: 1.55; }
+  .cbc-source a { color: var(--ink-medium); }
+
+  details.cbc-data { margin: 6px 0 0; border-top: 1px solid var(--line); }
+  details.cbc-data > summary { cursor: pointer; list-style: none; padding: 16px 2px;
+    font-family: var(--grotesque); font-size: 13px; font-weight: 600; color: var(--ink-medium);
+    display: flex; align-items: center; gap: 8px; }
+  details.cbc-data > summary::-webkit-details-marker { display: none; }
+  details.cbc-data > summary::before { content: "+"; font-size: 16px; color: var(--accent); }
+  details.cbc-data[open] > summary::before { content: "\2013"; }
+  .cbc-classlist { columns: 4; column-gap: 28px; font-family: var(--grotesque); font-size: 12.5px;
+                   color: var(--ink-soft); margin: 0 2px 20px; line-height: 1.7; }
+  .cbc-classlist .g { display: block; break-inside: avoid; margin-bottom: 14px; }
+  .cbc-classlist .g b { display: block; color: var(--ink); font-size: 11px; letter-spacing: 0.06em;
+                        text-transform: uppercase; margin-bottom: 4px; }
+  @media (max-width: 820px) { .cbc-classlist { columns: 2; } }
+  @media (max-width: 480px) { .cbc-classlist { columns: 1; } }
+
+  .cbc-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+  .cbc-related a { background: var(--paper); padding: 20px; text-decoration: none; transition: background 0.15s; }
+  .cbc-related a:hover { background: var(--paper-warm); }
+  .cbc-related .rl { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink);
+                     letter-spacing: -0.01em; }
+  .cbc-related .rd { font-family: var(--grotesque); font-size: 12.5px; color: var(--muted);
+                     margin-top: 4px; line-height: 1.5; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/causes-by-country/#article",
+      "headline": "El lugar donde naces decide qué te mata",
+      "description": "El lugar donde naces decide qué te mata. Elige un país y ve las principales causas de muerte de los países de su nivel de ingreso, según las Estimaciones de Salud Global de la WHO. Las enfermedades transmisibles dominan en los países más pobres; las crónicas, en los más ricos.",
+      "image": "https://mortalityindex.com/og/og-causes-by-country-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/causes-by-country/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/causes-by-country/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El lugar donde naces decide qué te mata",
+          "item": "https://mortalityindex.com/es/causes-by-country/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Principal"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">El mundo · Causa de muerte</div>
+    <h1>El lugar donde naces decide qué te <span class="mark">mata</span>.</h1>
+    <p class="lede">El mismo cuerpo falla de formas radicalmente distintas según la riqueza del país que lo rodea.</p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Elige un país</h2>
+      <div class="sub">Ve las principales causas de muerte de los países de su nivel de ingreso, ordenadas y coloreadas por tipo.</div>
+    </div>
+    <div class="cbc-pick">
+      <label for="cbcCountry">País</label>
+      <div class="cbc-select">
+        <select id="cbcCountry" aria-label="Elige un país"></select>
+      </div>
+    </div>
+
+    <div class="cbc-profile" id="cbcProfile"></div>
+    <div class="cbc-legend" id="cbcLegend"></div>
+    <div class="cbc-source">
+      Fuente: Estimaciones de Salud Global de la WHO, las 10 principales causas de muerte, 2019. Agrupadas según la clasificación de ingresos del Banco Mundial (2020). El gráfico muestra el perfil de los países en el nivel de ingreso del país seleccionado, no las cifras propias de ese país. <a href="/coverage/">Cómo manejamos los datos &rarr;</a>
+    </div>
+  </div>
+
+  <p class="lede small">
+    En los países más pobres, la mayoría de la gente todavía muere por cosas que el mundo rico ya venció en gran medida: infecciones en las primeras semanas de vida, neumonía, diarrea, malaria, tuberculosis, VIH. A medida que sube el ingreso nacional, esas causas se desvanecen y las reemplazan las enfermedades lentas y crónicas de las vidas largas: enfermedades del corazón, derrames cerebrales, demencia, cáncer, diabetes. Es el patrón más claro de toda la salud global, y significa que la principal causa de muerte dice menos sobre un cuerpo que sobre una cuenta bancaria. El gradiente de abajo va de izquierda a derecha, de los países más pobres a los más ricos, y puedes ver cómo la infección le cede el paso a la enfermedad crónica en el camino.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Todo el gradiente, lado a lado</h2>
+      <div class="sub">Las 10 principales causas de muerte por grupo de ingreso del Banco Mundial, 2019. Verde es infecciosa, azul es crónica, óxido es lesión.</div>
+    </div>
+    <div class="cbc-matrix" id="cbcMatrix"></div>
+    <div class="cbc-source">
+      Fuente: Estimaciones de Salud Global de la WHO, 2019 (clasificación de ingresos del Banco Mundial, 2020). Los países de ingreso bajo llevan seis causas infecciosas en su top 10; los de ingreso alto, solo una. Las lesiones de tránsito están en el top 10 de todos los grupos de ingreso, salvo el más rico.
+    </div>
+  </div>
+
+  <p class="lede small">
+    Dos causas aparecen en las cuatro columnas: la cardiopatía isquémica y el derrame cerebral. Todo lo demás se mueve. Las infecciones respiratorias bajas son la última enfermedad infecciosa en abandonar la lista, y se aferran incluso en los países más ricos. Las lesiones de tránsito solo salen hasta arriba del todo. Y las enfermedades de la edad, el alzhéimer, la enfermedad renal, el cáncer de colon, aparecen únicamente donde la gente ya vive lo suficiente para alcanzarlas.
+  </p>
+
+  <details class="cbc-data">
+    <summary>Qué países están en cada grupo de ingreso</summary>
+    <div class="cbc-classlist" id="cbcClasslist"></div>
+  </details>
+
+  <div class="chart-title" style="margin-top:8px">
+    <h2>Sigue explorando</h2>
+    <div class="sub">Más del mundo, mapeado por cómo muere.</div>
+  </div>
+  <nav class="cbc-related" aria-label="Páginas relacionadas">
+    <a href="/es/dangerous-countries/"><div class="rl">Los países más peligrosos &rarr;</div><div class="rd">Homicidio y muertes de tránsito, por nación.</div></a>
+    <a href="/death-vs-1900/"><div class="rl">1900 vs hoy &rarr;</div><div class="rd">La misma transición, a través del tiempo en vez del ingreso.</div></a>
+    <a href="/atlas/"><div class="rl">El Atlas &rarr;</div><div class="rd">Siete capas globales en un mapa mundial.</div></a>
+    <a href="/death-vs-infant/"><div class="rl">Mortalidad infantil &rarr;</div><div class="rd">Dónde las primeras semanas de vida siguen siendo mortales.</div></a>
+  </nav>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCountryName = window.esCountryName || ((n,f)=>f!=null?f:n);
+renderNav("deep-dives:causes-by-country");
+renderFooter();
+
+// ---- WHO Global Health Estimates 2019: top 10 causes by income group ----
+// Category: N = noncommunicable (chronic), C = communicable (infectious), I = injury.
+const CAT = {
+  N: { label: "Crónica (no transmisible)", tag: "crónica",    color: "#4C5D6E" },
+  C: { label: "Infecciosa (transmisible)", tag: "infecciosa", color: "#5B7F53" },
+  I: { label: "Lesión",                    tag: "lesión",     color: "#B4562F" }
+};
+
+// Cause names, WHO/GBD-style labels -> standard Spanish medical terms.
+// Falls back to the English string if a label isn't in the map.
+const CAUSE_ES = {
+  "Neonatal conditions": "Afecciones neonatales",
+  "Lower respiratory infections": "Infecciones respiratorias bajas",
+  "Ischaemic heart disease": "Cardiopatía isquémica",
+  "Stroke": "Derrame cerebral",
+  "Diarrhoeal diseases": "Enfermedades diarreicas",
+  "Malaria": "Malaria",
+  "Road injury": "Lesiones de tránsito",
+  "Tuberculosis": "Tuberculosis",
+  "HIV/AIDS": "VIH/sida",
+  "Cirrhosis of the liver": "Cirrosis hepática",
+  "Chronic obstructive pulmonary disease": "Enfermedad pulmonar obstructiva crónica (EPOC)",
+  "Diabetes mellitus": "Diabetes mellitus",
+  "Trachea, bronchus & lung cancers": "Cáncer de tráquea, bronquios y pulmón",
+  "Hypertensive heart disease": "Cardiopatía hipertensiva",
+  "Alzheimer's & other dementias": "Alzhéimer y otras demencias",
+  "Stomach cancer": "Cáncer de estómago",
+  "Colon & rectum cancers": "Cáncer de colon y recto",
+  "Kidney diseases": "Enfermedades renales"
+};
+const esCauseName = name => CAUSE_ES[name] || name;
+
+const GROUPS = {
+  low: { key: "low", label: "Ingreso bajo", causes: [
+    ["Neonatal conditions","C"], ["Lower respiratory infections","C"], ["Ischaemic heart disease","N"],
+    ["Stroke","N"], ["Diarrhoeal diseases","C"], ["Malaria","C"], ["Road injury","I"],
+    ["Tuberculosis","C"], ["HIV/AIDS","C"], ["Cirrhosis of the liver","N"] ] },
+  lowermid: { key: "lowermid", label: "Ingreso mediano bajo", causes: [
+    ["Ischaemic heart disease","N"], ["Stroke","N"], ["Neonatal conditions","C"],
+    ["Chronic obstructive pulmonary disease","N"], ["Lower respiratory infections","C"],
+    ["Diarrhoeal diseases","C"], ["Tuberculosis","C"], ["Cirrhosis of the liver","N"],
+    ["Diabetes mellitus","N"], ["Road injury","I"] ] },
+  uppermid: { key: "uppermid", label: "Ingreso mediano alto", causes: [
+    ["Ischaemic heart disease","N"], ["Stroke","N"], ["Chronic obstructive pulmonary disease","N"],
+    ["Trachea, bronchus & lung cancers","N"], ["Lower respiratory infections","C"],
+    ["Diabetes mellitus","N"], ["Hypertensive heart disease","N"],
+    ["Alzheimer's & other dementias","N"], ["Stomach cancer","N"], ["Road injury","I"] ] },
+  high: { key: "high", label: "Ingreso alto", causes: [
+    ["Ischaemic heart disease","N"], ["Alzheimer's & other dementias","N"], ["Stroke","N"],
+    ["Trachea, bronchus & lung cancers","N"], ["Chronic obstructive pulmonary disease","N"],
+    ["Lower respiratory infections","C"], ["Colon & rectum cancers","N"], ["Kidney diseases","N"],
+    ["Hypertensive heart disease","N"], ["Diabetes mellitus","N"] ] }
+};
+const GROUP_ORDER = ["low", "lowermid", "uppermid", "high"];
+
+// Country -> World Bank income group (2020 classification, matching the WHO fact sheet).
+// Borderline / recently-reclassified economies are omitted rather than guessed.
+// Keys are unchanged (English) — only the displayed picker label is localized below.
+const COUNTRIES = {
+  "Afghanistan":"low","Burkina Faso":"low","Central African Republic":"low","Chad":"low",
+  "DR Congo":"low","Ethiopia":"low","Haiti":"low","Liberia":"low","Madagascar":"low","Malawi":"low",
+  "Mali":"low","Mozambique":"low","Niger":"low","North Korea":"low","Rwanda":"low","Sierra Leone":"low",
+  "Somalia":"low","South Sudan":"low","Syria":"low","Uganda":"low","Yemen":"low",
+  "Angola":"lowermid","Bangladesh":"lowermid","Bolivia":"lowermid","Cambodia":"lowermid",
+  "Cameroon":"lowermid","Egypt":"lowermid","El Salvador":"lowermid","Ghana":"lowermid",
+  "Honduras":"lowermid","India":"lowermid","Ivory Coast":"lowermid","Kenya":"lowermid",
+  "Morocco":"lowermid","Myanmar":"lowermid","Nepal":"lowermid","Nicaragua":"lowermid",
+  "Nigeria":"lowermid","Pakistan":"lowermid","Philippines":"lowermid","Senegal":"lowermid",
+  "Sri Lanka":"lowermid","Tanzania":"lowermid","Tunisia":"lowermid","Ukraine":"lowermid",
+  "Vietnam":"lowermid","Zambia":"lowermid","Zimbabwe":"lowermid",
+  "Argentina":"uppermid","Belarus":"uppermid","Brazil":"uppermid","Bulgaria":"uppermid",
+  "China":"uppermid","Colombia":"uppermid","Cuba":"uppermid","Dominican Republic":"uppermid",
+  "Ecuador":"uppermid","Guatemala":"uppermid","Iraq":"uppermid","Jamaica":"uppermid",
+  "Jordan":"uppermid","Kazakhstan":"uppermid","Malaysia":"uppermid","Mexico":"uppermid",
+  "Namibia":"uppermid","Paraguay":"uppermid","Peru":"uppermid","Russia":"uppermid",
+  "Serbia":"uppermid","South Africa":"uppermid","Thailand":"uppermid","Turkey":"uppermid",
+  "Australia":"high","Austria":"high","Belgium":"high","Canada":"high","Chile":"high",
+  "Croatia":"high","Czechia":"high","Denmark":"high","Estonia":"high","Finland":"high",
+  "France":"high","Germany":"high","Greece":"high","Hungary":"high","Ireland":"high",
+  "Israel":"high","Italy":"high","Japan":"high","Kuwait":"high","Netherlands":"high",
+  "New Zealand":"high","Norway":"high","Oman":"high","Panama":"high","Poland":"high",
+  "Portugal":"high","Qatar":"high","Romania":"high","Saudi Arabia":"high","Singapore":"high",
+  "South Korea":"high","Spain":"high","Sweden":"high","Switzerland":"high",
+  "United Arab Emirates":"high","United Kingdom":"high","United States":"high","Uruguay":"high"
+};
+
+// ---- Populate the country picker (option values stay English; labels are localized) ----
+const sel = document.getElementById("cbcCountry");
+Object.keys(COUNTRIES)
+  .map(name => ({ name, es: esCountryName(name, name) }))
+  .sort((a, b) => a.es.localeCompare(b.es, "es"))
+  .forEach(c => {
+    const o = document.createElement("option");
+    o.value = c.name; o.textContent = c.es;
+    sel.appendChild(o);
+  });
+sel.value = "United States";
+
+function catMix(causes) {
+  const n = { N: 0, C: 0, I: 0 };
+  causes.forEach(([, c]) => n[c]++);
+  const parts = [];
+  if (n.C) parts.push(`${n.C} infecciosas`);
+  if (n.N) parts.push(`${n.N} crónicas`);
+  if (n.I) parts.push(`${n.I} de lesión`);
+  return { n, text: parts.join(" · ") };
+}
+
+function renderProfile(country) {
+  const gkey = COUNTRIES[country];
+  const g = GROUPS[gkey];
+  const mix = catMix(g.causes);
+  const lead = mix.n.C > mix.n.N
+    ? `${mix.n.C} de estas 10 son enfermedades infecciosas.`
+    : `${mix.n.N} de estas 10 son enfermedades crónicas no transmisibles.`;
+  const el = document.getElementById("cbcProfile");
+  el.innerHTML = `
+    <div class="cbc-prof-head">
+      <div class="cbc-prof-tier"><span class="em">${esCountryName(country, country)}</span> es un país de ${g.label.toLowerCase()}.</div>
+      <div class="cbc-prof-sum">${lead}</div>
+    </div>
+    <ol class="cbc-list">
+      ${g.causes.map(([name, c], i) => `
+        <li class="cbc-item">
+          <span class="cbc-rank">${i + 1}</span>
+          <span class="cbc-swatch" style="background:${CAT[c].color}"></span>
+          <span class="cbc-cause">${esCauseName(name)}</span>
+          <span class="cbc-tag">${CAT[c].tag}</span>
+        </li>`).join("")}
+    </ol>`;
+  // highlight matching matrix column
+  document.querySelectorAll(".cbc-col").forEach(col => {
+    col.classList.toggle("on", col.dataset.g === gkey);
+  });
+}
+
+function renderLegend() {
+  document.getElementById("cbcLegend").innerHTML = ["C", "N", "I"].map(c =>
+    `<span class="cbc-leg"><span class="sw" style="background:${CAT[c].color}"></span>${CAT[c].label}</span>`
+  ).join("");
+}
+
+function renderMatrix() {
+  const m = document.getElementById("cbcMatrix");
+  m.innerHTML = GROUP_ORDER.map(gk => {
+    const g = GROUPS[gk];
+    const mix = catMix(g.causes);
+    return `
+      <div class="cbc-col" data-g="${gk}">
+        <h3>${g.label}</h3>
+        <p class="mix">${mix.text}</p>
+        ${g.causes.map(([name, c], i) => `
+          <div class="cbc-mrow">
+            <span class="cbc-mrank">${i + 1}</span>
+            <span class="cbc-mbar" style="background:${CAT[c].color}"></span>
+            <span class="cbc-mcause">${esCauseName(name)}</span>
+          </div>`).join("")}
+      </div>`;
+  }).join("");
+}
+
+function renderClasslist() {
+  const byGroup = { low: [], lowermid: [], uppermid: [], high: [] };
+  Object.entries(COUNTRIES).forEach(([c, g]) => byGroup[g].push(c));
+  document.getElementById("cbcClasslist").innerHTML = GROUP_ORDER.map(gk =>
+    `<span class="g"><b>${GROUPS[gk].label}</b>${byGroup[gk].map(c => esCountryName(c, c)).sort((a, b) => a.localeCompare(b, "es")).join(", ")}</span>`
+  ).join("");
+}
+
+renderLegend();
+renderMatrix();
+renderClasslist();
+renderProfile(sel.value);
+sel.addEventListener("change", () => renderProfile(sel.value));
+</script>
+
+</body>
+</html>

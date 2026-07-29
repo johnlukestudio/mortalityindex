@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Obesidad. La mortalidad atribuible a la obesidad en EE. UU. va de 280 000 a 400 000 muertes al año, según el método. El 42 % de los adultos estadounidenses tiene un IMC superior a 30." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-obesity/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-obesity/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-obesity/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-obesity/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Obesidad: de 280 000 a 400 000 muertes al año en EE. UU. — MortalityIndex" />
+<meta property="og:description" content="Mortalidad atribuible a la obesidad en EE. UU., por causa derivada. Prevalencia adulta del 42 %, costo de salud atribuible de 173 000 millones de dólares." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-obesity/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Obesidad — MortalityIndex" />
+<meta name="twitter:description" content="El total de muertes por obesidad en EE. UU., por causa derivada." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Obesidad — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-obesity/#article",
+      "headline": "Muerte vs Obesidad",
+      "description": "Muerte vs Obesidad. La mortalidad atribuible a la obesidad en EE. UU. va de 280 000 a 400 000 muertes al año, según el método. El 42 % de los adultos estadounidenses tiene un IMC superior a 30.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-obesity/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-obesity/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Obesidad",
+          "item": "https://mortalityindex.com/es/death-vs-obesity/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Obesidad</div>
+    <h1>El mayor riesgo modificable del <span class="mark">total de muertes en EE. UU.</span></h1>
+    <p class="lede">La mortalidad atribuible a la obesidad en EE. UU. va de 280 000 a 400 000 muertes al año, según el método.</p>
+    <p class="lede small">
+      Fuentes: prevalencia de obesidad en adultos del CDC NHANES 2021-2023, Flegal et al. JAMA 2005 y 2013, Allison et al. JAMA 1999,
+      Masters et al. AJPH 2013, extracto de EE. UU. del factor de riesgo IMC alto de GBD 2019, estimación de costo médico directo
+      atribuible de la CDC Division of Nutrition. La estimación puntual central usada aquí: ~300 000 muertes atribuibles a la obesidad al año.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="obStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cómo aparece la obesidad en los certificados de defunción</h2>
+      <div class="sub">Muertes atribuibles estimadas en EE. UU., por causa derivada. La enfermedad cardíaca y la diabetes encabezan la lista, pero el cáncer y el derrame cerebral también pesan.</div>
+    </div>
+    <div id="obCauseBars"></div>
+  </div>
+
+  <p class="lede small">El límite inferior viene del modelo restrictivo de Flegal; el superior, de Allison y de las réplicas
+      posteriores de Masters/Bozhidarova, que atribuyen más de la carga cardiovascular y de cáncer al peso corporal. Cualquiera que
+      sea la estimación puntual que uses, la obesidad se ubica junto al tabaco como el mayor impulsor individual modificable de
+      muertes estadounidenses, y cerca del 42 % de los adultos de EE. UU. ya tiene un IMC superior a 30.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La tasa de obesidad en adultos a través del tiempo</h2>
+      <div class="sub">Adultos de EE. UU. con IMC ≥ 30. Cerca del 14 % en 1980, 42 % hoy. La curva no se ha doblado.</div>
+    </div>
+    <div id="obTrendBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Un factor de riesgo a la escala del tabaquismo</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~300 mil muertes al año</div><div class="ratio">carga de la clase del tabaco</div></div>
+        <div class="body">
+          La obesidad es el único factor de riesgo modificable en la mortalidad de EE. UU. del mismo orden de magnitud que el
+          tabaco. La mortalidad atribuible acumulada desde 1990 se estima en más de 8 millones de muertes prematuras. Aun así, el
+          volumen de cobertura, la atención regulatoria y los requisitos de etiquetado para los alimentos ultraprocesados siguen
+          órdenes de magnitud por debajo de lo que enfrentó el tabaco con una carga comparable.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">~$173B en costo médico atribuible</div><div class="ratio">CDC 2019</div></div>
+        <div class="body">
+          El CDC calcula el costo médico anual directo de la atención atribuible a la obesidad en unos 173 000 millones de
+          dólares, en dólares de 2019. Por cada adulto con obesidad, el gasto médico incremental ronda los 1861 dólares al año
+          frente a los adultos con peso saludable. Las estimaciones de productividad perdida suman entre 65 000 y 200 000
+          millones de dólares más.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Obesidad infantil del 20 %</div><div class="ratio">sube desde el 5 % en 1980</div></div>
+        <div class="body">
+          Cerca del 20 % de los niños de EE. UU. de 2 a 19 años tiene obesidad. La tasa era del 5 % en 1980. La obesidad severa en
+          adolescentes (IMC ≥ 120 % del percentil 95) se ha duplicado desde 2000. La mortalidad cardiovascular y por cáncer
+          derivada de esta cohorte todavía está a décadas de aparecer en las tablas de mortalidad.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Fármacos GLP-1: la primera palanca real en décadas</div><div class="ratio">~15-20 % de pérdida de peso</div></div>
+        <div class="body">
+          La semaglutida y la tirzepatida producen una pérdida de peso sostenida de entre 15 % y 22 % en ensayos aleatorizados.
+          Es la primera palanca terapéutica contra la obesidad a nivel poblacional que ha funcionado fuera de la cirugía
+          bariátrica. La capacidad de manufactura, la cobertura de seguros y el precio son los cuellos de botella actuales. En la
+          próxima década, las cifras de mortalidad de esta página podrían ser el lugar donde los GLP-1 muevan la aguja con más
+          fuerza.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:obesity");
+renderFooter();
+renderLateralNav("lateralNav", "obesity");
+
+const obStats = [
+  { label: "Muertes en EE. UU. atribuibles a la obesidad", value: "~300k",  unit: "anual, estimación central",        source: "Masters et al AJPH" },
+  { label: "Prevalencia de obesidad en adultos de EE. UU.", value: "42.4%", unit: "IMC ≥ 30, 20 años o más",          source: "CDC NHANES 2021-23" },
+  { label: "Obesidad infantil en EE. UU.",                 value: "~20%",  unit: "2 a 19 años",                      source: "CDC NHANES" },
+  { label: "Costo médico atribuible",                      value: "$173B", unit: "anual directo, dólares de 2019",   source: "CDC DNPAO" }
+];
+
+(function(){
+  const host = document.getElementById("obStats");
+  host.innerHTML = "";
+  obStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Obesity-attributable US deaths by downstream cause. Point estimates consistent with GBD 2019 US.
+const obByCause = [
+  { name: "Cardiopatía isquémica",                deaths: 95000, color: "#DC2626" },
+  { name: "Diabetes tipo 2",                      deaths: 72000, color: "#F59E0B" },
+  { name: "Derrame cerebral",                     deaths: 38000, color: "#0EA5E9" },
+  { name: "Cardiopatía hipertensiva",             deaths: 30000, color: "#EF4444" },
+  { name: "Cánceres relacionados con la obesidad",deaths: 28000, color: "#7C3AED" },
+  { name: "Enfermedad renal",                     deaths: 14000, color: "#059669" },
+  { name: "Hígado (EHGNA, cirrosis)",             deaths: 12000, color: "#B91C1C" },
+  { name: "Otras enfermedades cardiovasculares",  deaths: 11000, color: "#0891B2" }
+];
+
+// Adult obesity prevalence over time, US. Share of adults 20+.
+const obTrend = [
+  { name: "1980",  deaths: 14, color: "#6B7280", note: "14.5 % de los adultos de EE. UU." },
+  { name: "1990",  deaths: 23, color: "#A16207", note: "23 % de los adultos de EE. UU." },
+  { name: "2000",  deaths: 31, color: "#F59E0B", note: "30.5 % de los adultos de EE. UU." },
+  { name: "2010",  deaths: 36, color: "#EF4444", note: "35.7 % de los adultos de EE. UU." },
+  { name: "2020",  deaths: 41, color: "#DC2626", note: "41.9 % de los adultos de EE. UU." },
+  { name: "2023",  deaths: 42, color: "#B91C1C", note: "42.4 % de los adultos de EE. UU." }
+];
+
+function renderCauseBars(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU. al año</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderTrend(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const max = d3.max(items, d => d.deaths);
+  items.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.note}</span>
+        </div>
+      </div>
+      <div class="score">${d.deaths}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCauseBars("obCauseBars", obByCause);
+renderTrend("obTrendBars", obTrend);
+</script>
+
+</body>
+</html>

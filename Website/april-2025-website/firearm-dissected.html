@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="US firearm deaths dissected. 58% suicide, 38% homicide, 1% accident, 3% police/undetermined. The 48,204 US firearm deaths in 2022 are three different problems stacked on top of each other. CDC WISQARS." />
+<link rel="canonical" href="https://mortalityindex.com/firearm-dissected.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Firearm deaths dissected: 58% suicide, 38% homicide | MortalityIndex" />
+<meta property="og:description" content="The US firearm death total is three different problems. Breakdown by intent and method." />
+<meta property="og:url" content="https://mortalityindex.com/firearm-dissected.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Firearm deaths dissected | MortalityIndex" />
+<meta name="twitter:description" content="Suicide vs homicide vs accident vs police." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Firearm deaths dissected | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Deep dive · Firearm deaths by intent</div>
+    <h1>More than half of US gun deaths are <span class="mark">suicide</span>.</h1>
+    <p class="lede">
+      The US recorded 48,204 firearm deaths in 2022, the second-highest annual total on record after 2021. The national debate
+      treats gun deaths as a single number, but the CDC's intent classification splits that total into at least three very
+      different problems. About 27,032 were suicides, 19,651 were homicides, 463 were unintentional, 549 were by legal
+      intervention (police), and 509 were undetermined. The suicide share has held between 53% and 61% every year since 1999.
+      Each of the three major categories responds to a different set of interventions.
+    </p>
+    <p class="lede small">
+      Sources: CDC WISQARS Fatal Injury Data 2022; CDC WONDER Multiple Cause of Death ICD-10 X72-X74 firearm suicide, X93-X95
+      firearm homicide, W32-W34 unintentional firearm, Y22-Y24 undetermined, Y35.0 legal intervention firearm; FBI Uniform Crime
+      Reporting Supplementary Homicide Report; Johns Hopkins Center for Gun Violence Solutions 2024.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="fdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US firearm deaths by intent, 2022</h2>
+      <div class="sub">CDC WISQARS. Each category responds to different interventions.</div>
+    </div>
+    <div id="fdBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Three problems, one number</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicide is the largest share</div><div class="ratio">56% of firearm deaths</div></div>
+        <div class="body">
+          Firearm suicide killed 27,032 Americans in 2022, the highest annual total on record. Access to a firearm in the home is
+          associated with a 2-3x increased risk of suicide for household members in case-control studies. Firearm suicide is
+          nearly always fatal (case-fatality ratio about 85-90%), far higher than overdose or cutting, which is why means
+          restriction is the best-evidenced suicide prevention lever.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicide is demographically concentrated</div><div class="ratio">19,651 US 2022</div></div>
+        <div class="body">
+          Firearm homicide killed 19,651 Americans in 2022. Deaths are disproportionately concentrated among young Black and
+          Hispanic men: Black men 15-34 experience firearm homicide rates more than 20x the US average. About 80% of all US
+          homicides involve a firearm, the highest share among developed countries. Domestic-violence-related firearm homicide
+          kills roughly 600 US women a year (Violence Policy Center 2023).
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Accidents are rare but concentrated in kids</div><div class="ratio">463 US 2022</div></div>
+        <div class="body">
+          Unintentional firearm deaths are the smallest numerical category at 463 in 2022, but they skew young. Children under
+          18 accounted for roughly 30% of US accidental firearm deaths. Every major US study of unintentional child firearm
+          deaths finds the single strongest predictor is unsecured loaded firearms in the home. CAP (Child Access Prevention)
+          laws are associated with 8-13% reductions in pediatric firearm mortality.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Police shootings: the known undercount</div><div class="ratio">~1,100 vs CDC 549</div></div>
+        <div class="body">
+          CDC recorded 549 firearm deaths by legal intervention (police shootings) in 2022. Washington Post's Fatal Force and
+          Mapping Police Violence both find roughly 1,000 to 1,200 US police shooting deaths a year, a factor-of-two higher than
+          the CDC vital-statistics count. The discrepancy reflects chronic under-classification on death certificates and is now
+          widely recognized in the epidemiologic literature (Feldman et al AJPH 2017).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("deep-dives:firearm-dissected");
+renderFooter();
+
+const fdStats = [
+  { label: "Total US firearm deaths",      value: "48,204",  unit: "2022, CDC WISQARS",         source: "CDC 2022" },
+  { label: "Firearm suicide",              value: "27,032",  unit: "56% of firearm deaths",     source: "X72-X74" },
+  { label: "Firearm homicide",             value: "19,651",  unit: "41% of firearm deaths",     source: "X93-X95" },
+  { label: "Unintentional firearm",        value: "463",     unit: "skews heavily to children", source: "W32-W34" }
+];
+
+(function(){
+  const host = document.getElementById("fdStats");
+  host.innerHTML = "";
+  fdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const fdIntent = [
+  { name: "Suicide (X72-X74)",                     deaths: 27032, color: "#7F1D1D" },
+  { name: "Homicide (X93-X95)",                    deaths: 19651, color: "#B91C1C" },
+  { name: "Legal intervention (Y35.0, CDC)",       deaths: 549,   color: "#DC2626" },
+  { name: "Legal intervention (WaPo tracker)",     deaths: 1096,  color: "#EF4444" },
+  { name: "Undetermined (Y22-Y24)",                deaths: 509,   color: "#F59E0B" },
+  { name: "Unintentional (W32-W34)",               deaths: 463,   color: "#F97316" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d.deaths)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("fdBars", fdIntent, v => d3.format(",")(v), "US deaths 2022");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Rural. The US rural mortality penalty has grown since 1980. 180+ rural hospitals have closed since 2005. Rural Americans face higher rates for 5 of 10 leading causes of death." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-rural.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Rural: the widening rural mortality penalty | MortalityIndex" />
+<meta property="og:description" content="CDC MMWR rural-urban mortality. 180+ rural hospital closures. Higher opioid, MVC, suicide, and unintentional injury rates." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-rural.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Rural | MortalityIndex" />
+<meta name="twitter:description" content="US rural vs urban mortality gap, widening since 1980." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Rural | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Rural</div>
+    <h1>The <span class="mark">rural mortality penalty</span> has grown for 40 years.</h1>
+    <p class="lede">
+      In 1980, US rural and urban all-cause mortality rates were nearly identical. By 2019, rural Americans were dying at roughly 20%
+      higher age-adjusted rates than urban residents. The gap keeps widening. Rural US residents now face higher mortality from 5 of the
+      10 leading causes of death: heart disease, cancer, unintentional injury, chronic lower respiratory disease, and stroke. Since 2005,
+      180 rural hospitals have closed outright, and another 600 are flagged as at immediate risk of closure by the Cecil G. Sheps Center.
+    </p>
+    <p class="lede small">
+      Sources: CDC MMWR Leading Causes of Death in Nonmetropolitan and Metropolitan Areas (2010-2022), USDA Economic Research Service
+      Rural America at a Glance 2023, Cecil G. Sheps Center Rural Hospital Closures Tracker (University of North Carolina), American
+      Hospital Association Rural Hospital Closure Review 2024. Age-adjusted deaths per 100,000.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="ruStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Rural vs urban mortality by cause</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, selected leading causes. Rural rates dominate the injury and cardiovascular lines.</div>
+    </div>
+    <div id="ruCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Rural hospital closures since 2005</h2>
+      <div class="sub">Closures by year, Sheps Center tracker. 180+ rural hospitals have shut since 2005. Another 600 are at immediate risk.</div>
+    </div>
+    <div id="ruClosureBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Distance as a mortality risk factor</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Rural all-cause 20% above urban</div><div class="ratio">830 vs 692 per 100k</div></div>
+        <div class="body">
+          CDC's 2022 rural age-adjusted all-cause mortality rate is about 830 per 100,000. Urban is about 692. The gap was negligible in
+          1980. The widening traces to rural deindustrialization, higher smoking persistence, higher obesity, the opioid epidemic, and
+          hospital closures that increased travel time to emergency care.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">180+ rural hospitals closed</div><div class="ratio">since 2005</div></div>
+        <div class="body">
+          The Sheps Center at UNC tracks 180+ US rural hospital closures since 2005, with 136 of those since 2010. Closures cluster in
+          non-expansion Medicaid states. Travel time to the nearest emergency department doubled in many affected counties. The stroke
+          and trauma mortality impact is immediate and measurable.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Rural opioid deaths 20% above urban</div><div class="ratio">CDC 2022</div></div>
+        <div class="body">
+          Rural overdose mortality is now about 20% above urban rates. Rural residents have less access to methadone clinics and
+          buprenorphine prescribers, longer EMS response times, and fewer syringe-service programs. The injury and overdose lines
+          carry most of the rural mortality penalty.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">MVC deaths 2x urban</div><div class="ratio">NHTSA 2022</div></div>
+        <div class="body">
+          Rural fatal motor-vehicle crashes run about twice the urban per-capita rate. Higher speeds, less seatbelt use, longer EMS
+          response, and older-vehicle fleets all contribute. Nearly half of all US traffic fatalities occur in rural areas despite those
+          areas holding about 19% of the population.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:rural");
+renderFooter();
+renderLateralNav("lateralNav", "rural");
+
+const ruStats = [
+  { label: "Rural all-cause mortality",   value: "830",  unit: "per 100k, age-adjusted",          source: "CDC WONDER 2022" },
+  { label: "Urban all-cause mortality",   value: "692",  unit: "per 100k, age-adjusted",          source: "CDC WONDER 2022" },
+  { label: "Rural hospital closures",     value: "180+", unit: "since 2005, Sheps Center",        source: "UNC Sheps" },
+  { label: "US population that is rural", value: "~14%", unit: "Census 2020",                     source: "Census / USDA ERS" }
+];
+
+(function(){
+  const host = document.getElementById("ruStats");
+  host.innerHTML = "";
+  ruStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Rural vs urban age-adjusted death rates, per 100k, 2022. CDC WONDER.
+const ruByCause = [
+  { name: "All causes",                rural: 830, urban: 692, color: "#6B7280" },
+  { name: "Heart disease",             rural: 198, urban: 158, color: "#EF4444" },
+  { name: "Cancer",                    rural: 160, urban: 140, color: "#7C3AED" },
+  { name: "Unintentional injury",      rural:  87, urban:  55, color: "#F59E0B" },
+  { name: "COPD / chronic lung",       rural:  53, urban:  32, color: "#A16207" },
+  { name: "Stroke",                    rural:  42, urban:  36, color: "#0EA5E9" },
+  { name: "Suicide",                   rural:  19, urban:  13, color: "#1E40AF" },
+  { name: "Motor-vehicle crashes",     rural:  23, urban:  10, color: "#0891B2" }
+];
+
+// Rural hospital closures by year, Sheps Center data (approximate counts).
+const ruClosures = [
+  { year: "2010",  n: 3,  color: "#F59E0B" },
+  { year: "2012",  n: 6,  color: "#F59E0B" },
+  { year: "2014",  n: 16, color: "#EF4444" },
+  { year: "2016",  n: 14, color: "#EF4444" },
+  { year: "2018",  n: 14, color: "#DC2626" },
+  { year: "2020",  n: 19, color: "#B91C1C" },
+  { year: "2022",  n:  9, color: "#991B1B" },
+  { year: "2023",  n:  6, color: "#7F1D1D" }
+];
+
+function renderCauseBars() {
+  const container = document.getElementById("ruCauseBars");
+  container.innerHTML = "";
+  const max = d3.max(ruByCause, d => d.rural);
+  ruByCause.forEach(d => {
+    const ruralWidth = 5 + (d.rural / max) * 92;
+    const urbanWidth = 5 + (d.urban / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${ruralWidth}%; background:${d.color}; margin-bottom:4px;">
+          <span>rural ${d.rural}</span>
+        </div>
+        <div class="fpd-bar" style="width:${urbanWidth}%; background:#9CA3AF;">
+          <span>urban ${d.urban}</span>
+        </div>
+      </div>
+      <div class="score">+${((d.rural - d.urban) / d.urban * 100).toFixed(0)}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderClosureBars() {
+  const container = document.getElementById("ruClosureBars");
+  container.innerHTML = "";
+  const max = d3.max(ruClosures, d => d.n);
+  ruClosures.forEach(d => {
+    const width = 5 + (d.n / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.year}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.n} rural hospital closures</span>
+        </div>
+      </div>
+      <div class="score">${d.n}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCauseBars();
+renderClosureBars();
+</script>
+
+</body>
+</html>

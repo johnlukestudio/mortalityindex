@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where suicide kills Americans, Wyoming, Montana, Alaska lead, and where it kills the world. Firearm access is the largest explanatory factor. 49,000 US deaths; $240M in research." />
+<link rel="canonical" href="https://mortalityindex.com/suicide/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/suicide/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/suicide/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/suicide/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Suicide: a Mountain West map — MortalityIndex" />
+<meta property="og:description" content="State and world maps of suicide mortality. Firearms are the largest single explanatory factor for US state-to-state variation. Global: Eastern Europe and Korea lead." />
+<meta property="og:url" content="https://mortalityindex.com/suicide/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-suicide.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Suicide: a Mountain West map — MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of suicide mortality. Firearms are the largest single explanatory factor for US state-to-state variation. Global: Eastern Europe and Korea lead." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-suicide.png?v=1" />
+<title>Suicide: 49,000 US deaths, a Mountain West map, a firearm story — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/suicide/#article",
+      "headline": "Suicide: 49,000 US deaths, a Mountain West map, a firearm story",
+      "description": "Where suicide kills Americans, Wyoming, Montana, Alaska lead, and where it kills the world. Firearm access is the largest explanatory factor. 49,000 US deaths; $240M in research.",
+      "image": "https://mortalityindex.com/og/og-suicide.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/suicide/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/suicide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Suicide: 49,000 US deaths, a Mountain West map, a firearm story",
+          "item": "https://mortalityindex.com/suicide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Suicide kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of suicide mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Suicide kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of suicide mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Suicide kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Suicide fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/firearm-deaths/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">The method</div>
+        <div class="dv-title"><strong>Firearm deaths</strong></div>
+        <div class="dv-thesis">54% of US firearm deaths are suicides. Same states. Same demographics. Same policy debate.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/drug-overdose/" style="--dv-accent:#F43F5E;">
+        <div class="dv-kicker">Deaths of despair</div>
+        <div class="dv-title"><strong>Drug overdose</strong></div>
+        <div class="dv-thesis">Suicide + overdose + alcoholic liver disease form the 'deaths of despair' trio. Shared geography in Appalachia and the rural West.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Suicide gets about 11% of mortality coverage against 1.6% of deaths, over-covered, with a media-ethics debate about whether that helps or harms.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "suicide",
+"name": "Suicide",
+"shortName": "Suicide",
+"icd": "X60\u2013X84",
+"icdSuffix": "intentional self-harm",
+"color": [
+"#0f0f1f",
+"#4F46E5"
+],
+"heroH1": "A <span class=\"mark\">Mountain West map</span>, and mostly a firearm story.",
+"heroLede": "Suicide kills about <strong>49,500 Americans</strong> every year. The state map shows a sharp Mountain West peak \u2014 Wyoming, Montana, Alaska, New Mexico, Idaho \u2014 and a lower Northeast and California base. Firearm access is the largest single explanatory variable.",
+"heroSmall": "\"Suicide\" is intentional self-harm (ICD-10 X60\u2013X84). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "49,476",
+"unit": "11th leading cause",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$240M",
+"unit": "NIH $211M + AFSP ~$30M",
+"source": "NIH RCDC 2023"
+},
+{
+"label": "US medical spend",
+"value": "$70B",
+"unit": "mental-health crisis + related",
+"source": "CDC estimate 2022"
+},
+{
+"label": "Research $ per death",
+"value": "$4,850",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "Firearms are the method story",
+"metric": "54%",
+"body": "About 54% of US suicides are by firearm. Suicide attempts by firearm are about 90% fatal; attempts by every other method combined are roughly 4% fatal. That case-fatality gap \u2014 not intent \u2014 is the largest single reason US suicide rates are 2\u20134\u00d7 those of peer countries with less firearm access."
+},
+{
+"title": "Rural, older, and male",
+"metric": "4\u00d7",
+"body": "US suicide rates among rural men aged 55+ are about 4\u00d7 the rate of urban women of any age. That demographic also holds the highest rate of firearm ownership. Wyoming (30 per 100k), Montana (32), and Alaska (31) concentrate all three signals \u2014 rural, older-male, firearm-heavy \u2014 into one place."
+},
+{
+"title": "The global map is less intuitive",
+"metric": "\u2014",
+"body": "Globally, the highest age-standardized rates are in parts of Eastern Europe, South Korea, Greenland, and some Sub-Saharan countries \u2014 not the US. South Korea in particular has the highest rate among OECD countries (roughly 25 per 100k), with a unique elderly-female subpattern driven by rural poverty and cultural shame around mental illness."
+},
+{
+"title": "Means reduction works",
+"metric": "-30%",
+"body": "Countries that have restricted access to a specific, locally dominant suicide method \u2014 bridge nets in South Korea, charcoal in Hong Kong, paracetamol in the UK, pesticides in Sri Lanka \u2014 saw 10\u201330% drops in total suicide rates without substitution. Firearm storage policy is the US version of this debate."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Suicide"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

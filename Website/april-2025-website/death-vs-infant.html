@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Infant. US infant mortality is 5.6 per 1,000 live births, nearly double the wealthy-country average (Japan, Germany, UK, France, Canada). Black infant mortality is 10.9, over twice the white rate. Preterm birth is the leading driver." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-infant.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Infant: the US mortality gap from the first day | MortalityIndex" />
+<meta property="og:description" content="CDC NCHS infant mortality rates, US vs peer countries and by race/ethnicity." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-infant.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Infant | MortalityIndex" />
+<meta name="twitter:description" content="US infant mortality in international and domestic comparison." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Infant | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Infant</div>
+    <h1><span class="mark">5.6 per 1,000.</span> Double the wealthy-country average.</h1>
+    <p class="lede">
+      A US infant is roughly twice as likely to die in the first year as a baby born in Japan, Germany, the UK, France, or Canada. The Black-white gap inside the US is wider today than it was in 1960.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="infStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US vs other wealthy countries</h2>
+      <div class="sub">Infant mortality per 1,000 live births, 2022. US in red; peer figures from World Bank and WHO. Lower bars are better.</div>
+    </div>
+    <div id="infCountryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Wealthy countries vs the rest of the world</h2>
+      <div class="sub">Infant mortality per 1,000 live births, 2022. World Bank and WHO Global Health Observatory. Sierra Leone's rate is over 40x Finland's.</div>
+    </div>
+    <div id="infWealthVsPoor"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US infant mortality by race/ethnicity</h2>
+      <div class="sub">Per 1,000 live births, 2022. Black and Native American infants face roughly 2x the national rate.</div>
+    </div>
+    <div id="infRaceBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Childhood vaccine doses by age 1 vs infant mortality</h2>
+      <div class="sub">Wealthy countries only (US, Canada, UK, Germany, France, Sweden, Finland, Norway, Japan, Australia, New Zealand, Italy). Dose counts from each country's national public health authority; infant mortality from World Bank/WHO 2022. The relationship is often asserted; the data does not show a clean correlation.</div>
+    </div>
+    <svg class="scatter" id="infVaxScatter"></svg>
+    <p class="lede small" style="margin-top:14px;">
+      Reading this chart honestly: the spread of IMR within wealthy countries is driven mostly by preterm birth rate, maternal health, healthcare access, and how each country counts very-preterm live births. The US has the most aggressive schedule and the highest IMR of the group, but Australia has a near-US schedule with a much lower rate, and Norway has a small schedule with a rate close to Finland's. Childhood vaccines are estimated by WHO to prevent 4 to 5 million deaths a year worldwide, including measles, pertussis, and Hib. The schedule and the IMR are both worth examining; the chart should not be read as causal.
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The starting line of American life expectancy</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">US 2x the wealthy-country average</div><div class="ratio">5.6 vs ~3.0</div></div>
+        <div class="body">
+          US infant mortality is roughly double the average of other rich countries (Japan, Germany, UK, France, Canada, Australia, Nordic countries). If the US matched the average of its 10 closest peer countries,
+          roughly 11,000 US infant deaths a year would be prevented. The gap has persisted through every administration since reliable
+          international data began in the 1970s.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Black-white gap wider than 1960</div><div class="ratio">CDC NCHS trend</div></div>
+        <div class="body">
+          In 1960, Black US infant mortality was roughly 1.9x the white rate. In 2022, it was 2.4x. Absolute rates have fallen for both
+          groups, but the ratio has widened. Maternal chronic-disease burden, pre-pregnancy obesity, and care-access gaps all
+          contribute; the driver that accounts for most of the racial gap is preterm birth rate.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Preterm: 10.4% of US births</div><div class="ratio">March of Dimes 2023</div></div>
+        <div class="body">
+          The US preterm-birth rate is 10.4%. Peer countries run 6 to 8%. Preterm birth drives roughly 35% of US infant deaths and is
+          the underlying cause of nearly all deaths before 28 days of age. March of Dimes's 2023 Report Card grades the US as a D+.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Safe-sleep deaths: still 8%</div><div class="ratio">SIDS + related</div></div>
+        <div class="body">
+          SIDS and sleep-related infant deaths account for about 8% of the US total. Back-to-Sleep campaigns from 1994 onward cut
+          overall SIDS rates roughly in half, but subsequent declines have stalled. Soft bedding, bed-sharing, and sleep-position
+          persistence in certain demographic groups remain the main intervention targets.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lede small" style="margin-top:18px;">
+    Sources: CDC NCHS "Infant Mortality in the United States" 2022; World Bank Open Data; WHO Global Health Observatory;
+    Organisation for Economic Co-operation and Development (OECD) Health at a Glance 2023; March of Dimes Premature Birth Report Card 2023;
+    national vaccination schedules from the US CDC, NHS UK, Robert Koch Institute (Germany), Folkhälsomyndigheten (Sweden), THL (Finland),
+    Japan's Ministry of Health, and equivalents in Norway, Australia, and New Zealand. Vaccine dose counts include all routinely recommended
+    injections by 12 months of age across all antigens; counting methodology can shift the total by a few doses either way.
+  </p>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:infant");
+renderFooter();
+renderLateralNav("lateralNav", "infant");
+
+const infStats = [
+  { label: "US infant mortality",       value: "5.6",  unit: "per 1,000 live births, 2022",  source: "CDC NCHS" },
+  { label: "Wealthy-country average",   value: "~3.0", unit: "Japan, Germany, UK, France, Canada, etc., 2022", source: "World Bank / WHO" },
+  { label: "Black infant mortality",    value: "10.9", unit: "per 1,000, 2022",              source: "CDC NCHS" },
+  { label: "US preterm birth rate",     value: "10.4%",unit: "March of Dimes 2023",          source: "March of Dimes" }
+];
+
+(function(){
+  const host = document.getElementById("infStats");
+  host.innerHTML = "";
+  infStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const infCountries = [
+  { name: "Finland",      rate: 1.8, color: "#065F46" },
+  { name: "Japan",        rate: 1.8, color: "#047857" },
+  { name: "Iceland",      rate: 1.8, color: "#059669" },
+  { name: "Norway",       rate: 2.0, color: "#10B981" },
+  { name: "Sweden",       rate: 2.1, color: "#0EA5E9" },
+  { name: "Spain",        rate: 2.6, color: "#0891B2" },
+  { name: "Germany",      rate: 3.1, color: "#1E40AF" },
+  { name: "France",       rate: 3.6, color: "#7C3AED" },
+  { name: "UK",           rate: 3.9, color: "#A16207" },
+  { name: "Canada",       rate: 4.4, color: "#F59E0B" },
+  { name: "US (2022)",    rate: 5.6, color: "#DC2626" }
+];
+
+const infRace = [
+  { name: "Non-Hispanic Black",       rate: 10.9, color: "#7F1D1D" },
+  { name: "American Indian / Alaska", rate:  9.1, color: "#991B1B" },
+  { name: "Hispanic",                 rate:  4.9, color: "#F59E0B" },
+  { name: "Non-Hispanic White",       rate:  4.5, color: "#EF4444" },
+  { name: "Non-Hispanic Asian / PI",  rate:  3.6, color: "#0891B2" }
+];
+
+// World Bank / WHO 2022 IMR per 1,000 live births. Curated to span the full range,
+// from highest-mortality low-income countries down to wealthy peers.
+const infWealthVsPoor = [
+  { name: "Sierra Leone",   rate: 76.6, color: "#7F1D1D", tier: "low income" },
+  { name: "Nigeria",        rate: 70.0, color: "#991B1B", tier: "low income" },
+  { name: "Somalia",        rate: 68.7, color: "#B91C1C", tier: "low income" },
+  { name: "DR Congo",       rate: 60.6, color: "#DC2626", tier: "low income" },
+  { name: "Pakistan",       rate: 51.0, color: "#EF4444", tier: "low income" },
+  { name: "Afghanistan",    rate: 49.0, color: "#F87171", tier: "low income" },
+  { name: "Ethiopia",       rate: 31.0, color: "#FB923C", tier: "lower middle" },
+  { name: "India",          rate: 25.5, color: "#F59E0B", tier: "lower middle" },
+  { name: "Bangladesh",     rate: 22.5, color: "#FBBF24", tier: "lower middle" },
+  { name: "Indonesia",      rate: 19.4, color: "#FCD34D", tier: "lower middle" },
+  { name: "Brazil",         rate: 12.6, color: "#A16207", tier: "upper middle" },
+  { name: "Mexico",         rate: 12.0, color: "#92400E", tier: "upper middle" },
+  { name: "China",          rate:  5.0, color: "#0891B2", tier: "upper middle" },
+  { name: "US (wealthy)",   rate:  5.6, color: "#DC2626", tier: "wealthy" },
+  { name: "UK (wealthy)",   rate:  3.9, color: "#1E40AF", tier: "wealthy" },
+  { name: "Germany (w.)",   rate:  3.1, color: "#1E40AF", tier: "wealthy" },
+  { name: "Sweden (w.)",    rate:  2.1, color: "#0EA5E9", tier: "wealthy" },
+  { name: "Japan (w.)",     rate:  1.8, color: "#10B981", tier: "wealthy" },
+  { name: "Finland (w.)",   rate:  1.8, color: "#065F46", tier: "wealthy" }
+];
+
+// Childhood vaccine doses by age 1, wealthy countries.
+// Counting all recommended injections by 12 months across all antigens (DTaP/IPV/Hib/HepB/PCV/Rota/MMR/Var/Influenza/HepA where on national schedule).
+// Sources: CDC, NHS, RKI, THL, MHLW, Folkhälsomyndigheten, NIPH Norway, ATAGI Australia, MoH NZ.
+const infVax = [
+  { name: "United States", doses: 26, imr: 5.6, color: "#DC2626" },
+  { name: "New Zealand",   doses: 22, imr: 4.0, color: "#F59E0B" },
+  { name: "Canada",        doses: 21, imr: 4.4, color: "#F87171" },
+  { name: "Australia",     doses: 21, imr: 3.2, color: "#7C3AED" },
+  { name: "Italy",         doses: 20, imr: 2.5, color: "#0891B2" },
+  { name: "United Kingdom",doses: 17, imr: 3.9, color: "#A16207" },
+  { name: "Germany",       doses: 14, imr: 3.1, color: "#1E40AF" },
+  { name: "Norway",        doses: 13, imr: 2.0, color: "#10B981" },
+  { name: "Finland",       doses: 13, imr: 1.8, color: "#065F46" },
+  { name: "Sweden",        doses: 12, imr: 2.1, color: "#0EA5E9" },
+  { name: "Japan",         doses: 12, imr: 1.8, color: "#047857" }
+];
+
+function renderBars(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const tierTag = d.tier ? ` <span style="color:#8b93a1; font-weight:500; font-size:11px; margin-left:6px;">(${d.tier})</span>` : "";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}${tierTag}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(1)} per 1,000 live births</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBars("infCountryBars", infCountries);
+renderBars("infWealthVsPoor", infWealthVsPoor);
+renderBars("infRaceBars", infRace);
+
+// Vaccination scatter
+function renderVaxScatter() {
+  const svg = d3.select("#infVaxScatter");
+  svg.selectAll("*").remove();
+  const node = svg.node();
+  const W = node.getBoundingClientRect().width;
+  const H = 480;
+  svg.attr("viewBox", `0 0 ${W} ${H}`);
+  const margin = { top: 30, right: 24, bottom: 56, left: 60 };
+
+  const x = d3.scaleLinear()
+    .domain([10, 28])
+    .range([margin.left, W - margin.right]);
+  const y = d3.scaleLinear()
+    .domain([0, 6.5])
+    .range([H - margin.bottom, margin.top]);
+
+  // Grid
+  const xTicks = x.ticks(8);
+  const yTicks = y.ticks(7);
+  const grid = svg.append("g").attr("class", "sc-grid");
+  xTicks.forEach(t => grid.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", margin.top).attr("y2", H - margin.bottom));
+  yTicks.forEach(t => grid.append("line").attr("y1", y(t)).attr("y2", y(t)).attr("x1", margin.left).attr("x2", W - margin.right));
+
+  // Linear regression line for visual reference
+  const xs = infVax.map(d => d.doses);
+  const ys = infVax.map(d => d.imr);
+  const n = xs.length;
+  const meanX = d3.mean(xs);
+  const meanY = d3.mean(ys);
+  const num = xs.reduce((s, xi, i) => s + (xi - meanX) * (ys[i] - meanY), 0);
+  const den = xs.reduce((s, xi) => s + (xi - meanX) ** 2, 0);
+  const slope = num / den;
+  const intercept = meanY - slope * meanX;
+  const ssRes = ys.reduce((s, yi, i) => s + (yi - (slope * xs[i] + intercept)) ** 2, 0);
+  const ssTot = ys.reduce((s, yi) => s + (yi - meanY) ** 2, 0);
+  const r2 = 1 - ssRes / ssTot;
+
+  const xLineDomain = [x.domain()[0], x.domain()[1]];
+  svg.append("path")
+    .attr("d", d3.line()
+      .x(d => x(d))
+      .y(d => y(slope * d + intercept))(xLineDomain))
+    .attr("stroke", "#3c4150")
+    .attr("stroke-dasharray", "4 4")
+    .attr("fill", "none");
+  svg.append("text")
+    .attr("class", "sc-label")
+    .attr("x", W - margin.right - 6)
+    .attr("y", y(slope * x.domain()[1] + intercept) - 8)
+    .attr("text-anchor", "end")
+    .text(`linear fit: R² = ${r2.toFixed(2)}`);
+
+  // Axes
+  const xAxis = d3.axisBottom(x).ticks(8).tickFormat(d => d);
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(0, ${H - margin.bottom})`).call(xAxis);
+  const yAxis = d3.axisLeft(y).ticks(7).tickFormat(d => d.toFixed(1));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(${margin.left}, 0)`).call(yAxis);
+
+  svg.append("text").attr("class", "sc-label").attr("x", W / 2).attr("y", H - 16).attr("text-anchor", "middle")
+    .text("Vaccine doses recommended by age 1");
+  svg.append("text").attr("class", "sc-label").attr("transform", `rotate(-90)`).attr("x", -H / 2).attr("y", 18).attr("text-anchor", "middle")
+    .text("Infant mortality per 1,000 live births");
+
+  // Dots
+  const dotG = svg.append("g");
+  infVax.forEach(d => {
+    const g = dotG.append("g").attr("class", "sc-dot").attr("transform", `translate(${x(d.doses)}, ${y(d.imr)})`)
+      .on("mouseenter", (ev) => showVaxTip(ev, d))
+      .on("mousemove", (ev) => moveVaxTip(ev))
+      .on("mouseleave", () => hideVaxTip());
+    g.append("circle").attr("r", 9).attr("fill", d.color).attr("fill-opacity", 0.85).attr("stroke", "#fff").attr("stroke-opacity", 0.2);
+    g.append("text").attr("class", "sc-name").attr("text-anchor", "middle").attr("y", -14).text(d.name);
+  });
+}
+
+function showVaxTip(ev, d) {
+  tooltip.innerHTML = `
+    <h4 style="color:${d.color}">${d.name}</h4>
+    <div class="row"><span>Vaccine doses by age 1</span><span>${d.doses}</span></div>
+    <div class="row"><span>Infant mortality</span><span>${d.imr.toFixed(1)} per 1,000</span></div>
+  `;
+  tooltip.style.opacity = 1;
+  moveVaxTip(ev);
+}
+function moveVaxTip(ev) {
+  tooltip.style.left = (ev.clientX + 14) + "px";
+  tooltip.style.top  = (ev.clientY + 14) + "px";
+}
+function hideVaxTip() { tooltip.style.opacity = 0; }
+
+renderVaxScatter();
+window.addEventListener("resize", renderVaxScatter);
+</script>
+
+</body>
+</html>

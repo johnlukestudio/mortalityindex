@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="US drug offenses, the FBI UCR tracks arrests, not offenses. Roughly 1.5 million US drug arrests per year, the majority for simple possession, with enforcement priority varying drastically by state and drug." />
+<link rel="canonical" href="https://mortalityindex.com/drug-offenses.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Drug offenses: the crime that's really an enforcement index | MortalityIndex" />
+<meta property="og:description" content="~1.5 million US drug arrests per year, mostly possession. What the numbers actually measure, and why the rate varies more by policy than by drug use." />
+<meta property="og:url" content="https://mortalityindex.com/drug-offenses.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Drug offenses: the crime that's really an enforcement index | MortalityIndex" />
+<meta name="twitter:description" content="The FBI UCR tracks arrests, not offenses, and arrests reflect enforcement priority as much as drug activity." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Drug offenses in America | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- METHODOLOGY / WHY NO STATE MAP -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Why there's no state or world map on this page</h2>
+      <div class="sub" style="max-width: 820px; line-height: 1.65;">
+        This page runs narrative-only because the quantity being measured is fundamentally an <em>enforcement statistic</em>, not a crime rate. The FBI UCR counts <strong>arrests for drug abuse violations</strong>, manufacture/sale and possession, reported voluntarily by local police. A state map built from those numbers would show which states choose to enforce drug laws aggressively, not where drug activity is highest; a world map built on UNODC seizure or arrest data has the same problem, compounded by wildly different legal regimes (possession is legal in Portugal, punishable by death in Singapore). The page instead walks through what the national numbers actually measure and where they break down. A state-level enforcement-rate map may be added later as an interpretive companion, clearly labeled as enforcement intensity rather than drug prevalence.
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What the drug-offense numbers actually measure</h2>
+      <div class="sub">Four things to keep straight before reading any state-by-state ranking</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How drug offenses fit into the rest of US crime and mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="drug-overdose.html" style="--dv-accent:#A855F7;">
+        <div class="dv-kicker">FATAL OVERDOSE</div>
+        <div class="dv-title">Drug overdose</div>
+        <div class="dv-thesis">The mortality side of the same picture. Arrests tell you about enforcement priorities; overdose deaths tell you what the drugs are doing to people. ~105,000 US deaths/year in the fentanyl era.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="incarceration.html" style="--dv-accent:#D97706;">
+        <div class="dv-kicker">INCARCERATION</div>
+        <div class="dv-title">Incarceration rate</div>
+        <div class="dv-thesis">Drug offenses are the single largest category of federal inmates and a major driver of state prison populations. The incarceration page shows where those arrests end up.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="crime.html" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">CRIME INDEX</div>
+        <div class="dv-title">All crimes</div>
+        <div class="dv-thesis">Homicide, incarceration, robbery, assault, rape, burglary, MVT, drug offenses. Eight entries covering the full UCR Part I set plus enforcement.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="crime-state-data.js"></script>
+<script src="crime-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("crime:drug-offenses");
+renderFooter();
+
+const DRUG_OFFENSES_CONFIG = {
+  slug: "drug_offenses",
+  name: "Drug offenses",
+  shortName: "Drug offenses",
+  icd: "UCR Part II arrests",
+  icdLabel: "FBI UCR",
+  icdSuffix: "manufacture/sale and possession of controlled substances",
+  color: ["#180a1a", "#9333EA"],
+  heroH1: "The US makes about 1.5 million drug arrests a year, mostly for possession.",
+  heroLede: "Drug offenses are the most enforcement-dependent statistic on this site. The FBI UCR counts arrests, not crimes, and arrests reflect how aggressively a jurisdiction chooses to enforce drug laws as much as they reflect the underlying level of drug activity. Roughly 1.5 million US arrests per year fall under drug-abuse-violation categories. The large majority are for simple possession rather than manufacture or sale, and a substantial share, though declining rapidly as states legalize, are for marijuana. This is the crime category where the state-by-state map tells you more about state politics than about drugs.",
+  heroSmall: "No state or world map on this page: the underlying quantity is an enforcement index, not a crime rate. A small number of activist studies attempt to back out actual drug-use prevalence from household surveys, but those numbers are not in the UCR pipeline.",
+  stats: [
+    { label: "US drug arrests, 2023 (est.)",     value: "~1.5M", unit: "arrests for drug-abuse violations",    source: "FBI UCR, est." },
+    { label: "Possession share of arrests",     value: "~85%",  unit: "vs manufacture/sale",                  source: "FBI UCR historical" },
+    { label: "Marijuana share, 2010 peak",      value: "~52%",  unit: "share of drug arrests that year",      source: "FBI UCR 2010" },
+    { label: "Marijuana share, 2023",           value: "~25%",  unit: "share of drug arrests (post-legalization wave)", source: "FBI UCR trend" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "Arrests aren't offenses",
+      metric: "UCR drug figures = arrests made, not crimes committed",
+      body: "The FBI UCR program collects reports of offenses known to police for its eight Part I index crimes, homicide, rape, robbery, assault, burglary, larceny, motor-vehicle theft, arson. Drug offenses are not in that set. They are tracked in Part II, which records arrests only. A state that directs police toward drug enforcement will generate more Part II drug arrests than a state that directs police elsewhere, even if drug use is identical in both. Any state-level map of 'drug offenses' is really a map of where police chose to make drug arrests."
+    },
+    {
+      direction: "under",
+      title: "The possession / sale split",
+      metric: "Possession has accounted for roughly 80-85% of drug arrests for four decades",
+      body: "Despite political emphasis on trafficking and cartels, most US drug arrests are for simple possession, not manufacture or sale. This ratio is remarkably stable across decades and across presidential administrations. One consequence: a rise or fall in 'drug offenses' is overwhelmingly a rise or fall in possession arrests, which is tightly coupled to local policing priorities like stop-and-frisk, traffic stops, and school-zone enforcement."
+    },
+    {
+      direction: "under",
+      title: "The marijuana share is collapsing",
+      metric: "From ~52% of drug arrests in 2010 to roughly one in four by 2023",
+      body: "State-level marijuana legalization, beginning with Colorado and Washington in 2012 and now covering a majority of the US population for either medical or recreational use, has dramatically reduced marijuana's share of drug arrests. Total drug arrests have fallen in parallel, because marijuana possession historically drove the volume. This means year-over-year comparisons of total drug arrests across the 2010s and 2020s are largely tracking legalization rather than any change in drug activity or enforcement effectiveness."
+    },
+    {
+      direction: "under",
+      title: "Why no world map",
+      metric: "UNODC drug data = seizures + arrests + survey-based use; none cross-comparable",
+      body: "UNODC publishes annual drug statistics, but the data types are not interchangeable. Seizure volumes depend on border interdiction capacity, arrests depend on enforcement priority, and survey-based use data depends on whether respondents will admit to illegal behavior, which varies sharply by country penalty regime. Portugal decriminalized personal possession in 2001; Singapore imposes the death penalty for trafficking; Germany legalized recreational cannabis in 2024; Saudi Arabia flogs users. A choropleth built from any single UNODC metric would be deeply misleading. The overdose mortality map, on the <a href='drug-overdose.html' style='color:inherit;text-decoration:underline;'>drug-overdose page</a>, is a cleaner cross-country comparison, because cause-of-death classification is more consistent than enforcement."
+    }
+  ],
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipUS: true,
+  skipWorld: true
+};
+
+renderDiseasePage(DRUG_OFFENSES_CONFIG);
+</script>
+</body>
+</html>

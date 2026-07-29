@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Loneliness. Surgeon General 2023 advisory quantified social isolation as a mortality risk equivalent to 15 cigarettes a day. Holt-Lunstad meta-analysis: 26% to 29% increased mortality risk." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-loneliness/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-loneliness/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-loneliness/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-loneliness/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Loneliness: the mortality risk the Surgeon General named — MortalityIndex" />
+<meta property="og:description" content="Holt-Lunstad meta-analysis. Murthy advisory. Estimated 162,000 US premature deaths attributable to social disconnection." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-loneliness/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Loneliness — MortalityIndex" />
+<meta name="twitter:description" content="US premature mortality attributable to social disconnection." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Loneliness — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-loneliness/#article",
+      "headline": "Death vs Loneliness",
+      "description": "Death vs Loneliness. Surgeon General 2023 advisory quantified social isolation as a mortality risk equivalent to 15 cigarettes a day. Holt-Lunstad meta-analysis: 26% to 29% increased mortality risk.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-loneliness/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-loneliness/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Loneliness",
+          "item": "https://mortalityindex.com/death-vs-loneliness/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Loneliness</div>
+    <h1>The Surgeon General called it <span class="mark">15 cigarettes a day</span>.</h1>
+    <p class="lede">In 2023, US Surgeon General Vivek Murthy issued a formal advisory on social isolation and loneliness, quantifying the associated
+      mortality risk as equivalent to smoking roughly 15 cigarettes a day.</p>
+    <p class="lede small">
+      Sources: US Surgeon General Advisory "Our Epidemic of Loneliness and Isolation" 2023, Holt-Lunstad et al PLOS Medicine 2010,
+      Holt-Lunstad et al Perspect Psychol Sci 2015, NIH National Academies 2020 consensus on social isolation and older
+      adults, Cigna US Loneliness Index 2020. The 162,000/year figure is a published application of the Holt-Lunstad relative risk to
+      the US adult population baseline.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="lonStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Loneliness mortality risk in comparative terms</h2>
+      <div class="sub">Published relative risks (RR) for all-cause mortality. A 29% increase puts social isolation in the same range as smoking and obesity.</div>
+    </div>
+    <div id="lonCompareBars"></div>
+  </div>
+
+  <p class="lede small">The number traces back to Holt-Lunstad's 2010 and 2015
+      meta-analyses: social isolation increases all-cause mortality risk by about 29%, and loneliness by about 26%. Applied to US adults,
+      that works out to an estimated 162,000 premature deaths a year attributable to social disconnection alone.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Who is lonely</h2>
+      <div class="sub">Share of US adults reporting they feel lonely "often" or "always", by age. The 18-22 cohort now outranks the 65+ cohort.</div>
+    </div>
+    <div id="lonAgeBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The social determinant that outranks obesity and air pollution</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~162k premature deaths a year</div><div class="ratio">US estimate</div></div>
+        <div class="body">
+          Applying Holt-Lunstad's 29% isolation-mortality relative risk to the roughly one-in-three US adults who meet criteria for
+          social isolation yields around 162,000 attributable premature deaths a year in the US. That places it above suicide, homicide,
+          motor-vehicle crashes, and firearm deaths combined, and roughly on par with obesity's central estimate.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Dementia risk up 50%</div><div class="ratio">National Academies 2020</div></div>
+        <div class="body">
+          The National Academies consensus review found social isolation is associated with approximately a 50% increased risk of
+          dementia in older adults. Combined effects on stroke (+32%) and heart disease (+29%) make isolation one of the largest
+          modifiable risk factors for the highest-cost causes of American death and disability.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Young adults the loneliest cohort</div><div class="ratio">79% report often lonely</div></div>
+        <div class="body">
+          Loneliness is not a retirement-home problem. Cigna's 2020 US Loneliness Index found 79% of adults age 18-22 reported feeling
+          lonely often or always. The 66+ cohort reported about 50%. The age gradient has inverted since the 1990s. Declining club and
+          association membership, more remote work, fewer in-person friendships, and rising phone-hours are the documented contributors.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">No clinical billing code</div><div class="ratio">structural invisibility</div></div>
+        <div class="body">
+          The ICD-10 has no code for loneliness or social isolation as a primary condition. Medicare reimbursement does not recognize
+          social prescribing. Research funding runs two orders of magnitude below what the attributable-mortality burden would suggest.
+          The risk is named; the system is not organized to address it.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:loneliness");
+renderFooter();
+renderLateralNav("lateralNav", "loneliness");
+
+const lonStats = [
+  { label: "Attributable US deaths (est.)", value: "~162k", unit: "annual, applying RR to US adults", source: "Holt-Lunstad + Census" },
+  { label: "Isolation mortality RR",         value: "+29%",  unit: "relative risk increase",           source: "Holt-Lunstad 2015" },
+  { label: "Smoking-equivalent framing",     value: "15/day",unit: "cigarettes, Surgeon General",      source: "Murthy 2023 advisory" },
+  { label: "Adults age 18-22 often lonely",  value: "79%",   unit: "self-report",                      source: "Cigna 2020 index" }
+];
+
+(function(){
+  const host = document.getElementById("lonStats");
+  host.innerHTML = "";
+  lonStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// All-cause mortality relative-risk comparisons, published RRs (approximate).
+const lonCompare = [
+  { name: "Smoking 15 cigs/day (vs never)",  pct: 180, color: "#6B7280", note: "RR +80% mortality" },
+  { name: "Physical inactivity",             pct: 130, color: "#F59E0B", note: "RR +30%" },
+  { name: "Social isolation",                pct: 129, color: "#7C3AED", note: "RR +29%" },
+  { name: "Obesity (BMI 30+)",               pct: 128, color: "#DC2626", note: "RR +28%" },
+  { name: "Loneliness",                      pct: 126, color: "#DB2777", note: "RR +26%" },
+  { name: "Excess alcohol (6+ drinks/day)",  pct: 150, color: "#B91C1C", note: "RR +50%" },
+  { name: "Air pollution (PM2.5, high area)",pct: 115, color: "#0891B2", note: "RR +15%" }
+];
+
+const lonAge = [
+  { name: "18-22 years", pct: 79, color: "#DB2777" },
+  { name: "23-37 years", pct: 71, color: "#7C3AED" },
+  { name: "38-51 years", pct: 63, color: "#EF4444" },
+  { name: "52-71 years", pct: 50, color: "#F59E0B" },
+  { name: "72+ years",   pct: 50, color: "#0891B2" }
+];
+
+function renderPctBars(containerId, items, baseline, label) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const max = d3.max(items, d => d.pct);
+  items.forEach(d => {
+    const width = 5 + (d.pct / max) * 92;
+    const amount = d.note ? d.note : d.pct + "%";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${label || (d.pct + "% ")}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderPctBars("lonCompareBars", lonCompare, 100, "vs no-exposure baseline");
+renderPctBars("lonAgeBars", lonAge, 0, "often or always lonely");
+</script>
+
+</body>
+</html>

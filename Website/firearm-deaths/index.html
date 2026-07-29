@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where firearm deaths concentrate in America, Mississippi, Louisiana, Alabama lead on homicide; Wyoming and Montana on suicide. $70M in research. World comparison via interpersonal violence proxy." />
+<link rel="canonical" href="https://mortalityindex.com/firearm-deaths/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/firearm-deaths/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/firearm-deaths/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/firearm-deaths/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Firearm deaths: 47,000 Americans, two very different state maps — MortalityIndex" />
+<meta property="og:description" content="State and world maps of firearm mortality. Deep South leads on homicide; Mountain West on suicide. Research funding per death is the lowest of any top-15 cause." />
+<meta property="og:url" content="https://mortalityindex.com/firearm-deaths/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-firearm-deaths.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Firearm deaths: 47,000 Americans, two very different state maps — MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of firearm mortality. Deep South leads on homicide; Mountain West on suicide. Research funding per death is the lowest of any top-15 cause." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-firearm-deaths.png?v=1" />
+<title>Firearm deaths: 47,000 US deaths, 54% of them suicide — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/firearm-deaths/#article",
+      "headline": "Firearm deaths: 47,000 US deaths, 54% of them suicide",
+      "description": "Where firearm deaths concentrate in America, Mississippi, Louisiana, Alabama lead on homicide; Wyoming and Montana on suicide. $70M in research. World comparison via interpersonal violence proxy.",
+      "image": "https://mortalityindex.com/og/og-firearm-deaths.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/firearm-deaths/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/firearm-deaths/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Firearm deaths: 47,000 US deaths, 54% of them suicide",
+          "item": "https://mortalityindex.com/firearm-deaths/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Firearms kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of firearms mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Firearms kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of firearms mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Firearms kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Firearms fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/suicide/" style="--dv-accent:#4F46E5;">
+        <div class="dv-kicker">The majority</div>
+        <div class="dv-title"><strong>Suicide</strong></div>
+        <div class="dv-thesis">54% of US firearm deaths are suicides. The method, not the intent, is the largest cross-country difference.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Firearm research funding per death sits near the bottom of every comparable cause, a legacy of the Dickey Amendment.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Firearm homicide draws disproportionate coverage; firearm suicide almost none. The two together form about 9% of mortality news.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "firearm",
+"name": "Firearm deaths",
+"shortName": "Firearms",
+"icd": "W32\u2013W34 \u00b7 X72\u2013X74 \u00b7 X93\u2013X95",
+"icdSuffix": "all intents combined",
+"color": [
+"#1a0808",
+"#DC2626"
+],
+"heroH1": "47,000 American lives, <span class=\"mark\">two very different maps</span>.",
+"heroLede": "Firearms kill about <strong>46,700 Americans</strong> a year \u2014 roughly 54% by suicide, 43% by homicide, the rest by accident and law enforcement. No two state maps on this site diverge as sharply as firearm homicide (Deep South) and firearm suicide (Mountain West).",
+"heroSmall": "\"Firearm deaths\" combines all intents (ICD-10 W32\u2013W34 accidental, X72\u2013X74 suicide, X93\u2013X95 homicide). State data: CDC WONDER 2022. The world map is a <strong>global proxy</strong>: IHME GBD 2023 age-standardized interpersonal-violence mortality (homicide by any means), because country-level firearm-specific mortality is not consistently reported outside the US.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "46,728",
+"unit": "54% suicide \u00b7 43% homicide",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$70M",
+"unit": "NIH $30M + NIJ ~$40M",
+"source": "NIH RCDC 2023 \u00b7 NIJ 2023"
+},
+{
+"label": "US medical spend",
+"value": "$1B",
+"unit": "direct medical, Everytown",
+"source": "Everytown 2022"
+},
+{
+"label": "Research $ per death",
+"value": "$1,500",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "Two overlapping state maps",
+"metric": "MS vs WY",
+"body": "Mississippi (33 per 100k total) leads, driven by firearm homicide. Wyoming (27) comes next, driven almost entirely by firearm suicide. Hawaii, Massachusetts, and New Jersey are below 6. The Deep South and the Mountain West tell different stories \u2014 race, poverty, and urban density on one side; rural, male, older, and gun-owning on the other."
+},
+{
+"title": "The suicide majority",
+"metric": "54%",
+"body": "A majority of US firearm deaths \u2014 54% \u2014 are suicides. That fact changes which policies would reduce the death toll most: storage rules, waiting periods, and means reduction matter more for the suicide share than for the homicide share. Both sides of the debate often miss this."
+},
+{
+"title": "The Dickey Amendment era",
+"metric": "1996\u20132019",
+"body": "From 1996 until 2019, federal funding for firearm-injury research was effectively frozen under the Dickey Amendment. The US spent roughly $100M studying firearm deaths over two decades while spending billions on comparable-scale mortality problems. We are still climbing out of a data hole that took 23 years to create."
+},
+{
+"title": "The world map is an imperfect proxy",
+"metric": "Proxy",
+"body": "Global firearm-specific mortality is not consistently reported at the country level. The world map above uses age-standardized interpersonal-violence mortality (homicide by any means) \u2014 a cleaner, comparable measure that captures the US's homicide outlier status without claiming firearm specificity. The US rate is an order of magnitude above every peer country."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Firearms"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

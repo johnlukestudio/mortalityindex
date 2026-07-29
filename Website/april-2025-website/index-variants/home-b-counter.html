@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MortalityIndex · Live</title>
+<meta name="description" content="Two people die every second on Earth. Here is the count, in real time, and the data behind it." />
+<meta name="theme-color" content="#0e0f12" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Production swap: Fraunces → Tiempos Headline; Inter → Söhne. Free fonts here for licensing-clean demo. */
+  :root {
+    --bg: #0e0f12;
+    --panel: #16181d;
+    --ink: #e9eaee;
+    --ink-soft: #c9cdd6;
+    --muted: #8b93a1;
+    --line: #2a2d35;
+    --accent: #e63946;
+    --grain: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/></svg>");
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: var(--grain); opacity: 0.5; pointer-events: none; z-index: 1;
+    mix-blend-mode: overlay;
+  }
+  a { color: inherit; text-decoration: none; }
+  .display { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1; }
+  .kicker {
+    color: var(--muted); font-size: 12px; letter-spacing: 0.24em;
+    text-transform: uppercase; font-weight: 600;
+  }
+  .hairline { display: inline-block; width: 36px; height: 1px; background: var(--accent); margin-right: 14px; vertical-align: middle; }
+
+  /* --- Editorial nav (replaces header.shell) ------------------------- */
+  .ed-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center;
+    padding: 22px 32px;
+    background: rgba(14, 15, 18, 0.72);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    gap: 40px;
+  }
+  .ed-nav .brand {
+    font-family: "Fraunces", serif; font-weight: 700;
+    font-size: 22px; letter-spacing: -0.02em;
+    color: var(--ink); white-space: nowrap; text-decoration: none;
+  }
+  .ed-nav .brand .red { color: var(--accent); }
+  .ed-nav .links { display: flex; gap: 4px; align-items: center; margin-left: 24px; }
+  .ed-nav .link {
+    position: relative;
+    padding: 10px 18px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-soft); letter-spacing: 0.01em;
+    background: transparent; border: none; cursor: pointer;
+    transition: color 0.18s;
+    display: inline-flex; align-items: center; gap: 6px;
+    text-decoration: none; font-family: inherit;
+  }
+  .ed-nav .link:hover { color: var(--ink); }
+  .ed-nav .link .caret { width: 10px; height: 10px; opacity: 0.65; transition: transform 0.2s, opacity 0.2s; }
+  .ed-nav .link.is-open { color: var(--ink); }
+  .ed-nav .link.is-open .caret { transform: rotate(180deg); opacity: 1; }
+  .ed-nav .link.is-active::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 1px; background: var(--accent); }
+  .ed-nav .link.is-open::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 2px; background: var(--accent); }
+  .ed-nav .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .ed-nav .live-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid rgba(230,57,70,0.4); border-radius: 999px;
+    color: var(--accent); font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
+  }
+  .ed-nav .live-tag::before {
+    content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--accent);
+    animation: live 1.6s ease-in-out infinite;
+  }
+  .ed-nav .ghost-cta {
+    color: var(--accent); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 9px 14px;
+    border-bottom: 1px solid transparent; transition: border-color 0.18s;
+    text-decoration: none;
+  }
+  .ed-nav .ghost-cta:hover { border-color: var(--accent); }
+  .ed-nav .search {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 14px;
+    border: 1px solid var(--line); border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    cursor: pointer; background: transparent; font-family: inherit;
+    transition: border-color 0.18s, color 0.18s;
+  }
+  .ed-nav .search:hover { color: var(--ink); border-color: #3a3d46; }
+  .ed-nav .search svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .ed-nav .search .kbd {
+    color: var(--muted); font-size: 10px; letter-spacing: 0.04em;
+    padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px;
+  }
+
+  /* Mega menu */
+  .ed-mega {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: rgba(10, 11, 14, 0.96);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(12px);
+    z-index: 75;
+    padding: 56px 32px 64px;
+    transform: translateY(-8px); opacity: 0; pointer-events: none;
+    transition: opacity 0.22s, transform 0.22s;
+  }
+  .ed-nav.is-mega-open .ed-mega { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .ed-mega-grid {
+    max-width: 1500px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr repeat(5, 1fr); gap: 56px;
+  }
+  .ed-mega-feature { border-right: 1px solid var(--line); padding-right: 40px; }
+  .ed-mega-feature .kicker {
+    font-size: 10px; letter-spacing: 0.28em; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .ed-mega-feature .kicker::before {
+    content: ""; display: inline-block; width: 24px; height: 1px;
+    background: var(--accent); margin-right: 10px; vertical-align: middle;
+  }
+  .ed-mega-feature h3 {
+    font-family: "Fraunces", serif; font-weight: 600;
+    font-size: 36px; line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--ink); margin: 18px 0 14px;
+  }
+  .ed-mega-feature p { color: var(--ink-soft); font-size: 14px; line-height: 1.55; margin: 0 0 22px; }
+  .ed-mega-feature .cta {
+    color: var(--accent); font-size: 12px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none;
+  }
+  .ed-mega-col h4 {
+    font-size: 10px; letter-spacing: 0.28em; font-weight: 700;
+    color: var(--muted); text-transform: uppercase;
+    margin: 0 0 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ed-mega-col ul { list-style: none; padding: 0; margin: 0; }
+  .ed-mega-col li { margin: 0 0 14px; }
+  .ed-mega-col li a { display: block; line-height: 1.25; text-decoration: none; }
+  .ed-mega-col .it-label {
+    font-family: "Fraunces", serif;
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.01em; transition: color 0.18s;
+  }
+  .ed-mega-col .it-desc { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+  .ed-mega-col li:hover .it-label { color: var(--accent); }
+
+  /* Search modal */
+  .ed-search {
+    position: fixed; inset: 0;
+    background: rgba(6, 7, 10, 0.78);
+    backdrop-filter: blur(14px);
+    display: none;
+    align-items: flex-start; justify-content: center;
+    padding: 96px 24px;
+    z-index: 200;
+  }
+  .ed-search.is-open { display: flex; }
+  .ed-search-dialog {
+    width: 100%; max-width: 720px;
+    background: #0c0d11;
+    border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+  }
+  .ed-search-input-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 24px 28px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ed-search-input-row svg { width: 20px; height: 20px; color: var(--muted); }
+  .ed-search-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--ink); font-family: "Fraunces", serif;
+    font-size: 22px; font-weight: 500; letter-spacing: -0.005em; padding: 0;
+  }
+  .ed-search-input::placeholder { color: var(--muted); }
+  .ed-search-close-kbd {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.06em;
+    padding: 4px 9px; border: 1px solid var(--line); border-radius: 5px;
+  }
+  .ed-search-results { padding: 8px 8px 12px; max-height: 60vh; overflow-y: auto; }
+  .ed-search-result {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 14px; padding: 16px 20px;
+    border-radius: 10px; cursor: pointer; transition: background 0.15s;
+  }
+  .ed-search-result.is-active, .ed-search-result:hover { background: rgba(230, 57, 70, 0.08); }
+  .ed-search-result-main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ed-search-result .title {
+    font-family: "Fraunces", serif;
+    font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .ed-search-result.is-active .title, .ed-search-result:hover .title { color: var(--accent); }
+  .ed-search-result .desc { color: var(--muted); font-size: 12px; }
+  .ed-search-result .section {
+    color: var(--muted); font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 700; flex-shrink: 0;
+  }
+  .ed-search-hint {
+    display: flex; gap: 22px; flex-wrap: wrap;
+    padding: 14px 24px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 11px; letter-spacing: 0.04em;
+  }
+  .ed-search-hint kbd {
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 2px 6px; margin: 0 4px;
+    color: var(--ink-soft); font-size: 10px; background: rgba(0,0,0,0.3);
+  }
+  @keyframes live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @media (max-width: 1100px) {
+    .ed-mega-grid { grid-template-columns: 1fr 1fr 1fr; gap: 36px; }
+    .ed-mega-feature { grid-column: 1 / -1; padding-right: 0; border-right: none; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 720px) {
+    .ed-nav { padding: 16px 20px; gap: 14px; }
+    .ed-nav .links { display: none; }
+    .ed-nav .ghost-cta { display: none; }
+    .ed-nav .search span:not(.kbd) { display: none; }
+    .ed-nav .search .kbd { display: none; }
+  }
+
+  /* --- Stage (the signature interaction) ------------------------------- */
+  .stage {
+    position: relative;
+    height: 100vh;
+    min-height: 760px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 0 40px;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .stage canvas#pulses {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0.92; pointer-events: none;
+    z-index: 0;
+  }
+  .stage .top {
+    position: absolute; top: 100px; left: 0; right: 0; text-align: center;
+    z-index: 3;
+  }
+  .stage .top .kicker { display: inline-block; }
+  .stage .center {
+    position: relative; z-index: 4;
+    text-align: center;
+    max-width: 1600px;
+  }
+  .stage .center .label {
+    color: var(--muted); font-size: 13px; letter-spacing: 0.28em;
+    text-transform: uppercase; font-weight: 600; margin-bottom: 24px;
+  }
+  .stage .center .count {
+    font-family: "Fraunces", serif; font-weight: 800; letter-spacing: -0.04em;
+    font-size: clamp(80px, 14vw, 280px); line-height: 0.92;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    text-shadow: 0 2px 60px rgba(230,57,70,0.18);
+  }
+  .stage .center .count .ones {
+    color: var(--accent);
+    display: inline-block;
+    transition: transform 0.12s;
+  }
+  .stage .center .count .ones.tick { animation: tick 0.18s; }
+  @keyframes tick {
+    0% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+  }
+  .stage .center .sublabel {
+    margin-top: 28px; color: var(--ink-soft);
+    font-family: "Fraunces", serif; font-size: clamp(20px, 2.4vw, 36px);
+    font-weight: 500; letter-spacing: -0.01em;
+  }
+  .stage .bottom {
+    position: absolute; bottom: 56px; left: 0; right: 0;
+    display: flex; justify-content: space-between; padding: 0 56px;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+    z-index: 3;
+  }
+  .stage .bottom .scroll-cue { display: flex; align-items: center; gap: 14px; }
+  .stage .bottom .scroll-cue::after {
+    content: ""; width: 1px; height: 36px; background: var(--muted); opacity: 0.5;
+    animation: cue 2.4s ease-in-out infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* --- Thesis section -------------------------------------------------- */
+  .thesis {
+    position: relative; z-index: 2;
+    padding: 200px 80px;
+    border-top: 1px solid var(--line);
+    background: #0a0b0e;
+  }
+  @media (max-width: 720px) { .thesis { padding: 120px 28px; } }
+  .thesis .grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 96px;
+    max-width: 1500px; margin: 0 auto;
+  }
+  @media (max-width: 980px) { .thesis .grid { grid-template-columns: 1fr; gap: 48px; } }
+  .thesis .left .kicker { margin-bottom: 28px; }
+  .thesis .left h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(40px, 5.5vw, 92px); line-height: 1.05;
+    margin: 0;
+  }
+  .thesis .right p {
+    font-size: 19px; line-height: 1.65; color: var(--ink-soft);
+    margin: 0 0 24px;
+    max-width: 640px;
+  }
+  .thesis .right p:first-of-type::first-letter {
+    font-family: "Fraunces", serif; font-weight: 700;
+    font-size: 96px; line-height: 0.85; color: var(--accent);
+    float: left; margin: 6px 14px 0 0;
+  }
+  .thesis .right p strong { color: var(--ink); font-weight: 600; }
+
+  /* --- Stats strip ---------------------------------------------------- */
+  .strip {
+    position: relative; z-index: 2;
+    padding: 80px 80px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  @media (max-width: 720px) { .strip { padding: 56px 28px; } }
+  .strip .row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1500px; margin: 0 auto;
+  }
+  @media (max-width: 980px) { .strip .row { grid-template-columns: repeat(2, 1fr); } }
+  .strip .stat .num {
+    font-family: "Fraunces", serif; font-weight: 700; letter-spacing: -0.025em;
+    font-size: clamp(40px, 4.5vw, 72px); color: var(--accent); line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .strip .stat .label {
+    margin-top: 14px; color: var(--ink); font-size: 14px; font-weight: 600;
+  }
+  .strip .stat .sub {
+    margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.45;
+    max-width: 280px;
+  }
+
+  /* --- Flagship promo ------------------------------------------------ */
+  .flagship-promo {
+    position: relative; z-index: 2;
+    padding: 200px 80px;
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(120% 100% at 0% 0%, rgba(230,57,70,0.10) 0%, transparent 55%),
+      linear-gradient(180deg, #0e1016 0%, #0a0b0e 100%);
+  }
+  @media (max-width: 720px) { .flagship-promo { padding: 120px 28px; } }
+  .flagship-promo .grid {
+    max-width: 1500px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center;
+  }
+  @media (max-width: 980px) { .flagship-promo .grid { grid-template-columns: 1fr; gap: 48px; } }
+  .flagship-promo .kicker {
+    color: var(--muted); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .flagship-promo .kicker::before {
+    content: ""; display: inline-block; width: 36px; height: 1px;
+    background: var(--accent); margin-right: 14px; vertical-align: middle;
+  }
+  .flagship-promo h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(40px, 5.5vw, 92px); line-height: 1.0; margin: 0 0 28px;
+  }
+  .flagship-promo h2 .sep { color: var(--muted); font-weight: 400; margin: 0 0.12em; }
+  .flagship-promo p {
+    font-size: 18px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 36px; max-width: 540px;
+  }
+  .flagship-promo p strong { color: var(--ink); font-weight: 600; }
+  .flagship-promo .cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: var(--accent); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--accent);
+    transition: gap 0.18s, color 0.18s;
+  }
+  .flagship-promo .cta:hover { gap: 18px; color: var(--ink); border-bottom-color: var(--ink); }
+  .flagship-promo .preview {
+    aspect-ratio: 5 / 3;
+    background: var(--bg);
+    border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px;
+    position: relative; overflow: hidden;
+  }
+  .flagship-promo .preview svg { width: 100%; height: 100%; display: block; }
+  .flagship-promo .preview::after {
+    content: "Flagship"; position: absolute; top: 16px; right: 18px;
+    color: var(--accent); font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 700;
+  }
+
+  /* --- Begin anywhere -------------------------------------------------- */
+  .begin {
+    position: relative; z-index: 2;
+    padding: 200px 80px;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 20%, rgba(230,57,70,0.06) 0%, transparent 60%);
+  }
+  @media (max-width: 720px) { .begin { padding: 120px 28px; } }
+  .begin .kicker { margin-bottom: 28px; }
+  .begin h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.025em;
+    font-size: clamp(40px, 6vw, 108px); line-height: 1.05;
+    margin: 0 auto; max-width: 1300px;
+  }
+  .begin .lede {
+    color: var(--ink-soft); font-size: 18px; line-height: 1.6;
+    max-width: 640px; margin: 28px auto 0;
+  }
+  .entry-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    max-width: 1300px; margin: 64px auto 0;
+  }
+  @media (max-width: 900px) { .entry-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .entry-grid { grid-template-columns: 1fr; } }
+  .entry {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 26px; text-align: left;
+    transition: border-color 0.18s, transform 0.18s;
+    position: relative; overflow: hidden;
+  }
+  .entry::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.18s;
+  }
+  .entry:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .entry:hover::before { opacity: 0.06; }
+  .entry > * { position: relative; z-index: 1; }
+  .entry .num {
+    font-family: "Fraunces", serif; font-size: 56px; font-weight: 700;
+    color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+  }
+  .entry .meta { color: var(--muted); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 12px; font-weight: 600; }
+  .entry .title { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; margin-top: 6px; letter-spacing: -0.01em; line-height: 1.2; }
+  .entry .arrow { margin-top: 18px; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .entry:hover .arrow { color: var(--accent); }
+
+  /* Reveal utility ------------------------------------------------------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s, transform 0.9s; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+
+  /* Footer -------------------------------------------------------------- */
+  footer.bottom {
+    position: relative; z-index: 2;
+    padding: 72px 80px 36px;
+    border-top: 1px solid var(--line); color: var(--muted);
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    background: #0a0b0e;
+  }
+  footer.bottom .right a { color: var(--ink-soft); margin-left: 24px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="ed-nav" id="edNav" role="navigation" aria-label="Primary">
+  <a class="brand" href="/"><span class="red">Mortality</span><span>Index</span></a>
+  <div class="links">
+    <a class="link is-active" href="/" aria-current="page">Home</a>
+    <button class="link" data-mega="death-vs"><span>Death vs</span><svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="link" href="/diseases.html"><span>Diseases</span></a>
+    <a class="link" href="/crime.html"><span>Crime</span></a>
+    <a class="link" href="/atlas.html"><span>Atlas</span></a>
+  </div>
+  <div class="right">
+    <span class="live-tag">Live</span>
+    <a class="ghost-cta" href="/cite.html">Sources</a>
+    <button class="search" id="edSearchBtn" aria-label="Search the site">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+      <span class="kbd">⌘K</span>
+    </button>
+  </div>
+
+  <div class="ed-mega" role="menu" aria-label="Death vs">
+    <div class="ed-mega-grid">
+      <div class="ed-mega-feature">
+        <div class="kicker">Begin here</div>
+        <h3>The narrative gap, every way it bends.</h3>
+        <p>Twenty pages comparing how America dies to how America covers, funds, and counts those deaths. Pick a thread; every page is one specific disparity, drawn with real data.</p>
+        <a class="cta" href="/death-vs.html">Open all comparisons →</a>
+      </div>
+      <div class="ed-mega-col">
+        <h4>The narrative gap</h4>
+        <ul>
+          <li><a href="/death-vs-funding.html"><div class="it-label">Funding</div><div class="it-desc">what we fund vs what kills us</div></a></li>
+          <li><a href="/death-vs-news.html"><div class="it-label">News Coverage</div><div class="it-desc">media share vs death share</div></a></li>
+          <li><a href="/death-vs-money-vs-media.html"><div class="it-label">Money vs Media</div><div class="it-desc">3-way: deaths, $, coverage</div></a></li>
+          <li><a href="/anomalies.html"><div class="it-label">The Anomalies</div><div class="it-desc">every cause ranked by mismatch</div></a></li>
+        </ul>
+      </div>
+      <div class="ed-mega-col">
+        <h4>Quiet killers</h4>
+        <ul>
+          <li><a href="/death-vs-air-pollution.html"><div class="it-label">Air Pollution</div><div class="it-desc">~107k US PM2.5 deaths a year</div></a></li>
+          <li><a href="/death-vs-alcohol.html"><div class="it-label">Alcohol</div><div class="it-desc">178k US deaths, CDC ARDI</div></a></li>
+          <li><a href="/death-vs-obesity.html"><div class="it-label">Obesity</div><div class="it-desc">42.4% adults, ~300k excess</div></a></li>
+          <li><a href="/death-vs-loneliness.html"><div class="it-label">Loneliness</div><div class="it-desc">29% mortality risk</div></a></li>
+          <li><a href="/death-vs-tobacco.html"><div class="it-label">Tobacco</div><div class="it-desc">480k US deaths, still #1</div></a></li>
+        </ul>
+      </div>
+      <div class="ed-mega-col">
+        <h4>Economic footprint</h4>
+        <ul>
+          <li><a href="/death-vs-medical-spend.html"><div class="it-label">Medical Spend</div><div class="it-desc">dollars spent dying</div></a></li>
+          <li><a href="/death-vs-value-of-life.html"><div class="it-label">Value of a Life</div><div class="it-desc">economic cost of each cause</div></a></li>
+          <li><a href="/death-vs-earnings.html"><div class="it-label">Lost Earnings</div><div class="it-desc">working years forgone</div></a></li>
+          <li><a href="/death-vs-end-of-life.html"><div class="it-label">End-of-Life Care</div><div class="it-desc">Medicare in the final 12 months</div></a></li>
+          <li><a href="/death-vs-pharma.html"><div class="it-label">Pharma Revenue</div><div class="it-desc">who profits from each cause</div></a></li>
+        </ul>
+      </div>
+      <div class="ed-mega-col">
+        <h4>Demographics</h4>
+        <ul>
+          <li><a href="/death-vs-births.html"><div class="it-label">New Births</div><div class="it-desc">lives starting vs ending</div></a></li>
+          <li><a href="/death-vs-abortion.html"><div class="it-label">Abortion</div><div class="it-desc">1.03M vs 3.6M (US 2023)</div></a></li>
+          <li><a href="/death-vs-gender.html"><div class="it-label">Gender</div><div class="it-desc">men and women die differently</div></a></li>
+          <li><a href="/death-vs-infant.html"><div class="it-label">Infant Mortality</div><div class="it-desc">2× the wealthy-country average</div></a></li>
+          <li><a href="/death-vs-maternal.html"><div class="it-label">Maternal</div><div class="it-desc">32.9 per 100k, rising</div></a></li>
+        </ul>
+      </div>
+      <div class="ed-mega-col">
+        <h4>Geography &amp; time</h4>
+        <ul>
+          <li><a href="/death-vs-state.html"><div class="it-label">By State</div><div class="it-desc">50-state mortality spread</div></a></li>
+          <li><a href="/death-vs-county.html"><div class="it-label">By County</div><div class="it-desc">3,000 counties, one map</div></a></li>
+          <li><a href="/death-vs-rural.html"><div class="it-label">Rural vs Urban</div><div class="it-desc">the geography gap</div></a></li>
+          <li><a href="/death-vs-1900.html"><div class="it-label">1900 vs Today</div><div class="it-desc">infections then, chronic now</div></a></li>
+          <li><a href="/death-vs-decade.html"><div class="it-label">The Decade</div><div class="it-desc">2015–2024 in one chart</div></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Search modal -->
+<div class="ed-search" id="edSearch" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="ed-search-dialog">
+    <div class="ed-search-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="ed-search-input" id="edSearchInput" placeholder="Search MortalityIndex…" autocomplete="off" />
+      <span class="ed-search-close-kbd">esc</span>
+    </div>
+    <div class="ed-search-results" id="edSearchResults">
+      <div class="ed-search-result is-active"><div class="ed-search-result-main"><div class="title">Death vs Funding</div><div class="desc">What we fund vs what kills us · ratio runs 5 orders of magnitude</div></div><div class="section">Death vs</div></div>
+      <div class="ed-search-result"><div class="ed-search-result-main"><div class="title">Death vs News</div><div class="desc">Heart disease kills 30%, gets 2.5% of coverage</div></div><div class="section">Death vs</div></div>
+      <div class="ed-search-result"><div class="ed-search-result-main"><div class="title">The Atlas</div><div class="desc">Seven forces, 34 years, one map</div></div><div class="section">Site</div></div>
+      <div class="ed-search-result"><div class="ed-search-result-main"><div class="title">The Anomalies</div><div class="desc">Every cause ranked by mismatch</div></div><div class="section">Site</div></div>
+      <div class="ed-search-result"><div class="ed-search-result-main"><div class="title">Replacement Map</div><div class="desc">60% of the world below replacement fertility</div></div><div class="section">Death vs</div></div>
+    </div>
+    <div class="ed-search-hint">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Open</span>
+      <span><kbd>esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
+<!-- Signature stage --------------------------------------------------- -->
+<section class="stage">
+  <canvas id="pulses"></canvas>
+
+  <div class="top">
+    <div class="kicker"><span class="hairline"></span>Mortality · Global · 2026 · Year-to-date</div>
+  </div>
+
+  <div class="center">
+    <div class="label">Lives ended this year</div>
+    <div class="count" id="counter">0</div>
+    <div class="sublabel">Two people, every second.</div>
+  </div>
+
+  <div class="bottom">
+    <div>WHO baseline · 60M deaths/year</div>
+    <div class="scroll-cue">Scroll · Read</div>
+    <div id="rate">≈ 1.9 / second</div>
+  </div>
+</section>
+
+<!-- Thesis ------------------------------------------------------------- -->
+<section class="thesis">
+  <div class="grid">
+    <div class="left">
+      <div class="kicker reveal"><span class="hairline"></span>The argument</div>
+      <h2 class="reveal d1">What ends human lives looks almost nothing like what we talk about.</h2>
+    </div>
+    <div class="right">
+      <p class="reveal d2">
+        Every year, sixty million people die. The list of causes barely changes.
+        Heart disease. Cancer. Stroke. Lower respiratory infections. The same
+        slow killers, year after year, almost never on the front page.
+      </p>
+      <p class="reveal d2">
+        The news, by design, is the opposite. It runs on what's <strong>rare</strong>:
+        the plane that fell, the predator that stalked, the attacker who struck.
+        Coverage flows toward what's anomalous, because anomaly is what makes a
+        story. Mortality flows toward what's ordinary, because ordinary is what
+        keeps killing.
+      </p>
+      <p class="reveal d3">
+        MortalityIndex is the gap between those two charts, page by page.
+        The numbers come from CDC WONDER, WHO Mortality Database, NCHS, and NIH.
+        Nothing is synthesized. Nothing is rounded for vibe. If a number isn't
+        cited, it isn't here.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats strip ------------------------------------------------------- -->
+<section class="strip">
+  <div class="row">
+    <div class="stat reveal d1">
+      <div class="num">60M</div>
+      <div class="label">Deaths per year, globally.</div>
+      <div class="sub">UN World Population Prospects · 2024</div>
+    </div>
+    <div class="stat reveal d2">
+      <div class="num">2 / sec</div>
+      <div class="label">Lives ending in the time you read this.</div>
+      <div class="sub">Derived from annual baseline</div>
+    </div>
+    <div class="stat reveal d3">
+      <div class="num">85</div>
+      <div class="label">Pages of analysis on the Index.</div>
+      <div class="sub">Causes, comparisons, anomalies, sources</div>
+    </div>
+    <div class="stat reveal d3">
+      <div class="num">100%</div>
+      <div class="label">Cited.</div>
+      <div class="sub">Every figure traceable to its source</div>
+    </div>
+  </div>
+</section>
+
+<!-- Flagship promo ----------------------------------------------------- -->
+<section class="flagship-promo">
+  <div class="grid">
+    <div class="copy">
+      <div class="kicker reveal">The flagship view</div>
+      <h2 class="reveal d1">Funding<span class="sep">·</span>Deaths<span class="sep">·</span>News coverage.</h2>
+      <p class="reveal d2">
+        Every major US cause of death drawn three times. Sized by <strong>research funding</strong>,
+        by <strong>actual deaths</strong>, by <strong>news coverage</strong>. Where the lines run
+        parallel, the story is honest. Where they run diagonal, it isn't.
+      </p>
+      <a class="cta reveal d3" href="/index-variants/funding-deaths-news.html">
+        Open the flagship view  <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <a class="preview reveal d2" href="/index-variants/funding-deaths-news.html" aria-label="Preview of the Funding · Deaths · News chart">
+      <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Three column headers -->
+        <text x="80"  y="38" fill="#8b93a1" font-family="Inter, sans-serif" font-size="9" letter-spacing="2" text-anchor="middle">FUNDING</text>
+        <text x="250" y="38" fill="#8b93a1" font-family="Inter, sans-serif" font-size="9" letter-spacing="2" text-anchor="middle">DEATHS</text>
+        <text x="420" y="38" fill="#8b93a1" font-family="Inter, sans-serif" font-size="9" letter-spacing="2" text-anchor="middle">NEWS</text>
+        <!-- 6 rows: each cause has 3 bubbles + connecting line -->
+        <!-- Heart disease: small fund, huge death, small news (diagonal) -->
+        <line x1="80" y1="92" x2="250" y2="76" stroke="#e63946" stroke-width="0.8" opacity="0.55"/>
+        <line x1="250" y1="76" x2="420" y2="142" stroke="#e63946" stroke-width="0.8" opacity="0.55"/>
+        <circle cx="80"  cy="92"  r="10" fill="#e63946" opacity="0.85"/>
+        <circle cx="250" cy="76"  r="22" fill="#e63946" opacity="0.85"/>
+        <circle cx="420" cy="142" r="6"  fill="#e63946" opacity="0.85"/>
+        <!-- Cancer -->
+        <line x1="80" y1="118" x2="250" y2="112" stroke="#c9cdd6" stroke-width="0.6" opacity="0.4"/>
+        <line x1="250" y1="112" x2="420" y2="160" stroke="#c9cdd6" stroke-width="0.6" opacity="0.4"/>
+        <circle cx="80"  cy="118" r="14" fill="#c9cdd6" opacity="0.55"/>
+        <circle cx="250" cy="112" r="18" fill="#c9cdd6" opacity="0.55"/>
+        <circle cx="420" cy="160" r="9"  fill="#c9cdd6" opacity="0.55"/>
+        <!-- Overdose -->
+        <line x1="80" y1="156" x2="250" y2="150" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <line x1="250" y1="150" x2="420" y2="118" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <circle cx="80"  cy="156" r="6"  fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="250" cy="150" r="13" fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="420" cy="118" r="14" fill="#c9cdd6" opacity="0.45"/>
+        <!-- Suicide -->
+        <line x1="80" y1="186" x2="250" y2="180" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <line x1="250" y1="180" x2="420" y2="172" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <circle cx="80"  cy="186" r="5"  fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="250" cy="180" r="9"  fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="420" cy="172" r="11" fill="#c9cdd6" opacity="0.45"/>
+        <!-- Homicide: tiny fund, tiny death, BIG news (huge diagonal up) -->
+        <line x1="80" y1="222" x2="250" y2="216" stroke="#e63946" stroke-width="0.8" opacity="0.55"/>
+        <line x1="250" y1="216" x2="420" y2="86"  stroke="#e63946" stroke-width="0.8" opacity="0.55"/>
+        <circle cx="80"  cy="222" r="3"  fill="#e63946" opacity="0.85"/>
+        <circle cx="250" cy="216" r="4"  fill="#e63946" opacity="0.85"/>
+        <circle cx="420" cy="86"  r="20" fill="#e63946" opacity="0.85"/>
+        <!-- Terror: tiny fund (large), tiny death, tiny news -->
+        <line x1="80" y1="258" x2="250" y2="252" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <line x1="250" y1="252" x2="420" y2="206" stroke="#c9cdd6" stroke-width="0.5" opacity="0.32"/>
+        <circle cx="80"  cy="258" r="11" fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="250" cy="252" r="2"  fill="#c9cdd6" opacity="0.45"/>
+        <circle cx="420" cy="206" r="13" fill="#c9cdd6" opacity="0.45"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- Begin anywhere ----------------------------------------------------- -->
+<section class="begin">
+  <div class="kicker reveal"><span class="hairline"></span>Begin anywhere</div>
+  <h2 class="reveal d1">Fearing the wrong things has a body count too.</h2>
+  <p class="lede reveal d2">
+    The Index is built to be wandered. Eighty pages of data, every line cited.
+    Pick a thread.
+  </p>
+  <div class="entry-grid">
+    <a class="entry reveal d1" href="/atlas.html">
+      <div class="num">196</div>
+      <div class="meta">Country atlas</div>
+      <div class="title">Mortality, by country.</div>
+      <div class="arrow">Open atlas  →</div>
+    </a>
+    <a class="entry reveal d2" href="/death-vs-news.html">
+      <div class="num">∞</div>
+      <div class="meta">News vs. data</div>
+      <div class="title">What gets covered, what doesn't.</div>
+      <div class="arrow">See the gap  →</div>
+    </a>
+    <a class="entry reveal d3" href="/death-vs-funding.html">
+      <div class="num">$</div>
+      <div class="meta">Funding</div>
+      <div class="title">Where the money goes vs. where the bodies fall.</div>
+      <div class="arrow">Follow the dollars  →</div>
+    </a>
+    <a class="entry reveal d1" href="/anomalies.html">
+      <div class="num">12</div>
+      <div class="meta">Anomalies</div>
+      <div class="title">The categories that break the pattern.</div>
+      <div class="arrow">Read anomalies  →</div>
+    </a>
+    <a class="entry reveal d2" href="/death-vs-infant.html">
+      <div class="num">5.4</div>
+      <div class="meta">Per 1,000 births</div>
+      <div class="title">Why American babies die.</div>
+      <div class="arrow">See the chart  →</div>
+    </a>
+    <a class="entry reveal d3" href="/cite.html">
+      <div class="num">∂</div>
+      <div class="meta">Methodology</div>
+      <div class="title">Every number, cited.</div>
+      <div class="arrow">Read sources  →</div>
+    </a>
+  </div>
+</section>
+
+<footer class="bottom">
+  <div class="left">© MortalityIndex · Built by John Luke</div>
+  <div class="right">
+    <a href="/cite.html">Sources</a>
+    <a href="/all.html">All pages</a>
+    <a href="/coverage.html">Coverage gap</a>
+  </div>
+</footer>
+
+<script>
+  // ---- Live counter ---------------------------------------------------
+  // Baseline: WHO ~60M deaths/year worldwide. Year-to-date counter.
+  const ANNUAL_DEATHS = 60_000_000;
+  const SECONDS_PER_YEAR = 365.25 * 24 * 60 * 60;
+  const PER_SECOND = ANNUAL_DEATHS / SECONDS_PER_YEAR; // ≈ 1.9
+
+  const counterEl = document.getElementById('counter');
+  let lastInteger = -1;
+
+  function startOfYearMs() {
+    const now = new Date();
+    return new Date(now.getFullYear(), 0, 1, 0, 0, 0).getTime();
+  }
+  function tickCounter() {
+    const elapsedSec = (Date.now() - startOfYearMs()) / 1000;
+    const value = Math.floor(elapsedSec * PER_SECOND);
+    if (value === lastInteger) return;
+    lastInteger = value;
+    const formatted = value.toLocaleString();
+    // wrap last digit in span.ones for the tick effect
+    const allButLast = formatted.slice(0, -1);
+    const last = formatted.slice(-1);
+    counterEl.innerHTML = allButLast + '<span class="ones">' + last + '</span>';
+    const ones = counterEl.querySelector('.ones');
+    requestAnimationFrame(() => {
+      ones.classList.add('tick');
+      setTimeout(() => ones.classList.remove('tick'), 200);
+    });
+  }
+  // Update at slightly faster than the per-second rate so we never miss a tick.
+  setInterval(tickCounter, 380);
+  tickCounter();
+
+  // ---- Pulse field on canvas -----------------------------------------
+  // One faint dot per simulated death. Lives ~3 seconds. Scattered with
+  // population-weighted density across visible viewport.
+  const canvas = document.getElementById('pulses');
+  const ctx = canvas.getContext('2d');
+  let DPR = Math.max(1, window.devicePixelRatio || 1);
+  let W = 0, H = 0;
+  function resize() {
+    DPR = Math.max(1, window.devicePixelRatio || 1);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Population-weighted hot zones: rough population centers globally.
+  // Each zone: [xRatio, yRatio, weight]. xy in viewport coords (avoids
+  // landing pulses on top of the giant counter).
+  const zones = [
+    // Top band — global
+    [0.10, 0.16, 0.6],  // West coast NA
+    [0.18, 0.20, 1.0],  // Mexico/Central America
+    [0.20, 0.30, 0.4],  // South America
+    [0.32, 0.18, 0.4],  // Western Europe
+    [0.40, 0.30, 0.6],  // North Africa/Middle East
+    [0.55, 0.18, 0.7],  // Eurasia
+    [0.62, 0.22, 1.4],  // South Asia (India)
+    [0.72, 0.20, 1.6],  // East Asia (China)
+    [0.78, 0.30, 0.6],  // SE Asia
+    [0.45, 0.40, 0.7],  // Sub-Saharan Africa
+
+    // Bottom band — repeat for vertical fill
+    [0.10, 0.78, 0.5],
+    [0.20, 0.84, 0.6],
+    [0.32, 0.82, 0.4],
+    [0.45, 0.78, 0.7],
+    [0.55, 0.84, 0.5],
+    [0.62, 0.78, 1.0],
+    [0.72, 0.82, 1.1],
+    [0.84, 0.78, 0.5],
+  ];
+  const totalWeight = zones.reduce((a, z) => a + z[2], 0);
+
+  function pickZonePoint() {
+    let r = Math.random() * totalWeight;
+    for (const z of zones) {
+      if ((r -= z[2]) <= 0) {
+        // jitter within ±5% of zone center
+        const jx = (Math.random() - 0.5) * 0.10;
+        const jy = (Math.random() - 0.5) * 0.10;
+        return [(z[0] + jx) * W, (z[1] + jy) * H];
+      }
+    }
+    return [W / 2, H / 2];
+  }
+
+  // Pulses pool
+  const pulses = [];
+  function spawn() {
+    const [x, y] = pickZonePoint();
+    pulses.push({
+      x, y,
+      born: performance.now(),
+      life: 2400 + Math.random() * 800,
+      hue: Math.random() < 0.10 ? 'accent' : (Math.random() < 0.5 ? 'ink' : 'muted'),
+      seedR: 1 + Math.random() * 1.4,
+    });
+    if (pulses.length > 220) pulses.splice(0, pulses.length - 220);
+  }
+
+  function colorFor(p, alpha) {
+    if (p.hue === 'accent') return `rgba(230,57,70,${alpha})`;
+    if (p.hue === 'ink')    return `rgba(233,234,238,${alpha * 0.85})`;
+    return `rgba(139,147,161,${alpha * 0.7})`;
+  }
+
+  function frame(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      const p = pulses[i];
+      const age = now - p.born;
+      if (age > p.life) { pulses.splice(i, 1); continue; }
+      const t = age / p.life;
+      const fade = (1 - t);
+      // ring
+      ctx.beginPath();
+      const rOuter = p.seedR + t * 18;
+      ctx.arc(p.x, p.y, rOuter, 0, Math.PI * 2);
+      ctx.strokeStyle = colorFor(p, fade * 0.55);
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      // core
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.seedR * (1 - t * 0.4), 0, Math.PI * 2);
+      ctx.fillStyle = colorFor(p, fade);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Spawn at the death rate (1.9/sec). Use a self-correcting interval.
+  let spawnAcc = 0, lastSpawnT = performance.now();
+  function spawnLoop(now) {
+    const dt = (now - lastSpawnT) / 1000;
+    lastSpawnT = now;
+    spawnAcc += dt * PER_SECOND;
+    while (spawnAcc >= 1) { spawn(); spawnAcc -= 1; }
+    requestAnimationFrame(spawnLoop);
+  }
+  requestAnimationFrame(spawnLoop);
+
+  // Pre-warm the field so it doesn't start empty.
+  for (let i = 0; i < 60; i++) {
+    pulses.push({
+      x: Math.random() * W, y: Math.random() * H,
+      born: performance.now() - Math.random() * 2400,
+      life: 2400 + Math.random() * 800,
+      hue: Math.random() < 0.10 ? 'accent' : (Math.random() < 0.5 ? 'ink' : 'muted'),
+      seedR: 1 + Math.random() * 1.4,
+    });
+  }
+
+  // ---- Reveal-on-scroll ----------------------------------------------
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---- Editorial nav: dropdown toggling -------------------------------
+  (function nav() {
+    const navEl = document.getElementById('edNav');
+    if (!navEl) return;
+    const dropTriggers = navEl.querySelectorAll('.link[data-mega]');
+
+    function closeMega() {
+      navEl.classList.remove('is-mega-open');
+      navEl.querySelectorAll('.link.is-open').forEach(b => {
+        b.classList.remove('is-open');
+        b.setAttribute('aria-expanded', 'false');
+      });
+    }
+    dropTriggers.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = btn.classList.contains('is-open');
+        closeMega();
+        if (!wasOpen) {
+          btn.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          navEl.classList.add('is-mega-open');
+        }
+      });
+    });
+    // Click outside or on a mega item closes the menu
+    document.addEventListener('click', (e) => {
+      if (!navEl.contains(e.target)) closeMega();
+      else if (e.target.closest('.ed-mega-col a, .ed-mega-feature .cta')) closeMega();
+    });
+
+    // ---- Search modal -------------------------------------------------
+    const searchBtn = document.getElementById('edSearchBtn');
+    const searchEl = document.getElementById('edSearch');
+    const searchInput = document.getElementById('edSearchInput');
+    const results = searchEl.querySelectorAll('.ed-search-result');
+
+    function openSearch() {
+      searchEl.classList.add('is-open');
+      setTimeout(() => searchInput.focus(), 30);
+      closeMega();
+    }
+    function closeSearch() { searchEl.classList.remove('is-open'); }
+    searchBtn.addEventListener('click', openSearch);
+    searchEl.addEventListener('click', (e) => {
+      if (e.target === searchEl) closeSearch();
+    });
+
+    // Keyboard: arrow nav + Esc close + Cmd/Ctrl-K open
+    let activeIdx = 0;
+    function setActive(i) {
+      results.forEach((r, idx) => r.classList.toggle('is-active', idx === i));
+      activeIdx = i;
+    }
+    document.addEventListener('keydown', (e) => {
+      const isMacK = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+      if (isMacK) { e.preventDefault(); openSearch(); return; }
+      if (e.key === 'Escape') { closeSearch(); closeMega(); return; }
+      if (!searchEl.classList.contains('is-open')) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive(Math.min(activeIdx + 1, results.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(activeIdx - 1, 0)); }
+    });
+    results.forEach((r, idx) => r.addEventListener('mouseenter', () => setActive(idx)));
+  })();
+</script>
+
+</body>
+</html>

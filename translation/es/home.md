@@ -1,0 +1,29 @@
+# /
+
+- **SEO title:** MortalityIndex — Lo que de verdad acaba con las vidas humanas
+- **SEO description:** La causa número uno de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que sale en las noticias. Dos personas mueren cada segundo, 62 millones al año. Míralo en vivo y luego ve la brecha completa. Datos de CDC, WHO, IHME, ONU y NIH, sin editar.
+- **Social title:** MortalityIndex: de lo que hablamos frente a lo que de verdad nos mata
+- **Social description:** La principal causa de muerte en cada país es uno de tres asesinos silenciosos, nunca lo que tememos. Dos muertes por segundo, 62 millones al año.
+- **Button:** Muerte vs
+- **Button:** Enfermedades
+- **Button:** Crimen
+- **Button:** Análisis a fondo
+- **Button:** Buscar
+- **H1:** Lo que de verdad acaba con las vidas humanas no se parece casi en nada a aquello de lo que hablamos.
+- **Button:** Cardiovascular
+- **Button:** Cáncer
+- **Button:** Infecciosas
+- **Paragraph:** La causa número uno de muerte en cada país es una de estas tres. No el terrorismo. No el homicidio. Ninguna de las cosas que nos enseñaron a temer.
+- **Card body:** MortalityIndex dibuja cada causa tres veces: por el financiamiento de investigación, por las muertes reales y por la cobertura mediática. Las líneas conectan la misma causa en las tres. Donde corren paralelas, la historia es honesta. Donde corren en diagonal, no lo es.
+- **H2:** Lo que financiamos, y lo que tememos, tiene poco que ver con lo que nos mata.
+- **Paragraph:** Cada causa de muerte, dibujada tres veces. Por los dólares de investigación que recibe. Por las vidas que se cobra. Por su tajada en las noticias. Si el mundo fuera honesto, cada línea correría plana a lo largo de las tres columnas. Mira lo que pasa en cambio.
+- **Paragraph:** Fuentes: muertes de CDC NVSS 2023 · financiamiento de NIH RCDC FY2024 + ProPublica Nonprofit Explorer · cobertura mediática de Shen et al. (2018) Death: Reality vs. Reported. Metodología completa y las 18 causas →
+- **Button:** Repetir
+- **Toggle:** Todas las cifras · cada causa, cada columna
+- **H2:** El homicidio es la historia que no podemos dejar de contar.
+- **Paragraph:** Es vívido, local y barato de filmar. Por eso llena las noticias muy por encima de lo que en realidad acaba con una vida. Aquí está la brecha, para una sola causa.
+- **Label:** Proporción de muertes en EE. UU.
+- **Label:** Proporción de la cobertura mediática sobre mortalidad
+- **Paragraph:** En 2023, el homicidio se cobró unas 24 800 vidas estadounidenses, cerca de una muerte por cada 125. Las enfermedades del corazón se cobraron 683 000, casi una de cada tres. Y aun así el homicidio acapara casi una cuarta parte de toda la cobertura sobre causas de muerte, y las enfermedades del corazón reciben dos y medio por ciento.
+- **Paragraph:** La razón no es una conspiración. Es un reflejo. Un asesinato es una escena: un lugar, un rostro, un equipo de cámaras que puede llegar antes de las seis. Un infarto es una lenta acumulación de martes. Uno está hecho para las noticias. El otro es lo que de verdad nos mata.
+- **Paragraph:** El homicidio es el ejemplo más ruidoso, no el único. El terrorismo, los accidentes de avión y los ataques de tiburón repiten la misma jugada con proporciones aún más extremas, mientras que los asesinos silenciosos, la sobredosis, la enfermedad hepática, los peatones, nunca son tendencia.

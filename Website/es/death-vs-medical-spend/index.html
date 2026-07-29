@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Gasto médico anual en EE. UU. para cada causa de muerte, frente a las muertes que produce. El alzhéimer y la diabetes encabezan la lista: de 3 a 4 millones de dólares gastados por cada muerte." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-medical-spend/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-medical-spend/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-medical-spend/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-medical-spend/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Gasto médico: EE. UU. gasta $4M por cada muerte de diabetes — MortalityIndex" />
+<meta property="og:description" content="Gasto médico anual en EE. UU. para cada causa de muerte, frente a las muertes que produce. El alzhéimer y la diabetes encabezan la lista: de 3 a 4 millones de dólares gastados por cada muerte." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-medical-spend/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Gasto médico: EE. UU. gasta $4M por cada muerte de diabetes — MortalityIndex" />
+<meta name="twitter:description" content="Gasto médico anual en EE. UU. para cada causa de muerte, frente a las muertes que produce. El alzhéimer y la diabetes encabezan la lista: de 3 a 4 millones de dólares gastados por cada muerte." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Gasto médico: EE. UU. gasta $4M por cada muerte de diabetes — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-medical-spend/#article",
+      "headline": "Muerte vs Gasto médico: EE. UU. gasta $4M por cada muerte de diabetes",
+      "description": "Gasto médico anual en EE. UU. para cada causa de muerte, frente a las muertes que produce. El alzhéimer y la diabetes encabezan la lista: de 3 a 4 millones de dólares gastados por cada muerte.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-medical-spend/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-medical-spend/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Gasto médico: EE. UU. gasta $4M por cada muerte de diabetes",
+          "item": "https://mortalityindex.com/es/death-vs-medical-spend/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Gasto médico</div>
+    <h1>El costo de <span class="mark">morir</span> de cada causa.</h1>
+    <p class="lede">El financiamiento de investigación es un error de redondeo comparado con lo que EE. UU. realmente gasta en tratar cada causa de muerte.</p>
+    <p class="lede small">
+      Las cifras de gasto médico son costos médicos directos en EE. UU. (hospitalización, tratamiento, cuidados de largo plazo) recopilados de la AHA, el NCI,
+      la Alzheimer's Association, la ADA, el USRDS y los CDC. Se incluyen algunos costos indirectos (productividad perdida, cuidado informal) cuando las
+      estimaciones estándar los integran; ver metodología a continuación.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes vs. gasto médico</h2>
+      <div class="sub">Izquierda: muertes anuales en EE. UU. Derecha: gasto médico anual en EE. UU. para esa causa. Ambas barras están en escala logarítmica para que las causas pequeñas sigan siendo visibles.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="spend">Ordenar por gasto médico</button>
+      <button class="btn" data-sort="ratio">Ordenar por gasto por muerte</button>
+    </div>
+    <div id="dualBars"></div>
+  </div>
+
+  <p class="lede small">Las enfermedades del corazón consumen 219 000 millones de dólares al año en costos médicos. La diabetes: 413 000 millones. El
+      alzhéimer: 345 000 millones cuando se incluyen los cuidados de largo plazo. Esto es lo que realmente está en juego detrás de las cifras de mortalidad,
+      y la razón real por la que pequeños cambios en los presupuestos de prevención importan tanto.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Gasto médico por muerte</h2>
+      <div class="sub">Lo que el sistema de salud de EE. UU. gasta por cada estadounidense que pierde la vida por esta causa</div>
+    </div>
+    <div id="spendPerDeath"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El dinero de tratamiento fluye, pero no hacia donde va el financiamiento de investigación</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Alzhéimer y diabetes: la cola larga</div><div class="ratio">$3–4M</div></div>
+        <div class="body">
+          Como estas enfermedades avanzan durante años o décadas antes de matar a alguien, EE. UU. gasta millones por muerte en su atención.
+          El alzhéimer por sí solo genera cerca de 345 000 millones de dólares al año, incluidos los cuidados de largo plazo y las horas de cuidado
+          informal valoradas dentro de la estimación nacional. La investigación en prevención luce diminuta junto a la factura de tratamiento, un caso
+          clásico de pagar por el problema en lugar de resolverlo.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Enfermedad renal: el motor de la diálisis</div><div class="ratio">$130B</div></div>
+        <div class="body">
+          Cerca de 58 000 estadounidenses mueren de enfermedad renal cada año, pero Medicare gasta más de 130 000 millones de dólares anuales,
+          en gran parte porque la enfermedad renal terminal activó la cobertura automática de Medicare en 1972, lo que construyó una industria
+          permanente de diálisis. El gasto por muerte supera los 2 millones de dólares, uno de los más altos de la medicina, aunque la conciencia
+          pública está casi al final de la lista.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muertes por armas de fuego: sin cola médica relevante</div><div class="ratio">$21k</div></div>
+        <div class="body">
+          47 000 muertes por armas de fuego al año, pero como la mayoría son mortales de inmediato, el gasto médico directo es diminuto: alrededor de
+          1000 millones de dólares, o 21 000 dólares por muerte. El costo real es social (vidas perdidas, sobrevivientes con discapacidad, trauma
+          comunitario), algo que la cifra de gasto médico subestima por diseño. El financiamiento de investigación por muerte es todavía más bajo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Terrorismo y homicidio: gasto médico bajo, atención alta</div><div class="ratio">$20k</div></div>
+        <div class="body">
+          Las causas de muerte violenta generan muy poco gasto médico posterior por muerte: las personas o sobreviven con algunas lesiones, o mueren
+          rápido. Pero absorben una cobertura mediática, atención política y presupuestos federales no médicos (vigilancia policial, antiterrorismo)
+          desproporcionados. La factura médica no es donde la sociedad realmente carga el costo de estos hechos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:medical-spend");
+renderFooter();
+renderLateralNav("lateralNav", "medical-spend");
+
+let msSort = "deaths";
+
+function renderDual() {
+  const sortKey = { deaths: "deaths", spend: "medSpend", ratio: "spendPerDeath" }[msSort];
+  const items = [...causes].filter(c => c.medSpend > 0).sort((a, b) => b[sortKey] - a[sortKey]).map(c => ({
+    id: c.id, name: c.name, color: c.color,
+    left: c.deaths,
+    right: c.medSpend
+  }));
+  renderDualBars("dualBars", items, {
+    units: { left: "Muertes anuales en EE. UU. (log)", right: "Gasto médico anual, $M (log)" },
+    fmt: {
+      left: v => d3.format(",")(v),
+      right: v => v >= 1000 ? "$" + (v / 1000).toFixed(1) + "B" : "$" + v + "M"
+    }
+  });
+}
+
+function renderSpendPerDeath() {
+  const container = document.getElementById("spendPerDeath");
+  container.innerHTML = "";
+  const sorted = [...causes].filter(c => c.medSpend > 0).sort((a, b) => b.spendPerDeath - a.spendPerDeath);
+  const maxLog = Math.log10(d3.max(sorted, d => d.spendPerDeath));
+  const minLog = Math.log10(d3.min(sorted, d => d.spendPerDeath));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.spendPerDeath) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    const val = d.spendPerDeath;
+    const amount = val >= 1_000_000
+      ? "$" + (val / 1_000_000).toFixed(1) + "M"
+      : val >= 1000
+        ? "$" + Math.round(val / 1000) + "k"
+        : "$" + Math.round(val);
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};" title="${amount} gastado por muerte">
+          <span>${d3.format(",")(d.deaths)} muertes · $${d.medSpend >= 1000 ? (d.medSpend/1000).toFixed(1)+"B" : d.medSpend+"M"} gastados</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    msSort = btn.dataset.sort;
+    renderDual();
+  });
+});
+
+renderDual();
+renderSpendPerDeath();
+</script>
+
+</body>
+</html>

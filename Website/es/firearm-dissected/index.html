@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Las muertes por armas de fuego en EE. UU., diseccionadas. 58 % suicidio, 38 % homicidio, 1 % accidente, 3 % policial/indeterminado. Las 48 204 muertes por armas de fuego de EE. UU. en 2022 son tres problemas distintos superpuestos. CDC WISQARS." />
+<link rel="canonical" href="https://mortalityindex.com/es/firearm-dissected/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/firearm-dissected/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/firearm-dissected/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/firearm-dissected/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muertes por armas de fuego diseccionadas: 58 % suicidio, 38 % homicidio — MortalityIndex" />
+<meta property="og:description" content="El total de muertes por armas de fuego en EE. UU. son tres problemas distintos. Desglose por intención y método." />
+<meta property="og:url" content="https://mortalityindex.com/es/firearm-dissected/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muertes por armas de fuego diseccionadas — MortalityIndex" />
+<meta name="twitter:description" content="Suicidio vs homicidio vs accidente vs policía." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muertes por armas de fuego diseccionadas — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/firearm-dissected/#article",
+      "headline": "Muertes por armas de fuego diseccionadas",
+      "description": "Las muertes por armas de fuego en EE. UU., diseccionadas. 58 % suicidio, 38 % homicidio, 1 % accidente, 3 % policial/indeterminado. Las 48 204 muertes por armas de fuego de EE. UU. en 2022 son tres problemas distintos superpuestos. CDC WISQARS.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/firearm-dissected/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/firearm-dissected/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muertes por armas de fuego diseccionadas",
+          "item": "https://mortalityindex.com/es/firearm-dissected/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Muertes por armas de fuego según la intención</div>
+    <h1>Más de la mitad de las muertes por armas de fuego en EE. UU. son <span class="mark">suicidio</span>.</h1>
+    <p class="lede">En 2022, EE. UU. registró 48 204 muertes por armas de fuego, el segundo total anual más alto registrado, después de 2021.</p>
+    <p class="lede small">
+      Fuentes: CDC WISQARS Fatal Injury Data 2022; CDC WONDER Multiple Cause of Death, ICD-10 X72-X74 suicidio con arma de fuego, X93-X95
+      homicidio con arma de fuego, W32-W34 arma de fuego no intencional, Y22-Y24 indeterminado, Y35.0 intervención legal con arma de fuego;
+      FBI Uniform Crime Reporting Supplementary Homicide Report; Johns Hopkins Center for Gun Violence Solutions 2024.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="fdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes por armas de fuego en EE. UU. según la intención, 2022</h2>
+      <div class="sub">CDC WISQARS. Cada categoría responde a intervenciones distintas.</div>
+    </div>
+    <div id="fdBars"></div>
+  </div>
+
+  <p class="lede small">El debate nacional
+      trata las muertes por armas de fuego como una sola cifra, pero la clasificación por intención del CDC divide ese total en al menos tres
+      problemas muy distintos. Cerca de 27 032 fueron suicidios, 19 651 homicidios, 463 no intencionales, 549 por intervención legal (policía)
+      y 509 indeterminadas. La proporción de suicidios se ha mantenido entre el 53 % y el 61 % cada año desde 1999. Cada una de las tres
+      categorías principales responde a un conjunto distinto de intervenciones.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Tres problemas, una sola cifra</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">El suicidio es la mayor proporción</div><div class="ratio">56 % de las muertes por armas de fuego</div></div>
+        <div class="body">
+          El suicidio con arma de fuego mató a 27 032 estadounidenses en 2022, el total anual más alto registrado. En estudios de casos y
+          controles, tener acceso a un arma de fuego en el hogar se asocia con un riesgo de suicidio de 2 a 3 veces mayor para los miembros
+          del hogar. El suicidio con arma de fuego es casi siempre letal (tasa de letalidad de cerca del 85-90 %), muy por encima de la
+          sobredosis o el corte, razón por la cual la restricción de medios es la palanca de prevención del suicidio mejor respaldada por evidencia.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El homicidio se concentra demográficamente</div><div class="ratio">19 651 en EE. UU., 2022</div></div>
+        <div class="body">
+          El homicidio con arma de fuego mató a 19 651 estadounidenses en 2022. Las muertes se concentran de forma desproporcionada entre
+          hombres jóvenes negros e hispanos: los hombres negros de 15 a 34 años presentan tasas de homicidio con arma de fuego más de 20 veces
+          el promedio de EE. UU. Cerca del 80 % de todos los homicidios en EE. UU. involucra un arma de fuego, la proporción más alta entre los
+          países desarrollados. El homicidio con arma de fuego vinculado a violencia doméstica mata a unas 600 mujeres estadounidenses al año
+          (Violence Policy Center 2023).
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los accidentes son poco frecuentes, pero se concentran en niños</div><div class="ratio">463 en EE. UU., 2022</div></div>
+        <div class="body">
+          Las muertes no intencionales por armas de fuego son la categoría numéricamente más pequeña, con 463 en 2022, pero se inclinan hacia
+          los más jóvenes. Los menores de 18 años representaron cerca del 30 % de las muertes accidentales por armas de fuego en EE. UU. Todos
+          los grandes estudios estadounidenses sobre muertes infantiles no intencionales por armas de fuego encuentran que el predictor más
+          fuerte, con diferencia, es tener armas de fuego cargadas y sin asegurar en el hogar. Las leyes CAP (Child Access Prevention,
+          prevención del acceso infantil a armas) se asocian con reducciones del 8-13 % en la mortalidad infantil por armas de fuego.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tiroteos policiales: el subconteo conocido</div><div class="ratio">~1 100 vs. CDC 549</div></div>
+        <div class="body">
+          El CDC registró 549 muertes por armas de fuego por intervención legal (tiroteos policiales) en 2022. Tanto Fatal Force, de
+          Washington Post, como Mapping Police Violence encuentran entre 1000 y 1200 muertes por tiroteos policiales en EE. UU. al año, cerca
+          del doble del conteo de estadísticas vitales del CDC. La discrepancia refleja una subclasificación crónica en los certificados de
+          defunción, algo ya ampliamente reconocido en la literatura epidemiológica (Feldman et al., AJPH 2017).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:firearm-dissected");
+renderFooter();
+
+const fdStats = [
+  { label: "Total de muertes por armas de fuego en EE. UU.", value: "48,204",  unit: "2022, CDC WISQARS",         source: "CDC 2022" },
+  { label: "Suicidio con arma de fuego",              value: "27,032",  unit: "56 % de las muertes por armas de fuego", source: "X72-X74" },
+  { label: "Homicidio con arma de fuego",              value: "19,651",  unit: "41 % de las muertes por armas de fuego", source: "X93-X95" },
+  { label: "Arma de fuego no intencional",        value: "463",     unit: "se concentra fuertemente en niños", source: "W32-W34" }
+];
+
+(function(){
+  const host = document.getElementById("fdStats");
+  host.innerHTML = "";
+  fdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const fdIntent = [
+  { name: "Suicidio (X72-X74)",                     deaths: 27032, color: "#7F1D1D" },
+  { name: "Homicidio (X93-X95)",                    deaths: 19651, color: "#B91C1C" },
+  { name: "Intervención legal (Y35.0, CDC)",        deaths: 549,   color: "#DC2626" },
+  { name: "Intervención legal (rastreo WaPo)",      deaths: 1096,  color: "#EF4444" },
+  { name: "Indeterminado (Y22-Y24)",                deaths: 509,   color: "#F59E0B" },
+  { name: "No intencional (W32-W34)",               deaths: 463,   color: "#F97316" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d.deaths)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("fdBars", fdIntent, v => d3.format(",")(v), "muertes en EE. UU. 2022");
+</script>
+
+</body>
+</html>

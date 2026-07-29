@@ -1,0 +1,26 @@
+# /causes-by-country/
+
+- **SEO title:** El lugar donde naces decide qué te mata | MortalityIndex
+- **SEO description:** El lugar donde naces decide qué te mata. Elige un país y ve las principales causas de muerte de los países de su nivel de ingreso, según las Estimaciones de Salud Global de la WHO. Las enfermedades transmisibles dominan en los países más pobres; las crónicas, en los más ricos.
+- **Social title:** El lugar donde naces decide qué te mata | MortalityIndex
+- **Social description:** Las principales causas de muerte, por nivel de ingreso del país. La infección mata a los pobres; la enfermedad crónica, a los ricos. Estimaciones de Salud Global de la WHO.
+- **Kicker:** El mundo · Causa de muerte
+- **H1:** El lugar donde naces decide qué te mata.
+- **Lede:** El mismo cuerpo falla de formas radicalmente distintas según la riqueza del país que lo rodea.
+- **H2:** Elige un país
+- **Sub:** Ve las principales causas de muerte de los países de su nivel de ingreso, ordenadas y coloreadas por tipo.
+- **Lede:** En los países más pobres, la mayoría de la gente todavía muere por cosas que el mundo rico ya venció en gran medida: infecciones en las primeras semanas de vida, neumonía, diarrea, malaria, tuberculosis, VIH. A medida que sube el ingreso nacional, esas causas se desvanecen y las reemplazan las enfermedades lentas y crónicas de las vidas largas: enfermedades del corazón, derrames cerebrales, demencia, cáncer, diabetes. Es el patrón más claro de toda la salud global, y significa que la principal causa de muerte dice menos sobre un cuerpo que sobre una cuenta bancaria. El gradiente de abajo va de izquierda a derecha, de los países más pobres a los más ricos, y puedes ver cómo la infección le cede el paso a la enfermedad crónica en el camino.
+- **H2:** Todo el gradiente, lado a lado
+- **Sub:** Las 10 principales causas de muerte por grupo de ingreso del Banco Mundial, 2019. Verde es infecciosa, azul es crónica, óxido es lesión.
+- **Lede:** Dos causas aparecen en las cuatro columnas: la cardiopatía isquémica y el derrame cerebral. Todo lo demás se mueve. Las infecciones respiratorias bajas son la última enfermedad infecciosa en abandonar la lista, y se aferran incluso en los países más ricos. Las lesiones de tránsito solo salen hasta arriba del todo. Y las enfermedades de la edad, el alzhéimer, la enfermedad renal, el cáncer de colon, aparecen únicamente donde la gente ya vive lo suficiente para alcanzarlas.
+- **Toggle:** Qué países están en cada grupo de ingreso
+- **H2:** Sigue explorando
+- **Sub:** Más del mundo, mapeado por cómo muere.
+- **Link title:** Los países más peligrosos →
+- **Link desc:** Homicidio y muertes de tránsito, por nación.
+- **Link title:** 1900 vs hoy →
+- **Link desc:** La misma transición, a través del tiempo en vez del ingreso.
+- **Link title:** El Atlas →
+- **Link desc:** Siete capas globales en un mapa mundial.
+- **Link title:** Mortalidad infantil →
+- **Link desc:** Dónde las primeras semanas de vida siguen siendo mortales.

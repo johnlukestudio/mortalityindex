@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Using the US DOT's statistical value of a life ($13.2M), we multiply out the economic cost of every major cause of death and compare to what the government spends preventing it." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-value-of-life.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs the Value of a Life: If each American is worth $13.2M… | MortalityIndex" />
+<meta property="og:description" content="Using the US DOT's statistical value of a life ($13.2M), we multiply out the economic cost of every major cause of death and compare to what the government spends preventing it." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-value-of-life.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs the Value of a Life: If each American is worth $13.2M… | MortalityIndex" />
+<meta name="twitter:description" content="Using the US DOT's statistical value of a life ($13.2M), we multiply out the economic cost of every major cause of death and compare to what the government spends preventing it." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs the Value of a Life: If each American is worth $13.2M… | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · The Value of a Life</div>
+    <h1>If each American life were worth <span class="mark">$13.2M</span>…</h1>
+    <p class="lede">
+      The US Department of Transportation uses a figure called the Value of a Statistical Life, currently $13.2 million,
+      when it decides whether a safety rule is worth implementing. It's the price the government implicitly pays to save one American.
+      Multiply each cause's annual deaths by $13.2M and you get its true economic cost. Then compare that number to what we actually
+      spend preventing it.
+    </p>
+    <p class="lede small">
+      VSL is not moral philosophy, it's regulatory math. Every federal agency uses a version of it. The dollar amount here follows
+      the DOT's 2024 guidance. Funding is the same NIH + charity figure used throughout the site. The ratio is what share of the
+      economic loss we actually invest in preventing.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Economic cost of deaths vs. research funding</h2>
+      <div class="sub">Each dot is a cause. Horizontal: VSL-weighted economic cost of deaths per year (log). Vertical: annual research funding (log). Circle size: deaths. Diagonal: break-even ratio.</div>
+    </div>
+    <svg class="scatter" id="vslScatter"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Funding as a share of lives-lost cost</h2>
+      <div class="sub">How much of the economic loss each year we reinvest in preventing the same deaths. Higher is better.</div>
+    </div>
+    <div id="vslBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Pricing lives honestly rearranges the priorities</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart disease · the biggest gap</div><div class="ratio">0.028%</div></div>
+        <div class="body">
+          683,000 Americans die of heart disease each year. At the DOT's own valuation, that's $9 trillion in lost economic value,
+          annually. Against it we spend roughly $2.5B in research funding, less than three hundredths of one percent of the loss.
+          If we funded heart disease at the same ratio as terrorism, the budget would be over $100B a year.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">COPD (lung disease) · the cheapest life</div><div class="ratio">0.006%</div></div>
+        <div class="body">
+          145,000 deaths a year × $13.2M = roughly $1.9 trillion in lost statistical value. US research funding against it: around $120M.
+          That's six-thousandths of one percent, the lowest ratio of any major cause of death in America.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Terrorism · over-priced</div><div class="ratio">240%</div></div>
+        <div class="body">
+          16 US deaths in 2023 × $13.2M = $211 million in statistical value. Federal terrorism research alone is roughly $500M,
+          and total counterterrorism operations run into the tens of billions. We spend multiples of the statistical value of the lives lost.
+          For every other cause of death, we spend a small fraction.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">HIV/AIDS · the legacy outlier</div><div class="ratio">5.3%</div></div>
+        <div class="body">
+          Roughly 5,000 deaths a year × $13.2M = $66 billion in economic cost. Against it: $3.5B in research funding. That's
+          5.3% of the economic loss reinvested, by far the highest ratio of any disease. Compare to heart disease's 0.03% and
+          the imbalance is stark.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:value-of-life");
+renderFooter();
+renderLateralNav("lateralNav", "value-of-life");
+
+function renderVSLScatter() {
+  const svgEl = document.getElementById("vslScatter");
+  const svg = d3.select(svgEl);
+  svg.selectAll("*").remove();
+  const W = svgEl.clientWidth || 1100;
+  const H = svgEl.clientHeight || 560;
+  const margin = { top: 30, right: 30, bottom: 60, left: 90 };
+
+  const x = d3.scaleLog()
+    .domain([d3.min(causes, c => c.vslCost) * 0.6, d3.max(causes, c => c.vslCost) * 1.4])
+    .range([margin.left, W - margin.right]);
+  const y = d3.scaleLog()
+    .domain([d3.min(causes, c => c.funding * 1_000_000) * 0.5, d3.max(causes, c => c.funding * 1_000_000) * 2])
+    .range([H - margin.bottom, margin.top]);
+  const r = d3.scaleSqrt()
+    .domain([d3.min(causes, c => c.deaths), d3.max(causes, c => c.deaths)])
+    .range([5, 34]);
+
+  const grid = svg.append("g").attr("class", "sc-grid");
+  x.ticks(6).forEach(t => grid.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", margin.top).attr("y2", H - margin.bottom));
+  y.ticks(6).forEach(t => grid.append("line").attr("y1", y(t)).attr("y2", y(t)).attr("x1", margin.left).attr("x2", W - margin.right));
+
+  // 1:1 diagonal (funding = economic cost)
+  const diag = svg.append("g");
+  const range = d3.range(Math.log10(x.domain()[0]), Math.log10(x.domain()[1]) + 0.05, 0.05);
+  const pts = range.map(e => { const v = Math.pow(10, e); return { x: x(v), y: y(v) }; }).filter(p => p.y >= margin.top && p.y <= H - margin.bottom);
+  if (pts.length > 1) {
+    diag.append("path").attr("d", d3.line().x(p => p.x).y(p => p.y)(pts)).attr("stroke", "#3c4150").attr("stroke-dasharray", "4 4").attr("fill", "none");
+    diag.append("text").attr("x", pts[pts.length - 1].x - 6).attr("y", pts[pts.length - 1].y - 6).attr("text-anchor", "end").attr("class", "sc-label").text("Funding = VSL cost (break-even)");
+  }
+
+  const xAxis = d3.axisBottom(x).tickValues([1_000_000, 1e8, 1e10, 1e12, 1e13]).tickFormat(d => "$" + d3.format(".1s")(d).replace("G", "B").replace("T", "T"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(0, ${H - margin.bottom})`).call(xAxis);
+  const yAxis = d3.axisLeft(y).tickValues([1e6, 1e8, 1e9, 1e10]).tickFormat(d => "$" + d3.format(".1s")(d).replace("G", "B"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(${margin.left}, 0)`).call(yAxis);
+
+  svg.append("text").attr("class", "sc-label").attr("x", W / 2).attr("y", H - 18).attr("text-anchor", "middle").text("→ Economic cost of deaths (VSL × deaths, log)");
+  svg.append("text").attr("class", "sc-label").attr("transform", `rotate(-90)`).attr("x", -H / 2).attr("y", 22).attr("text-anchor", "middle").text("→ Annual research funding (log)");
+
+  const dotG = svg.append("g");
+  causes.forEach(c => {
+    const g = dotG.append("g").attr("class", "sc-dot").attr("transform", `translate(${x(c.vslCost)}, ${y(c.funding * 1_000_000)})`)
+      .on("mouseenter", (ev) => showVSLTip(ev, c))
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+    g.append("circle").attr("r", r(c.deaths)).attr("fill", c.color).attr("fill-opacity", 0.82).attr("stroke", "#fff").attr("stroke-opacity", 0.2);
+    g.append("text").attr("class", "sc-name").attr("text-anchor", "middle").attr("y", -r(c.deaths) - 4).text(c.name);
+  });
+}
+
+function showVSLTip(ev, c) {
+  const fundingPct = (c.fundingPerVSLDollar * 100);
+  tooltip.innerHTML = `
+    <h4 style="color:${c.color}">${c.name}</h4>
+    <div class="row"><span>Annual deaths</span><span>${d3.format(",")(c.deaths)}</span></div>
+    <div class="row"><span>Economic cost (VSL × deaths)</span><span>$${d3.format(",.2s")(c.vslCost).replace("G","B").replace("T","T")}</span></div>
+    <div class="row"><span>Annual funding</span><span>${fmt$(c.funding)}</span></div>
+    <div class="row muted"><span>Funding / VSL cost</span><span>${fundingPct < 0.01 ? fundingPct.toFixed(4) : fundingPct.toFixed(2)}%</span></div>
+    <div class="mismatch" style="color:${c.fundingPerVSLDollar >= 1 ? '#c62828' : '#2e7d32'}">
+      ${c.fundingPerVSLDollar >= 1 ? "Over-funded vs lives lost" : "Under-funded by " + (1 / c.fundingPerVSLDollar).toFixed(0) + "×"}
+    </div>
+  `;
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+function renderVSLBars() {
+  const container = document.getElementById("vslBars");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.fundingPerVSLDollar - a.fundingPerVSLDollar);
+  const maxLog = Math.log10(d3.max(sorted, d => d.fundingPerVSLDollar));
+  const minLog = Math.log10(d3.min(sorted, d => d.fundingPerVSLDollar));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.fundingPerVSLDollar) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const pct = d.fundingPerVSLDollar * 100;
+    const label = pct >= 10 ? pct.toFixed(0) + "%"
+                : pct >= 1  ? pct.toFixed(1) + "%"
+                : pct >= 0.01 ? pct.toFixed(2) + "%"
+                : pct.toFixed(4) + "%";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${fmt$(d.funding)} / $${d3.format(".2s")(d.vslCost).replace("G","B").replace("T","T")} VSL cost</span>
+        </div>
+      </div>
+      <div class="score">${label}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderVSLScatter();
+renderVSLBars();
+window.addEventListener("resize", renderVSLScatter);
+</script>
+
+</body>
+</html>

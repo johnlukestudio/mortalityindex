@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muertes, población y crecimiento poblacional anual de EE. UU., año por año, de 2015 a 2024. Un registro neutral de diez años con datos del CDC National Vital Statistics y las estimaciones Vintage 2024 del US Census Bureau." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-decade/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-decade/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-decade/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-decade/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Década: muertes, población y crecimiento de EE. UU. 2015–2024 — MortalityIndex" />
+<meta property="og:description" content="Diez años de totales de EE. UU., lado a lado: muertes (CDC NVSS), población (Census Vintage 2024) y crecimiento anual. Un registro neutral, sin encuadre." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-decade/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Década: muertes, población y crecimiento de EE. UU. 2015–2024 — MortalityIndex" />
+<meta name="twitter:description" content="Diez años de totales de EE. UU.: muertes, población y crecimiento anual. CDC NVSS + Census Vintage 2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Década: muertes, población y crecimiento de EE. UU. 2015–2024 — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .dec-chart-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 8px 10px;
+    margin-top: 10px;
+  }
+  .dec-chart-wrap svg { display: block; width: 100%; height: auto; }
+  .dec-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .dec-chart-wrap .axis path,
+  .dec-chart-wrap .axis line { stroke: #E4DED2; }
+  .dec-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .dec-chart-wrap .grid path { stroke: transparent; }
+
+  .dec-bar { transition: fill 0.15s; }
+  .dec-bar.deaths { fill: #C33A34; }
+  .dec-bar.deaths.provisional { fill: #C33A34; fill-opacity: 0.55; stroke: #C33A34; stroke-dasharray: 3,2; }
+  .dec-bar.pop { fill: #60A5FA; }
+  .dec-bar.growth.positive { fill: #34D399; }
+  .dec-bar.growth.low { fill: #A78BFA; }
+  .dec-bar.growth.provisional { fill-opacity: 0.7; stroke-dasharray: 3,2; }
+  .dec-bar:hover { fill: #1E1B18; }
+
+  .dec-value-label { fill: #3A342D; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .dec-year-label { fill: #8C8478; font-size: 11px; }
+  .dec-zero { stroke: #3a3e47; stroke-width: 1; }
+
+  .dec-ledger {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 14px 16px;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+  .dec-ledger table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .dec-ledger th, .dec-ledger td {
+    text-align: right; padding: 8px 10px;
+    border-bottom: 1px solid #15171e;
+  }
+  .dec-ledger th:first-child, .dec-ledger td:first-child { text-align: left; }
+  .dec-ledger thead th {
+    color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+    border-bottom: 1px solid #E4DED2;
+  }
+  .dec-ledger td { color: #f3f4f6; }
+  .dec-ledger td.year { color: #3A342D; font-weight: 700; }
+  .dec-ledger td.prov { color: #A78BFA; }
+  .dec-ledger tr:last-child td { border-bottom: none; }
+
+  .dec-source-note {
+    color: #8C8478; font-size: 12px; line-height: 1.55;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 740px) {
+    .dec-value-label { font-size: 10px; }
+    .dec-year-label { font-size: 10px; }
+    .dec-ledger table { font-size: 12px; }
+    .dec-ledger th, .dec-ledger td { padding: 6px 6px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-decade/#article",
+      "headline": "Muerte vs Década: muertes, población y crecimiento de EE. UU. 2015–2024",
+      "description": "Muertes, población y crecimiento poblacional anual de EE. UU., año por año, de 2015 a 2024. Un registro neutral de diez años con datos del CDC National Vital Statistics y las estimaciones Vintage 2024 del US Census Bureau.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-decade/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-decade/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Década: muertes, población y crecimiento de EE. UU. 2015–2024",
+          "item": "https://mortalityindex.com/es/death-vs-decade/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs &middot; La década</div>
+    <h1>Diez años de totales estadounidenses, <span class="mark">lado a lado</span>.</h1>
+    <p class="lede">Tres series temporales para Estados Unidos, de 2015 a 2024: el número de estadounidenses que murieron, la población residente al 1 de julio de cada año, y el cambio neto respecto al año anterior.</p>
+    <p class="lede small">
+      Muertes: CDC National Center for Health Statistics, tablas finales NVSR 2015&ndash;2023 y estimación provisional NCHS Vital Statistics Rapid Release 2024. Población: estimaciones nacionales US Census Bureau Vintage 2024 (2020&ndash;2024) y serie intercensal Vintage 2019 (2015&ndash;2019), población residente al 1 de julio de cada año. Crecimiento: diferencia entre estimaciones consecutivas de mitad de año al 1 de julio, que agrupa nacimientos, muertes y migración internacional neta en una sola cifra neta.
+    </p>
+  </header>
+
+  <!-- PANEL 1: Deaths -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en EE. UU., 2015&ndash;2024</h2>
+      <div class="sub">Muertes registradas de residentes de EE. UU., por año. 2024 es una estimación provisional del NCHS; todos los años anteriores son definitivos. El salto de la era COVID es el bloque 2020&ndash;2022.</div>
+    </div>
+    <div class="dec-chart-wrap">
+      <svg id="deathsChart" aria-label="Muertes en EE. UU. por año, de 2015 a 2024"></svg>
+    </div>
+  </div>
+
+  <p class="lede small">Sin encuadre, sin proporciones, sin comentario, solo el registro. Los tres paneles comparten un eje X, así que cualquier año se alinea entre Muertes, Población y Crecimiento.</p>
+
+  <!-- PANEL 2: Population -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Población residente de EE. UU., 2015&ndash;2024</h2>
+      <div class="sub">Estimación de mitad de año del Census Bureau al 1 de julio. 2020&ndash;2024 son estimaciones nacionales Vintage 2024; 2015&ndash;2019 son intercensales Vintage 2019. La serie supera los 340 millones por primera vez en 2024.</div>
+    </div>
+    <div class="dec-chart-wrap">
+      <svg id="popChart" aria-label="Población residente de EE. UU. por año, de 2015 a 2024"></svg>
+    </div>
+  </div>
+
+  <!-- PANEL 3: Growth -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cambio poblacional anual, 2016&ndash;2024</h2>
+      <div class="sub">Cambio neto respecto a la estimación anterior al 1 de julio. Reúne nacimientos, muertes y migración internacional neta en una sola cifra. 2015 no tiene barra porque requiere una base de 2014, fuera del rango.</div>
+    </div>
+    <div class="dec-chart-wrap">
+      <svg id="growthChart" aria-label="Cambio poblacional anual de EE. UU., de 2016 a 2024"></svg>
+    </div>
+  </div>
+
+  <!-- LEDGER TABLE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El registro</h2>
+      <div class="sub">Los mismos diez años en forma de tabla. El crecimiento es el cambio interanual en la estimación de población de mitad de año del Census Bureau.</div>
+    </div>
+    <div class="dec-ledger">
+      <table id="ledgerTable">
+        <thead>
+          <tr>
+            <th>Año</th>
+            <th>Muertes en EE. UU.</th>
+            <th>Población de EE. UU. (1 jul)</th>
+            <th>Crecimiento anual</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="dec-source-note">
+      Muertes 2015&ndash;2023 de las tablas finales CDC NVSS (NVSR 66/6, 68/9, 70/9, 71/5, 72/10, 73/3, 74/x). Muertes 2024 provisionales del NCHS VSRR a comienzos de 2026, sujetas a revisión. Cifras de población del US Census Bureau; 2020&ndash;2024 usan Vintage 2024 (publicado en dic. de 2024), 2015&ndash;2019 usan los intercensales Vintage 2019 que concilian los recuentos decenales de 2010 y 2020. El crecimiento de un año dado es población(A) &minus; población(A&minus;1); el crecimiento de 2020 atraviesa la fecha censal de abril de 2020, así que la revisión intercensal y la metodología Vintage 2024 producen una pequeña discontinuidad en ese límite.
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Vistas relacionadas</h2>
+      <div class="sub">Otras formas de ver los mismos diez años</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/death-vs-population-growth/" style="--dv-accent:#3B82F6;">
+        <div class="dv-kicker">Un año, desglosado</div>
+        <div class="dv-title">Muerte vs <strong>Crecimiento poblacional</strong></div>
+        <div class="dv-thesis">Una cascada de un solo año: cómo nacimientos, muertes y migración se suman al crecimiento neto de EE. UU. en 2023.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-births/" style="--dv-accent:#10B981;">
+        <div class="dv-kicker">Comienzo y final</div>
+        <div class="dv-title">Muerte vs <strong>Nacimientos</strong></div>
+        <div class="dv-thesis">El registro anual de vidas estadounidenses que empiezan y terminan, causa por causa.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+      <a class="dv-card" href="/replacement/" style="--dv-accent:#0F8A3D;">
+        <div class="dv-kicker">Nacimientos vs la línea de 2,1</div>
+        <div class="dv-title">El <strong>Mapa de reemplazo</strong></div>
+        <div class="dv-thesis">Qué países se están reproduciendo a sí mismos y cuáles no, un mapa mundial de fecundidad frente a 2,1.</div>
+        <div class="dv-arrow">ABRIR &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:decade");
+renderFooter();
+renderLateralNav("lateralNav", "decade");
+
+// ------------------------------------------------------------------
+// Data: US deaths and population, 2015-2024
+//   Deaths:     CDC NVSS final (2015-2023) + NCHS VSRR provisional (2024)
+//   Population: US Census Bureau Vintage 2024 (2020-2024)
+//               + Vintage 2019 intercensals (2015-2019), July 1 midyear
+// ------------------------------------------------------------------
+const decadeData = [
+  { year: 2015, deaths: 2712630, pop: 320635163 },
+  { year: 2016, deaths: 2744248, pop: 322941311 },
+  { year: 2017, deaths: 2813503, pop: 324985539 },
+  { year: 2018, deaths: 2839205, pop: 326687501 },
+  { year: 2019, deaths: 2854838, pop: 328239523 },
+  { year: 2020, deaths: 3383729, pop: 331577720 },
+  { year: 2021, deaths: 3464231, pop: 332099760 },
+  { year: 2022, deaths: 3279857, pop: 334017321 },
+  { year: 2023, deaths: 3090964, pop: 336806231 },
+  { year: 2024, deaths: 3072039, pop: 340110988, provisional: true }
+];
+
+// Derive year-over-year population change.
+decadeData.forEach((d, i) => {
+  d.growth = i === 0 ? null : d.pop - decadeData[i - 1].pop;
+});
+
+const fmtInt = d3.format(",");
+const fmtMil = n => (n / 1e6).toFixed(2) + "M";
+const fmtGrowth = n => {
+  if (n == null) return "n/d";
+  const sign = n < 0 ? "−" : "+";
+  return sign + d3.format(",")(Math.abs(n));
+};
+// `tooltip` is already declared globally in viz.js, reuse it here.
+
+// ------------------------------------------------------------------
+// Generic year-bar renderer
+// ------------------------------------------------------------------
+function drawBarPanel({ svgId, data, valueKey, colorClass, tooltipFn, valueLabelFn, yTickFormat, padTop = 1.12, allowNegative = false }) {
+  const svg = d3.select(svgId);
+  svg.selectAll("*").remove();
+  const wrap = svg.node().parentElement;
+  const W = wrap.clientWidth || 800;
+  const H = 340;
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("preserveAspectRatio", "xMidYMid meet");
+
+  const margin = { top: 28, right: 16, bottom: 42, left: 66 };
+  const iw = W - margin.left - margin.right;
+  const ih = H - margin.top - margin.bottom;
+
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleBand()
+    .domain(decadeData.map(d => d.year))
+    .range([0, iw])
+    .padding(0.22);
+
+  const values = data.map(d => d[valueKey]).filter(v => v != null);
+  const maxVal = d3.max(values);
+  const minVal = d3.min(values);
+  const yDomain = allowNegative && minVal < 0
+    ? [Math.min(0, minVal * 1.1), maxVal * padTop]
+    : [0, maxVal * padTop];
+  const y = d3.scaleLinear().domain(yDomain).range([ih, 0]);
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(""));
+
+  // Zero line (only visible if domain includes 0 and we allow negatives)
+  if (allowNegative && yDomain[0] < 0) {
+    g.append("line")
+      .attr("class", "dec-zero")
+      .attr("x1", 0).attr("x2", iw)
+      .attr("y1", y(0)).attr("y2", y(0));
+  }
+
+  // Bars
+  g.selectAll(".dec-bar")
+    .data(data.filter(d => d[valueKey] != null))
+    .join("rect")
+    .attr("class", d => `dec-bar ${colorClass(d)}${d.provisional ? " provisional" : ""}`)
+    .attr("x", d => x(d.year))
+    .attr("width", x.bandwidth())
+    .attr("y", d => d[valueKey] >= 0 ? y(d[valueKey]) : y(0))
+    .attr("height", d => Math.abs(y(d[valueKey]) - y(0)))
+    .on("mousemove", (event, d) => {
+      tooltip.innerHTML = tooltipFn(d);
+      tooltip.style.display = "block";
+      tooltip.style.left = (event.pageX + 12) + "px";
+      tooltip.style.top = (event.pageY + 12) + "px";
+    })
+    .on("mouseleave", () => { tooltip.style.display = "none"; });
+
+  // Value labels above bars
+  g.selectAll(".dec-value-label")
+    .data(data.filter(d => d[valueKey] != null))
+    .join("text")
+    .attr("class", "dec-value-label")
+    .attr("x", d => x(d.year) + x.bandwidth() / 2)
+    .attr("y", d => (d[valueKey] >= 0 ? y(d[valueKey]) : y(0)) - 6)
+    .text(valueLabelFn);
+
+  // X axis
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).tickFormat(d3.format("d")))
+    .selectAll("text")
+    .attr("class", "dec-year-label");
+
+  // Y axis
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(5).tickFormat(yTickFormat));
+}
+
+// ------------------------------------------------------------------
+// Panel 1: Deaths
+// ------------------------------------------------------------------
+function drawDeaths() {
+  drawBarPanel({
+    svgId: "#deathsChart",
+    data: decadeData,
+    valueKey: "deaths",
+    colorClass: () => "deaths",
+    tooltipFn: d => `<b>${d.year}</b><br>${fmtInt(d.deaths)} muertes en EE. UU.${d.provisional ? "<br><span style='color:#A78BFA'>provisional</span>" : ""}`,
+    valueLabelFn: d => fmtMil(d.deaths),
+    yTickFormat: d => (d / 1e6).toFixed(1) + "M"
+  });
+}
+
+// ------------------------------------------------------------------
+// Panel 2: Population
+// ------------------------------------------------------------------
+function drawPop() {
+  drawBarPanel({
+    svgId: "#popChart",
+    data: decadeData,
+    valueKey: "pop",
+    colorClass: () => "pop",
+    tooltipFn: d => `<b>${d.year}</b><br>${fmtInt(d.pop)} residentes de EE. UU.<br><span style='color:#8C8478'>Estimación de mitad de año del Census Bureau</span>`,
+    valueLabelFn: d => (d.pop / 1e6).toFixed(1) + "M",
+    yTickFormat: d => (d / 1e6).toFixed(0) + "M",
+    padTop: 1.05
+  });
+}
+
+// ------------------------------------------------------------------
+// Panel 3: Annual growth
+// ------------------------------------------------------------------
+function drawGrowth() {
+  const classify = d => {
+    if (d.growth == null) return "growth";
+    if (d.growth < 1000000) return "growth low";
+    return "growth positive";
+  };
+  drawBarPanel({
+    svgId: "#growthChart",
+    data: decadeData,
+    valueKey: "growth",
+    colorClass: classify,
+    tooltipFn: d => `<b>${d.year}</b><br>${fmtGrowth(d.growth)} vs ${d.year - 1}<br><span style='color:#8C8478'>Interanual del Census Bureau</span>`,
+    valueLabelFn: d => {
+      const n = d.growth;
+      if (n >= 1e6) return "+" + (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return "+" + Math.round(n / 1e3) + "k";
+      return fmtGrowth(n);
+    },
+    yTickFormat: d => d >= 1e6 ? (d / 1e6).toFixed(1) + "M" : (d / 1e3).toFixed(0) + "k",
+    allowNegative: true
+  });
+}
+
+// ------------------------------------------------------------------
+// Ledger table
+// ------------------------------------------------------------------
+function drawLedger() {
+  const tbody = d3.select("#ledgerTable tbody");
+  tbody.selectAll("*").remove();
+  decadeData.forEach(d => {
+    const row = tbody.append("tr");
+    row.append("td").attr("class", "year").text(d.year);
+    row.append("td")
+      .attr("class", d.provisional ? "prov" : "")
+      .text(fmtInt(d.deaths) + (d.provisional ? "  (prov.)" : ""));
+    row.append("td").text(fmtInt(d.pop));
+    row.append("td").text(d.growth == null ? ", " : fmtGrowth(d.growth));
+  });
+}
+
+// ------------------------------------------------------------------
+// Render + resize
+// ------------------------------------------------------------------
+function drawAll() {
+  drawDeaths();
+  drawPop();
+  drawGrowth();
+  drawLedger();
+}
+drawAll();
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawAll, 120);
+});
+</script>
+</body>
+</html>

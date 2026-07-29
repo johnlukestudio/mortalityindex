@@ -1,0 +1,206 @@
+# Shared interface strings (nav + footer)
+
+These appear on every page (injected by `viz.js`). Translate once; they feed the shared i18n dictionary, not per-page files.
+
+### Top navigation
+
+- Home
+- Death vs
+- Diseases
+- Crime
+- Deep Dives
+- Search
+- All comparisons
+
+### Menu section headers
+
+- The narrative gap
+- History
+- Quiet killers
+- Economic footprint
+- Demographics
+- Who dies young
+- Geography
+- Inequality
+- Time patterns
+- Climate
+- Transport
+- Subtype dissections
+- Cross-cutting analyses
+- Maps and scope
+- Violent crime
+- Property crime
+- Drugs
+- System & enforcement
+- Chronic disease
+- Injury & violence
+- Mortality & cause of death
+- Funding, spending, economic value
+- Media coverage
+- Population & demography
+
+### Menu items (label — description)  ·  157 items
+
+- Funding — what we fund vs what kills us
+- News Coverage — what the media shows vs what kills
+- Money vs Media — 3-way: deaths, $, coverage
+- Treatment Cost — research dollars vs patient cost
+- Vaccination — 4M lives saved, 1.5M still lost
+- Flu — 12–52k US deaths a year, 15 seasons
+- The Anomalies — every cause ranked by mismatch
+- 1900 vs Today — infections then, chronic now
+- Excess Mortality — still above pre-COVID baseline
+- Air Pollution — ~107k US PM2.5 deaths a year
+- Alcohol — 178k US deaths, CDC ARDI
+- Obesity — 42.4% adults, ~300k excess deaths
+- Loneliness — 29% mortality risk, Holt-Lunstad
+- Medical Error — 80k-250k US estimates
+- Tobacco — 480k US deaths, still #1 preventable
+- Sleep Deprivation — short sleep and mortality
+- Medical Spend — dollars spent dying
+- Value of a Life — the economic cost of each cause
+- Lost Earnings — working years forgone, by cause
+- Tax Revenue Lost — the Treasury hole each cause leaves
+- End-of-Life Care — Medicare in the final 12 months
+- Federal Spending — research $ vs the rest of the budget
+- Pharma Revenue — who profits from each cause
+- Workplace — 5,283 US on-the-job deaths, BLS CFOI
+- Insurance — what the actuaries actually pay
+- DALYs — suffering, not just death
+- New Births — lives starting vs ending
+- Abortion — 1.03M vs 3.6M (US 2023)
+- Population Growth — net change after every death
+- The Decade — 2015–2024: deaths, population, growth
+- Gender — men and women die from different things
+- Replacement Map — fertility above and below 2.1
+- The Atlas — seven global overlays, one map
+- Children — firearms #1 killer 1-19 since 2020
+- Maternal — worst in developed world
+- Infant — 5.6 per 1k, 2x OECD peer avg
+- Country — Japan 85y vs Nigeria 55y, the world gap
+- County — Summit CO 86.8y vs Oglala Lakota 66.8y
+- State — MS 1,107 vs HI 648 per 100k
+- ZIP Code — 30-year gaps inside US cities
+- Rural vs Urban — rural 20% higher mortality
+- Income — Chetty: 14.6-year gap, top 1% vs bottom
+- Education — BA = +5 years of life at 25
+- Insurance Status — ~30k uninsured deaths a year
+- Time of Day — when Americans actually die
+- Day of Week — Monday MI spike, Sat MVC peak
+- Season — winter peaks, spring suicide
+- Holidays — NYE, July 4, Thanksgiving spikes
+- Heat — #1 weather killer in the US
+- Wildfire Smoke — ~6k US deaths a year
+- Pedestrian — 7,522 deaths, 40-year high
+- Mode of Transport — motorcycle vs airline: 3,000x gap
+- Cancer Subtypes — inside the 619k cancer deaths
+- Heart Disease Subtypes — 695k heart deaths, broken open
+- Overdose Subtypes — fentanyl, meth, cocaine, benzos
+- Firearm Deaths — 58% suicide, 38% homicide
+- The 20-Year Obituary — US causes 2004 vs 2022, ranked
+- Policy Reversibility — curves that bent on a signed law
+- Most Dangerous Countries — homicide + road deaths, per nation
+- Causes by Country — what kills you, by income level
+- Leading Cause by State — heart disease in 41, cancer in 10
+- The Replacement Map — which populations are shrinking
+- The Atlas — 7 overlays on one world map
+- Data Coverage — every source, every known gap
+- Homicide — 19,800 US deaths · 4–8× peer countries
+- Aggravated assault — NM 587 vs ME 55 · 10.7× state gap · UCR 2024
+- Robbery — DC 481 vs ID 7 · 69× state gap · UCR 2024
+- Rape / sexual assault — AK 122 vs DE 15.7 · reported rates, UCR 2024
+- Firearm deaths — 47k · homicide + suicide + accidents · cross-listed
+- Burglary — ~270 per 100k · down ~84% since 1980
+- Motor-vehicle theft — ~283 per 100k · +29% from 2019 · Hyundai-Kia surge
+- Drug offenses — ~1.5M arrests/yr · ~85% possession
+- Drug overdose — 105k · T36–T50 · fentanyl era
+- Incarceration rate — 542 per 100k · highest of any major democracy
+- Heart disease — 702k · ICD I20–I25 · #1 in 43 states
+- Cancer — 609k · ICD C00–D48 · #1 in 8 states
+- Stroke — 162k · ICD I60–I69 · highest in the Stroke Belt
+- Alzheimer's — 120k · ICD G30 · fastest-rising killer
+- Diabetes — 103k · ICD E10–E14 · quiet pandemic
+- COPD — 148k · long-term lung disease · the smoking legacy
+- Drug overdose — 105k · T36–T50 · the fentanyl era
+- Suicide — 49k · X60–X84 · highest in the Mountain West
+- Firearm deaths — 47k · W32–W34, X72–X74 · the US anomaly
+- Motor-vehicle — 43k · V01–V99 · rural roads kill more
+- The Anomalies — Every cause ranked by coverage mismatch
+- The 20-Year Obituary — US causes 2004 vs 2022, ranked by change
+- Policy Reversibility — Mortality curves that bent on a signed law
+- Cancer Subtypes — Inside the 619,000 US cancer deaths
+- Heart Disease Subtypes — 695k heart deaths, broken open by ICD-10
+- Overdose Subtypes — Fentanyl, meth, cocaine, benzos by drug class
+- Firearm Deaths — 58% suicide, 38% homicide, 1% accident
+- The Replacement Map — Fertility above and below 2.1
+- The Atlas — Global overlays on one world map
+- Data Coverage — Every source, every known gap
+- Death vs News — Share of deaths vs share of coverage
+- Death vs Funding — Research dollars per American life lost
+- Money vs Media — The 3-way map: deaths, $, coverage
+- Death vs Treatment — Research $ vs per-patient cost
+- Death vs Medical Spend — Total US spend per cause
+- Death vs Value of Life — Statistical value of a life, per cause
+- Death vs Lost Earnings — Working years lost by cause
+- Death vs Taxes — Treasury revenue forgone
+- Death vs End-of-Life — Medicare in the last 12 months
+- Death vs Federal Spending — NIH $48B vs the rest of the budget
+- Death vs Pharma — Who profits from each cause
+- Death vs Workplace — BLS CFOI on-the-job deaths
+- Death vs Insurance — $82B life insurance payouts
+- Death vs DALYs — Suffering + death combined
+- All diseases — Every cause as a card, ranked by US deaths
+- Heart disease — The #1 killer in 43 states + DC
+- Cancer — #1 killer in 8 Western & Northern states
+- Stroke — The Stroke Belt and global burden
+- Alzheimer's — The fastest-rising cause of death
+- Diabetes — 103,000 US deaths, quietly
+- COPD — Long-term lung disease, mapped
+- Drug overdose — Appalachia, the coasts, fentanyl
+- Suicide — Mountain West cluster, global gap
+- Firearm deaths — Why the US is the outlier
+- Motor-vehicle — Rural roads kill more than urban
+- Death vs Vaccination — 4 to 19 shots, 87% under-5 mortality drop
+- Death vs Flu — 15 seasons: 12k to 52k US deaths a year
+- Death vs Births — US 3.1M deaths vs 3.6M births
+- Death vs Gender — Men and women die from different things
+- Death vs Population Growth — Natural increase vs immigration
+- Death vs The Decade — 2015–2024: deaths, population, growth
+- Death vs Abortion — 1.03M US abortions / 73M worldwide
+- The Atlas — Global overlays: mortality, pollution, wealth
+- All crimes — Crime pages index
+- Home — Live world death counter
+- All comparisons — Every 'Death vs' lens, one page
+- Death vs Air Pollution — ~107,000 US PM2.5 deaths a year
+- Death vs Alcohol — 178,000 US deaths, CDC ARDI
+- Death vs Obesity — 42% adults, ~300,000 excess deaths
+- Death vs Loneliness — 29% mortality risk
+- Death vs Medical Error — 80k to 250k estimated US deaths
+- Death vs Tobacco — 480k deaths, still #1 preventable
+- Death vs Sleep — Sleep deprivation and mortality
+- Death vs County — Summit CO 86.8y vs Oglala Lakota 66.8y
+- Death vs State — MS 1,107 vs HI 648 per 100k
+- Death vs ZIP Code — 30-year gaps inside US cities
+- Death vs Rural — Rural 20% higher mortality
+- Death vs Income — 14.6-year top-1% vs bottom-1% gap
+- Death vs Education — BA = +5 years of life at age 25
+- Death vs Insurance Status — ~30k annual uninsured deaths
+- Death vs Children — Firearms #1 killer of US kids
+- Death vs Maternal — Worst maternal mortality in OECD
+- Death vs Infant — 5.6 per 1,000, 2x OECD average
+- Death vs 1900 — Infections then, chronic now
+- Death vs Excess — Still above pre-COVID baseline
+- Death vs Time of Day — When Americans die
+- Death vs Day of Week — Monday MI spike
+- Death vs Season — Winter peak, spring suicide
+- Death vs Holidays — NYE, July 4, Thanksgiving
+- Death vs Heat — #1 US weather killer
+- Death vs Wildfire Smoke — ~6,000 US deaths a year
+- Death vs Pedestrian — 7,522 deaths, 40-year high
+- Death vs Mode — Motorcycle vs airline: 3,000x gap
+
+### Footer
+
+- **Links:** Home · Manifesto · Comparisons · Diseases · Crime · Atlas · Anomalies · All pages · Sources
+- **Note:** © [year] MortalityIndex · Primary data: CDC, WHO, UN, NIH, IHME · A data-journalism project, not medical advice.
+- **Studio:** Built by John Luke Studio

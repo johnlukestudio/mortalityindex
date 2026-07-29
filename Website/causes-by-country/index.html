@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where you're born decides what kills you. Pick a country and see the leading causes of death for countries at its income level, from the WHO Global Health Estimates. Communicable disease dominates the poorest countries; chronic disease dominates the richest." />
+<link rel="canonical" href="https://mortalityindex.com/causes-by-country/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/causes-by-country/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/causes-by-country/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/causes-by-country/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Where you're born decides what kills you — MortalityIndex" />
+<meta property="og:description" content="The leading causes of death, by country income level. Infection kills the poor; chronic disease kills the rich. WHO Global Health Estimates." />
+<meta property="og:url" content="https://mortalityindex.com/causes-by-country/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-causes-by-country.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Where you're born decides what kills you — MortalityIndex" />
+<meta name="twitter:description" content="Leading causes of death by country income level. WHO Global Health Estimates, 2019." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-causes-by-country.png?v=1" />
+<title>Where you're born decides what kills you — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* ---- Causes by country (page-specific) ---- */
+  .cbc-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+              margin: 4px 0 0; }
+  .cbc-pick label { font-family: var(--grotesque); font-size: 13px; font-weight: 600;
+              letter-spacing: 0.02em; color: var(--ink-medium); }
+  .cbc-select { position: relative; max-width: 100%; min-width: 0; }
+  .cbc-select select {
+    appearance: none; -webkit-appearance: none;
+    font-family: var(--display); font-weight: 600; font-size: 22px; letter-spacing: -0.01em;
+    color: var(--ink); background: var(--paper-warm);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 46px 10px 22px; cursor: pointer; line-height: 1.1;
+    box-sizing: border-box; max-width: 100%;
+  }
+  @media (max-width: 480px) {
+    .cbc-pick { width: 100%; }
+    .cbc-select { flex: 1 1 100%; }
+    .cbc-select select { width: 100%; font-size: 18px; padding: 10px 40px 10px 16px; }
+  }
+  .cbc-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cbc-select::after {
+    content: "\25BE"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: var(--accent); font-size: 14px;
+  }
+
+  /* selected-country hero profile */
+  .cbc-profile { border: 1px solid var(--line); background: var(--paper-warm);
+                 margin-top: 22px; padding: 26px 28px 30px; }
+  .cbc-prof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px;
+                   padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .cbc-prof-tier { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2.6vw, 30px);
+                   letter-spacing: -0.02em; color: var(--ink); }
+  .cbc-prof-tier .em { color: var(--accent); }
+  .cbc-prof-sum { font-family: var(--grotesque); font-size: 13px; color: var(--ink-medium);
+                  margin-left: auto; }
+
+  .cbc-list { list-style: none; margin: 0; padding: 0; }
+  .cbc-item { display: grid; grid-template-columns: 30px 10px 1fr auto; align-items: center;
+              gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .cbc-item:last-child { border-bottom: none; }
+  .cbc-rank { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--muted);
+              font-feature-settings: "tnum" 1; text-align: right; }
+  .cbc-swatch { width: 10px; height: 24px; flex: none; }
+  .cbc-cause { font-family: var(--grotesque); font-size: 16px; color: var(--ink); line-height: 1.2; }
+  .cbc-tag { font-family: var(--grotesque); font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+             text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+  /* legend */
+  .cbc-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 22px 2px 0; }
+  .cbc-leg { display: inline-flex; align-items: center; gap: 8px; font-family: var(--grotesque);
+             font-size: 12.5px; color: var(--ink-medium); }
+  .cbc-leg .sw { width: 12px; height: 12px; flex: none; }
+
+  /* four-column comparison matrix */
+  .cbc-matrix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+                background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+  .cbc-col { background: var(--paper); padding: 18px 16px 16px; }
+  .cbc-col.on { background: var(--paper-warm); box-shadow: inset 0 0 0 2px var(--accent); }
+  .cbc-col h3 { font-family: var(--grotesque); font-size: 12px; font-weight: 700;
+                letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+                margin: 0 0 4px; }
+  .cbc-col .mix { font-family: var(--grotesque); font-size: 11.5px; color: var(--muted);
+                 margin: 0 0 14px; line-height: 1.4; }
+  .cbc-mrow { display: grid; grid-template-columns: 16px 6px 1fr; align-items: center;
+              gap: 8px; padding: 5px 0; }
+  .cbc-mrank { font-family: var(--grotesque); font-size: 11px; color: var(--muted); text-align: right;
+               font-feature-settings: "tnum" 1; }
+  .cbc-mbar { width: 6px; height: 16px; flex: none; }
+  .cbc-mcause { font-family: var(--grotesque); font-size: 12.5px; color: var(--ink-soft);
+                line-height: 1.25; }
+  @media (max-width: 900px) { .cbc-matrix { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) {
+    .cbc-matrix { grid-template-columns: 1fr; }
+    .cbc-prof-sum { margin-left: 0; width: 100%; }
+    .cbc-item { grid-template-columns: 26px 10px 1fr; }
+    .cbc-tag { grid-column: 3; grid-row: 2; }
+  }
+
+  .cbc-source { font-family: var(--grotesque); font-size: 12px; color: var(--muted);
+                margin: 16px 2px 0; line-height: 1.55; }
+  .cbc-source a { color: var(--ink-medium); }
+
+  details.cbc-data { margin: 6px 0 0; border-top: 1px solid var(--line); }
+  details.cbc-data > summary { cursor: pointer; list-style: none; padding: 16px 2px;
+    font-family: var(--grotesque); font-size: 13px; font-weight: 600; color: var(--ink-medium);
+    display: flex; align-items: center; gap: 8px; }
+  details.cbc-data > summary::-webkit-details-marker { display: none; }
+  details.cbc-data > summary::before { content: "+"; font-size: 16px; color: var(--accent); }
+  details.cbc-data[open] > summary::before { content: "\2013"; }
+  .cbc-classlist { columns: 4; column-gap: 28px; font-family: var(--grotesque); font-size: 12.5px;
+                   color: var(--ink-soft); margin: 0 2px 20px; line-height: 1.7; }
+  .cbc-classlist .g { display: block; break-inside: avoid; margin-bottom: 14px; }
+  .cbc-classlist .g b { display: block; color: var(--ink); font-size: 11px; letter-spacing: 0.06em;
+                        text-transform: uppercase; margin-bottom: 4px; }
+  @media (max-width: 820px) { .cbc-classlist { columns: 2; } }
+  @media (max-width: 480px) { .cbc-classlist { columns: 1; } }
+
+  .cbc-related { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 8px; }
+  .cbc-related a { background: var(--paper); padding: 20px; text-decoration: none; transition: background 0.15s; }
+  .cbc-related a:hover { background: var(--paper-warm); }
+  .cbc-related .rl { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink);
+                     letter-spacing: -0.01em; }
+  .cbc-related .rd { font-family: var(--grotesque); font-size: 12.5px; color: var(--muted);
+                     margin-top: 4px; line-height: 1.5; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/causes-by-country/#article",
+      "headline": "Where you're born decides what kills you",
+      "description": "Where you're born decides what kills you. Pick a country and see the leading causes of death for countries at its income level, from the WHO Global Health Estimates. Communicable disease dominates the poorest countries; chronic disease dominates the richest.",
+      "image": "https://mortalityindex.com/og/og-causes-by-country.png",
+      "inLanguage": "en",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/causes-by-country/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/causes-by-country/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Where you're born decides what kills you",
+          "item": "https://mortalityindex.com/causes-by-country/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Primary"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">The world · Cause of death</div>
+    <h1>Where you're born decides what <span class="mark">kills</span> you.</h1>
+    <p class="lede">The same body fails in wildly different ways depending on the wealth of the country around it.</p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Pick a country</h2>
+      <div class="sub">See the leading causes of death for countries at its income level, ranked, and colored by kind.</div>
+    </div>
+    <div class="cbc-pick">
+      <label for="cbcCountry">Country</label>
+      <div class="cbc-select">
+        <select id="cbcCountry" aria-label="Choose a country"></select>
+      </div>
+    </div>
+
+    <div class="cbc-profile" id="cbcProfile"></div>
+    <div class="cbc-legend" id="cbcLegend"></div>
+    <div class="cbc-source">
+      Source: WHO Global Health Estimates, top 10 causes of death, 2019. Grouped by World Bank income classification (2020). The chart shows the profile for countries at the selected country's income level, not that single country's own figures. <a href="/coverage/">How we handle data &rarr;</a>
+    </div>
+  </div>
+
+  <p class="lede small">
+    In the poorest countries, most people still die of things the rich world has largely defeated: infection in the
+    first weeks of life, pneumonia, diarrhoea, malaria, tuberculosis, HIV. As national income rises, those causes fall
+    away and are replaced by the slow, chronic diseases of long lives: heart disease, stroke, dementia, cancer,
+    diabetes. It is the clearest single pattern in global health, and it means the leading cause of death is less a fact
+    about a body than a fact about a bank account. The gradient below runs left to right, from the poorest countries to
+    the richest, and you can watch infection give way to chronic disease as it goes.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The whole gradient, side by side</h2>
+      <div class="sub">Top 10 causes of death for each World Bank income group, 2019. Green is infectious, blue is chronic, rust is injury.</div>
+    </div>
+    <div class="cbc-matrix" id="cbcMatrix"></div>
+    <div class="cbc-source">
+      Source: WHO Global Health Estimates, 2019 (World Bank 2020 income classification). Low-income countries carry six infectious causes in their top 10; high-income countries carry one. Road injury sits in the top 10 of every income group except the richest.
+    </div>
+  </div>
+
+  <p class="lede small">
+    Two causes appear in all four columns: ischaemic heart disease and stroke. Everything else moves. Lower
+    respiratory infections is the last infectious disease to leave the list, hanging on even in the richest countries.
+    Road injury drops out only at the top. And the diseases of age, Alzheimer's, kidney disease, colon cancer, appear
+    solely where people now live long enough to reach them.
+  </p>
+
+  <details class="cbc-data">
+    <summary>Which countries sit in each income group</summary>
+    <div class="cbc-classlist" id="cbcClasslist"></div>
+  </details>
+
+  <div class="chart-title" style="margin-top:8px">
+    <h2>Keep going</h2>
+    <div class="sub">More of the world, mapped by how it dies.</div>
+  </div>
+  <nav class="cbc-related" aria-label="Related pages">
+    <a href="/dangerous-countries/"><div class="rl">Most dangerous countries &rarr;</div><div class="rd">Homicide and road deaths, per nation.</div></a>
+    <a href="/death-vs-1900/"><div class="rl">1900 vs today &rarr;</div><div class="rd">The same transition, across time instead of income.</div></a>
+    <a href="/atlas/"><div class="rl">The Atlas &rarr;</div><div class="rd">Seven global overlays on one world map.</div></a>
+    <a href="/death-vs-infant/"><div class="rl">Infant mortality &rarr;</div><div class="rd">Where the first weeks of life are still deadly.</div></a>
+  </nav>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:causes-by-country");
+renderFooter();
+
+// ---- WHO Global Health Estimates 2019: top 10 causes by income group ----
+// Category: N = noncommunicable (chronic), C = communicable (infectious), I = injury.
+const CAT = {
+  N: { label: "Chronic (noncommunicable)", tag: "chronic",      color: "#4C5D6E" },
+  C: { label: "Infectious (communicable)", tag: "infectious",   color: "#5B7F53" },
+  I: { label: "Injury",                    tag: "injury",       color: "#B4562F" }
+};
+
+const GROUPS = {
+  low: { key: "low", label: "Low-income", causes: [
+    ["Neonatal conditions","C"], ["Lower respiratory infections","C"], ["Ischaemic heart disease","N"],
+    ["Stroke","N"], ["Diarrhoeal diseases","C"], ["Malaria","C"], ["Road injury","I"],
+    ["Tuberculosis","C"], ["HIV/AIDS","C"], ["Cirrhosis of the liver","N"] ] },
+  lowermid: { key: "lowermid", label: "Lower-middle-income", causes: [
+    ["Ischaemic heart disease","N"], ["Stroke","N"], ["Neonatal conditions","C"],
+    ["Chronic obstructive pulmonary disease","N"], ["Lower respiratory infections","C"],
+    ["Diarrhoeal diseases","C"], ["Tuberculosis","C"], ["Cirrhosis of the liver","N"],
+    ["Diabetes mellitus","N"], ["Road injury","I"] ] },
+  uppermid: { key: "uppermid", label: "Upper-middle-income", causes: [
+    ["Ischaemic heart disease","N"], ["Stroke","N"], ["Chronic obstructive pulmonary disease","N"],
+    ["Trachea, bronchus & lung cancers","N"], ["Lower respiratory infections","C"],
+    ["Diabetes mellitus","N"], ["Hypertensive heart disease","N"],
+    ["Alzheimer's & other dementias","N"], ["Stomach cancer","N"], ["Road injury","I"] ] },
+  high: { key: "high", label: "High-income", causes: [
+    ["Ischaemic heart disease","N"], ["Alzheimer's & other dementias","N"], ["Stroke","N"],
+    ["Trachea, bronchus & lung cancers","N"], ["Chronic obstructive pulmonary disease","N"],
+    ["Lower respiratory infections","C"], ["Colon & rectum cancers","N"], ["Kidney diseases","N"],
+    ["Hypertensive heart disease","N"], ["Diabetes mellitus","N"] ] }
+};
+const GROUP_ORDER = ["low", "lowermid", "uppermid", "high"];
+
+// Country -> World Bank income group (2020 classification, matching the WHO fact sheet).
+// Borderline / recently-reclassified economies are omitted rather than guessed.
+const COUNTRIES = {
+  "Afghanistan":"low","Burkina Faso":"low","Central African Republic":"low","Chad":"low",
+  "DR Congo":"low","Ethiopia":"low","Haiti":"low","Liberia":"low","Madagascar":"low","Malawi":"low",
+  "Mali":"low","Mozambique":"low","Niger":"low","North Korea":"low","Rwanda":"low","Sierra Leone":"low",
+  "Somalia":"low","South Sudan":"low","Syria":"low","Uganda":"low","Yemen":"low",
+  "Angola":"lowermid","Bangladesh":"lowermid","Bolivia":"lowermid","Cambodia":"lowermid",
+  "Cameroon":"lowermid","Egypt":"lowermid","El Salvador":"lowermid","Ghana":"lowermid",
+  "Honduras":"lowermid","India":"lowermid","Ivory Coast":"lowermid","Kenya":"lowermid",
+  "Morocco":"lowermid","Myanmar":"lowermid","Nepal":"lowermid","Nicaragua":"lowermid",
+  "Nigeria":"lowermid","Pakistan":"lowermid","Philippines":"lowermid","Senegal":"lowermid",
+  "Sri Lanka":"lowermid","Tanzania":"lowermid","Tunisia":"lowermid","Ukraine":"lowermid",
+  "Vietnam":"lowermid","Zambia":"lowermid","Zimbabwe":"lowermid",
+  "Argentina":"uppermid","Belarus":"uppermid","Brazil":"uppermid","Bulgaria":"uppermid",
+  "China":"uppermid","Colombia":"uppermid","Cuba":"uppermid","Dominican Republic":"uppermid",
+  "Ecuador":"uppermid","Guatemala":"uppermid","Iraq":"uppermid","Jamaica":"uppermid",
+  "Jordan":"uppermid","Kazakhstan":"uppermid","Malaysia":"uppermid","Mexico":"uppermid",
+  "Namibia":"uppermid","Paraguay":"uppermid","Peru":"uppermid","Russia":"uppermid",
+  "Serbia":"uppermid","South Africa":"uppermid","Thailand":"uppermid","Turkey":"uppermid",
+  "Australia":"high","Austria":"high","Belgium":"high","Canada":"high","Chile":"high",
+  "Croatia":"high","Czechia":"high","Denmark":"high","Estonia":"high","Finland":"high",
+  "France":"high","Germany":"high","Greece":"high","Hungary":"high","Ireland":"high",
+  "Israel":"high","Italy":"high","Japan":"high","Kuwait":"high","Netherlands":"high",
+  "New Zealand":"high","Norway":"high","Oman":"high","Panama":"high","Poland":"high",
+  "Portugal":"high","Qatar":"high","Romania":"high","Saudi Arabia":"high","Singapore":"high",
+  "South Korea":"high","Spain":"high","Sweden":"high","Switzerland":"high",
+  "United Arab Emirates":"high","United Kingdom":"high","United States":"high","Uruguay":"high"
+};
+
+// ---- Populate the country picker ----
+const sel = document.getElementById("cbcCountry");
+Object.keys(COUNTRIES).sort().forEach(name => {
+  const o = document.createElement("option");
+  o.value = name; o.textContent = name;
+  sel.appendChild(o);
+});
+sel.value = "United States";
+
+function catMix(causes) {
+  const n = { N: 0, C: 0, I: 0 };
+  causes.forEach(([, c]) => n[c]++);
+  const parts = [];
+  if (n.C) parts.push(`${n.C} infectious`);
+  if (n.N) parts.push(`${n.N} chronic`);
+  if (n.I) parts.push(`${n.I} injury`);
+  return { n, text: parts.join(" · ") };
+}
+
+function renderProfile(country) {
+  const gkey = COUNTRIES[country];
+  const g = GROUPS[gkey];
+  const mix = catMix(g.causes);
+  const lead = mix.n.C > mix.n.N
+    ? `${mix.n.C} of these 10 are infectious diseases.`
+    : `${mix.n.N} of these 10 are chronic, noncommunicable diseases.`;
+  const art = /^[aeiou]/.test(g.label.toLowerCase()) ? "an" : "a";
+  const el = document.getElementById("cbcProfile");
+  el.innerHTML = `
+    <div class="cbc-prof-head">
+      <div class="cbc-prof-tier"><span class="em">${country}</span> is ${art} ${g.label.toLowerCase()} country.</div>
+      <div class="cbc-prof-sum">${lead}</div>
+    </div>
+    <ol class="cbc-list">
+      ${g.causes.map(([name, c], i) => `
+        <li class="cbc-item">
+          <span class="cbc-rank">${i + 1}</span>
+          <span class="cbc-swatch" style="background:${CAT[c].color}"></span>
+          <span class="cbc-cause">${name}</span>
+          <span class="cbc-tag">${CAT[c].tag}</span>
+        </li>`).join("")}
+    </ol>`;
+  // highlight matching matrix column
+  document.querySelectorAll(".cbc-col").forEach(col => {
+    col.classList.toggle("on", col.dataset.g === gkey);
+  });
+}
+
+function renderLegend() {
+  document.getElementById("cbcLegend").innerHTML = ["C", "N", "I"].map(c =>
+    `<span class="cbc-leg"><span class="sw" style="background:${CAT[c].color}"></span>${CAT[c].label}</span>`
+  ).join("");
+}
+
+function renderMatrix() {
+  const m = document.getElementById("cbcMatrix");
+  m.innerHTML = GROUP_ORDER.map(gk => {
+    const g = GROUPS[gk];
+    const mix = catMix(g.causes);
+    return `
+      <div class="cbc-col" data-g="${gk}">
+        <h3>${g.label}</h3>
+        <p class="mix">${mix.text}</p>
+        ${g.causes.map(([name, c], i) => `
+          <div class="cbc-mrow">
+            <span class="cbc-mrank">${i + 1}</span>
+            <span class="cbc-mbar" style="background:${CAT[c].color}"></span>
+            <span class="cbc-mcause">${name}</span>
+          </div>`).join("")}
+      </div>`;
+  }).join("");
+}
+
+function renderClasslist() {
+  const byGroup = { low: [], lowermid: [], uppermid: [], high: [] };
+  Object.entries(COUNTRIES).forEach(([c, g]) => byGroup[g].push(c));
+  document.getElementById("cbcClasslist").innerHTML = GROUP_ORDER.map(gk =>
+    `<span class="g"><b>${GROUPS[gk].label}</b>${byGroup[gk].sort().join(", ")}</span>`
+  ).join("");
+}
+
+renderLegend();
+renderMatrix();
+renderClasslist();
+renderProfile(sel.value);
+sel.addEventListener("change", () => renderProfile(sel.value));
+</script>
+
+</body>
+</html>

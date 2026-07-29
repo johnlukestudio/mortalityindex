@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Block the legacy redirect stubs (they 302/meta-refresh to the canonical URL)
+Disallow: /funding-vs-death.html
+Disallow: /funding-vs-treatment.html
+
+Sitemap: https://mortalityindex.com/sitemap.xml

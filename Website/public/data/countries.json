@@ -1,0 +1,416 @@
+[
+  {
+    "iso3": "USA",
+    "name": "United States",
+    "region": "Americas",
+    "lat": 39.8,
+    "lon": -98.6,
+    "population_2025": 345000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "CAN",
+    "name": "Canada",
+    "region": "Americas",
+    "lat": 60,
+    "lon": -95,
+    "population_2025": 40000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "MEX",
+    "name": "Mexico",
+    "region": "Americas",
+    "lat": 23,
+    "lon": -102,
+    "population_2025": 130000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "BRA",
+    "name": "Brazil",
+    "region": "Americas",
+    "lat": -10,
+    "lon": -55,
+    "population_2025": 215000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "ARG",
+    "name": "Argentina",
+    "region": "Americas",
+    "lat": -35,
+    "lon": -64,
+    "population_2025": 47000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "COL",
+    "name": "Colombia",
+    "region": "Americas",
+    "lat": 4,
+    "lon": -72,
+    "population_2025": 52000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "GBR",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "lat": 54,
+    "lon": -2,
+    "population_2025": 67000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "FRA",
+    "name": "France",
+    "region": "Europe",
+    "lat": 46,
+    "lon": 2,
+    "population_2025": 68000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "DEU",
+    "name": "Germany",
+    "region": "Europe",
+    "lat": 51,
+    "lon": 10,
+    "population_2025": 84000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "ITA",
+    "name": "Italy",
+    "region": "Europe",
+    "lat": 41,
+    "lon": 12,
+    "population_2025": 57000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "ESP",
+    "name": "Spain",
+    "region": "Europe",
+    "lat": 40,
+    "lon": -4,
+    "population_2025": 48000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "NLD",
+    "name": "Netherlands",
+    "region": "Europe",
+    "lat": 52,
+    "lon": 5,
+    "population_2025": 18000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "SWE",
+    "name": "Sweden",
+    "region": "Europe",
+    "lat": 62,
+    "lon": 15,
+    "population_2025": 10500000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "POL",
+    "name": "Poland",
+    "region": "Europe",
+    "lat": 52,
+    "lon": 20,
+    "population_2025": 37000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "UKR",
+    "name": "Ukraine",
+    "region": "Europe",
+    "lat": 49,
+    "lon": 32,
+    "population_2025": 38000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "RUS",
+    "name": "Russia",
+    "region": "Europe/Asia",
+    "lat": 61,
+    "lon": 105,
+    "population_2025": 146000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "TUR",
+    "name": "Turkey",
+    "region": "Asia/Europe",
+    "lat": 39,
+    "lon": 35,
+    "population_2025": 86000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "SAU",
+    "name": "Saudi Arabia",
+    "region": "Asia",
+    "lat": 24,
+    "lon": 45,
+    "population_2025": 35000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "ISR",
+    "name": "Israel",
+    "region": "Asia",
+    "lat": 31,
+    "lon": 35,
+    "population_2025": 9500000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "IRN",
+    "name": "Iran",
+    "region": "Asia",
+    "lat": 32,
+    "lon": 54,
+    "population_2025": 91000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "IRQ",
+    "name": "Iraq",
+    "region": "Asia",
+    "lat": 33,
+    "lon": 44,
+    "population_2025": 45000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "SYR",
+    "name": "Syria",
+    "region": "Asia",
+    "lat": 35,
+    "lon": 38,
+    "population_2025": 22000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "EGY",
+    "name": "Egypt",
+    "region": "Africa",
+    "lat": 26,
+    "lon": 30,
+    "population_2025": 110000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "NGA",
+    "name": "Nigeria",
+    "region": "Africa",
+    "lat": 9,
+    "lon": 8,
+    "population_2025": 230000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "ZAF",
+    "name": "South Africa",
+    "region": "Africa",
+    "lat": -25,
+    "lon": 25,
+    "population_2025": 60000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "KEN",
+    "name": "Kenya",
+    "region": "Africa",
+    "lat": -1,
+    "lon": 34,
+    "population_2025": 54000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "ETH",
+    "name": "Ethiopia",
+    "region": "Africa",
+    "lat": 9,
+    "lon": 40,
+    "population_2025": 125000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "DZA",
+    "name": "Algeria",
+    "region": "Africa",
+    "lat": 28,
+    "lon": 3,
+    "population_2025": 45000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "MAR",
+    "name": "Morocco",
+    "region": "Africa",
+    "lat": 32,
+    "lon": -6,
+    "population_2025": 38000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "SDN",
+    "name": "Sudan",
+    "region": "Africa",
+    "lat": 15,
+    "lon": 30,
+    "population_2025": 48000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "CHN",
+    "name": "China",
+    "region": "Asia",
+    "lat": 35,
+    "lon": 105,
+    "population_2025": 1425000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "JPN",
+    "name": "Japan",
+    "region": "Asia",
+    "lat": 36,
+    "lon": 138,
+    "population_2025": 123000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "KOR",
+    "name": "South Korea",
+    "region": "Asia",
+    "lat": 37,
+    "lon": 127,
+    "population_2025": 52000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "IND",
+    "name": "India",
+    "region": "Asia",
+    "lat": 22,
+    "lon": 82,
+    "population_2025": 1440000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "PAK",
+    "name": "Pakistan",
+    "region": "Asia",
+    "lat": 30,
+    "lon": 69,
+    "population_2025": 240000000,
+    "has_sourced_records": true
+  },
+  {
+    "iso3": "BGD",
+    "name": "Bangladesh",
+    "region": "Asia",
+    "lat": 23,
+    "lon": 90,
+    "population_2025": 175000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "IDN",
+    "name": "Indonesia",
+    "region": "Asia",
+    "lat": -2,
+    "lon": 113,
+    "population_2025": 277000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "PHL",
+    "name": "Philippines",
+    "region": "Asia",
+    "lat": 12,
+    "lon": 122,
+    "population_2025": 120000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "VNM",
+    "name": "Vietnam",
+    "region": "Asia",
+    "lat": 14,
+    "lon": 108,
+    "population_2025": 100000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "AUS",
+    "name": "Australia",
+    "region": "Oceania",
+    "lat": -27,
+    "lon": 133,
+    "population_2025": 26500000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "NZL",
+    "name": "New Zealand",
+    "region": "Oceania",
+    "lat": -41,
+    "lon": 174,
+    "population_2025": 5200000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "HTI",
+    "name": "Haiti",
+    "region": "Americas",
+    "lat": 18,
+    "lon": -72,
+    "population_2025": 11000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "VEN",
+    "name": "Venezuela",
+    "region": "Americas",
+    "lat": 6,
+    "lon": -66,
+    "population_2025": 28500000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "YEM",
+    "name": "Yemen",
+    "region": "Asia",
+    "lat": 15,
+    "lon": 48,
+    "population_2025": 33000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "AFG",
+    "name": "Afghanistan",
+    "region": "Asia",
+    "lat": 34,
+    "lon": 69,
+    "population_2025": 42000000,
+    "has_sourced_records": false
+  },
+  {
+    "iso3": "WLD",
+    "name": "World",
+    "region": "Global",
+    "lat": 0,
+    "lon": 0,
+    "population_2025": 8150000000,
+    "has_sourced_records": true
+  }
+]

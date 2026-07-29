@@ -1,0 +1,45 @@
+# /coverage/
+
+- **SEO title:** Data coverage and known gaps | MortalityIndex
+- **SEO description:** MortalityIndex data coverage, every source the site uses, every gap the site is honest about, and why. No synthesized numbers.
+- **Social title:** Data coverage and known gaps | MortalityIndex
+- **Social description:** Every source, every gap. Where MortalityIndex has data, where it doesn't, and why we leave blanks instead of filling them in.
+- **Kicker:** MortalityIndex · Data coverage
+- **H1:** Every source. Every gap. No synthesis.
+- **Lede:** MortalityIndex is built on one rule: if the number isn't citable to a primary source, the number doesn't appear.
+- **Lede:** This page is the receipt, an honest inventory of where the site has data, where it doesn't, and what's missing. A page that leaves a blank is better than a page that fakes the answer.
+- **H3:** State-level 2024 FBI UCR data for burglary, motor-vehicle theft, and drug offenses 3 pages
+- **Paragraph:** The FBI Crime Data Explorer holds 2024 state tables for these three categories behind an interactive web portal that doesn't return machine-readable data via static HTTP, and the publicly posted national summary PDFs don't contain per-state breakdowns. Wikipedia has state tables for violent crime (used for assault, robbery, rape) but not for these property and drug categories.
+- **Paragraph:** How we handle it: burglary.html , motor-vehicle-theft.html , and drug-offenses.html run as national-narrative pages with a stat strip and four-panel narrative, no state choropleth. Each page carries an upfront methodology note explaining the absence. State maps will be added when machine-readable tables become citable.
+- **H3:** World choropleths for aggravated assault, robbery, rape 3 pages
+- **Paragraph:** UNODC collects these from national police systems, but the definitions diverge so widely across countries, what counts as "aggravated," whether stranger-vs-acquaintance rape is captured, what threshold makes a theft a "robbery", that a single-color world map would show reporting practice more than crime rate.
+- **Paragraph:** How we handle it: US-only pages. Each opens with a methodology note on why no world view exists. The homicide page does have a world map, because intentional-killing definitions are globally consistent.
+- **H3:** World drug-offense choropleth 1 page
+- **Paragraph:** UNODC drug data mixes seizure volumes, arrest counts, and self-reported use, none cross-comparable. Legal regimes range from decriminalization (Portugal) to the death penalty (Singapore), which breaks any single metric.
+- **Paragraph:** How we handle it: drug-offenses.html explains the problem in narrative form and points readers to drug-overdose.html for a cleaner cross-country comparison (cause-of-death classification is more consistent than enforcement).
+- **H3:** State-level drug-overdose breakdown by specific substance 1 page
+- **Paragraph:** The drug-overdose page shows total T36–T50 mortality by state but doesn't split fentanyl vs stimulants vs prescription opioids at the state level. CDC publishes these breakdowns nationally and in selected state-level tables, but the combinatorics (50 states × ~6 substance classes × multiple years) require a more structured pipeline than the site currently has.
+- **Paragraph:** How we handle it: National-level substance splits appear in the page narrative. A state-by-substance matrix is a planned future enhancement.
+- **H3:** Cancer subtype state-level data 1 page
+- **Paragraph:** cancer-subtypes.html shows national-level deaths, funding, and news share by cancer type (lung, breast, pancreatic, etc.) but doesn't break those to state. SEER publishes state-level incidence and mortality by type, but integrating 18 subtypes × 51 jurisdictions requires a dedicated data pipeline.
+- **Paragraph:** How we handle it: National figures only. The main cancer page does have a state choropleth for all-cancer mortality.
+- **H3:** News coverage shares post-2018 site-wide
+- **Paragraph:** The foundational news-coverage figures come from Shen et al. 2018, which covers 2014–2017. Post-2018 coverage shares (for causes that have shifted materially, COVID, fentanyl, firearm deaths) are estimated from subsequent Our World in Data updates and labeled as such where they appear.
+- **Paragraph:** How we handle it: Each stat that relies on post-2018 estimates carries a footnote. A systematic replication of the Shen methodology on 2020–2024 archives is a known future-work item.
+- **H3:** Real-time death counters homepage
+- **Paragraph:** The global and continent-level counters on the homepage are not a live feed, no national death registry publishes in real time. They distribute UN WPP 2024 annual totals evenly across seconds.
+- **Paragraph:** How we handle it: Disclosed in the methodology section of the homepage and here. The counters are accurate to the annual rate but don't reflect second-to-second reality.
+- **H2:** The boundary between honest and synthesized
+- **Sub:** The working rule for any new number on any page
+- **Card title:** Will do
+- **Card stat:** OK
+- **Card body:** Cite a primary source. Round to the precision the source supports. Use a later-year point estimate when a survey is annual. Combine two primary sources with a transparent formula (e.g. "NIH RCDC + Form 990 data" for disease funding). Label any estimate as such.
+- **Card body:** Leave a map, chart, or card blank when the source data isn't available, with a visible note explaining the gap. Run a page as narrative-only if the visualization would require fabrication.
+- **Card title:** Won't do
+- **Card stat:** NO
+- **Card body:** Interpolate, extrapolate, or "directionally estimate" values to fill an otherwise-empty state or country on a choropleth. Average across incompatible sources to produce a single number. Round to a precision the underlying data doesn't support.
+- **Card body:** Use an LLM to generate "plausible" state rates. Pull numbers from a source that doesn't show its methodology. Copy a value from a secondary aggregator without tracing it back to the primary producer.
+- **H2:** Found an error?
+- **Sub:** If a number here conflicts with a citable primary source, we want to know. The goal isn't to be right on first publish, it's to be corrigible. Every page on this site should be defensible to a subject-matter expert with five minutes and a link to the underlying data.
+
+<a id="crime"></a>

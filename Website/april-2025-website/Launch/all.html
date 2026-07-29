@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Every page on MortalityIndex, organized in one place. Death vs comparisons, disease pages, crime pages, deep dives, and data coverage." />
+<link rel="canonical" href="https://mortalityindex.com/all.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="All pages | MortalityIndex" />
+<meta property="og:description" content="Every page on the site, grouped by section." />
+<meta property="og:url" content="https://mortalityindex.com/all.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="All pages | MortalityIndex" />
+<meta name="twitter:description" content="Every page on the site, one list." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>All pages | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .all-intro { max-width: 820px; }
+  .all-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 22px; }
+  .all-section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .all-section h2 { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  .all-section .all-section-tag { color: #9aa1ae; font-size: 12px; margin-bottom: 12px; }
+  .all-section ul { list-style: none; padding: 0; margin: 0; }
+  .all-section li { padding: 6px 0; border-bottom: 1px dashed #22252d; }
+  .all-section li:last-child { border-bottom: none; }
+  .all-section li a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .all-section li a:hover { color: var(--accent); }
+  .all-section li .all-desc { display: block; color: #9aa1ae; font-size: 11px; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+  .all-count { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 11px; }
+  .all-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+  .all-jump a { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--ink); text-decoration: none; }
+  .all-jump a:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Site index</div>
+    <h1>Every page on <span class="mark">MortalityIndex</span>.</h1>
+    <p class="lede all-intro">
+      If you cannot find what you are looking for through the nav, this is the flat list. Every page on the site,
+      grouped by section. Or use the search in the top nav, keyboard shortcut Cmd K on Mac or Ctrl K on Windows.
+    </p>
+    <div class="all-jump" id="allJump"></div>
+  </header>
+
+  <div class="all-sections" id="allSections"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("all");
+renderFooter();
+
+// Build the list from the same NAV arrays that power the nav, so this page
+// stays in sync automatically when pages are added or removed.
+(function renderAll() {
+  const collect = (arr) => {
+    const out = [];
+    (arr || []).forEach(g => {
+      if (g.stacked) g.stacked.forEach(sg => out.push(...(sg.items || [])));
+      else out.push(...(g.items || []));
+    });
+    // Dedupe by href
+    const seen = new Set();
+    return out.filter(it => {
+      if (!it || !it.href) return false;
+      if (seen.has(it.href)) return false;
+      seen.add(it.href);
+      return true;
+    });
+  };
+
+  const sections = [
+    {
+      id: "site",
+      label: "Start here",
+      tag: "Landing pages and entry points",
+      items: [
+        { label: "Home",                href: "index.html",        desc: "Live world death counter and overview" },
+        { label: "All comparisons",     href: "death-vs.html",     desc: "Every 'Death vs' lens in one page" },
+        { label: "All diseases",        href: "diseases.html",     desc: "Per-cause pages, ranked by US deaths" },
+        { label: "All crime",           href: "crime.html",        desc: "Every crime page, ranked" },
+        { label: "Data Coverage",       href: "coverage.html",     desc: "Every source, every known gap" },
+        { label: "Cite MortalityIndex", href: "cite.html",         desc: "APA, MLA, Chicago, BibTeX citation formats" }
+      ]
+    },
+    { id: "death-vs",   label: "Death vs comparisons", tag: "What the numbers look like next to something else", items: collect(typeof NAV_DEATH_VS !== "undefined" ? NAV_DEATH_VS : []) },
+    { id: "diseases",   label: "Diseases",             tag: "Per-cause pages, ranked by US deaths",               items: collect(typeof NAV_DISEASES !== "undefined" ? NAV_DISEASES : []) },
+    { id: "crime",      label: "Crime",                tag: "FBI UCR and BJS NCVS at the crime-type level",       items: collect(typeof NAV_CRIMES   !== "undefined" ? NAV_CRIMES   : []) },
+    { id: "deep-dives", label: "Deep dives",           tag: "Subtype dissections and cross-cutting analyses",     items: collect(typeof NAV_DEEP_DIVES !== "undefined" ? NAV_DEEP_DIVES : []) }
+  ];
+
+  const jumpEl = document.getElementById("allJump");
+  jumpEl.innerHTML = sections.map(s => `<a href="#${s.id}">${s.label} <span class="all-count">${s.items.length}</span></a>`).join("");
+
+  const host = document.getElementById("allSections");
+  host.innerHTML = sections.map(s => `
+    <div class="all-section" id="${s.id}">
+      <h2>${s.label} <span class="all-count">${s.items.length}</span></h2>
+      <div class="all-section-tag">${s.tag}</div>
+      <ul>
+        ${s.items.map(it => `
+          <li>
+            <a href="${it.href}">${it.label}</a>
+            ${it.desc ? `<span class="all-desc">${it.desc}</span>` : ""}
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+  `).join("");
+})();
+</script>
+
+</body>
+</html>

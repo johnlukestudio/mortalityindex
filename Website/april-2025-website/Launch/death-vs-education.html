@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Education. A bachelor's degree adds about 5 years of life expectancy vs high school alone. The education-mortality gap has widened sharply since 2010, and only widens further when 'deaths of despair' are isolated." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-education.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Education: a degree is worth 5 years of life | MortalityIndex" />
+<meta property="og:description" content="US life expectancy by education level. Case & Deaton deaths of despair. CDC NCHS differentials." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-education.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Education | MortalityIndex" />
+<meta name="twitter:description" content="US life expectancy by education." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Education | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Education</div>
+    <h1>A <span class="mark">bachelor's degree</span> is worth 5 years of life.</h1>
+    <p class="lede">
+      A 25-year-old US adult with a bachelor's degree or higher can expect to live about 9 more years than a same-age peer who did not
+      finish high school, and roughly 5 more years than a peer with a high school diploma alone. The gap has widened since 2000. Case
+      and Deaton's work on "deaths of despair" (alcohol, drug overdose, and suicide) found the entire post-2010 US life-expectancy
+      decline was concentrated in the non-bachelor's population. Americans with a BA saw their life expectancy continue rising; those
+      without saw it fall.
+    </p>
+    <p class="lede small">
+      Sources: Case & Deaton "Deaths of Despair and the Future of Capitalism" Princeton 2020, Case & Deaton 2023 PNAS "Life Expectancy
+      in Adulthood Is Falling for Those Without a BA Degree", CDC NCHS Health United States 2020 life-expectancy-by-education tables,
+      Montez et al Journal of Health and Social Behavior 2019. Life expectancy values below are at age 25.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US life expectancy at 25, by education</h2>
+      <div class="sub">Expected remaining years at age 25 by highest attainment. The BA/non-BA gap runs 5 to 9 years.</div>
+    </div>
+    <div id="eduBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Deaths of despair, BA vs non-BA</h2>
+      <div class="sub">Annual deaths per 100,000 working-age Americans, by cause. Non-BA rates run 3 to 5x BA rates.</div>
+    </div>
+    <div id="despairBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Education is a downstream marker of many things, but it tracks mortality closely</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">9-year gap at age 25</div><div class="ratio">BA vs no HS diploma</div></div>
+        <div class="body">
+          A 25-year-old with a BA or higher has about 59 years of expected remaining life. A same-age peer without a high school
+          diploma has about 50. The 9-year gap exceeds the effect size of smoking, obesity, or exercise habits when measured at the
+          individual level. Education captures a bundle of upstream factors, but the association is strong and consistent.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">BA = +5 yr vs HS</div><div class="ratio">same direction, smaller</div></div>
+        <div class="body">
+          The gap between BA and high-school graduates is about 5 years. Between high-school graduates and HS non-completers, another
+          3 to 4 years. The gradient is continuous and has become steeper since 2000. Vocational and associate degrees fall between HS
+          and BA, slightly closer to HS.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Non-BA life expectancy falling</div><div class="ratio">Case & Deaton 2023</div></div>
+        <div class="body">
+          Life expectancy among Americans without a BA has fallen since 2010. For BA-holders, it has continued to rise. The divergence
+          is the first instance in US vital-statistics history of a major educational category moving backward during peacetime. The
+          drivers are drug overdose, alcohol-related liver disease, and suicide concentrating in the non-BA cohort.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Deaths of despair: 3-5x higher</div><div class="ratio">non-BA working age</div></div>
+        <div class="body">
+          Working-age Americans without a BA die from drug overdose, suicide, and alcohol-related liver disease at 3 to 5 times the
+          rate of BA holders. That is the single biggest contributor to the life-expectancy divergence. Economic, social, and
+          community-institution decline in non-BA regions all contribute.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:education");
+renderFooter();
+renderLateralNav("lateralNav", "education");
+
+// Remaining life at age 25 by education, US adults. NCHS + Case & Deaton 2023.
+const eduData = [
+  { name: "Bachelor's or higher",   le: 59.0, color: "#065F46" },
+  { name: "Some college",           le: 54.5, color: "#059669" },
+  { name: "High school diploma",    le: 53.5, color: "#0891B2" },
+  { name: "Less than HS",           le: 50.0, color: "#DC2626" }
+];
+
+// Per-100,000 deaths-of-despair rates, working-age, by education.
+const despair = [
+  { name: "Drug overdose, non-BA",   rate: 65, color: "#B91C1C" },
+  { name: "Drug overdose, BA+",      rate: 13, color: "#6B7280" },
+  { name: "Alcohol-liver, non-BA",   rate: 28, color: "#F59E0B" },
+  { name: "Alcohol-liver, BA+",      rate:  6, color: "#9CA3AF" },
+  { name: "Suicide, non-BA",         rate: 24, color: "#1E40AF" },
+  { name: "Suicide, BA+",            rate:  8, color: "#D1D5DB" }
+];
+
+function renderEduBars() {
+  const container = document.getElementById("eduBars");
+  container.innerHTML = "";
+  const max = d3.max(eduData, d => d.le);
+  const min = d3.min(eduData, d => d.le) - 2;
+  eduData.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>remaining life at age 25</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} yr</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderDespairBars() {
+  const container = document.getElementById("despairBars");
+  container.innerHTML = "";
+  const sorted = [...despair].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate} per 100,000</span>
+        </div>
+      </div>
+      <div class="score">${d.rate}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderEduBars();
+renderDespairBars();
+</script>
+
+</body>
+</html>

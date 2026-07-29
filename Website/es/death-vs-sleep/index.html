@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Falta de sueño. La apnea obstructiva del sueño afecta a 26 millones de adultos en EE. UU., el 80% sin diagnosticar. Los trastornos del sueño contribuyen a unas 38 000 muertes cardiovasculares y 6400 choques fatales por conducir con sueño al año." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-sleep/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-sleep/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-sleep/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-sleep/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Falta de sueño: lo que cuestan el insomnio, la apnea y conducir con sueño — MortalityIndex" />
+<meta property="og:description" content="Mortalidad atribuible al sueño en EE. UU., desde las muertes cardiovasculares por AOS hasta los choques fatales por conducir con sueño." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-sleep/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Falta de sueño — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad atribuible a los trastornos del sueño y la falta de sueño." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Falta de sueño — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-sleep/#article",
+      "headline": "Muerte vs Falta de sueño",
+      "description": "Muerte vs Falta de sueño. La apnea obstructiva del sueño afecta a 26 millones de adultos en EE. UU., el 80% sin diagnosticar. Los trastornos del sueño contribuyen a unas 38 000 muertes cardiovasculares y 6400 choques fatales por conducir con sueño al año.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-sleep/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-sleep/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Falta de sueño",
+          "item": "https://mortalityindex.com/es/death-vs-sleep/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs &middot; Falta de sueño</div>
+    <h1>La deuda de sueño es un <span class="mark">factor de riesgo cardiovascular</span>, no un capricho del estilo de vida.</h1>
+    <p class="lede">La apnea obstructiva del sueño afecta a unos 26 millones de adultos en EE. UU.</p>
+    <p class="lede small">
+      Fuentes: estimaciones de prevalencia de la American Academy of Sleep Medicine, el estudio Sleep Heart Health Study de Punjabi et al.,
+      Young et al., NEJM 2000, los análisis de conducir con sueño de NHTSA FARS, el consenso conjunto AASM-NSF sobre la duración del sueño en
+      adultos, la guía clínica de TCC-I de Harvard Medical School. La cifra de 38 000 muertes atribuibles a enfermedad cardiovascular es una
+      aplicación de las razones de riesgo de la AOS a la cohorte con prevalencia moderada-grave sin diagnosticar.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="slStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cómo contribuyen los trastornos del sueño a las muertes en EE. UU.</h2>
+      <div class="sub">Muertes anuales atribuibles estimadas, por vía. Lo cardiovascular es el bloque más grande; conducir con sueño, el más visible.</div>
+    </div>
+    <div id="slCauseBars"></div>
+  </div>
+
+  <p class="lede small">Cerca del 80 % de esos casos no está diagnosticado. El vínculo de la apnea con la mortalidad cardiovascular es causal y
+      está bien documentado: la AOS moderada a grave sin tratar duplica aproximadamente el riesgo de muerte cardiovascular. Aparte de la apnea,
+      el insomnio afecta a cerca del 30 % de los adultos de EE. UU. en un año cualquiera. Conducir con sueño causa cerca de 6400 choques fatales
+      al año en EE. UU. según la NHTSA, alrededor del 15 % de todos los choques fatales. El sueño tampoco aparece en los certificados de
+      defunción. Su costo está en las columnas de enfermedad cardíaca, derrame cerebral, diabetes y choques.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Adultos que reportan sueño insuficiente</h2>
+      <div class="sub">Proporción de adultos de EE. UU. que duermen menos de 7 horas por noche, por cuartil estatal. El promedio de EE. UU. bajó de 7,9 horas en 1942 a 6,8 hoy.</div>
+    </div>
+    <div id="slStateBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El costo de mortalidad de una afección insuficientemente tratada</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">80% de apnea del sueño sin diagnosticar</div><div class="ratio">~21M de estadounidenses</div></div>
+        <div class="body">
+          Unos 26 millones de adultos de EE. UU. cumplen los criterios clínicos de apnea obstructiva del sueño. Cerca del 80 % de ellos nunca
+          ha sido diagnosticado. Las razones son estructurales: los estudios del sueño son caros, el tamizaje en atención primaria es
+          inconsistente, y muchos pacientes no saben que dejan de respirar mientras duermen. El costo cardiovascular de esa población sin
+          diagnosticar es visible en los datos de mortalidad, pero no se atribuye al sueño a nivel del certificado de defunción.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Adherencia al CPAP: ~50%</div><div class="ratio">una brecha grande incluso con tratamiento</div></div>
+        <div class="body">
+          Incluso entre los pacientes diagnosticados con AOS moderada a grave a quienes se les receta CPAP, la adherencia a largo plazo ronda
+          el 50 %. Los dispositivos son incómodos, algo ruidosos y exigen disciplina cada noche. Los nuevos dispositivos de avance mandibular y
+          las terapias de pérdida de peso emparentadas con los GLP-1 están cambiando el panorama, pero por ahora la intervención clínica con la
+          mejor evidencia de reducción de mortalidad no se sigue por completo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">6400 choques fatales por conducir con sueño</div><div class="ratio">~15% de los choques fatales</div></div>
+        <div class="body">
+          Los datos FARS de la NHTSA y los estudios de la AAA Foundation coinciden en cerca de 6400 choques fatales por conducir con sueño al
+          año, cerca del 15 % de todos los choques fatales con vehículos motorizados en EE. UU. El sector del transporte de carga tiene reglas
+          federales de horas de servicio diseñadas para reducir esto; los conductores de vehículos particulares no tienen una regulación
+          comparable.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">La TCC-I funciona mejor que las pastillas para dormir</div><div class="ratio">guía clínica de la AASM</div></div>
+        <div class="body">
+          La Terapia Cognitivo-Conductual para el Insomnio (TCC-I) es la recomendación de primera línea de la American Academy of Sleep
+          Medicine para el insomnio crónico. Supera a la farmacoterapia a los 6 y 12 meses en ensayos comparativos directos, sin riesgo de
+          dependencia ni de caídas en adultos mayores. El acceso a la TCC-I está muy limitado por la escasez de proveedores. Programas por
+          aplicación como Sleepio y Somryst tienen autorización de la FDA; la cobertura de Medicare es irregular.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:sleep");
+renderFooter();
+renderLateralNav("lateralNav", "sleep");
+
+const slStats = [
+  { label: "Adultos de EE. UU. con apnea del sueño", value: "~26M",   unit: "80% sin diagnosticar",          source: "AASM / Peppard" },
+  { label: "Choques fatales por conducir con sueño", value: "~6.4k",  unit: "anual, 15% de los choques fatales", source: "NHTSA FARS / AAA" },
+  { label: "Adultos que duermen menos de 7 horas",   value: "33%",    unit: "BRFSS de EE. UU. 2020",         source: "CDC BRFSS" },
+  { label: "Efecto a largo plazo de la TCC-I",       value: ">12mo",  unit: "supera a los hipnóticos",       source: "guía AASM" }
+];
+
+(function(){
+  const host = document.getElementById("slStats");
+  host.innerHTML = "";
+  slStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Estimated US sleep-attributable annual deaths, by pathway.
+const slByCause = [
+  { name: "Cardiovascular (atribuible a la AOS)",       deaths: 38000, color: "#EF4444" },
+  { name: "Choques fatales por conducir con sueño",     deaths:  6400, color: "#0EA5E9" },
+  { name: "Lesiones laborales por fatiga",              deaths:  1200, color: "#F59E0B" },
+  { name: "Derrame cerebral (parte atribuible a la AOS)", deaths: 8000, color: "#0891B2" },
+  { name: "Diabetes tipo 2 (por falta de sueño)",       deaths:  7000, color: "#7C3AED" },
+  { name: "Suicidio (parte asociada al insomnio)",      deaths:  4500, color: "#1E40AF" },
+  { name: "Mortalidad por todas las causas (sueño corto)", deaths: 15000, color: "#DB2777" }
+];
+
+// US state-level share of adults sleeping <7 hours, representative examples (CDC BRFSS).
+const slState = [
+  { name: "Hawái",                pct: 43, color: "#B91C1C" },
+  { name: "Kentucky",             pct: 40, color: "#DC2626" },
+  { name: "Virginia Occidental",  pct: 40, color: "#EF4444" },
+  { name: "Nuevo México",         pct: 37, color: "#F59E0B" },
+  { name: "Promedio de EE. UU.",  pct: 33, color: "#6B7280" },
+  { name: "Minnesota",            pct: 29, color: "#0891B2" },
+  { name: "Dakota del Sur",       pct: 28, color: "#059669" },
+  { name: "Colorado",             pct: 29, color: "#0EA5E9" }
+];
+
+function renderBarList(containerId, items, mode) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const key = mode === "pct" ? "pct" : "deaths";
+  const sorted = [...items].sort((a, b) => b[key] - a[key]);
+  const max = d3.max(sorted, d => d[key]);
+  sorted.forEach(d => {
+    const width = 5 + (d[key] / max) * 92;
+    const note = mode === "pct" ? `${d.pct}% de adultos con menos de 7 horas` : `${d3.format(",")(d.deaths)} muertes en EE. UU. al año`;
+    const score = mode === "pct" ? `${d.pct}%` : d3.format(",")(d.deaths);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${note}</span>
+        </div>
+      </div>
+      <div class="score">${score}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("slCauseBars", slByCause, "deaths");
+renderBarList("slStateBars", slState, "pct");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+# /anomalies/
+
+- **SEO title:** The Anomalies: Every cause of death ranked by coverage mismatch | MortalityIndex
+- **SEO description:** The full leaderboard. Every major US cause of death ranked by how over- or under-covered it is in the news relative to its actual body count. Homicide and terrorism vs heart disease and COPD (lung disease).
+- **Social title:** The Anomalies: Every cause of death ranked by coverage mismatch | MortalityIndex
+- **Social description:** The full leaderboard. Every major US cause of death ranked by how over- or under-covered it is in the news relative to its actual body count. Homicide and terrorism vs heart disease and COPD (lung disease).
+- **Kicker:** MortalityIndex · The Anomalies
+- **H1:** Where news and reality pull apart.
+- **Lede:** The mismatch index divides each cause's share of news coverage by its share of deaths.
+- **Lede:** The math is a log ratio of normalized shares: news share divided by death share, expressed as a multiplier. Positive values (to the right of center) mean over-covered. Negative values (to the left) mean under-covered.
+- **H2:** The mismatch index
+- **Sub:** Bars right of center = over-covered. Bars left = under-covered.
+- **Lede:** Anything far above 1 is a cause the media over-indexes on. Anything far below is a cause we are quietly dying of while no one is watching.
+- **H2:** The most over-covered
+- **Sub:** Four causes the media can't stop talking about
+- **Card title:** Terrorism
+- **Card stat:** ~18,000×
+- **Card body:** 16 US deaths in 2023. About 35% of all mortality-related coverage in major newspapers. This is the canonical case of the availability heuristic: vivid, horrifying, politically potent events crowd out the slow killers. The gap has narrowed slightly since 9/11, but terrorism remains the most over-represented cause of death in Western media.
+- **Card title:** Shark attacks
+- **Card stat:** ~2,700×
+- **Card body:** One to two US deaths a year, reliably covered every summer. Vending machines, lightning, cows, and falling furniture each kill more Americans. The disparity is a reminder that coverage often tracks narrative potency (a primal fear, a beach setting) rather than actual risk.
+- **Card title:** Homicide
+- **Card stat:** ~43×
+- **Card body:** About 25,000 US homicides a year, or roughly 0.9% of all deaths, but over 22% of mortality-related coverage. Local-news economics (homicide is cheap to cover and algorithmically sticky) drives most of the gap. "If it bleeds, it leads" is not a cliché, it is an empirically measurable distortion of public perception.
+- **Card title:** Suicide
+- **Card stat:** ~5×
+- **Card body:** About 49,000 US suicides a year. Over-covered at roughly five times its share of deaths, often due to spikes around celebrity deaths and anniversary reporting. Public-health guidelines on responsible suicide reporting exist (see Recommendations for Reporting on Suicide) but are unevenly followed.
+- **H2:** The quietest killers
+- **Sub:** Four causes that kill the most Americans while getting the least attention
+- **Card title:** COPD (lung disease)
+- **Card stat:** ~1/15
+- **Card body:** 145,000 US deaths a year. Fourth-leading cause of death in America. Its share of news coverage is about fifteen times smaller than its share of deaths would suggest. No ribbon color, no celebrity spokesperson, no major awareness month. It is perhaps the single most under-covered disease in the country.
+- **Card title:** Kidney disease
+- **Card body:** 58,000 US deaths a year, with over half a million Americans on dialysis. Kidney disease costs Medicare more than $100 billion annually, yet routinely ranks near the bottom for public awareness. The National Kidney Foundation has pushed for decades to raise its profile, with limited results.
+- **Card title:** Heart disease
+- **Card stat:** ~1/14
+- **Card body:** The leading cause of death in the United States by a wide margin. Roughly 30% of all US deaths. Covered at an estimated 2.5% of mortality coverage. Chronic, slow-moving, and diffuse, heart disease has none of the narrative features that drive news attention, despite killing more Americans every year than any other single cause.
+- **Card title:** Stroke
+- **Card stat:** ~1/8
+- **Card body:** 167,000 US deaths a year, plus survivors left with lasting disability. Stroke sits just behind heart disease and cancer as a top killer, but shares heart disease's narrative problem: chronic, undramatic, and rarely the lead story. Public awareness of FAST warning signs remains stubbornly low.
+
+<a id="death-vs-news"></a>

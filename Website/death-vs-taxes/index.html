@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Tax Revenue Lost. Federal + state + payroll taxes forgone by each cause of death. A 30 year old death permanently erases about $400,000 in future tax payments." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-taxes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-taxes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-taxes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-taxes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Taxes: the tax base each cause erases — MortalityIndex" />
+<meta property="og:description" content="Every death of a working-age American erases a measurable amount of future tax revenue. Drug overdose alone costs the Treasury about $47B a year." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-taxes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Taxes — MortalityIndex" />
+<meta name="twitter:description" content="Federal + state + payroll taxes forgone by cause. We already lost the money." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Tax Revenue Lost — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-taxes/#article",
+      "headline": "Death vs Tax Revenue Lost",
+      "description": "Death vs Tax Revenue Lost. Federal + state + payroll taxes forgone by each cause of death. A 30 year old death permanently erases about $400,000 in future tax payments.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-taxes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-taxes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Tax Revenue Lost",
+          "item": "https://mortalityindex.com/death-vs-taxes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Taxes</div>
+    <h1>The <span class="mark">money</span> we already lost.</h1>
+    <p class="lede">A working-age American pays roughly 30% of their earnings in federal, state, and payroll taxes.</p>
+    <p class="lede small">
+      Effective tax rate on median earnings (30%) from CBO distributional analyses and Tax Foundation. Years of potential life lost before
+      65 from CDC WISQARS. The figure is the permanent federal and state tax revenue the Treasury will never collect from those deaths.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Annual tax revenue forgone, by cause</h2>
+      <div class="sub">Years of life lost before 65 times median earnings times 30% effective tax rate. Not a projection, a measurement.</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="lostTaxes">Order by taxes lost</button>
+      <button class="btn" data-sort="deaths">Order by deaths</button>
+      <button class="btn" data-sort="perDeath">Order by taxes per death</button>
+    </div>
+    <div id="taxBars"></div>
+  </div>
+
+  <p class="lede small">Every death before retirement takes
+      the remaining years of that payment stream off the books. This is not a moral argument. It is the same arithmetic any state budget
+      office does when scoring a workplace safety rule. The rule is usually worth passing.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Tax revenue the Treasury will never collect, per death</h2>
+      <div class="sub">Per-death figure strips out the volume effect. A drug overdose death costs the Treasury roughly $450,000. A heart disease death, under $30,000.</div>
+    </div>
+    <div id="taxPerDeathBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Prevention is cheaper than the hole</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Drug overdose, the fiscal hole</div><div class="ratio">~$47B/yr</div></div>
+        <div class="body">
+          105,000 deaths at mean age 41. Each one erases about 25 years of tax contributions, roughly $450,000 per death. Annual lost
+          federal + state revenue: about $47 billion. For context, the entire SAMHSA budget is $7.6B. The Treasury is losing more on
+          overdose each year than Washington spends trying to prevent it, by a factor of six.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicide, the quietly fiscal crime</div><div class="ratio">~$14B/yr</div></div>
+        <div class="body">
+          25,000 homicide deaths a year at mean age 33. Each erases roughly 32 years of tax contributions, about $570,000 per death.
+          The conversation about homicide almost never mentions the tax base. But the permanent Treasury hole from homicide is roughly
+          the size of the entire federal fire-protection budget.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heart disease, huge but late</div><div class="ratio">~$20B/yr</div></div>
+        <div class="body">
+          Despite 683,000 annual deaths, heart disease produces a smaller tax hit than overdose, because most deaths are past retirement.
+          Only 1.6 working years are lost on average per heart disease death. The medical spend and end-of-life care pages are where this
+          cause's economic weight actually sits.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Suicide and firearm deaths</div><div class="ratio">~$17B and ~$22B</div></div>
+        <div class="body">
+          The two overlap in the firearm category, about 60% of firearm deaths are suicides. Either way, mean age at death is mid-40s
+          or younger, each death removes roughly 20 years of tax contributions. Combined, these two categories eat a bigger tax hole each
+          year than the entire federal appropriation for the Centers for Disease Control.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:taxes");
+renderFooter();
+renderLateralNav("lateralNav", "taxes");
+
+let taxSort = "lostTaxes";
+
+function renderTaxBars() {
+  const container = document.getElementById("taxBars");
+  container.innerHTML = "";
+  const sortKey = { lostTaxes: "lostTaxes", deaths: "deaths", perDeath: "lostTaxesPerDeath" }[taxSort];
+  const items = [...causes].filter(c => c.lostTaxes > 0).sort((a, b) => b[sortKey] - a[sortKey]);
+  const max = d3.max(items, d => d.lostTaxes);
+  const min = Math.max(1, d3.min(items, d => d.lostTaxes));
+  const maxLog = Math.log10(max);
+  const minLog = Math.log10(min);
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(1, d.lostTaxes)) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const lostBn = d.lostTaxes / 1000;
+    const amount = lostBn >= 10 ? "$" + lostBn.toFixed(0) + "B"
+                 : lostBn >= 1  ? "$" + lostBn.toFixed(1) + "B"
+                 :                "$" + Math.round(d.lostTaxes) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths, ${d.ypll65} yrs YPLL-65, mean age ${d.meanAge}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderTaxPerDeathBars() {
+  const container = document.getElementById("taxPerDeathBars");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.lostTaxesPerDeath > 0).sort((a, b) => b.lostTaxesPerDeath - a.lostTaxesPerDeath);
+  const max = d3.max(items, d => d.lostTaxesPerDeath);
+  items.forEach(d => {
+    const width = 5 + (d.lostTaxesPerDeath / max) * 92;
+    const val = d.lostTaxesPerDeath;
+    const amount = val >= 1_000_000 ? "$" + (val / 1_000_000).toFixed(2) + "M"
+                 : val >= 1000      ? "$" + Math.round(val / 1000) + "k"
+                 :                    "$" + Math.round(val);
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.ypll65} working years lost, 30% effective tax rate</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    taxSort = btn.dataset.sort;
+    renderTaxBars();
+  });
+});
+
+renderTaxBars();
+renderTaxPerDeathBars();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Health",
+    "slug": "health",
+    "gdelt_query": "health OR healthcare OR disease OR pandemic OR epidemiology OR \"health crisis\" OR \"public health\" OR mortality OR morbidity"
+  },
+  {
+    "name": "Cancer",
+    "slug": "cancer",
+    "gdelt_query": "cancer OR oncology OR malignant OR tumor OR carcinoma OR leukemia OR lymphoma OR metastatic"
+  },
+  {
+    "name": "Maternal/Child health",
+    "slug": "maternal-child-health",
+    "gdelt_query": "maternal OR childbirth OR neonatal OR \"child health\" OR pregnancy OR obstetric OR \"infant mortality\" OR pediatric"
+  },
+  {
+    "name": "Road safety",
+    "slug": "road-safety",
+    "gdelt_query": "traffic OR \"motor vehicle\" OR \"car accident\" OR \"road death\" OR \"vehicle collision\" OR \"traffic fatality\" OR \"driving safety\""
+  },
+  {
+    "name": "Suicide/Mental health",
+    "slug": "suicide-mental-health",
+    "gdelt_query": "suicide OR suicidal OR mental OR depression OR anxiety OR \"self harm\" OR psychiatric OR psychology OR mental OR \"mental illness\""
+  },
+  {
+    "name": "Crime/Violence",
+    "slug": "crime-violence",
+    "gdelt_query": "homicide OR murder OR violent OR assault OR crime OR robbery OR violence OR criminal OR felony"
+  },
+  {
+    "name": "Wars/Conflict",
+    "slug": "wars-conflict",
+    "gdelt_query": "war OR conflict OR battle OR armed OR combatant OR warfare OR soldier OR military OR \"armed conflict\""
+  },
+  {
+    "name": "Disasters",
+    "slug": "disasters",
+    "gdelt_query": "disaster OR earthquake OR flood OR hurricane OR tornado OR wildfire OR tsunami OR \"natural disaster\" OR storm"
+  },
+  {
+    "name": "Hunger/Poverty",
+    "slug": "hunger-poverty",
+    "gdelt_query": "hunger OR poverty OR famine OR malnutrition OR \"food insecurity\" OR starvation OR destitute OR impoverished"
+  },
+  {
+    "name": "Substance use",
+    "slug": "substance-use",
+    "gdelt_query": "overdose OR opioid OR drug OR alcohol OR addiction OR substance OR heroin OR methamphetamine OR cocaine"
+  }
+]

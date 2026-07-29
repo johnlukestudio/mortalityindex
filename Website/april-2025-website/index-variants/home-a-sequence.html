@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MortalityIndex · We are afraid of the wrong things</title>
+<meta name="description" content="What actually ends human lives looks almost nothing like what we talk about. CDC, WHO, and NIH data, unedited." />
+<meta name="theme-color" content="#0e0f12" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Production swap: Fraunces → Tiempos Headline; Inter → Söhne. Kept on Google Fonts here for license-free demo. */
+  :root {
+    --bg: #0e0f12;
+    --panel: #16181d;
+    --ink: #e9eaee;
+    --ink-soft: #c9cdd6;
+    --muted: #8b93a1;
+    --line: #2a2d35;
+    --accent: #e63946;
+    --grain: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/></svg>");
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0;
+    background: var(--grain); opacity: 0.5; pointer-events: none; z-index: 1;
+    mix-blend-mode: overlay;
+  }
+  a { color: inherit; text-decoration: none; }
+  .display { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+  .kicker {
+    color: var(--muted); font-size: 12px; letter-spacing: 0.22em;
+    text-transform: uppercase; font-weight: 600;
+  }
+  .hairline { display: inline-block; width: 36px; height: 1px; background: var(--accent); margin-right: 12px; vertical-align: middle; }
+
+  /* --- Persistent shell ------------------------------------------------ */
+  header.shell {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 32px;
+    background: linear-gradient(to bottom, rgba(14,15,18,0.85), rgba(14,15,18,0));
+    backdrop-filter: blur(8px);
+  }
+  header.shell .brand {
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em;
+  }
+  header.shell .brand .red { color: var(--accent); }
+  header.shell nav {
+    display: flex; gap: 28px; font-size: 13px; color: var(--muted); font-weight: 500;
+  }
+  header.shell nav a:hover { color: var(--ink); }
+  header.shell .progress {
+    position: absolute; left: 0; bottom: 0; height: 2px; background: var(--accent);
+    width: 0; transition: width 0.18s linear;
+  }
+
+  /* --- Sections -------------------------------------------------------- */
+  section {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    padding: 96px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  @media (max-width: 720px) {
+    section { padding: 80px 28px; }
+  }
+
+  /* Hero ----------------------------------------------------------------- */
+  .hero { padding-top: 200px; }
+  .hero .kicker { margin-bottom: 28px; }
+  .hero h1 {
+    font-size: clamp(56px, 9vw, 168px);
+    margin: 0;
+    max-width: 1500px;
+  }
+  .hero h1 .pulse {
+    color: var(--accent); display: inline-block; animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .hero .lede {
+    margin-top: 36px;
+    font-size: 18px; line-height: 1.55;
+    color: var(--ink-soft); max-width: 720px; font-weight: 400;
+  }
+  .hero .scroll-cue {
+    position: absolute; bottom: 56px; left: 80px;
+    font-size: 11px; letter-spacing: 0.24em; color: var(--muted); text-transform: uppercase;
+    font-weight: 600;
+  }
+  .hero .scroll-cue::after {
+    content: ""; display: block; width: 1px; height: 60px; margin: 16px 0 0; background: var(--muted); opacity: 0.5;
+    animation: cue 2.4s ease-in-out infinite;
+  }
+  @keyframes cue {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* Headlines drift ------------------------------------------------------ */
+  .drift {
+    padding: 200px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #0a0b0e;
+  }
+  .drift .lane {
+    display: flex; gap: 96px; white-space: nowrap;
+    font-family: "Fraunces", serif; font-weight: 500;
+    font-size: clamp(28px, 4.5vw, 64px);
+    color: rgba(233,234,238,0.16);
+    animation: drift 90s linear infinite;
+    will-change: transform;
+  }
+  .drift .lane.r2 {
+    animation-direction: reverse; animation-duration: 130s;
+    margin-top: 32px;
+    color: rgba(230,57,70,0.10);
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .drift .label {
+    position: absolute; top: 56px; left: 80px;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Bars ---------------------------------------------------------------- */
+  .bars h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(40px, 5.5vw, 88px); line-height: 1.05;
+    margin: 32px 0 56px; max-width: 1300px;
+  }
+  .bars .chart-frame {
+    border-top: 1px solid var(--line);
+    padding-top: 56px;
+  }
+  .bars .col-heads {
+    display: grid; grid-template-columns: 240px 1fr 140px;
+    gap: 20px; padding: 0 0 16px;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+  }
+  .bars .col-heads .right { text-align: right; }
+  .bars .row {
+    display: grid; grid-template-columns: 240px 1fr 140px;
+    align-items: center; gap: 20px; padding: 9px 0;
+    border-bottom: 1px solid rgba(42,45,53,0.5);
+  }
+  .bars .row .label {
+    font-size: 16px; text-align: right; color: var(--ink-soft);
+  }
+  .bars .row.leader .label { color: var(--ink); font-weight: 600; }
+  .bars .track {
+    background: #1a1d23; border-radius: 2px; height: 32px; position: relative; overflow: hidden;
+  }
+  .bars .fill {
+    background: var(--muted); height: 100%; border-radius: 2px;
+    width: 0;
+    transition: width 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .bars .row.leader .fill { background: var(--accent); }
+  .bars .row.in .fill { width: var(--w, 0); }
+  .bars .row .value {
+    font-family: "Inter", sans-serif; font-size: 15px; font-weight: 600;
+    text-align: right; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    opacity: 0; transition: opacity 0.6s 1.0s;
+  }
+  .bars .row.in .value { opacity: 1; }
+  .bars .source {
+    margin-top: 32px; color: var(--muted); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+  }
+
+  /* Map / clusters ------------------------------------------------------- */
+  .map-section h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(40px, 5.5vw, 88px); line-height: 1.05;
+    margin: 32px 0 48px; max-width: 1200px;
+  }
+  .map-wrap {
+    position: relative; max-width: 1400px; margin: 0 auto;
+    aspect-ratio: 975 / 610;
+  }
+  .map-wrap svg { width: 100%; height: 100%; display: block; }
+  .map-wrap .legend {
+    margin-top: 24px; display: flex; gap: 32px; flex-wrap: wrap;
+    color: var(--ink-soft); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+  }
+  .map-wrap .legend .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 10px; vertical-align: middle; }
+
+  /* Sparklines grid ------------------------------------------------------ */
+  .sparks h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(40px, 5.5vw, 88px); line-height: 1.05;
+    margin: 32px 0 48px; max-width: 1200px;
+  }
+  .sparks .grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    max-width: 1300px;
+  }
+  @media (max-width: 900px) { .sparks .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .sparks .grid { grid-template-columns: 1fr; } }
+  .spark {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px 14px;
+  }
+  .spark .head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .spark .name { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .spark .end { font-size: 11px; color: var(--accent); font-weight: 700; letter-spacing: 0.04em; }
+  .spark svg { width: 100%; height: 70px; display: block; }
+  .spark path {
+    fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: 1000; stroke-dashoffset: 1000;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .spark.in path { stroke-dashoffset: 0; }
+
+  /* Pivot ---------------------------------------------------------------- */
+  .pivot {
+    text-align: center; align-items: center;
+    background: linear-gradient(180deg, transparent 0%, #0a0b0e 50%, transparent 100%);
+  }
+  .pivot .kicker { margin-bottom: 28px; }
+  .pivot h2 {
+    font-family: "Fraunces", serif; font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(56px, 8vw, 132px); line-height: 1.0;
+    max-width: 1500px;
+  }
+  .pivot .rule {
+    margin: 56px auto 0; height: 2px; background: var(--accent);
+    width: 0; transition: width 1.6s 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .pivot.in .rule { width: 320px; }
+  .pivot .signoff {
+    margin-top: 28px; color: var(--muted); font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+    opacity: 0; transition: opacity 0.8s 1.6s;
+  }
+  .pivot.in .signoff { opacity: 1; }
+
+  /* Logo ----------------------------------------------------------------- */
+  .logo-section { text-align: center; align-items: center; }
+  .wordmark {
+    font-family: "Fraunces", serif; font-weight: 700; letter-spacing: -0.035em;
+    font-size: clamp(80px, 13vw, 220px); line-height: 1;
+    display: flex; gap: 0.05em; align-items: center; justify-content: center;
+  }
+  .wordmark .red { color: var(--accent); transform: translateX(-12px); opacity: 0; transition: transform 0.8s, opacity 0.8s; }
+  .wordmark .ink { color: var(--ink); transform: translateX(12px); opacity: 0; transition: transform 0.8s 0.1s, opacity 0.8s 0.1s; }
+  .logo-section.in .wordmark .red, .logo-section.in .wordmark .ink { transform: translateX(0); opacity: 1; }
+  .logo-section .tagline {
+    margin-top: 32px; font-size: 17px; color: var(--ink-soft); letter-spacing: 0.04em;
+    opacity: 0; transition: opacity 0.6s 0.6s;
+  }
+  .logo-section.in .tagline { opacity: 1; }
+  .logo-section .stripe {
+    height: 2px; background: var(--accent); width: 0; margin: 28px auto 0;
+    transition: width 1s 0.3s;
+  }
+  .logo-section.in .stripe { width: 220px; }
+
+  /* CTA / entry --------------------------------------------------------- */
+  .cta {
+    text-align: center; align-items: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(230,57,70,0.06) 0%, transparent 60%);
+  }
+  .cta h2 {
+    font-family: "Fraunces", serif; font-weight: 600;
+    font-size: clamp(40px, 5.5vw, 96px); line-height: 1.05; letter-spacing: -0.02em;
+    max-width: 1300px; margin: 0 0 12px;
+  }
+  .cta .lede {
+    color: var(--ink-soft); font-size: 18px; line-height: 1.55; max-width: 640px; margin: 24px auto 0;
+  }
+  .entry-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    max-width: 1200px; margin: 64px auto 0;
+  }
+  @media (max-width: 900px) { .entry-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .entry-grid { grid-template-columns: 1fr; } }
+  .entry {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 28px 26px; text-align: left;
+    transition: border-color 0.18s, transform 0.18s, background 0.18s;
+    position: relative; overflow: hidden;
+  }
+  .entry:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .entry::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.18s;
+  }
+  .entry:hover::before { opacity: 0.06; }
+  .entry > * { position: relative; z-index: 1; }
+  .entry .num {
+    font-family: "Fraunces", serif; font-size: 56px; font-weight: 700;
+    color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+  }
+  .entry .meta { color: var(--muted); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 12px; font-weight: 600; }
+  .entry .title { font-family: "Fraunces", serif; font-size: 22px; font-weight: 600; margin-top: 6px; letter-spacing: -0.01em; line-height: 1.2; }
+  .entry .arrow { margin-top: 18px; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
+  .entry:hover .arrow { color: var(--accent); }
+
+  /* Reveal utility ------------------------------------------------------- */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s, transform 0.9s; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+
+  /* Footer ------------------------------------------------------------- */
+  footer.bottom {
+    padding: 72px 80px 36px;
+    border-top: 1px solid var(--line); color: var(--muted);
+    font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    background: #0a0b0e;
+  }
+  footer.bottom .right a { color: var(--ink-soft); margin-left: 24px; }
+
+  /* Reduced motion --------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+    .drift .lane { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="shell">
+  <a class="brand" href="/">
+    <span class="red">Mortality</span><span>Index</span>
+  </a>
+  <nav aria-label="Primary">
+    <a href="/atlas.html">Atlas</a>
+    <a href="/anomalies.html">Anomalies</a>
+    <a href="/death-vs.html">Compare</a>
+    <a href="/cite.html">Sources</a>
+  </nav>
+  <div class="progress" id="progress"></div>
+</header>
+
+<!-- Beat 1: Hero -->
+<section class="hero">
+  <div class="kicker reveal in"><span class="hairline"></span>Mortality · United States · 2022</div>
+  <h1 class="display reveal d1 in">
+    We are afraid<br/>of the wrong<br/><span class="pulse">things.</span>
+  </h1>
+  <p class="lede reveal d2 in">
+    Two people die every second on Earth. What actually ends human lives looks
+    almost nothing like what we talk about. Here are the numbers, unedited.
+  </p>
+  <div class="scroll-cue">Scroll · Read</div>
+</section>
+
+<!-- Beat 2: Drift / ghost headlines -->
+<section class="drift">
+  <div class="label">What we cover</div>
+  <div class="lane">
+    <span>Mass shooting downtown</span>
+    <span>Plane goes down off coast</span>
+    <span>Shark attack closes beach</span>
+    <span>Bear mauls hiker in park</span>
+    <span>Tornado flattens town</span>
+    <span>Terror plot foiled</span>
+    <span>Carjacking caught on camera</span>
+    <span>Police chase ends in crash</span>
+    <span>Subway pushed onto tracks</span>
+    <span>Home invasion at 3 a.m.</span>
+    <!-- duplicate for seamless loop -->
+    <span>Mass shooting downtown</span>
+    <span>Plane goes down off coast</span>
+    <span>Shark attack closes beach</span>
+    <span>Bear mauls hiker in park</span>
+    <span>Tornado flattens town</span>
+    <span>Terror plot foiled</span>
+    <span>Carjacking caught on camera</span>
+    <span>Police chase ends in crash</span>
+    <span>Subway pushed onto tracks</span>
+    <span>Home invasion at 3 a.m.</span>
+  </div>
+  <div class="lane r2">
+    <span>702,880 in silence</span>
+    <span>608,366 in silence</span>
+    <span>107,941 in silence</span>
+    <span>49,476 in silence</span>
+    <span>178,000 in silence</span>
+    <span>120,000 in silence</span>
+    <span>73,838 in silence</span>
+    <span>32.9 per 100k in silence</span>
+    <!-- duplicate -->
+    <span>702,880 in silence</span>
+    <span>608,366 in silence</span>
+    <span>107,941 in silence</span>
+    <span>49,476 in silence</span>
+    <span>178,000 in silence</span>
+    <span>120,000 in silence</span>
+    <span>73,838 in silence</span>
+    <span>32.9 per 100k in silence</span>
+  </div>
+</section>
+
+<!-- Beat 3: Bars -->
+<section class="bars">
+  <div class="kicker reveal"><span class="hairline"></span>By airtime  →  By reality</div>
+  <h2 class="reveal d1">What we fear vs. what kills us.</h2>
+
+  <div class="chart-frame">
+    <div class="col-heads">
+      <div class="right">Cause</div>
+      <div>US deaths · 2022 (log-scaled)</div>
+      <div class="right">Count</div>
+    </div>
+
+    <!-- 10 rows, ordered by reality -->
+    <div class="row leader" style="--w: 100%;"><div class="label">Heart disease</div><div class="track"><div class="fill"></div></div><div class="value">702,880</div></div>
+    <div class="row leader" style="--w: 99%;"><div class="label">Cancer</div><div class="track"><div class="fill"></div></div><div class="value">608,366</div></div>
+    <div class="row leader" style="--w: 86%;"><div class="label">Accidental overdose</div><div class="track"><div class="fill"></div></div><div class="value">107,941</div></div>
+    <div class="row leader" style="--w: 80%;"><div class="label">Suicide</div><div class="track"><div class="fill"></div></div><div class="value">49,476</div></div>
+    <div class="row" style="--w: 50%;"><div class="label">Mass shootings</div><div class="track"><div class="fill"></div></div><div class="value">705</div></div>
+    <div class="row" style="--w: 44%;"><div class="label">Plane crashes</div><div class="track"><div class="fill"></div></div><div class="value">380</div></div>
+    <div class="row" style="--w: 28%;"><div class="label">Terror attacks</div><div class="track"><div class="fill"></div></div><div class="value">38</div></div>
+    <div class="row" style="--w: 25%;"><div class="label">Tornadoes</div><div class="track"><div class="fill"></div></div><div class="value">24</div></div>
+    <div class="row" style="--w: 9%;"><div class="label">Bear attacks</div><div class="track"><div class="fill"></div></div><div class="value">3</div></div>
+    <div class="row" style="--w: 4%;"><div class="label">Shark attacks</div><div class="track"><div class="fill"></div></div><div class="value">1</div></div>
+
+    <div class="source">Source · CDC WONDER 2022 · NCHS Final Mortality</div>
+  </div>
+</section>
+
+<!-- Beat 4: Map -->
+<section class="map-section">
+  <div class="kicker reveal"><span class="hairline"></span>Cause of death · By region</div>
+  <h2 class="reveal d1">Where the real numbers live.</h2>
+
+  <div class="map-wrap reveal d2">
+    <svg viewBox="0 0 975 610" xmlns="http://www.w3.org/2000/svg" aria-label="US heat-map clusters">
+      <!-- Stylized lower-48 silhouette + cluster pulses. Light editorial outline. -->
+      <defs>
+        <radialGradient id="rgr" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e63946" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#e63946" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#e63946" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="orgr" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d97706" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#d97706" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="bgr" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7c93ff" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#7c93ff" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#7c93ff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Outline (loose, editorial) -->
+      <path d="M 145,178 L 215,168 L 270,162 L 330,158 L 470,156 L 605,160 L 645,168 L 670,188 L 700,188 L 715,175 L 765,173 L 835,172 L 882,200 L 875,232 L 850,280 L 858,332 L 858,360 L 838,414 L 810,468 L 808,495 L 798,550 L 758,510 L 720,502 L 575,510 L 482,525 L 415,525 L 388,510 L 358,488 L 290,452 L 178,398 L 142,332 L 138,245 L 145,178 Z"
+            fill="#16181d" fill-opacity="0.5" stroke="#8b93a1" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Cluster pulses -->
+      <g><circle cx="180" cy="240" r="60" fill="url(#rgr)"><animate attributeName="r" values="50;72;50" dur="3.2s" repeatCount="indefinite"/></circle></g>
+      <g><circle cx="320" cy="290" r="68" fill="url(#bgr)"><animate attributeName="r" values="58;78;58" dur="3.8s" repeatCount="indefinite"/></circle></g>
+      <g><circle cx="740" cy="320" r="74" fill="url(#rgr)"><animate attributeName="r" values="62;82;62" dur="3.5s" repeatCount="indefinite"/></circle></g>
+      <g><circle cx="640" cy="470" r="60" fill="url(#orgr)"><animate attributeName="r" values="50;70;50" dur="3.0s" repeatCount="indefinite"/></circle></g>
+      <g><circle cx="770" cy="430" r="78" fill="url(#orgr)"><animate attributeName="r" values="66;88;66" dur="4.2s" repeatCount="indefinite"/></circle></g>
+    </svg>
+    <div class="legend reveal d3">
+      <div><span class="dot" style="background:#e63946"></span>Opioid corridor</div>
+      <div><span class="dot" style="background:#d97706"></span>Cardiovascular belt</div>
+      <div><span class="dot" style="background:#7c93ff"></span>Suicide cluster</div>
+    </div>
+  </div>
+</section>
+
+<!-- Beat 5: Sparklines -->
+<section class="sparks">
+  <div class="kicker reveal"><span class="hairline"></span>The quiet killers · Rising, never trending</div>
+  <h2 class="reveal d1">Causes you've never seen on the news.</h2>
+
+  <div class="grid">
+    <div class="spark reveal d1"><div class="head"><div class="name">Fentanyl</div><div class="end">73,838 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 56 L 38 54 L 64 51 L 90 47 L 116 42 L 142 36 L 168 28 L 194 20 L 220 14 L 246 11 L 272 9 L 308 6"/></svg></div>
+    <div class="spark reveal d2"><div class="head"><div class="name">Fatty liver disease</div><div class="end">+65% since 2010</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 48 L 38 46 L 64 43 L 90 40 L 116 36 L 142 32 L 168 27 L 194 22 L 220 17 L 246 13 L 272 10 L 308 8"/></svg></div>
+    <div class="spark reveal d3"><div class="head"><div class="name">Alcohol-related</div><div class="end">178,000 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 44 L 38 42 L 64 41 L 90 39 L 116 36 L 142 33 L 168 28 L 194 21 L 220 15 L 246 11 L 272 9 L 308 7"/></svg></div>
+    <div class="spark reveal d1"><div class="head"><div class="name">Pedestrian fatalities</div><div class="end">7,522 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 42 L 38 40 L 64 38 L 90 35 L 116 32 L 142 28 L 168 23 L 194 18 L 220 14 L 246 11 L 272 9 L 308 8"/></svg></div>
+    <div class="spark reveal d2"><div class="head"><div class="name">Maternal mortality</div><div class="end">32.9 per 100k</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 50 L 38 47 L 64 44 L 90 40 L 116 35 L 142 30 L 168 25 L 194 20 L 220 14 L 246 10 L 272 8 L 308 6"/></svg></div>
+    <div class="spark reveal d3"><div class="head"><div class="name">Heat-related</div><div class="end">2,302 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 52 L 38 49 L 64 46 L 90 42 L 116 37 L 142 31 L 168 24 L 194 17 L 220 12 L 246 9 L 272 7 L 308 6"/></svg></div>
+    <div class="spark reveal d1"><div class="head"><div class="name">Suicide, young women</div><div class="end">5.5 per 100k</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 50 L 38 47 L 64 43 L 90 38 L 116 33 L 142 27 L 168 21 L 194 16 L 220 12 L 246 9 L 272 7 L 308 6"/></svg></div>
+    <div class="spark reveal d2"><div class="head"><div class="name">Hypertensive disease</div><div class="end">120,000 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 46 L 38 44 L 64 41 L 90 38 L 116 34 L 142 29 L 168 23 L 194 18 L 220 13 L 246 10 L 272 8 L 308 7"/></svg></div>
+    <div class="spark reveal d3"><div class="head"><div class="name">Drowning</div><div class="end">4,500 deaths</div></div>
+      <svg viewBox="0 0 320 70"><path d="M 12 44 L 38 43 L 64 41 L 90 39 L 116 36 L 142 32 L 168 27 L 194 21 L 220 15 L 246 10 L 272 7 L 308 6"/></svg></div>
+  </div>
+</section>
+
+<!-- Beat 6: Pivot -->
+<section class="pivot">
+  <div class="kicker reveal"><span class="hairline"></span>The turn</div>
+  <h2 class="display reveal d1">What if we saw them?</h2>
+  <div class="rule"></div>
+  <div class="signoff">Mortality · Index</div>
+</section>
+
+<!-- Beat 7: Logo -->
+<section class="logo-section">
+  <div class="wordmark">
+    <span class="red">Mortality</span><span class="ink">Index</span>
+  </div>
+  <div class="stripe"></div>
+  <div class="tagline">The real numbers. The quiet killers.</div>
+</section>
+
+<!-- Beat 8: CTA / entry points -->
+<section class="cta">
+  <div class="kicker reveal"><span class="hairline"></span>Begin anywhere</div>
+  <h2 class="reveal d1">Fearing the wrong things has a body count too.</h2>
+  <p class="lede reveal d2">
+    The Index is built to be wandered. Eighty pages of data, every line cited.
+    Pick a thread.
+  </p>
+  <div class="entry-grid">
+    <a class="entry reveal d1" href="/atlas.html">
+      <div class="num">196</div>
+      <div class="meta">Country atlas</div>
+      <div class="title">Mortality, by country.</div>
+      <div class="arrow">Open atlas  →</div>
+    </a>
+    <a class="entry reveal d2" href="/death-vs-news.html">
+      <div class="num">∞</div>
+      <div class="meta">News vs. data</div>
+      <div class="title">What gets covered, what doesn't.</div>
+      <div class="arrow">See the gap  →</div>
+    </a>
+    <a class="entry reveal d3" href="/death-vs-funding.html">
+      <div class="num">$</div>
+      <div class="meta">Funding</div>
+      <div class="title">Where the money goes vs. where the bodies fall.</div>
+      <div class="arrow">Follow the dollars  →</div>
+    </a>
+    <a class="entry reveal d1" href="/anomalies.html">
+      <div class="num">12</div>
+      <div class="meta">Anomalies</div>
+      <div class="title">The categories that break the pattern.</div>
+      <div class="arrow">Read anomalies  →</div>
+    </a>
+    <a class="entry reveal d2" href="/death-vs-infant.html">
+      <div class="num">5.4</div>
+      <div class="meta">Per 1,000 births</div>
+      <div class="title">Why American babies die.</div>
+      <div class="arrow">See the chart  →</div>
+    </a>
+    <a class="entry reveal d3" href="/cite.html">
+      <div class="num">∂</div>
+      <div class="meta">Methodology</div>
+      <div class="title">Every number, cited.</div>
+      <div class="arrow">Read sources  →</div>
+    </a>
+  </div>
+</section>
+
+<footer class="bottom">
+  <div class="left">© MortalityIndex · Built by John Luke</div>
+  <div class="right">
+    <a href="/cite.html">Sources</a>
+    <a href="/all.html">All pages</a>
+    <a href="/coverage.html">Coverage gap</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal-on-scroll
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.reveal, .row, .spark, .pivot, .logo-section').forEach(el => io.observe(el));
+
+  // Scroll progress bar in shell
+  const progress = document.getElementById('progress');
+  function tickProgress() {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = pct + '%';
+  }
+  document.addEventListener('scroll', tickProgress, { passive: true });
+  tickProgress();
+</script>
+
+</body>
+</html>

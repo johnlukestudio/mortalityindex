@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Materna. La mortalidad materna en EE. UU. es la peor del mundo desarrollado. Las mujeres negras mueren al triple de la tasa de las blancas. El CDC registró un pico de 32,9 por cada 100 000 nacidos vivos en 2021." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-maternal/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-maternal/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-maternal/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-maternal/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Materna: el peor récord del mundo desarrollado — MortalityIndex" />
+<meta property="og:description" content="Mortalidad materna en EE. UU. por raza, comparación con países pares y datos del CDC 2000-2022." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-maternal/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Materna — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad materna en EE. UU. en comparación global y doméstica." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Materna — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-maternal/#article",
+      "headline": "Muerte vs Materna",
+      "description": "Muerte vs Materna. La mortalidad materna en EE. UU. es la peor del mundo desarrollado. Las mujeres negras mueren al triple de la tasa de las blancas. El CDC registró un pico de 32,9 por cada 100 000 nacidos vivos en 2021.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-maternal/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-maternal/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Materna",
+          "item": "https://mortalityindex.com/es/death-vs-maternal/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Materna</div>
+    <h1>EE. UU. tiene <span class="mark">la peor mortalidad materna</span> del mundo desarrollado.</h1>
+    <p class="lede">La mortalidad materna en EE. UU. llegó a 32,9 muertes por cada 100 000 nacidos vivos en 2021, la más alta del mundo desarrollado por un margen amplio.</p>
+    <p class="lede small">
+      Fuentes: CDC NCHS, serie anual «Maternal Mortality in the United States» 2018-2023; Commonwealth Fund, comparación
+      internacional «Health and Health Care for Women of Reproductive Age» 2022; WHO Maternal Mortality Estimation 2023;
+      CDC, tabulaciones por causa específica del «Pregnancy Mortality Surveillance System».
+    </p>
+  </header>
+
+  <div class="dx-stats" id="matStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Mortalidad materna en EE. UU. frente a países pares</h2>
+      <div class="sub">Muertes por cada 100 000 nacidos vivos, 2021-2022. EE. UU. en negrita; todas las cifras de países pares provienen de la OCDE y la WHO.</div>
+    </div>
+    <div id="matCountryBars"></div>
+  </div>
+
+  <p class="lede small">La cifra de 2022 bajó a 22,3 una vez que se disipó el efecto del COVID-19, pero incluso esa base no pandémica es de 2 a 4 veces
+      la tasa de la mayoría de los países pares de la OCDE. Las mujeres negras mueren a una tasa cerca de tres veces mayor que las blancas
+      (49,5 frente a 19,0 por cada 100 000 en 2022). El patrón se mantiene en todos los niveles de educación, ingreso y cobertura de seguro,
+      lo que ha llevado al CDC, la WHO y el ACOG a describirlo como un problema estructural de calidad de atención, no un problema de
+      pacientes individuales.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Mortalidad materna en EE. UU. por raza/etnia</h2>
+      <div class="sub">Muertes por cada 100 000 nacidos vivos, CDC 2022. La brecha no se explica por educación ni por cobertura de seguro.</div>
+    </div>
+    <div id="matRaceBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Una brecha de mortalidad prevenible</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tasa de EE. UU., 2-4x la de los países pares</div><div class="ratio">Commonwealth Fund 2022</div></div>
+        <div class="body">
+          Noruega, Suecia y los Países Bajos registran mortalidad materna por debajo de 5 por cada 100 000. El Reino Unido ronda 7.
+          Alemania, 4. El pico de EE. UU. de 32,9 en 2021 superó en más de 6x al de Alemania. Incluso la cifra de EE. UU. de 22,3 en
+          2022 es de 4 a 5x la de los países pares. No son comparadores de ingreso bajo: son las naciones pares más cercanas en lo
+          cultural y lo económico.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Mortalidad materna: mujeres negras al triple que las blancas</div><div class="ratio">49,5 vs 19,0 por 100k</div></div>
+        <div class="body">
+          Los datos del CDC de 2022 muestran que las mujeres negras mueren a una tasa cerca de 2,6x mayor que las blancas. La brecha
+          persiste en todos los niveles educativos, todos los tramos de ingreso y todas las categorías de seguro. Las mujeres negras
+          con título universitario tienen una mortalidad materna más alta que las mujeres blancas sin diploma de secundaria. El sesgo
+          implícito, las diferencias en la calidad de atención de los hospitales donde se atiende el parto y el acceso desigual al
+          seguimiento posparto son los factores documentados.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las muertes posparto pesan más</div><div class="ratio">~60% del total</div></div>
+        <div class="body">
+          Cerca del 60% de las muertes maternas en EE. UU. ocurre durante el primer año después del parto, fuera de la ventana
+          tradicional de 42 días de posparto. Los eventos cardiovasculares posparto, las afecciones de salud mental sin tratar y la
+          sobredosis son las principales causas en el posparto tardío. Solo 32 estados habían extendido la cobertura de Medicaid
+          posparto a 12 meses hacia 2024.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los desiertos rurales de atención materna se amplían</div><div class="ratio">7 millones de mujeres en EE. UU.</div></div>
+        <div class="body">
+          March of Dimes reporta que cerca de 7 millones de mujeres en edad reproductiva en EE. UU. viven en condados con acceso
+          limitado o nulo a atención de maternidad. El cierre de unidades obstétricas se ha concentrado en condados rurales y con
+          bajo reembolso de Medicaid. El tiempo de traslado hasta el lugar del parto es un factor de riesgo independiente y
+          documentado de muerte materna.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:maternal");
+renderFooter();
+renderLateralNav("lateralNav", "maternal");
+
+const matStats = [
+  { label: "Tasa de EE. UU., 2021",        value: "32.9",  unit: "por 100k nacidos vivos, pico",  source: "CDC NCHS" },
+  { label: "Tasa de EE. UU., 2022",        value: "22.3",  unit: "por 100k nacidos vivos",        source: "CDC NCHS" },
+  { label: "Brecha entre negras y blancas", value: "2.6x", unit: "2022, 49.5 vs 19.0",            source: "CDC NCHS" },
+  { label: "Mediana de países pares",      value: "~5",    unit: "por 100k, OCDE de ingreso alto", source: "WHO MMEIG" }
+];
+
+(function(){
+  const host = document.getElementById("matStats");
+  host.innerHTML = "";
+  matStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Builds a Spanish country label via esCountryName (from i18n-es.js), falling
+// back to the English name if the dictionary can't resolve it. `suffix`
+// appends a year tag, e.g. matName("United States", "2022") -> "Estados Unidos (2022)".
+function matName(base, suffix) {
+  const es = (window.esCountryName ? window.esCountryName(base, base) : base);
+  return suffix ? `${es} (${suffix})` : es;
+}
+
+// US vs peer countries, maternal deaths per 100k live births, 2021-2022.
+const matCountries = [
+  { name: matName("Norway"),               rate:  1.8, color: "#065F46" },
+  { name: matName("Netherlands"),          rate:  3.7, color: "#047857" },
+  { name: matName("Sweden"),               rate:  4.0, color: "#059669" },
+  { name: matName("Germany"),              rate:  4.0, color: "#10B981" },
+  { name: matName("Japan"),                rate:  4.2, color: "#0EA5E9" },
+  { name: matName("Spain"),                rate:  6.0, color: "#0891B2" },
+  { name: matName("UK"),                   rate:  6.8, color: "#1E40AF" },
+  { name: matName("France"),               rate:  7.6, color: "#7C3AED" },
+  { name: matName("Canada"),               rate: 11.0, color: "#A16207" },
+  { name: matName("United States", "2022"), rate: 22.3, color: "#DC2626" },
+  { name: matName("United States", "2021"), rate: 32.9, color: "#B91C1C" }
+];
+
+// US maternal mortality by race/ethnicity, per 100k live births, 2022.
+const matRace = [
+  { name: "Negra no hispana",                          rate: 49.5, color: "#7F1D1D" },
+  { name: "Indígena americana / nativa de Alaska",     rate: 31.0, color: "#991B1B" },
+  { name: "Blanca no hispana",                          rate: 19.0, color: "#EF4444" },
+  { name: "Hispana",                                    rate: 16.9, color: "#F59E0B" },
+  { name: "Asiática / isleña del Pacífico no hispana", rate: 13.2, color: "#0891B2" }
+];
+
+function renderBars(containerId, items, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(1)} por cada 100 000 nacidos vivos</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBars("matCountryBars", matCountries);
+renderBars("matRaceBars", matRace);
+</script>
+
+</body>
+</html>

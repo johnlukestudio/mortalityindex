@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where stroke kills Americans, the Stroke Belt runs MS-AL-LA-SC-TN, and where it kills the world. Research funding, medical spend, and why stroke maps so precisely onto hypertension prevalence." />
+<link rel="canonical" href="https://mortalityindex.com/stroke/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/stroke/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/stroke/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/stroke/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Stroke: the disease that named a region of the United States — MortalityIndex" />
+<meta property="og:description" content="State and world maps of stroke mortality, research funding per death, and why the Stroke Belt still has 2× the mortality of the Northeast." />
+<meta property="og:url" content="https://mortalityindex.com/stroke/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Stroke: the disease that named a region of the United States — MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of stroke mortality, research funding per death, and why the Stroke Belt still has 2× the mortality of the Northeast." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Stroke: 166,000 US deaths a year, one every 3 minutes — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/stroke/#article",
+      "headline": "Stroke: 166,000 US deaths a year, one every 3 minutes",
+      "description": "Where stroke kills Americans, the Stroke Belt runs MS-AL-LA-SC-TN, and where it kills the world. Research funding, medical spend, and why stroke maps so precisely onto hypertension prevalence.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/stroke/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/stroke/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Stroke: 166,000 US deaths a year, one every 3 minutes",
+          "item": "https://mortalityindex.com/stroke/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Stroke kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of stroke mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Stroke kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of stroke mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Stroke kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Stroke fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/heart-disease/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">The sister killer</div>
+        <div class="dv-title">Heart <strong>Disease</strong></div>
+        <div class="dv-thesis">702,000 deaths a year from cardiovascular disease. Stroke is the #2 cardiovascular killer; heart disease is #1.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Where stroke sits in the per-death funding leaderboard.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-medical-spend/" style="--dv-accent:#06B6D4;">
+        <div class="dv-kicker">Spend vs prevent</div>
+        <div class="dv-title">Death vs <strong>Medical Spend</strong></div>
+        <div class="dv-thesis">$56B a year treating stroke; a small fraction that on preventing it.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "stroke",
+"name": "Stroke",
+"shortName": "Stroke",
+"icd": "I60\u2013I69",
+"icdSuffix": "cerebrovascular disease",
+"color": [
+"#0f1824",
+"#1565C0"
+],
+"heroH1": "The disease that named a <span class=\"mark\">region of the country</span>.",
+"heroLede": "Stroke kills about <strong>167,000 Americans</strong> every year \u2014 roughly one every three minutes. Its US mortality map is so sharp along the southeastern spine that epidemiologists call the region the Stroke Belt.",
+"heroSmall": "\"Stroke\" covers cerebrovascular disease (ICD-10 I60\u2013I69). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "166,852",
+"unit": "~1 every 3 minutes",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$470M",
+"unit": "NIH $372M + AHA ~$100M",
+"source": "NIH RCDC 2023 \u00b7 AHA 2023"
+},
+{
+"label": "US medical spend",
+"value": "$56B",
+"unit": "direct + indirect, first-year heavy",
+"source": "AHA Stat Update 2024"
+},
+{
+"label": "Research $ per death",
+"value": "$2,800",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "The Stroke Belt is a hypertension map",
+"metric": "2\u00d7",
+"body": "Mississippi, Alabama, Louisiana, South Carolina, Tennessee, Arkansas, Oklahoma, North Carolina, Kentucky, and Georgia \u2014 the Stroke Belt \u2014 have roughly 2\u00d7 the stroke mortality of the lowest-mortality states. The map tracks almost perfectly with hypertension prevalence and decades of uneven access to preventive care."
+},
+{
+"title": "Chronic disease, narrative void",
+"metric": "1%",
+"body": "Stroke kills more Americans than drug overdose, firearms, and motor-vehicle crashes combined \u2014 yet commands about 1% of mortality-related news coverage. There is no stroke ribbon. There is no viral stroke campaign. There is only American Stroke Month in May, which most Americans do not notice."
+},
+{
+"title": "Half the survivors are disabled",
+"metric": "50%",
+"body": "About half of stroke survivors live with meaningful ongoing disability. That reality dominates the medical cost picture \u2014 most of the $56B/year is first-year acute care plus years of rehab and reduced function. Prevention is enormously cheaper per life than recovery, and we fund almost none of it."
+},
+{
+"title": "Eighty percent are preventable",
+"metric": "80%",
+"body": "Roughly 80% of strokes are attributable to modifiable risk factors: high blood pressure, smoking, obesity, physical inactivity, and diabetes. A disease that is overwhelmingly preventable receives a fraction of the research attention \u2014 and almost no consumer-facing advocacy \u2014 that its non-preventable peers enjoy."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Stroke"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# /death-vs-funding/
+
+- **SEO title:** Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida | MortalityIndex
+- **SEO description:** Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH.
+- **Social title:** Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida | MortalityIndex
+- **Social description:** Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH.
+- **Kicker:** Muerte vs · Financiamiento
+- **H1:** ¿Con cuánto se financia cada vida?
+- **Lede:** Divide el financiamiento anual de cada causa en EE. UU. entre su número anual de muertes y obtienes una sola cifra incómoda: los dólares asignados por vida estadounidense perdida.
+- **Lede:** La longitud de las barras usa una escala logarítmica porque el rango abarca cinco órdenes de magnitud. Con barras lineales, todo lo que está por debajo del terrorismo se colapsaría en una astilla invisible.
+- **H2:** Muertes · Financiamiento
+- **Sub:** Cada causa está dibujada dos veces, dimensionada por muertes en EE. UU. y por financiamiento en EE. UU. Las líneas conectan la misma causa en ambas columnas. Donde corren planas, el dinero sigue al recuento de muertes. Donde se inclinan, no. Agrega la columna de cobertura mediática →
+- **Button:** Ordenar por muertes
+- **Button:** Ordenar por financiamiento
+- **Lede:** La proporción va desde menos de 1000 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 000 000 de dólares por muerte de terrorismo en EE. UU. La misma sociedad, financiando la prevención de formas radicalmente desiguales.
+- **H2:** Dólares financiados por muerte
+- **Sub:** Ordenado de mayor a menor. El rojo marca el sobrefinanciamiento en relación con las muertes causadas (eventos raros pero de mucha atención).
+- **H2:** Lo que esto revela
+- **Sub:** Cuatro historias dentro de los datos
+- **Card title:** VIH/sida: el motor heredado
+- **Card stat:** $700k
+- **Card body:** Por muerte, el VIH/sida recauda cerca de 700 000 dólares, más que cualquier otra enfermedad. Unos 3500 millones al año fluyen frente a cerca de 5000 muertes anuales en EE. UU. Buena parte de esto es una historia de éxito: los antirretrovirales convirtieron el VIH de mortal en manejable, y las muertes se desplomaron mientras la infraestructura de financiamiento construida en los años ochenta y noventa se mantuvo en pie. Pero también muestra cómo un activismo duradero moldea los presupuestos durante décadas. La EPOC, que mata a 30 veces más estadounidenses, recibe menos del 1 % de la tasa por muerte.
+- **Card title:** Eventos raros de mucho miedo
+- **Card stat:** $20M+
+- **Card body:** El terrorismo, los accidentes de avión y los ataques de tiburón cuestan, cada uno, millones por muerte en gasto federal de investigación y respuesta. Son eventos que la sociedad decide en conjunto que son inaceptables a cualquier tasa. El cálculo por muerte es extremo porque los denominadores son diminutos, pero la historia de fondo es que financiamos la prevención de cosas que nos asustan de forma desproporcionada a su saldo.
+- **Card title:** EPOC: la muerte más barata
+- **Card stat:** $830
+- **Card body:** La EPOC y la enfermedad respiratoria crónica de las vías bajas matan a cerca de 145 000 estadounidenses al año, lo que la convierte en la cuarta causa de muerte. Recibe unos 120 millones en financiamiento anual, cerca de 830 dólares por muerte. El estigma del tabaquismo, un avance lento y la falta de un padrino famoso la han mantenido perpetuamente subfinanciada. Una sola dosis de un fármaco oncológico de vanguardia puede costar más que toda la asignación de investigación de por vida de un paciente con EPOC.
+- **Card title:** Armas de fuego: la investigación ausente
+- **Card stat:** $1,500
+- **Card body:** La Enmienda Dickey congeló en la práctica la investigación federal sobre lesiones por armas de fuego durante más de dos décadas. Incluso después de que se desbloqueara en parte en 2019, la base es diminuta: unos 70 millones al año frente a casi 47 000 muertes por armas de fuego. Eso es 1500 dólares por muerte, cerca de 500 veces menos de lo que recibe el alzhéimer por muerte. La capacidad de investigación todavía no se ha recuperado.

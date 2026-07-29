@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Contaminación del aire. Las muertes en EE. UU. atribuibles al PM2.5 rondan las 100 000 a 140 000 al año, más que homicidio, choques de vehículos motorizados y suicidio con arma de fuego juntos." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-air-pollution/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-air-pollution/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-air-pollution/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-air-pollution/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Contaminación del aire: el asesino silencioso que lidera las muertes accidentales — MortalityIndex" />
+<meta property="og:description" content="Muertes por PM2.5 en EE. UU. según Health Effects Institute y Global Burden of Disease, por fuente y por afección que desencadenan." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-air-pollution/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Contaminación del aire — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad atribuible al PM2.5 en EE. UU., por fuente y por enfermedad." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Contaminación del aire — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-air-pollution/#article",
+      "headline": "Muerte vs Contaminación del aire",
+      "description": "Muerte vs Contaminación del aire. Las muertes en EE. UU. atribuibles al PM2.5 rondan las 100 000 a 140 000 al año, más que homicidio, choques de vehículos motorizados y suicidio con arma de fuego juntos.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-air-pollution/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-air-pollution/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Contaminación del aire",
+          "item": "https://mortalityindex.com/es/death-vs-air-pollution/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Contaminación del aire</div>
+    <h1>El aire mata más que <span class="mark">el homicidio, los choques y el suicidio con arma de fuego juntos</span>.</h1>
+    <p class="lede">Las partículas finas, el PM2.5, son el mayor asesino ambiental de Estados Unidos.</p>
+    <p class="lede small">
+      Fuentes: Health Effects Institute State of Global Air 2023, extracto para EE. UU. del IHME Global Burden of Disease 2019,
+      Thurston et al., American Journal of Respiratory and Critical Care Medicine 2020, EPA Second Prospective Study of the Clean
+      Air Act. Estimación puntual usada aquí: ~107 000 muertes en EE. UU. atribuibles al PM2.5 al año, consistente con Thurston et
+      al., con un rango plausible de 85 000 a 200 000 según el modelo de exposición-respuesta.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="apStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>De dónde viene el PM2.5</h2>
+      <div class="sub">Muertes atribuibles en EE. UU. por fuente de emisión. El tráfico, la generación de electricidad y la combustión residencial encabezan la lista. El humo de incendios forestales es la categoría que crece más rápido.</div>
+    </div>
+    <div id="apSourceBars"></div>
+  </div>
+
+  <p class="lede small">Las estimaciones varían según el método, pero el rango central ronda las 100 000 a 140 000 muertes
+      atribuibles al año en EE. UU. El homicidio se acerca a 25 000. Los choques de vehículos motorizados rondan 42 000. El
+      suicidio con arma de fuego ronda 27 000. La contaminación del aire mata a más personas que esas tres causas sumadas, cada
+      año, en un país donde se supone que la calidad del aire es un problema resuelto.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Con qué mata realmente la contaminación del aire</h2>
+      <div class="sub">El PM2.5 no aparece en los certificados de defunción. Se presenta como infarto, derrame cerebral, cáncer de pulmón y EPOC. Porcentaje estimado de muertes atribuibles por causa.</div>
+    </div>
+    <div id="apCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Un error de redondeo en las noticias, una cifra de seis dígitos en el registro</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~107 000 muertes al año</div><div class="ratio">vs ~25k homicidios</div></div>
+        <div class="body">
+          La estimación central de mortalidad por PM2.5 es aproximadamente cuatro veces el número de homicidios en EE. UU. y más
+          del doble de los choques de vehículos motorizados. La cobertura mediática está invertida: el homicidio ocupa las
+          noticias locales todas las noches, las muertes por contaminación del aire aparecen en revistas científicas. La vía de
+          la enfermedad es lenta, la atribución por muerte es estadística, y no llegan cámaras a la escena de un infarto
+          provocado por partículas.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Humo de incendios forestales, ya 10 000 a 20 000</div><div class="ratio">se duplicó desde 2010</div></div>
+        <div class="body">
+          El humo de los incendios forestales del oeste solía ser un problema regional de verano. Ahora es un impulsor nacional
+          de mortalidad. El humo canadiense empujó el índice de calidad del aire de Nueva York por encima de 400 durante varios
+          días en 2023. El PM2.5 modelado de los incendios forestales de EE. UU. subió de cerca del 20 % del material
+          particulado del oeste en 2010 a más del 50 % en 2020. Las muertes atribuibles solo a la exposición al humo van en
+          aumento.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La cercanía al tráfico duplica el riesgo</div><div class="ratio">HEI Panel 17</div></div>
+        <div class="body">
+          El panel de largo plazo de HEI sobre proximidad a vías encontró que vivir a menos de 300 m de una autopista principal
+          se asocia con tasas medibles más altas de muerte cardiovascular, asma infantil y bajo peso al nacer. Se estima que 45
+          millones de personas viven en esa zona en EE. UU. Las decisiones de zonificación y trazado de autopistas tomadas en la
+          década de 1950 siguen siendo el mayor determinante de quién respira más partículas de tráfico hoy.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Disparidad: población negra y de bajos ingresos, expuesta de forma desproporcionada</div><div class="ratio">1.5x el promedio</div></div>
+        <div class="body">
+          La exposición al PM2.5 en EE. UU. no está distribuida de forma pareja. Estudios publicados de la EPA y de EPA-Harvard
+          sitúan la exposición promedio de la población negra estadounidense en aproximadamente 1.5 veces la media nacional, y la
+          de los sectores censales de bajos ingresos en 1.3 veces. La brecha de mortalidad atribuible no tiene que ver con tasas
+          de tabaquismo ni con la dieta. Tiene que ver con dónde se construyeron las plantas eléctricas y los principales
+          corredores de carga.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:airpollution");
+renderFooter();
+renderLateralNav("lateralNav", "airpollution");
+
+const apStats = [
+  { label: "Muertes en EE. UU. atribuibles al PM2.5", value: "~107k",   unit: "anual, estimación central",             source: "Thurston et al 2020" },
+  { label: "Estándar de PM2.5 de la EPA",              value: "9.0",    unit: "µg/m³ anual, revisado en 2024",         source: "EPA NAAQS" },
+  { label: "Población que vive cerca de una autopista", value: "~45M",  unit: "a menos de 300 m, riesgo elevado",      source: "HEI Panel 17" },
+  { label: "PM2.5 de humo de incendios en el oeste de EE. UU.", value: "~50%", unit: "del total regional, sube desde ~20%", source: "Burke et al PNAS 2021" }
+];
+
+(function(){
+  const host = document.getElementById("apStats");
+  host.innerHTML = "";
+  apStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Attributable US deaths by source, central estimates. Sums to ~107k.
+const apBySource = [
+  { name: "Transporte por carretera",       deaths: 22000, color: "#EF4444" },
+  { name: "Generación de electricidad",     deaths: 17000, color: "#F59E0B" },
+  { name: "Incendios forestales (directo)", deaths: 15000, color: "#B91C1C" },
+  { name: "Industrial + comercial",         deaths: 14000, color: "#0891B2" },
+  { name: "Residencial (estufas, calefacción)", deaths: 13000, color: "#7C3AED" },
+  { name: "Agricultura + amoníaco",         deaths: 12000, color: "#059669" },
+  { name: "Construcción + polvo",           deaths:  6000, color: "#A16207" },
+  { name: "Transporte marítimo + ferroviario", deaths: 5000, color: "#6B7280" },
+  { name: "Aviación",                       deaths:  3000, color: "#1E40AF" }
+];
+
+// PM2.5 attributable share by underlying condition (GBD 2019 US mix).
+const apByCause = [
+  { name: "Cardiopatía isquémica",             deaths: 45000, color: "#DC2626" },
+  { name: "Derrame cerebral",                  deaths: 18000, color: "#0EA5E9" },
+  { name: "Cáncer de pulmón",                  deaths: 14000, color: "#B91C1C" },
+  { name: "EPOC + enfermedad pulmonar crónica", deaths: 13000, color: "#F59E0B" },
+  { name: "Infección respiratoria baja",       deaths:  9000, color: "#7C3AED" },
+  { name: "Diabetes tipo 2",                   deaths:  4500, color: "#059669" },
+  { name: "Afecciones neonatales y del parto", deaths:  3500, color: "#DB2777" }
+];
+
+function renderBarList(containerId, items, unit) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU. al año</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("apSourceBars", apBySource);
+renderBarList("apCauseBars", apByCause);
+</script>
+
+</body>
+</html>

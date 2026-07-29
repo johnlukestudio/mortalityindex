@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Roughly 73 million abortions a year worldwide, more than every cardiovascular death, cancer death, and COVID death combined. 1.03 million in the US in 2023. ~65 million US lives ended since Roe. MortalityIndex counts it as a cause of death because the registries don't." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-abortion/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-abortion/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-abortion/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-abortion/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Abortion: 73M a year worldwide, the largest cause of ended life on Earth — MortalityIndex" />
+<meta property="og:description" content="Head-to-head comparison against every other global cause of death. 73M/yr exceeds all 60M annual deaths from every disease, injury, and conflict combined." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-abortion/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Abortion: 73M a year worldwide, the largest cause of ended life on Earth — MortalityIndex" />
+<meta name="twitter:description" content="Head-to-head comparison against every other global cause of death. 73M/yr exceeds all other causes combined." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Abortion: 73M a year worldwide, the largest cause of ended life on Earth — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .ab-hero h1 { letter-spacing: -0.02em; }
+  .ab-hero .mark { color: #F59E0B; font-weight: 800; }
+  .ab-statstrip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 8px;
+  }
+  .ab-stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 14px 16px; position: relative;
+  }
+  .ab-stat .label { color: var(--muted); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+  .ab-stat .value { font-size: 28px; font-weight: 800; color: #1E1B18; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .ab-stat .unit { color: #3A342D; font-size: 12px; margin-top: 2px; }
+  .ab-stat .src { color: #7a8090; font-size: 10px; margin-top: 8px; font-family: ui-monospace, monospace; }
+  @media (max-width: 780px) { .ab-statstrip { grid-template-columns: repeat(2, 1fr); } }
+
+  .ab-bar-row { display: grid; grid-template-columns: 240px 1fr 110px; align-items: center; gap: 10px; margin: 5px 0; font-size: 13px; }
+  .ab-bar-row .name { color: var(--ink); }
+  .ab-bar-row .name .yr { color: #7a8090; font-size: 11px; }
+  .ab-bar-row .score { color: #1E1B18; font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; }
+  .ab-bar-container { background: #E4DED2; border-radius: 4px; overflow: hidden; height: 24px; position: relative; }
+  .ab-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; font-size: 11px; color: #1E1B18; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ab-bar.abortion { background: linear-gradient(90deg, #F59E0B 0%, #EA580C 100%); }
+  .ab-bar.abortion-highlight { box-shadow: 0 0 0 1.5px #FBBF24, 0 0 12px rgba(245,158,11,0.4); }
+  @media (max-width: 680px) { .ab-bar-row { grid-template-columns: 140px 1fr 80px; font-size: 11px; } }
+
+  .ab-editorial {
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-left: 3px solid #F59E0B;
+    border-radius: 10px;
+    padding: 18px 22px;
+    color: #3A342D;
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 860px;
+    margin-top: 18px;
+  }
+  .ab-editorial strong { color: #1E1B18; }
+  .ab-editorial h3 { margin: 0 0 8px; font-size: 15px; color: #F59E0B; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 700; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-abortion/#article",
+      "headline": "Abortion: 73M a year worldwide, the largest cause of ended life on Earth",
+      "description": "Roughly 73 million abortions a year worldwide, more than every cardiovascular death, cancer death, and COVID death combined. 1.03 million in the US in 2023. ~65 million US lives ended since Roe. MortalityIndex counts it as a cause of death because the registries don't.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-abortion/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-abortion/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Abortion: 73M a year worldwide, the largest cause of ended life on Earth",
+          "item": "https://mortalityindex.com/death-vs-abortion/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page ab-hero">
+    <div class="kicker">Death vs · Abortion</div>
+    <h1>The largest cause of ended human life on Earth is <span class="mark">abortion</span>.</h1>
+    <p class="lede small">
+      Sources, Guttmacher Institute <em>Monthly Abortion Provision Study</em> (2024); WHO + Guttmacher <em>Worldwide Unintended
+      Pregnancy and Abortion</em> (2020, 2015–2019 averages); IHME <em>Global Burden of Disease</em> (2025, World 2023 cause totals);
+      CDC NCHS 2023 provisional births.
+    </p>
+  </header>
+
+  <!-- STAT STRIP -->
+  <div class="ab-statstrip">
+    <div class="ab-stat">
+      <div class="label">Global abortions / year</div>
+      <div class="value">73<span style="font-size:18px;color:#3A342D;">&nbsp;M</span></div>
+      <div class="unit">2015–2019 avg · WHO + Guttmacher</div>
+      <div class="src">Bearak et al 2020, Lancet Global Health</div>
+    </div>
+    <div class="ab-stat">
+      <div class="label">Global deaths / year (all causes)</div>
+      <div class="value">60<span style="font-size:18px;color:#3A342D;">&nbsp;M</span></div>
+      <div class="unit">2023 · IHME Global Burden of Disease</div>
+      <div class="src">IHME GBD 2025</div>
+    </div>
+    <div class="ab-stat">
+      <div class="label">US abortions, 2023</div>
+      <div class="value">1.03<span style="font-size:18px;color:#3A342D;">&nbsp;M</span></div>
+      <div class="unit">1,026,690 · Guttmacher MAP 2024</div>
+      <div class="src">Up 11% from 2020; telehealth now 63%</div>
+    </div>
+    <div class="ab-stat">
+      <div class="label">US cumulative since Roe (1973)</div>
+      <div class="value">~65<span style="font-size:18px;color:#3A342D;">&nbsp;M</span></div>
+      <div class="unit">1973–2023 · Guttmacher series</div>
+      <div class="src">More than every US state except CA</div>
+    </div>
+  </div>
+
+  <!-- CHART 1: Global comparison -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The global scale: abortion vs every other cause of death</h2>
+      <div class="sub">Induced abortions per year (WHO + Guttmacher, 2015–2019 average) vs IHME Global Burden of Disease totals for the World, 2023. Bar length is linear in deaths.</div>
+    </div>
+    <div id="globalCompare"></div>
+    <p class="map-caption">
+      Abortion as a single category exceeds every disease, every form of violence, every accident category, and every infectious disease on Earth.
+      It is larger than cardiovascular disease (the #1 registered cause) by roughly 3.8&times;, and larger than all 60 million annual deaths combined.
+    </p>
+  </div>
+
+  <!-- CHART 2: US comparison -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The US scale: abortion vs every leading US cause of death</h2>
+      <div class="sub">US 2023. Leading causes of death from CDC NCHS; abortion count from Guttmacher MAP. In the US ledger, abortion would be the second-largest single category, larger than cancer, larger than every accident and overdose and suicide combined.</div>
+    </div>
+    <div id="usCompare"></div>
+    <p class="map-caption">
+      CDC doesn't include induced abortion in its "Leading Causes of Death" tables. If it did, abortion would rank between heart disease and cancer, above every other category.
+    </p>
+  </div>
+
+  <!-- CHART 3: Cumulative history -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cumulative US abortions since Roe v. Wade</h2>
+      <div class="sub">Running total from 1973 to 2023. Data: Guttmacher Institute annual and biennial estimates; CDC Abortion Surveillance (where compatible).</div>
+    </div>
+    <div id="cumHistory"></div>
+    <p class="map-caption">
+      Approximately 65 million US abortions since January 22, 1973. For scale: the US population in 1973 was 212 million. The cumulative total since <em>Roe</em> is roughly 30% of that.
+    </p>
+  </div>
+
+  <!-- ANOMALY GRID -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What the ratios actually look like</h2>
+      <div class="sub">The numbers side by side, US and global</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Global abortion vs all-cause deaths</div><div class="ratio">122%</div></div>
+        <div class="body">
+          The world records about 60 million deaths per year across every disease, injury, war, and old-age cause combined. It experiences about 73 million abortions in that same year.
+          Abortion is 122% of the global mortality burden, a larger single category than all other causes combined.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">US abortion-to-birth ratio</div><div class="ratio">29 : 100</div></div>
+        <div class="body">
+          For every 100 US babies born in 2023, another 29 pregnancies were terminated. That's up from 21 per 100 in 2017, partly from rising abortion counts in states with expanded access, partly from 15 straight years of declining US births.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Post-Dobbs shift</div><div class="ratio">+11%</div></div>
+        <div class="body">
+          Despite 14 states enacting near-total bans after <em>Dobbs</em>, US abortions <strong>rose</strong> about 11% from 2020 to 2023.
+          The increase came from expanded access in other states, interstate travel, and telehealth medication abortion, which now accounts for about 63% of all US abortions.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Medication abortion share</div><div class="ratio">63%</div></div>
+        <div class="body">
+          Nearly two-thirds of US abortions in 2023 were medication abortions, mifepristone plus misoprostol, often delivered through telehealth and shipped by mail. This shift has made post-Dobbs enforcement of state bans substantially harder.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Below replacement fertility</div><div class="ratio">1.62</div></div>
+        <div class="body">
+          US total fertility rate sits at 1.62 children per woman, well below the 2.1 replacement level. Every abortion removes a potential life; every below-replacement year compounds the demographic arithmetic.
+          See the <a href="/replacement/">Replacement Map</a> for the full global picture.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Cumulative global since 2000</div><div class="ratio">~1.6 B</div></div>
+        <div class="body">
+          Applying the WHO/Guttmacher average of ~73M/yr across 2000–2023 yields a running total of approximately 1.6 billion induced abortions globally in the 21st century so far, a number larger than the population of any country on Earth except China and India.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGIONAL GLOBAL -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where the 73 million happen</h2>
+      <div class="sub">Regional breakdown · WHO + Guttmacher 2015–2019 averages. Rate is per 1,000 women age 15–49.</div>
+    </div>
+    <div id="regional"></div>
+    <p class="map-caption">
+      Abortion is not a rich-world phenomenon. The highest rates are in Latin America &amp; the Caribbean and in Sub-Saharan Africa, where contraceptive access is limited and abortion becomes the primary means of fertility control.
+      Eastern Europe has the highest rate in the world (34 per 1,000 women); North America is 17.
+    </p>
+  </div>
+
+  <!-- FRAMING PROSE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What the numbers actually say</h2>
+      <div class="sub">The scale of abortion compared to everything else in the ledger</div>
+    </div>
+    <p class="lede" style="margin-top:10px;">Worldwide, roughly <strong>73 million induced abortions</strong> take place each year.</p>
+    <p class="lede">
+      In the United States, <strong>1,026,690</strong> abortions were performed in 2023, the first full year after
+      <em>Dobbs v. Jackson</em>. Against 3,596,017 US births that year, that's 29 abortions per 100 live births.
+      Cumulatively since <em>Roe v. Wade</em> in 1973, <strong>approximately 65 million American lives</strong> have been
+      ended this way, more than the population of every US state except California.
+    </p>
+  </div>
+
+  <!-- EDITORIAL NOTE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why this number doesn't appear on mortality charts</h2>
+      <div class="sub">A note on how MortalityIndex counts</div>
+    </div>
+    <div class="ab-editorial">
+      <h3>Editorial framing</h3>
+      <p style="margin:0 0 10px;">
+        The CDC's <em>Leading Causes of Death</em>, the WHO's <em>Global Health Estimates</em>, and IHME's <em>Global Burden of Disease</em> all exclude induced abortion from their mortality tables.
+        These registries count deaths of people with a birth certificate, a methodological choice that dates back to 19th-century vital statistics and is consistent across every major public-health body.
+      </p>
+      <p style="margin:0 0 10px;">
+        MortalityIndex counts it.
+      </p>
+      <p style="margin:0 0 10px;">
+        The premise of this site is <strong>Using Real Death as the indicator</strong>, comparing what actually ends human life to what the news loudly talks about. By the biological definition used in every embryology textbook (a new human organism begins at fertilization), an induced abortion ends a developing human life. 73 million a year is real. 1 million a year in the US is real. 65 million cumulative since 1973 is real. Excluding these numbers from a "leading causes" chart because of a definitional convention is exactly the kind of gap this project was built to surface.
+      </p>
+      <p style="margin:0;">
+        Reasonable people disagree about the moral weight to assign to a pregnancy ended at 6 weeks vs 24 weeks vs in medical emergency. This page does not try to litigate that. It puts the number on the same scale as every other number on the site, sourced to the same institutions (Guttmacher, WHO, CDC) that public-health researchers on all sides of politics rely on, and lets the reader see what the ledger looks like.
+      </p>
+    </div>
+  </div>
+
+  <p class="lede small">That single number is <strong>larger than every other cause of death on the planet combined</strong>,
+      larger than all 19 million cardiovascular deaths, all 10.6 million cancer deaths, every COVID death,
+      every war death, every road fatality, every suicide. Total global all-cause mortality is about 60 million.
+      Abortion alone is 73.</p>
+
+  <!-- ZOOM OUT -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Zoom out: fertility, births, and demographic arithmetic</h2>
+      <div class="sub">Abortion is one input to the decline in births. It is not the only one.</div>
+    </div>
+    <p style="color:#3A342D; font-size:14px; line-height:1.6; margin:8px 0 14px; max-width:820px;">
+      US total fertility rate is 1.62, below the 2.1 replacement threshold. Every high-income country is in the same position, and most of them have lower abortion rates than the US. South Korea (TFR 0.72) and Italy (TFR 1.24) have some of the strictest abortion laws in the developed world and the lowest fertility rates on Earth. The demographic math of replacement does not turn on abortion policy alone, it's driven by contraception, age at first birth, education, housing cost, and cultural change as well. The <a href="/replacement/">Replacement Map</a> charts this for every country.
+    </p>
+    <a class="btn primary" href="/replacement/">Open the Replacement Map →</a>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:abortion");
+renderFooter();
+renderLateralNav("lateralNav", "abortion");
+
+// -----------------------------------------------------------
+// Helpers
+// -----------------------------------------------------------
+function renderBars(containerId, rows) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = "";
+  const max = d3.max(rows, d => d.value);
+  rows.forEach(d => {
+    const width = 2 + (d.value / max) * 95;
+    const row = document.createElement("div");
+    row.className = "ab-bar-row";
+    const barClass = d.abortion ? "ab-bar abortion abortion-highlight" : "ab-bar";
+    row.innerHTML = `
+      <div class="name" style="color:${d.abortion ? '#F59E0B' : '#3A342D'}; font-weight:${d.abortion ? 700 : 500}">${d.name}${d.year ? ' <span class="yr">'+d.year+'</span>' : ''}</div>
+      <div class="ab-bar-container">
+        <div class="${barClass}" style="width:${width}%; ${d.abortion ? '' : 'background:' + d.color + ';'}">
+          <span>${d.caption || ''}</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.value)}</div>
+    `;
+    c.appendChild(row);
+  });
+}
+
+// -----------------------------------------------------------
+// Chart 1: Global comparison
+// Data: IHME GBD 2025 (World, 2023) + WHO+Guttmacher 2015-19 avg for abortion
+// -----------------------------------------------------------
+renderBars("globalCompare", [
+  { name: "Induced abortion",                    year: "2015–19 avg", value: 73000000, abortion: true,  caption: "73M, WHO + Guttmacher" },
+  { name: "All other causes combined",           year: "2023",        value: 60000000, color: "#4B5563",  caption: "total global deaths, all causes" },
+  { name: "Cardiovascular disease",              year: "2023",        value: 19139018, color: "#DC2626",  caption: "IHME GBD" },
+  { name: "Cancer (all)",                        year: "2023",        value: 10558585, color: "#B91C1C",  caption: "IHME GBD" },
+  { name: "Chronic respiratory",                 year: "2023",        value:  4154452, color: "#9333EA",  caption: "IHME GBD" },
+  { name: "Lower respiratory infections",        year: "2023",        value:  2501138, color: "#7C3AED" },
+  { name: "Alzheimer's / dementia",              year: "2023",        value:  2208098, color: "#7C3AED" },
+  { name: "Diabetes",                            year: "2023",        value:  2003072, color: "#6D28D9" },
+  { name: "Neonatal disorders",                  year: "2023",        value:  1627962, color: "#6D28D9" },
+  { name: "Road traffic injuries",               year: "2023",        value:  1343047, color: "#4F46E5" },
+  { name: "Diarrheal diseases",                  year: "2023",        value:  1107128, color: "#4F46E5" },
+  { name: "Tuberculosis",                        year: "2023",        value:  1010463, color: "#4338CA" },
+  { name: "COVID-19",                            year: "2023",        value:   846983, color: "#4338CA" },
+  { name: "HIV/AIDS",                            year: "2023",        value:   833175, color: "#3730A3" },
+  { name: "Suicide",                             year: "2023",        value:   767616, color: "#3730A3" },
+  { name: "Malaria",                             year: "2023",        value:   669960, color: "#312E81" },
+  { name: "Homicide",                            year: "2023",        value:   435674, color: "#312E81" },
+  { name: "Maternal disorders",                  year: "2023",        value:   239929, color: "#1E1B4B" },
+  { name: "Drug use disorders",                  year: "2023",        value:   172508, color: "#1E1B4B" },
+  { name: "Alcohol use disorders",               year: "2023",        value:   171565, color: "#1E1B4B" },
+  { name: "Conflict & terrorism",                year: "2023",        value:   159052, color: "#1E1B4B" }
+]);
+
+// -----------------------------------------------------------
+// Chart 2: US comparison (2023)
+// CDC NCHS leading causes + Guttmacher abortion count
+// -----------------------------------------------------------
+renderBars("usCompare", [
+  { name: "US all-cause deaths",                 year: "2023", value: 3090582, color: "#4B5563", caption: "CDC NCHS" },
+  { name: "Induced abortion",                    year: "2023", value: 1026690, abortion: true,   caption: "1,026,690, Guttmacher MAP" },
+  { name: "Heart disease",                       year: "2023", value:  680981, color: "#DC2626", caption: "CDC leading cause #1" },
+  { name: "Cancer",                              year: "2023", value:  613349, color: "#B91C1C", caption: "CDC leading cause #2" },
+  { name: "Unintentional injury",                year: "2023", value:  222698, color: "#9333EA", caption: "accidents, overdoses, falls" },
+  { name: "Stroke",                              year: "2023", value:  162890, color: "#7C3AED" },
+  { name: "Chronic lower respiratory",           year: "2023", value:  147382, color: "#7C3AED", caption: "COPD (lung disease)" },
+  { name: "Alzheimer's",                         year: "2023", value:  114034, color: "#6D28D9" },
+  { name: "Diabetes",                            year: "2023", value:  104445, color: "#6D28D9" },
+  { name: "Kidney disease",                      year: "2023", value:   54733, color: "#4F46E5" },
+  { name: "Suicide",                             year: "2023", value:   49476, color: "#4F46E5" },
+  { name: "Homicide",                            year: "2023", value:   19800, color: "#4338CA" }
+]);
+
+// -----------------------------------------------------------
+// Chart 3: Cumulative since Roe
+// Five-year milestones from Guttmacher time series
+// These are Guttmacher/CDC's own end-of-period cumulative figures
+// -----------------------------------------------------------
+const cumPoints = [
+  { year: 1973, cum:     744600, annual:   744600 },  // Roe; ~744k that year
+  { year: 1980, cum:   10000000, annual:  1553900 },  // Guttmacher
+  { year: 1990, cum:   25000000, annual:  1608600 },  // peak era
+  { year: 2000, cum:   40000000, annual:  1313000 },
+  { year: 2010, cum:   52500000, annual:  1102700 },
+  { year: 2017, cum:   60000000, annual:   862320 },  // low point
+  { year: 2020, cum:   62500000, annual:   930160 },
+  { year: 2023, cum:   65000000, annual:  1026690 }   // Guttmacher MAP
+];
+(function renderCumulative() {
+  const container = document.getElementById("cumHistory");
+  container.innerHTML = "";
+  const W = Math.min(container.clientWidth || 820, 900);
+  const H = 260;
+  const margin = { top: 20, right: 40, bottom: 36, left: 64 };
+  const svg = d3.select("#cumHistory").append("svg").attr("width", W).attr("height", H);
+  const x = d3.scaleLinear().domain([1973, 2024]).range([margin.left, W - margin.right]);
+  const y = d3.scaleLinear().domain([0, 70e6]).range([H - margin.bottom, margin.top]);
+  svg.append("g").attr("transform", `translate(0,${H - margin.bottom})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")))
+    .selectAll("text").attr("fill", "#8C8478").style("font-size", "11px");
+  svg.append("g").attr("transform", `translate(${margin.left},0)`)
+    .call(d3.axisLeft(y).ticks(7).tickFormat(d => d3.format(",.0f")(d/1e6) + " M"))
+    .selectAll("text").attr("fill", "#8C8478").style("font-size", "11px");
+  svg.selectAll(".domain,.tick line").attr("stroke", "#2a2e36");
+  // Area
+  const area = d3.area()
+    .x(d => x(d.year))
+    .y0(y(0))
+    .y1(d => y(d.cum))
+    .curve(d3.curveMonotoneX);
+  svg.append("path").datum(cumPoints).attr("fill", "url(#ab-grad)").attr("d", area);
+  const grad = svg.append("defs").append("linearGradient")
+    .attr("id", "ab-grad").attr("x1", 0).attr("x2", 0).attr("y1", 0).attr("y2", 1);
+  grad.append("stop").attr("offset", "0%").attr("stop-color", "#F59E0B").attr("stop-opacity", 0.65);
+  grad.append("stop").attr("offset", "100%").attr("stop-color", "#F59E0B").attr("stop-opacity", 0.05);
+  const line = d3.line().x(d => x(d.year)).y(d => y(d.cum)).curve(d3.curveMonotoneX);
+  svg.append("path").datum(cumPoints).attr("fill", "none").attr("stroke", "#F59E0B").attr("stroke-width", 2).attr("d", line);
+  // Dots + labels on key milestones
+  cumPoints.forEach(d => {
+    svg.append("circle").attr("cx", x(d.year)).attr("cy", y(d.cum)).attr("r", 3.5).attr("fill", "#FBBF24");
+  });
+  // label the endpoints
+  svg.append("text").attr("x", x(1973)).attr("y", y(744600) - 8).attr("fill", "#3A342D")
+    .attr("text-anchor", "start").style("font-size", "11px")
+    .text("Roe (1973)");
+  svg.append("text").attr("x", x(2023) - 4).attr("y", y(65e6) - 8).attr("fill", "#FBBF24")
+    .attr("text-anchor", "end").style("font-size", "12px").style("font-weight", 700)
+    .text("~65 M cumulative · 2023");
+})();
+
+// -----------------------------------------------------------
+// Regional breakdown, WHO + Guttmacher 2015-19
+// Rate per 1,000 women 15-49. Counts are Bearak 2020 (Lancet GH).
+// -----------------------------------------------------------
+renderBars("regional", [
+  { name: "Eastern Europe",                      year: "2015–19", value: 34, color: "#DC2626", caption: "highest rate in the world, per 1,000 women 15–49" },
+  { name: "Latin America & Caribbean",           year: "2015–19", value: 32, color: "#DC2626", caption: "per 1,000 women" },
+  { name: "Sub-Saharan Africa",                  year: "2015–19", value: 33, color: "#EA580C", caption: "per 1,000 women" },
+  { name: "Central & Southern Asia",             year: "2015–19", value: 42, color: "#B91C1C", caption: "per 1,000 women, mostly India" },
+  { name: "Eastern & South-Eastern Asia",        year: "2015–19", value: 33, color: "#9333EA", caption: "per 1,000, includes China" },
+  { name: "Western Asia & North Africa",         year: "2015–19", value: 30, color: "#7C3AED" },
+  { name: "North America (US + Canada)",         year: "2015–19", value: 17, color: "#4F46E5" },
+  { name: "Oceania",                             year: "2015–19", value: 17, color: "#4F46E5" },
+  { name: "Western Europe",                      year: "2015–19", value: 16, color: "#4338CA", caption: "lowest regional rate" }
+]);
+</script>
+
+</body>
+</html>

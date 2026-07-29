@@ -1,0 +1,30 @@
+# /death-vs-county/
+
+- **SEO title:** Muerte vs Condado | MortalityIndex
+- **SEO description:** Muerte vs Condado. El IHME sitúa la brecha de esperanza de vida en EE. UU. en más de 20 años entre los condados más altos y más bajos. Condado de Summit, Colorado vs Condado de Oglala Lakota, Dakota del Sur.
+- **Social title:** Muerte vs Condado: 20 años de diferencia dentro de un mismo país | MortalityIndex
+- **Social description:** Datos de esperanza de vida por condado del IHME. Los condados más altos y más bajos difieren más que la brecha entre EE. UU. y Corea del Norte.
+- **Kicker:** Muerte vs, Condado
+- **H1:** **Veinte años de diferencia** dentro de un mismo país.  _(accent on "Veinte años de diferencia")_
+- **Lede:** La esperanza de vida al nacer en el condado de Summit, Colorado, es de unos 86,8 años.
+- **Lede:** Fuentes: IHME US Health Map (esperanza de vida por condado), Dwyer-Lindgren et al, JAMA Internal Medicine 2017, County Health Rankings & Roadmaps (RWJF / University of Wisconsin Population Health Institute). Los valores de esperanza de vida por condado de abajo son estimaciones del IHME 2014-2019 redondeadas a un decimal.
+- **H2:** La esperanza de vida en todo Estados Unidos
+- **Sub:** Estados sombreados según su esperanza de vida al nacer. Los círculos marcan los condados más altos y más bajos, donde la brecha se duplica.
+- **Paragraph:** Estados: NCHS US State Life Tables, 2021. Condados: IHME US Health Map / Dwyer-Lindgren et al, JAMA Internal Medicine 2017 (estimaciones 2014-2019). Esperanza de vida al nacer, en años.
+- **Lede:** La esperanza de vida en el condado de Oglala Lakota, Dakota del Sur, es de unos 66,8 años. Esos 20 años de diferencia están dentro de un mismo país, bajo un mismo conjunto de leyes federales, con una moneda y un idioma compartidos. Es una brecha mayor que la que separa al promedio nacional de EE. UU. de la mayoría de los países de ingreso bajo. Los factores que la impulsan están mapeados: ingreso, vivienda, tabaquismo, obesidad, acceso a la atención y exposición a la violencia. Los factores no se han movido.
+- **H2:** Esperanza de vida por condado frente a naciones pares
+- **Sub:** Las esperanzas de vida de los condados de EE. UU. situadas sobre el ranking de la OCDE. Los condados más altos de EE. UU. quedan por encima de Japón. Los más bajos, por debajo de Irak.
+- **H2:** Lo que esto revela
+- **Sub:** La geografía de la vida y la muerte en Estados Unidos
+- **Card title:** 20 años de diferencia dentro de EE. UU.
+- **Card stat:** Summit CO vs Oglala Lakota SD
+- **Card body:** Un niño que nace en el condado de Summit, Colorado, tiene unos 20 años más de vida esperada que uno que nace en el condado de Oglala Lakota, Dakota del Sur. Ambos son ciudadanos nacidos en EE. UU. La brecha entre los condados más ricos y más pobres de EE. UU. es mayor que la que separa al promedio nacional de EE. UU. del de Vietnam. Ninguna palanca de política pública por sí sola la cierra.
+- **Card title:** Las reservas indígenas se agrupan en el fondo
+- **Card stat:** 5 de los 10 condados más bajos
+- **Card body:** Cinco de los diez condados de EE. UU. con menor esperanza de vida son condados de reserva en las llanuras del norte. Los condados de Buffalo (SD), Todd (SD), Oglala Lakota (SD), Sioux (ND) y McKinley (NM) están todos en el rango de 66 a 71 años. El financiamiento per cápita del Servicio de Salud Indígena es cerca de un tercio de la tasa per cápita de Medicare.
+- **Card title:** Los Apalaches y el Delta del Misisipi
+- **Card stat:** una franja continua de baja esperanza de vida
+- **Card body:** Fuera de las reservas, el otro grupo persistente de baja esperanza de vida es una franja que va desde el este de Kentucky, pasa por Virginia Occidental y baja hasta el Delta del Misisipi. Los condados de McDowell (WV), Clay (KY) y Holmes (MS) son representativos. El ingreso familiar mediano en estos condados es la mitad del promedio de EE. UU.; la prevalencia de tabaquismo y las tasas de obesidad son de 1,5 a 2 veces mayores.
+- **Card title:** Los condados más altos de EE. UU. rivalizan con Japón
+- **Card stat:** 86+ años
+- **Card body:** Summit (CO), Pitkin (CO), Marin (CA), Santa Clara (CA), Douglas (CO). La docena de condados más altos de EE. UU. registran una esperanza de vida igual o superior al promedio nacional de Japón, de 84,6 años. Más ingreso, menos tabaquismo, hospitales mejor financiados, más ejercicio. Lo mejor de Estados Unidos está entre lo mejor del mundo. Lo peor de Estados Unidos es el problema de Estados Unidos.

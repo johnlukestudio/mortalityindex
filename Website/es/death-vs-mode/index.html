@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Medio de transporte. Muertes por cada mil millones de millas de pasajero, según el medio de transporte. Motocicletas en 213, autos en 7,3, autobuses en 0,11, aviación comercial en 0,07. Una brecha de 3000x entre el medio más seguro y el más riesgoso." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-mode/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-mode/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-mode/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-mode/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Medio de transporte: una brecha de seguridad de 3000x — MortalityIndex" />
+<meta property="og:description" content="Mortalidad por milla de pasajero en EE. UU., según el medio de transporte. Motocicletas frente a aviación frente a autobuses." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-mode/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Medio de transporte — MortalityIndex" />
+<meta name="twitter:description" content="Muertes en EE. UU. por cada mil millones de millas de pasajero, según el medio de transporte." />
+<title>Muerte vs Medio de transporte — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-mode/#article",
+      "headline": "Muerte vs Medio de transporte",
+      "description": "Muerte vs Medio de transporte. Muertes por cada mil millones de millas de pasajero, según el medio de transporte. Motocicletas en 213, autos en 7,3, autobuses en 0,11, aviación comercial en 0,07. Una brecha de 3000x entre el medio más seguro y el más riesgoso.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-mode/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-mode/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Medio de transporte",
+          "item": "https://mortalityindex.com/es/death-vs-mode/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Medio de transporte</div>
+    <h1>Las motocicletas son <span class="mark">3000 veces más letales</span> por milla que las aerolíneas.</h1>
+    <p class="lede">La mortalidad por milla de pasajero varía en más de tres órdenes de magnitud entre los medios de transporte en EE. UU.</p>
+    <p class="lede small">
+      Fuentes: Bureau of Transportation Statistics, National Transportation Statistics, tabla 2-1; NHTSA FARS 2022; datos de
+      accidentes de la FAA 2013-2022; IIHS Motorcycle Facts 2022; Savage, IJTE 2013, «Comparing the Fatality Risks in United
+      States Transportation across Modes and over Time»; revisión anual de la NTSB.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en EE. UU. por cada mil millones de millas de pasajero, por medio de transporte</h2>
+      <div class="sub">Promedio de diez años, BTS / Savage 2013. Las motocicletas lideran por órdenes de magnitud.</div>
+    </div>
+    <div id="modeBars"></div>
+  </div>
+
+  <p class="lede small">Las motocicletas registran 213 muertes por cada mil millones de millas de pasajero. Los autos, 7,3. El tren
+      de pasajeros, cerca de 0,4. La aviación comercial regular de EE. UU., menos de 0,07. Un vuelo comercial es alrededor de 100
+      veces más seguro por milla que un auto, y 3000 veces más seguro que una motocicleta. Sin embargo, la percepción pública en
+      EE. UU. sobre el riesgo del transporte está sistemáticamente invertida: la gente sobreestima drásticamente el riesgo de
+      volar y subestima el de conducir.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en EE. UU. por cada mil millones de millas de pasajero, escala logarítmica</h2>
+      <div class="sub">Los mismos datos en un eje log10 para que los dos medios más seguros sean legibles.</div>
+    </div>
+    <div id="modeLogBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El riesgo por milla no es lo que la mayoría cree</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Motocicleta vs auto: 29x</div><div class="ratio">por milla</div></div>
+        <div class="body">
+          Las motocicletas matan a sus conductores a una tasa cercana a 29 veces la de los ocupantes de autos por milla recorrida.
+          Los registros de motocicletas en EE. UU. son menos del 4 % de todos los vehículos, pero los motociclistas representan
+          cerca del 14 % de todas las muertes de tránsito del país. El uso de casco, la capacitación y la presencia de alcohol son
+          los factores de riesgo modificables más determinantes.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Aerolíneas: más seguras que caminar</div><div class="ratio">por milla de pasajero</div></div>
+        <div class="body">
+          Las aerolíneas comerciales regulares de EE. UU. registran cerca de 0,07 muertes por cada mil millones de millas de
+          pasajero. Caminar registra cerca de 30. Eso es 400 veces más seguro por milla para las aerolíneas. Esta es parte de la
+          razón por la que las comparaciones por milla pueden ser engañosas: un viaje típico a pie y un vuelo típico difieren en
+          varios órdenes de magnitud, tanto en distancia como en contexto.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El autobús, el campeón silencioso</div><div class="ratio">0,11 por mil millones de mp</div></div>
+        <div class="body">
+          Los autobuses interurbanos y de tránsito registran cerca de 0,11 muertes por cada mil millones de millas de pasajero.
+          Eso es comparable a la aviación comercial y cerca de 66 veces más seguro por milla que el auto. Sin embargo, la
+          seguridad del autobús recibe poca atención pública. Para la mayoría de los viajes interurbanos de menos de 500 millas,
+          tomar el autobús es, estadísticamente, más seguro que volar de puerta a puerta.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El auto domina la exposición en EE. UU.</div><div class="ratio">82% de las millas-persona</div></div>
+        <div class="body">
+          Cerca del 82 % de las millas-persona en EE. UU. se recorren en autos y camionetas livianas. El auto no es el medio más
+          seguro ni el más riesgoso por milla, pero concentra más del 90 % de las muertes totales de transporte del país,
+          simplemente porque los estadounidenses lo usan más que cualquier otro medio. Cualquier reducción importante en la
+          mortalidad de transporte en EE. UU. exige que las millas recorridas en auto sean más seguras, o que se reemplacen por
+          medios más seguros.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:mode");
+renderFooter();
+renderLateralNav("lateralNav", "mode");
+
+// US deaths per billion passenger-miles, 10-year avg, BTS / Savage 2013.
+const modes = [
+  { name: "Motocicleta",               rate: 213.0,  color: "#7F1D1D" },
+  { name: "A pie",                     rate:  30.0,  color: "#B91C1C" },
+  { name: "Bicicleta",                 rate:  20.0,  color: "#DC2626" },
+  { name: "Auto / camioneta liviana",  rate:   7.3,  color: "#EF4444" },
+  { name: "Tren (Amtrak + cercanías)", rate:   0.43, color: "#F59E0B" },
+  { name: "Autobús urbano",            rate:   0.11, color: "#0891B2" },
+  { name: "Autobús interurbano",       rate:   0.11, color: "#1E40AF" },
+  { name: "Aviación comercial",        rate:   0.07, color: "#065F46" }
+];
+
+function renderLinear(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...modes].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(2)} por mil millones de millas de pasajero</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(2)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderLog(containerId) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...modes].sort((a, b) => b.rate - a.rate);
+  const logMax = Math.log10(d3.max(sorted, d => d.rate));
+  const logMin = Math.log10(d3.min(sorted, d => d.rate));
+  sorted.forEach(d => {
+    const logVal = Math.log10(d.rate);
+    const width = 5 + ((logVal - logMin) / (logMax - logMin)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>log10 = ${logVal.toFixed(2)}</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(2)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderLinear("modeBars");
+renderLog("modeLogBars");
+</script>
+
+</body>
+</html>

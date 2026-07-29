@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="A world map of fertility below and above replacement. South Korea at 0.72. Niger at 6.68. UN WPP 2024 projections by country to 2100, who's shrinking, who's growing, and by how much." />
+<link rel="canonical" href="https://mortalityindex.com/replacement.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="The Replacement Map: Which populations are disappearing? | MortalityIndex" />
+<meta property="og:description" content="A world map of fertility below and above replacement. South Korea at 0.72. Niger at 6.68. UN WPP 2024 projections by country to 2100, who's shrinking, who's growing, and by how much." />
+<meta property="og:url" content="https://mortalityindex.com/replacement.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Replacement Map: Which populations are disappearing? | MortalityIndex" />
+<meta name="twitter:description" content="A world map of fertility below and above replacement. South Korea at 0.72. Niger at 6.68. UN WPP 2024 projections by country to 2100, who's shrinking, who's growing, and by how much." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>The Replacement Map: Which populations are disappearing? | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Deep dive · Births, deaths, and the replacement line</div>
+    <h1>Which populations are <span class="mark">disappearing</span>?</h1>
+    <p class="lede">
+      A country replaces itself when each woman has, on average, about 2.1 children. Below that line, the population shrinks
+      from within, immigration is the only thing that keeps it from collapsing. The map below colors every country by how
+      close its fertility rate is to replacement. Red is shrinking. Green is growing.
+    </p>
+    <p class="lede small">
+      Fertility &amp; 2100 projections from the UN World Population Prospects 2024 (medium variant). Replacement rate
+      conventionally 2.1 live births per woman. Taiwan shown separately; its data is not included in China's figures.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The replacement map</h2>
+      <div class="sub">Every country colored by total fertility rate. Red = below replacement (shrinking). Green = above.</div>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+    <div class="map-container">
+      <svg class="world-map" id="worldMap"></svg>
+    </div>
+    <p class="map-caption">Hover any country for its fertility rate, 2023 population, and 2100 projection.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The ten countries shrinking the fastest</h2>
+      <div class="sub">Projected percentage change in population, 2023 → 2100.</div>
+    </div>
+    <div id="shrinkTable"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The ten countries growing the fastest</h2>
+      <div class="sub">Where the next three billion Africans, South Asians, and Middle Easterners are being born.</div>
+    </div>
+    <div id="growTable"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Four patterns that redraw the world by 2100</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">South Korea · the record low</div><div class="ratio">0.72</div></div>
+        <div class="body">
+          South Korea has the lowest recorded national fertility rate in modern history, 0.72 children per woman, roughly a third
+          of the replacement rate. At this pace, the country loses about 60% of its population by 2100. Every generation is
+          a third the size of the one before it. Demographers have started treating Korea as the canary for every high-income
+          East Asian economy.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">China · the inflection</div><div class="ratio">1.02</div></div>
+        <div class="body">
+          China's fertility rate has dropped to about 1.02. Its population peaked around 2022 and is already falling. UN projections
+          put its 2100 population at roughly 633 million, a loss of around 777 million people from 2023. No country has ever
+          shrunk that fast without war or famine. The political and economic consequences haven't been priced in by most forecasts.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Southern &amp; Eastern Europe</div><div class="ratio">1.2–1.5</div></div>
+        <div class="body">
+          Italy, Spain, Greece, Poland, Ukraine, Portugal, all well below replacement. Without immigration, most of southern
+          Europe loses 30–50% of its population this century. Italy alone is projected to drop from 59M to 37M. Ukraine, battered
+          by war and emigration, falls below 20M.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Sub-Saharan Africa · the pivot</div><div class="ratio">4–7</div></div>
+        <div class="body">
+          Niger (6.68), DR Congo (6.07), Somalia (6.07), Chad (5.98). More than half of the world's population growth this century
+          will come from sub-Saharan Africa. Nigeria, at 224M today, is projected at 477M by 2100, larger than the United States.
+          DR Congo quadruples. The map's center of demographic gravity moves decisively toward the equator.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="country-fertility.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("deep-dives:replacement");
+renderFooter();
+renderLateralNav("lateralNav", null);
+
+// ---------------- World map ----------------
+const mapEl  = document.getElementById("worldMap");
+const svg    = d3.select(mapEl);
+const margin = { top: 10, right: 10, bottom: 10, left: 10 };
+
+// Color scale: log-ish around replacement, symmetric
+// -1 (way below, red) ... 0 (replacement, grey) ... +1 (way above, green)
+function fertilityColor(tfr) {
+  if (tfr == null) return "#242832";
+  const lo = 0.5, hi = 7.0, mid = 2.1;
+  if (tfr <= mid) {
+    const t = Math.max(0, (tfr - lo) / (mid - lo));
+    return d3.interpolateRgb("#b30016", "#8b93a1")(t);
+  } else {
+    const t = Math.min(1, (tfr - mid) / (hi - mid));
+    return d3.interpolateRgb("#8b93a1", "#0f8a3d")(t);
+  }
+}
+
+function renderLegend() {
+  const stops = [0.7, 1.0, 1.5, 2.1, 3.0, 4.5, 6.5];
+  const root = document.getElementById("mapLegend");
+  root.innerHTML = `
+    <span class="legend-label">Fertility (births per woman)</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${fertilityColor(v)};" title="TFR ${v}"><span>${v}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">2.1 = replacement</span>
+  `;
+}
+renderLegend();
+
+function drawMap() {
+  svg.selectAll("*").remove();
+  const W = Math.max(600, mapEl.clientWidth || 1100);
+  const H = Math.round(W * 0.52);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+
+  const projection = d3.geoNaturalEarth1().translate([W / 2, H / 2]).scale(W / 6);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+    const countries = topojson.feature(topo, topo.objects.countries).features;
+
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", H)
+      .attr("fill", "#0b0c10").attr("stroke", "none");
+
+    const g = svg.append("g");
+    g.selectAll("path.country")
+      .data(countries)
+      .join("path")
+      .attr("class", "country")
+      .attr("d", path)
+      .attr("fill", d => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryFertility[iso];
+        return fertilityColor(c ? c.tfr : null);
+      })
+      .attr("stroke", "#16181d")
+      .attr("stroke-width", 0.5)
+      .on("mouseenter", (ev, d) => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryFertility[iso];
+        showCountryTip(ev, c, d.properties && d.properties.name);
+      })
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2).attr("text-anchor", "middle")
+      .attr("fill", "#c9cdd6").text("Couldn't load world map topology.");
+    console.error(err);
+  });
+}
+
+function showCountryTip(ev, c, fallbackName) {
+  if (!c) {
+    tooltip.innerHTML = `
+      <h4 style="color:#c9cdd6">${fallbackName || "Unknown"}</h4>
+      <div class="muted" style="font-size:11px">No UN WPP 2024 data loaded for this country.</div>
+    `;
+  } else {
+    const gap = c.replacementGap;
+    const dir = gap >= 0 ? "above replacement" : "below replacement";
+    const color = gap >= 0 ? "#0f8a3d" : "#e63946";
+    const change = c.popChangePct;
+    tooltip.innerHTML = `
+      <h4 style="color:${color}">${c.name}</h4>
+      <div class="row"><span>Fertility rate</span><span>${c.tfr.toFixed(2)}</span></div>
+      <div class="row muted"><span></span><span>${Math.abs(gap).toFixed(2)} ${dir}</span></div>
+      <div class="row"><span>Population 2023</span><span>${c.pop2023.toFixed(1)}M</span></div>
+      <div class="row"><span>Projected 2100</span><span>${c.pop2100.toFixed(1)}M</span></div>
+      <div class="mismatch" style="color:${change >= 0 ? '#0f8a3d' : '#e63946'}">
+        ${change >= 0 ? '+' : ''}${change.toFixed(0)}% population change by 2100
+      </div>
+      <div class="muted" style="margin-top:6px; font-size:11px;">${c.region}</div>
+    `;
+  }
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+drawMap();
+window.addEventListener("resize", drawMap);
+
+// ---------------- Shrinking / growing tables ----------------
+function renderCountryTable(containerId, rows, { direction }) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  const maxAbs = d3.max(rows, r => Math.abs(r.popChangePct));
+  rows.slice(0, 10).forEach(r => {
+    const pct = r.popChangePct;
+    const width = 6 + Math.min(1, Math.abs(pct) / maxAbs) * 90;
+    const color = pct >= 0 ? "#0f8a3d" : "#e63946";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${color}">${r.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${color};">
+          <span>TFR ${r.tfr.toFixed(2)} · ${r.pop2023.toFixed(0)}M → ${r.pop2100.toFixed(0)}M</span>
+        </div>
+      </div>
+      <div class="score">${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%</div>
+    `;
+    el.appendChild(row);
+  });
+}
+renderCountryTable("shrinkTable", shrinkingCountries, { direction: "shrink" });
+renderCountryTable("growTable",   growingCountries,   { direction: "grow" });
+</script>
+
+</body>
+</html>

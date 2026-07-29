@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Estado. Woolf y Schoomaker (BMJ, 2022) documentaron una brecha creciente en la mortalidad general por estado entre 2001 y 2019. Mississippi y Virginia Occidental hoy registran una mortalidad general cerca de 50 % más alta que Massachusetts y California." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-state/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-state/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-state/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-state/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Estado: el mapa de mortalidad de EE. UU. se separa — MortalityIndex" />
+<meta property="og:description" content="Mortalidad general por estado, según el CDC y BMJ. La brecha entre los estados de mayor y menor mortalidad lleva dos décadas ampliándose." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-state/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Estado — MortalityIndex" />
+<meta name="twitter:description" content="La divergencia de la mortalidad por estado en EE. UU., 2001-2019." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Estado — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-state/#article",
+      "headline": "Muerte vs Estado",
+      "description": "Muerte vs Estado. Woolf y Schoomaker (BMJ, 2022) documentaron una brecha creciente en la mortalidad general por estado entre 2001 y 2019. Mississippi y Virginia Occidental hoy registran una mortalidad general cerca de 50 % más alta que Massachusetts y California.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-state/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-state/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Estado",
+          "item": "https://mortalityindex.com/es/death-vs-state/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Estado</div>
+    <h1>El <span class="mark">mapa de mortalidad</span> de EE. UU. se está separando.</h1>
+    <p class="lede">El estudio de Woolf y Schoomaker de 2022 en BMJ documentó una brecha creciente en la mortalidad general por estado entre 2001 y 2019.</p>
+    <p class="lede small">
+      Fuentes: CDC WONDER, mortalidad general por estado, ajustada por edad, 2021-2022. Woolf y Schoomaker, BMJ 2022, sobre las
+      trayectorias de mortalidad estatal. Tablas de KFF sobre el estado de la ampliación de Medicaid y los impuestos especiales al
+      tabaco por estado. El gráfico siguiente reporta muertes ajustadas por edad por cada 100 000 habitantes, un comparador estándar
+      que elimina la distorsión de las poblaciones estatales más envejecidas.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Mortalidad general ajustada por edad, estados seleccionados de EE. UU.</h2>
+      <div class="sub">Muertes por 100 000 habitantes, ajustada por edad. CDC WONDER 2021-2022. Brecha de aproximadamente 50 % entre el estado más alto y el más bajo.</div>
+    </div>
+    <div id="stateBars"></div>
+  </div>
+
+  <p class="lede small">En 2001, el
+      estado con mayor mortalidad estaba cerca de 30 % por encima del más bajo. Hacia 2019, la brecha rondaba el 50 %. Los años de
+      COVID-19 la ampliaron todavía más. La tasa de mortalidad general ajustada por edad de Mississippi ronda hoy las 1 100 muertes
+      por cada 100 000; Massachusetts y Hawái rondan las 650. La divergencia no es ruido aleatorio. Sigue un conjunto de decisiones
+      de política estatal sobre tabaco, ampliación de Medicaid, acceso a armas de fuego y salario mínimo.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Correlatos de política</h2>
+      <div class="sub">Cuatro variables a nivel estatal que se correlacionan con las brechas de mortalidad. Ninguna es causal por sí sola; el conjunto explica la mayor parte de la varianza.</div>
+    </div>
+    <div id="policyBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El lugar como determinante de cuándo mueres</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Mississippi frente a Hawái: 70 % más mortalidad</div><div class="ratio">1 100 vs. 650 por 100 000</div></div>
+        <div class="body">
+          La tasa de mortalidad general ajustada por edad de Mississippi ronda las 1 100 por cada 100 000 al año. La de Hawái ronda
+          las 650. Esa diferencia se traduce en cerca de 13 500 muertes de más al año en Mississippi, frente a lo que el estado
+          vería a la tasa de Hawái. Los residentes no se mudan con la frecuencia suficiente para diluir la brecha, y la brecha
+          ponderada por población ha crecido con el tiempo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las «muertes de desesperación» se concentran</div><div class="ratio">5 estados, 30 % del total nacional</div></div>
+        <div class="body">
+          Las «muertes de desesperación» de Case y Deaton (alcohol, sobredosis de drogas y suicidio entre adultos en edad laboral
+          sin título universitario) se agrupan en un puñado de estados. Virginia Occidental, Kentucky, Tennessee, Ohio y Nuevo
+          México concentran cerca del 30 % del total de EE. UU. pese a tener apenas el 9 % de la población. Esa concentración
+          geográfica es la evidencia más fuerte de que el patrón responde a condiciones económicas y sociales locales, no a
+          decisiones individuales.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los estados sin ampliación de Medicaid tienen más mortalidad</div><div class="ratio">CBO / KFF</div></div>
+        <div class="body">
+          Diez estados de EE. UU. no habían adoptado la ampliación de Medicaid de la ACA hacia 2024. Estimaciones publicadas y
+          revisadas por pares atribuyen entre 15 000 y 19 000 muertes al año en EE. UU. a la ausencia de esa ampliación en esos
+          estados, impulsadas en gran parte por el diagnóstico tardío de cáncer y de enfermedades cardiovasculares entre adultos
+          de ingresos cercanos a la pobreza que caen en el vacío de cobertura.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Hawái, Minnesota, Massachusetts y Vermont, a la cabeza</div><div class="ratio">600-700 por 100 000</div></div>
+        <div class="body">
+          Los estados con menor mortalidad comparten un perfil constante: impuestos altos al tabaco, cobertura de Medicaid más
+          amplia, leyes más estrictas sobre armas de fuego, mayores tasas de título universitario y agencias estatales de salud
+          pública más sólidas. Ninguno es una causa única; juntos forman el conjunto que corresponde a las tasas de mortalidad
+          más bajas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:state");
+renderFooter();
+renderLateralNav("lateralNav", "state");
+
+const esState = window.esState || (s => s);
+
+// Age-adjusted all-cause deaths per 100k, selected states, CDC WONDER 2021-2022.
+const states = [
+  { name: "Mississippi",     rate: 1107, color: "#7F1D1D" },
+  { name: "West Virginia",   rate: 1094, color: "#991B1B" },
+  { name: "Alabama",         rate: 1063, color: "#B91C1C" },
+  { name: "Kentucky",        rate: 1048, color: "#DC2626" },
+  { name: "Louisiana",       rate: 1022, color: "#EF4444" },
+  { name: "Oklahoma",        rate: 1015, color: "#F87171" },
+  { name: "Tennessee",       rate:  972, color: "#F59E0B" },
+  { name: "Media nacional de EE. UU.", rate: 832, color: "#6B7280" },
+  { name: "Texas",           rate:  841, color: "#A16207" },
+  { name: "New York",        rate:  722, color: "#0EA5E9" },
+  { name: "California",      rate:  707, color: "#0891B2" },
+  { name: "Vermont",         rate:  698, color: "#10B981" },
+  { name: "Massachusetts",   rate:  687, color: "#059669" },
+  { name: "Minnesota",       rate:  681, color: "#047857" },
+  { name: "Hawaii",          rate:  648, color: "#065F46" }
+];
+
+// Policy correlates: high-mortality vs low-mortality state clusters, directional.
+const policies = [
+  { name: "Impuesto especial al cigarrillo (prom.)",  hi: 0.72, lo: 3.16, note: "grupo de alta mortalidad: $0.72 por cajetilla. bajo: $3.16 por cajetilla" },
+  { name: "Adopción de la ampliación de Medicaid",  hi: 20,   lo: 100,  note: "porcentaje del grupo que amplió Medicaid" },
+  { name: "Muertes por arma de fuego por 100 000",      hi: 21,   lo: 9,    note: "mortalidad por armas de fuego" },
+  { name: "Salario mínimo estatal por encima del federal ($7.25)",hi: 10,  lo: 100,  note: "porcentaje con mínimo estatal por encima del federal" },
+  { name: "Tasa de personas sin seguro médico",                hi: 14,  lo: 5,    note: "porcentaje de adultos sin seguro" },
+  { name: "Título universitario (licenciatura)",         hi: 24,  lo: 44,   note: "porcentaje con licenciatura o más" }
+];
+
+function renderStateBars() {
+  const container = document.getElementById("stateBars");
+  container.innerHTML = "";
+  const sorted = [...states].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esState(d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>ajustada por edad, por 100 000</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toLocaleString()}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPolicyBars() {
+  const container = document.getElementById("policyBars");
+  container.innerHTML = "";
+  policies.forEach(p => {
+    const hiWidth = (p.hi / Math.max(p.hi, p.lo)) * 90 + 5;
+    const loWidth = (p.lo / Math.max(p.hi, p.lo)) * 90 + 5;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:#1F2937">${p.name}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${hiWidth}%; background:#DC2626; margin-bottom:4px;">
+          <span>grupo de alta mortalidad: ${p.hi}</span>
+        </div>
+        <div class="fpd-bar" style="width:${loWidth}%; background:#059669;">
+          <span>grupo de baja mortalidad: ${p.lo}</span>
+        </div>
+      </div>
+      <div class="score" style="font-size:0.78rem">${p.note.split(".")[0]}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderStateBars();
+renderPolicyBars();
+</script>
+
+</body>
+</html>

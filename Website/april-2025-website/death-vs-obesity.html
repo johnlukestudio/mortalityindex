@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Obesity. US obesity-attributable mortality runs 280,000 to 400,000 a year depending on method. 42% of US adults have BMI over 30." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-obesity.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Obesity: 280,000 to 400,000 US deaths a year | MortalityIndex" />
+<meta property="og:description" content="US obesity-attributable mortality by downstream cause. 42% adult prevalence, $173B attributable healthcare cost." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-obesity.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Obesity | MortalityIndex" />
+<meta name="twitter:description" content="The US obesity death ledger, by downstream cause." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Obesity | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Obesity</div>
+    <h1>The biggest modifiable risk in the <span class="mark">US death ledger</span>.</h1>
+    <p class="lede">
+      Obesity-attributable US mortality runs between 280,000 and 400,000 deaths a year depending on method. The lower bound comes from
+      Flegal's restrictive model; the upper bound from Allison and subsequent Masters/Bozhidarova replications that attribute more of the
+      cardiovascular and cancer burden to body mass. Whatever point estimate you use, obesity ranks alongside tobacco as the single biggest
+      modifiable driver of American deaths, and about 42% of US adults now carry a BMI over 30.
+    </p>
+    <p class="lede small">
+      Sources: CDC NHANES adult obesity prevalence 2021-2023, Flegal et al JAMA 2005 and 2013, Allison et al JAMA 1999, Masters et al
+      AJPH 2013, GBD 2019 high-BMI risk factor US extract, CDC Division of Nutrition attributable direct medical cost estimate.
+      Central point estimate used here: ~300,000 obesity-attributable deaths per year.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="obStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>How obesity shows up on death certificates</h2>
+      <div class="sub">Estimated attributable US deaths by downstream cause. Heart disease and diabetes lead, but cancer and stroke are material.</div>
+    </div>
+    <div id="obCauseBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Adult obesity rate over time</h2>
+      <div class="sub">US adults with BMI ≥ 30. Roughly 14% in 1980, 42% today. The curve has not bent.</div>
+    </div>
+    <div id="obTrendBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A risk factor on the scale of smoking</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~300k deaths a year</div><div class="ratio">tobacco-class burden</div></div>
+        <div class="body">
+          Obesity is the only modifiable risk factor in US mortality on the same order of magnitude as tobacco. Cumulative attributable
+          mortality since 1990 is estimated at over 8 million premature deaths. Yet coverage volume, regulatory attention, and product
+          labeling requirements for ultra-processed food remain orders of magnitude below what tobacco faced at comparable burden.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">~$173B attributable medical cost</div><div class="ratio">CDC 2019</div></div>
+        <div class="body">
+          CDC puts the direct annual medical cost of obesity-attributable care at about $173 billion in 2019 dollars. Per adult with
+          obesity, incremental medical spending runs about $1,861 a year compared with adults at a healthy weight. Lost-productivity
+          estimates add another $65 to $200 billion.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Childhood obesity 20%</div><div class="ratio">up from 5% in 1980</div></div>
+        <div class="body">
+          Roughly 20% of US children aged 2-19 have obesity. The rate was 5% in 1980. Adolescent severe obesity (BMI ≥ 120% of the 95th
+          percentile) has doubled since 2000. The downstream cardiovascular and cancer mortality from this cohort is still decades from
+          appearing in the mortality tables.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">GLP-1 drugs: first real lever in decades</div><div class="ratio">~15-20% weight loss</div></div>
+        <div class="body">
+          Semaglutide and tirzepatide produce sustained 15% to 22% weight loss in randomized trials. That is the first therapeutic lever
+          on obesity at the population level that has worked outside of bariatric surgery. Manufacturing capacity, insurance coverage,
+          and price are the current bottlenecks. Over the next decade, the mortality numbers on this page may be the single biggest
+          place where GLP-1s move the dial.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:obesity");
+renderFooter();
+renderLateralNav("lateralNav", "obesity");
+
+const obStats = [
+  { label: "Obesity-attributable US deaths",  value: "~300k",  unit: "annual, central estimate",    source: "Masters et al AJPH" },
+  { label: "US adult obesity prevalence",     value: "42.4%",  unit: "BMI ≥ 30, age 20+",           source: "CDC NHANES 2021-23" },
+  { label: "US childhood obesity",            value: "~20%",   unit: "age 2-19",                    source: "CDC NHANES" },
+  { label: "Attributable medical cost",       value: "$173B",  unit: "annual direct, 2019 dollars", source: "CDC DNPAO" }
+];
+
+(function(){
+  const host = document.getElementById("obStats");
+  host.innerHTML = "";
+  obStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Obesity-attributable US deaths by downstream cause. Point estimates consistent with GBD 2019 US.
+const obByCause = [
+  { name: "Ischemic heart disease",    deaths: 95000, color: "#DC2626" },
+  { name: "Type 2 diabetes",           deaths: 72000, color: "#F59E0B" },
+  { name: "Stroke",                    deaths: 38000, color: "#0EA5E9" },
+  { name: "Hypertensive heart disease",deaths: 30000, color: "#EF4444" },
+  { name: "Obesity-related cancers",   deaths: 28000, color: "#7C3AED" },
+  { name: "Kidney disease",            deaths: 14000, color: "#059669" },
+  { name: "Liver (NAFLD, cirrhosis)",  deaths: 12000, color: "#B91C1C" },
+  { name: "Other cardiovascular",      deaths: 11000, color: "#0891B2" }
+];
+
+// Adult obesity prevalence over time, US. Share of adults 20+.
+const obTrend = [
+  { name: "1980",  deaths: 14, color: "#6B7280", note: "14.5% of US adults" },
+  { name: "1990",  deaths: 23, color: "#A16207", note: "23% of US adults" },
+  { name: "2000",  deaths: 31, color: "#F59E0B", note: "30.5% of US adults" },
+  { name: "2010",  deaths: 36, color: "#EF4444", note: "35.7% of US adults" },
+  { name: "2020",  deaths: 41, color: "#DC2626", note: "41.9% of US adults" },
+  { name: "2023",  deaths: 42, color: "#B91C1C", note: "42.4% of US adults" }
+];
+
+function renderCauseBars(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} US deaths per year</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderTrend(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const max = d3.max(items, d => d.deaths);
+  items.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.note}</span>
+        </div>
+      </div>
+      <div class="score">${d.deaths}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCauseBars("obCauseBars", obByCause);
+renderTrend("obTrendBars", obTrend);
+</script>
+
+</body>
+</html>

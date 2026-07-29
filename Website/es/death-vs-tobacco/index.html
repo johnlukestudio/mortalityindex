@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Tabaco. El CDC calcula las muertes atribuibles al tabaco en EE. UU. en 480 000 al año, incluidas 41 000 por humo de segunda mano. Sigue siendo la causa de muerte prevenible n.º 1 en el país." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-tobacco/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-tobacco/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-tobacco/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-tobacco/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Tabaco: 480 000 muertes al año en EE. UU., sigue siendo la n.º 1 — MortalityIndex" />
+<meta property="og:description" content="Mortalidad atribuible al tabaco según el CDC, por causa derivada. La prevalencia del tabaquismo cayó del 42 % en 1965 al 11 % de hoy; el total de muertes sigue siendo el número uno." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-tobacco/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Tabaco — MortalityIndex" />
+<meta name="twitter:description" content="Mortalidad atribuible al tabaco en EE. UU., por causa derivada." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Tabaco — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-tobacco/#article",
+      "headline": "Muerte vs Tabaco",
+      "description": "Muerte vs Tabaco. El CDC calcula las muertes atribuibles al tabaco en EE. UU. en 480 000 al año, incluidas 41 000 por humo de segunda mano. Sigue siendo la causa de muerte prevenible n.º 1 en el país.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-tobacco/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-tobacco/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Tabaco",
+          "item": "https://mortalityindex.com/es/death-vs-tobacco/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Tabaco</div>
+    <h1><span class="mark">480 000</span> al año. Sigue siendo el mayor asesino prevenible.</h1>
+    <p class="lede">La mortalidad atribuible al tabaco en EE. UU. ronda las 480 000 muertes al año, según el programa Smoking-Attributable Mortality, Morbidity, and Economic
+      Costs (SAMMEC) del CDC, e incluye cerca de 41 000 muertes por humo de segunda mano.</p>
+    <p class="lede small">
+      Fuentes: CDC Smoking-Attributable Mortality, Morbidity, and Economic Costs (SAMMEC), informes del Cirujano General de EE. UU. de 2014 y 2020,
+      Federal Trade Commission Cigarette Report, análisis de ingresos de Campaign for Tobacco-Free Kids, FDA Center for Tobacco Products,
+      National Youth Tobacco Survey 2023.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="tbStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Con qué mata el tabaco, en realidad</h2>
+      <div class="sub">Causas de muerte derivadas atribuibles al tabaco. El cáncer de pulmón es el símbolo; la enfermedad cardiovascular es el volumen.</div>
+    </div>
+    <div id="tbCauseBars"></div>
+  </div>
+
+  <p class="lede small">Esa es la principal causa individual de muerte prevenible del país, y lo ha sido durante décadas. La prevalencia del tabaquismo en adultos
+      cayó del 42 % en 1965 al 11 % de hoy, uno de los mayores éxitos de salud pública en la historia de EE. UU. El total de muertes sigue siendo el n.º 1
+      porque el desfase de la enfermedad entre fumar y morir va de 20 a 40 años, y la curva de prevalencia recién ahora se está trasladando a la curva de
+      mortalidad.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Prevalencia del tabaquismo en adultos de EE. UU., de 1965 a hoy</h2>
+      <div class="sub">Porcentaje de adultos de EE. UU. que fuman cigarrillos. El descenso de 30 puntos desde 1965 es la curva de salud pública que la política sanitaria más querría repetir.</div>
+    </div>
+    <div id="tbPrevBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La historia de éxito en cámara lenta más larga de la salud pública en EE. UU., todavía incompleta</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">480k muertes, la n.º 1 prevenible</div><div class="ratio">3x alcohol, 4x sobredosis</div></div>
+        <div class="body">
+          El tabaco sigue superando al alcohol (~178 000), la sobredosis (~107 000) y la obesidad (~300 000) como impulsor de mortalidad en EE. UU.,
+          incluso con la prevalencia en mínimos históricos. El cáncer de pulmón es solo cerca del 25 % del total. La cardiopatía isquémica, la EPOC,
+          el derrame cerebral y otros cánceres suman el resto. Cada fumador que muere por el tabaco fallece, en promedio, unos 10 años antes que sus
+          pares no fumadores.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">La prevalencia bajó 73% desde 1965</div><div class="ratio">42% a 11%</div></div>
+        <div class="body">
+          La prevalencia del tabaquismo en adultos de EE. UU. cayó del 42 % en 1965 a cerca del 11 % en 2023. Esa curva la movieron el informe del
+          Cirujano General de EE. UU. de 1964, el Master Settlement Agreement de 1998, las leyes de aire interior libre de humo, las alzas de impuestos, las
+          advertencias gráficas en las cajetillas y el esfuerzo de prevención juvenil de la FDA de 1000 millones de dólares al año. El paquete de
+          políticas funcionó. No se ha desplegado a una escala comparable para ningún otro factor de riesgo de este sitio.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El vapeo juvenil retrocedió terreno</div><div class="ratio">2019 pico 28%, 2023 10%</div></div>
+        <div class="body">
+          El uso de cigarrillos electrónicos entre estudiantes de secundaria en EE. UU. alcanzó un pico de 27,5 % en 2019, impulsado en gran parte
+          por Juul. La aplicación de normas de la FDA, las restricciones de sabores y el casi colapso de Juul lo bajaron a cerca del 10 % hacia 2023.
+          La implicación de mortalidad a largo plazo del vapeo juvenil todavía se está midiendo; el escenario negativo es que cree una nueva cohorte
+          de fumadores de cigarrillos combustibles dentro de una década.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Ingresos del tabaco ~$80B, impuestos ~$25B</div><div class="ratio">~31% de impuestos</div></div>
+        <div class="body">
+          Los ingresos por venta minorista de tabaco en EE. UU. rondan los 80 000 millones de dólares al año. Los impuestos especiales combinados,
+          federales (1,01 dólares por cajetilla) y estatales, más los pagos del MSA, suman cerca de 25 000 millones de dólares. Eso deja la carga
+          fiscal efectiva en aproximadamente 31 %, muy por encima del 6,5 % del alcohol. Ese diferencial de impuestos explica en parte por qué la
+          prevalencia ha caído más rápido para los cigarrillos que para el alcohol o las bebidas azucaradas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:tobacco");
+renderFooter();
+renderLateralNav("lateralNav", "tobacco");
+
+const tbStats = [
+  { label: "Muertes en EE. UU. atribuibles al tabaco", value: "~480k", unit: "anual, CDC SAMMEC",   source: "CDC" },
+  { label: "Muertes por humo de segunda mano",         value: "~41k",  unit: "incluidas en el total", source: "CDC SG 2014" },
+  { label: "Prevalencia de tabaquismo en adultos, 2023", value: "11.5%", unit: "baja desde 42% en 1965", source: "CDC NHIS" },
+  { label: "Ingresos por venta minorista de tabaco en EE. UU.", value: "~$80B", unit: "anual",        source: "FTC Cigarette Report" }
+];
+
+(function(){
+  const host = document.getElementById("tbStats");
+  host.innerHTML = "";
+  tbStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Tobacco-attributable US deaths by cause, CDC SAMMEC system. Sums ~480k.
+const tbByCause = [
+  { name: "Cardiopatía isquémica + otras ECV",  deaths: 160000, color: "#EF4444" },
+  { name: "Cáncer de pulmón",                   deaths: 125000, color: "#B91C1C" },
+  { name: "EPOC + enfermedad pulmonar crónica", deaths:  95000, color: "#F59E0B" },
+  { name: "Derrame cerebral",                   deaths:  35000, color: "#0EA5E9" },
+  { name: "Otros cánceres (12 localizaciones)", deaths:  38000, color: "#7C3AED" },
+  { name: "Muertes por humo de segunda mano",   deaths:  41000, color: "#6B7280" },
+  { name: "Perinatal / SMSL",                   deaths:   1000, color: "#DB2777" }
+];
+
+// US adult smoking prevalence over time.
+const tbPrev = [
+  { name: "1965", pct: 42.4, color: "#B91C1C" },
+  { name: "1980", pct: 33.2, color: "#DC2626" },
+  { name: "1995", pct: 24.7, color: "#EF4444" },
+  { name: "2005", pct: 20.9, color: "#F59E0B" },
+  { name: "2015", pct: 15.1, color: "#A16207" },
+  { name: "2023", pct: 11.5, color: "#059669" }
+];
+
+function renderCauseBars(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} muertes en EE. UU. al año</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPrev(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const max = d3.max(items, d => d.pct);
+  items.forEach(d => {
+    const width = 5 + (d.pct / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.pct}% de adultos de EE. UU. que fuman</span>
+        </div>
+      </div>
+      <div class="score">${d.pct}%</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCauseBars("tbCauseBars", tbByCause);
+renderPrev("tbPrevBars", tbPrev);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Análisis a fondo por delito: homicidio, tasa de encarcelamiento, robo con violencia, agresión con agravantes, robo a domicilio, robo de vehículos, violación y delitos de drogas. Cada página mapea cómo golpea el delito en EE. UU. y lo compara con el resto del mundo." />
+<link rel="canonical" href="https://mortalityindex.com/es/crime/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/crime/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/crime/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/crime/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Crimen: mapas de tasas por delito para EE. UU. y el mundo — MortalityIndex" />
+<meta property="og:description" content="Homicidio, encarcelamiento, robo, agresión, robo a domicilio, robo de autos, violación, delitos de drogas. Mapas estatales y mapas por país, con fuente en FBI UCR, BJS, UNODC y World Prison Brief." />
+<meta property="og:url" content="https://mortalityindex.com/es/crime/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-crime.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Crimen: mapas de tasas por delito para EE. UU. y el mundo — MortalityIndex" />
+<meta name="twitter:description" content="Mapas estatales y mapas por país, con fuente en FBI UCR, BJS, UNODC y World Prison Brief." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-crime.png?v=1" />
+<title>Crimen: mapas de tasas por delito — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .diseases-hero { margin: 0 0 32px; }
+  .diseases-hero h1 { letter-spacing: -0.02em; }
+  .diseases-hero .sub { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 740px; margin-top: 10px; }
+  .diseases-group-label { color: var(--muted); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin: 32px 0 8px; }
+  .diseases-group-label:first-of-type { margin-top: 18px; }
+  .dv-meta { display: flex; gap: 10px; flex-wrap: wrap; color: var(--muted); font-size: 11px; letter-spacing: 0.03em; position: relative; z-index: 1; }
+  .dv-meta .chip { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-family: var(--font-mono, ui-monospace, monospace); }
+  .dv-deaths { font-size: 12px; color: var(--muted); position: relative; z-index: 1; margin-top: 2px; }
+  .dv-deaths strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dv-card.pending { opacity: 0.55; cursor: default; pointer-events: none; }
+  .dv-card.pending .dv-arrow { color: var(--muted); letter-spacing: 0.05em; }
+  .crime-roadmap-note {
+    margin-top: 22px; padding: 16px 20px; border: 1px dashed var(--line); border-radius: 12px;
+    color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 780px;
+  }
+  .crime-roadmap-note strong { color: var(--ink); }
+  .dv-crosslink-chip {
+    display: inline-block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+    margin-left: 6px; font-family: var(--font-mono, ui-monospace, monospace);
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/crime/#article",
+      "headline": "Crimen: mapas de tasas por delito",
+      "description": "Análisis a fondo por delito: homicidio, tasa de encarcelamiento, robo con violencia, agresión con agravantes, robo a domicilio, robo de vehículos, violación y delitos de drogas. Cada página mapea cómo golpea el delito en EE. UU. y lo compara con el resto del mundo.",
+      "image": "https://mortalityindex.com/og/og-crime.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/crime/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/crime/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Crimen: mapas de tasas por delito",
+          "item": "https://mortalityindex.com/es/crime/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page diseases-hero">
+    <h1>El crimen en Estados Unidos y el mundo.</h1>
+    <p class="sub">
+      Ocho delitos, cada uno con su propia página: un mapa coroplético por estado de EE. UU., un mapa coroplético mundial por país, una franja de cifras clave y una narrativa en cuatro paneles.
+      Las tasas son por cada 100 000 residentes. Los datos provienen del programa <strong>FBI Uniform Crime Reporting</strong> y de la
+      <strong>Bureau of Justice Statistics</strong> para EE. UU., y de <strong>UNODC</strong> y el <strong>World Prison Brief</strong> para las comparaciones mundiales.
+      Sin cifras inventadas; cuando la comparación entre países no es significativa (violación, delitos de drogas), la página lo dice.
+    </p>
+  </header>
+
+  <div class="diseases-group-label">Crimen violento</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="/es/homicide/" style="--dv-accent:#DC2626;">
+      <div class="dv-kicker">homicidio intencional</div>
+      <div class="dv-title">Homicidio</div>
+      <div class="dv-meta">
+        <span class="chip">UCR + BJS</span>
+        <span class="chip">UNODC 2025</span>
+      </div>
+      <div class="dv-deaths"><strong>19 800</strong> víctimas en EE. UU. / año (2023) · <strong>5.9</strong> por 100k</div>
+      <div class="dv-thesis">La tasa de EE. UU. es de 4 a 8&times; la de los países pares ricos. DC encabeza los estados; Utah y Massachusetts son los más bajos. A nivel mundial, las Américas dominan el top diez.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/firearm-deaths/" style="--dv-accent:#EF4444;">
+      <div class="dv-kicker">mortalidad por armas de fuego <span class="dv-crosslink-chip">doble listado</span></div>
+      <div class="dv-title">Muertes por armas de fuego</div>
+      <div class="dv-meta">
+        <span class="chip">CDC WONDER</span>
+        <span class="chip">también en Enfermedades</span>
+      </div>
+      <div class="dv-deaths"><strong>47 000</strong> muertes en EE. UU. / año · ~42% homicidio, ~55% suicidio</div>
+      <div class="dv-thesis">Cerca del 80 % de los homicidios en EE. UU. involucra un arma de fuego. La página de muertes por armas de fuego agrupa homicidio, suicidio y accidentes; EE. UU. es el único país rico donde esa suma llega a figurar entre las 15 principales causas de muerte.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/aggravated-assault/" style="--dv-accent:#B91C1C;">
+      <div class="dv-kicker">ataque con arma / lesión grave</div>
+      <div class="dv-title">Agresión con agravantes</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">solo EE. UU.</span></div>
+      <div class="dv-deaths"><strong>NM 587</strong> frente a <strong>ME 55</strong> · brecha de <strong>10.7&times;</strong> entre estados</div>
+      <div class="dv-thesis">Crimen violento no letal. Nuevo México, Alaska, Tennessee, DC y Arkansas encabezan; Nueva Inglaterra es la más baja. Sin mapa mundial: las definiciones de agresión de UNODC divergen demasiado entre países para permitir la comparación.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/robbery/" style="--dv-accent:#DB2777;">
+      <div class="dv-kicker">robo mediante fuerza o amenaza</div>
+      <div class="dv-title">Robo con violencia</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">solo EE. UU.</span></div>
+      <div class="dv-deaths"><strong>DC 481</strong> frente a <strong>ID 7</strong> · brecha de <strong>69&times;</strong> entre estados, el delito más urbano del sitio</div>
+      <div class="dv-thesis">Depende casi por completo de la densidad urbana. DC, Maryland, California, Nueva York e Illinois encabezan; los estados rurales están órdenes de magnitud más abajo. La tasa de EE. UU. ha caído cerca de 76 % desde su pico de 1991.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/rape/" style="--dv-accent:#7C3AED;">
+      <div class="dv-kicker">violencia sexual</div>
+      <div class="dv-title">Violación / agresión sexual</div>
+      <div class="dv-meta"><span class="chip">FBI UCR 2024</span><span class="chip">definición revisada</span><span class="chip">solo EE. UU.</span></div>
+      <div class="dv-deaths"><strong>AK 122</strong> frente a <strong>DE 15.7</strong> · denuncias ante la policía</div>
+      <div class="dv-thesis">Tasas denunciadas; las encuestas NCVS/NISVS encuentran cifras de 2 a 4&times; más altas. Alaska es el verdadero valor atípico. La página incluye advertencias extensas sobre el subregistro, la definición y por qué no hay mapa mundial.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">Delitos contra la propiedad</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="/es/burglary/" style="--dv-accent:#4F46E5;">
+      <div class="dv-kicker">allanamiento</div>
+      <div class="dv-title">Robo a domicilio</div>
+      <div class="dv-meta"><span class="chip">FBI UCR</span><span class="chip">narrativa nacional</span></div>
+      <div class="dv-deaths"><strong>~270</strong> por 100k (2023) · baja de <strong>~84%</strong> desde el pico de 1980</div>
+      <div class="dv-thesis">La mayor caída de un delito en EE. UU. en los últimos 40 años. La tecnología de seguridad, el envejecimiento demográfico y la sociedad sin efectivo contribuyeron; los datos estatales 2024 del UCR no eran citables al momento de construir el sitio, así que esta página corre solo en modo narrativo.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/motor-vehicle-theft/" style="--dv-accent:#0891B2;">
+      <div class="dv-kicker">robo de vehículos</div>
+      <div class="dv-title">Robo de vehículos</div>
+      <div class="dv-meta"><span class="chip">FBI UCR</span><span class="chip">narrativa nacional</span></div>
+      <div class="dv-deaths"><strong>~283</strong> por 100k (2022) · <strong>+29%</strong> desde 2019, la única reversión</div>
+      <div class="dv-thesis">Cayó durante 25 años a medida que se generalizaban los inmovilizadores, y luego se disparó después de 2019, impulsado casi por completo por modelos Hyundai-Kia vendidos sin inmovilizador y tutoriales virales de robo en TikTok.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="diseases-group-label">Sistema y aplicación de la ley</div>
+
+  <div class="dv-grid">
+
+    <a class="dv-card" href="/es/incarceration/" style="--dv-accent:#D97706;">
+      <div class="dv-kicker">personas en prisión</div>
+      <div class="dv-title">Tasa de encarcelamiento</div>
+      <div class="dv-meta"><span class="chip">BJS 2023</span><span class="chip">World Prison Brief</span></div>
+      <div class="dv-deaths"><strong>1.9M</strong> presos en EE. UU. · <strong>542</strong> por 100k · MS 652 frente a MA 96</div>
+      <div class="dv-thesis">La anomalía más grande del sitio entre EE. UU. y el mundo. EE. UU. encarcela a más personas per cápita que cualquier democracia importante: 5&times; Canadá, 8&times; Alemania, 16&times; Japón. El Salvador es ahora el país número uno del mundo tras la megaprisión de Bukele.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/drug-offenses/" style="--dv-accent:#9333EA;">
+      <div class="dv-kicker">arrestos por drogas</div>
+      <div class="dv-title">Delitos de drogas</div>
+      <div class="dv-meta"><span class="chip">FBI UCR Part II</span><span class="chip">índice de aplicación de la ley</span></div>
+      <div class="dv-deaths"><strong>~1.5M</strong> arrestos por drogas en EE. UU. / año · <strong>~85%</strong> posesión, no venta</div>
+      <div class="dv-thesis">El UCR cuenta arrestos, no delitos, así que las cifras estatales miden más la prioridad de aplicación de la ley que la actividad real con drogas. La proporción de arrestos por marihuana se ha reducido a la mitad desde 2010 a medida que los estados la legalizan.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+    <a class="dv-card" href="/es/drug-overdose/" style="--dv-accent:#A855F7;">
+      <div class="dv-kicker">sobredosis fatal <span class="dv-crosslink-chip">doble listado</span></div>
+      <div class="dv-title">Sobredosis de drogas</div>
+      <div class="dv-meta">
+        <span class="chip">CDC WONDER</span>
+        <span class="chip">también en Enfermedades</span>
+      </div>
+      <div class="dv-deaths"><strong>105 000</strong> muertes en EE. UU. / año · la era del fentanilo</div>
+      <div class="dv-thesis">El lado de la mortalidad del panorama de drogas en EE. UU. Los arrestos hablan de las prioridades de aplicación de la ley; las muertes por sobredosis dicen lo que las drogas realmente le están haciendo a la gente.</div>
+      <div class="dv-arrow">ABRIR &rarr;</div>
+    </a>
+
+  </div>
+
+  <div class="crime-roadmap-note">
+    <strong>Sobre la integridad de los datos:</strong> cada página de delito espera hasta que tenemos datos de fuente primaria y citables tanto para EE. UU. (FBI UCR / BJS) como, cuando es significativo, para el mundo (UNODC / World Prison Brief).
+    El robo a domicilio, el robo de vehículos y los delitos de drogas corren actualmente como <em>páginas de narrativa a nivel nacional</em> sin mapa coroplético estatal, porque las cifras estatales 2024 del FBI UCR para estas tres categorías no eran accesibles a través de una fuente primaria citable al momento de construir el sitio. Las cifras nacionales en sí están bien documentadas y viven en cada página. Las páginas de crimen violento (agresión con agravantes, robo con violencia, violación) son solo para EE. UU. porque las definiciones a nivel de país de UNODC para esos delitos divergen demasiado como para que un mapa coroplético mundial sea honesto; cada página explica por qué en una nota al principio.
+  </div>
+
+  <section class="page" style="margin-top: 48px; max-width: 780px;">
+    <h2 style="margin-bottom: 10px;">Cómo se relaciona Crimen con Enfermedades en este sitio</h2>
+    <p class="sub" style="color: var(--muted); font-size: 14px; line-height: 1.6;">
+      La sección <a href="/diseases/">Enfermedades</a> trata las <a href="/es/firearm-deaths/">muertes por armas de fuego</a>,
+      la <a href="/es/drug-overdose/">sobredosis de drogas</a> y el <a href="/es/suicide/">suicidio</a> como mortalidad, con un enfoque de
+      causa de muerte y datos del CDC. La sección Crimen trata el homicidio, la agresión, el robo, etc. como incidentes, con un enfoque de
+      victimización y datos del FBI UCR y UNODC.
+      Las páginas marcadas arriba con <span class="dv-crosslink-chip" style="margin-left:0;">doble listado</span> son la misma página
+      presentada bajo ambas secciones, porque el tema tiene un encuadre significativo en cada una: muertes por armas de fuego cuenta
+      homicidios, suicidios y accidentes juntos; la página de Homicidio cuenta solo asesinatos intencionales, sin importar el arma.
+    </p>
+  </section>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+  renderNav("crime");
+  renderFooter();
+</script>
+</body>
+</html>

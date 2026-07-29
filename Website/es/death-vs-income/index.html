@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Ingreso. Chetty et al., JAMA 2016, halló una brecha de 15 años en la esperanza de vida entre los deciles de ingreso más alto y más bajo de EE. UU. La brecha ha crecido desde 2001." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-income/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-income/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-income/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-income/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Ingreso: una brecha de 15 años en esperanza de vida — MortalityIndex" />
+<meta property="og:description" content="Chetty 2016, JAMA. Esperanza de vida en EE. UU. por decil de ingreso. El 1 % superior frente al 1 % inferior." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-income/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Ingreso — MortalityIndex" />
+<meta name="twitter:description" content="Esperanza de vida en EE. UU. según el ingreso, Chetty et al., 2016." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Ingreso — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-income/#article",
+      "headline": "Muerte vs Ingreso",
+      "description": "Muerte vs Ingreso. Chetty et al., JAMA 2016, halló una brecha de 15 años en la esperanza de vida entre los deciles de ingreso más alto y más bajo de EE. UU. La brecha ha crecido desde 2001.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-income/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-income/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Ingreso",
+          "item": "https://mortalityindex.com/es/death-vs-income/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Ingreso</div>
+    <h1>El 1 % superior vive <span class="mark">15 años más</span> que el 1 % inferior.</h1>
+    <p class="lede">El artículo de 2016 en JAMA de Raj Chetty y sus coautores usó 1400 millones de registros de la Seguridad Social y de
+      impuestos para medir la brecha de esperanza de vida entre los grupos de ingreso de EE. UU.</p>
+    <p class="lede small">
+      Fuentes: Chetty et al., «The Association Between Income and Life Expectancy in the United States, 2001-2014», JAMA 2016,
+      datos de réplica del grupo Chetty sobre ingreso y mortalidad, tablas de vida del CDC NCHS por educación e ingreso, Case & Deaton,
+      «Deaths of Despair and the Future of Capitalism», Princeton 2020. Los valores de esperanza de vida a continuación son a los 40 años.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Esperanza de vida a los 40 años, por percentil de ingreso en EE. UU.</h2>
+      <div class="sub">Hombres (barras sólidas) y mujeres (parejas). El 1 % superior llega a ~87; el 1 % inferior, a ~73 (hombres) o 79 (mujeres).</div>
+    </div>
+    <div id="incBars"></div>
+  </div>
+
+  <p class="lede small">El resultado: los hombres del 1 % superior de ingreso familiar tienen 14,6 años más de esperanza de vida que los
+      hombres del 1 % inferior. La brecha para las mujeres es de 10,1 años. Entre 2001 y 2014, la esperanza de vida en el decil de ingreso
+      más alto subió 2,3 años; en el decil más bajo, apenas se movió. El gradiente entre ingreso y mortalidad se ha ampliado, no se ha reducido.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">El ingreso es uno de los predictores más fuertes de mortalidad en EE. UU.</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Brecha de 14,6 años, hombres</div><div class="ratio">Chetty 2016</div></div>
+        <div class="body">
+          La brecha entre el 1 % superior y el 1 % inferior de ingreso familiar en EE. UU. es de 14,6 años de esperanza de vida a los 40, para
+          los hombres. Para las mujeres es de 10,1 años. Ambas brechas son mayores que la que separa el promedio nacional de EE. UU. de
+          cualquier país del planeta con más de 10 millones de habitantes.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La brecha se amplía, 2001-2014</div><div class="ratio">superior +2,3 años, inferior +0,3 años</div></div>
+        <div class="body">
+          El panel de Chetty encontró que la esperanza de vida del decil más alto subió 2,3 años durante el período de estudio. La del decil
+          más bajo subió 0,3 años para los hombres y cayó para las mujeres del decil más bajo. El extremo inferior de la distribución es la
+          única cohorte en la que la esperanza de vida de EE. UU. retrocedió en el siglo XXI, incluso antes de la COVID.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La geografía importa por debajo de la media</div><div class="ratio">pero no por encima</div></div>
+        <div class="body">
+          El mismo estudio encontró que la esperanza de vida del cuartil de ingreso más bajo variaba mucho según la ciudad: el cuartil más
+          pobre de Nueva York vivía en promedio unos 4 años más que el cuartil más pobre de Detroit. Por encima de la mediana, la geografía
+          importaba mucho menos. Los factores locales afectan más al extremo inferior de la distribución que al superior.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las muertes de desesperación se concentran abajo</div><div class="ratio">Case & Deaton</div></div>
+        <div class="body">
+          El trabajo de Case y Deaton, desde 2015 hasta hoy, documenta el aumento de la mortalidad por alcohol, sobredosis de drogas y
+          suicidio entre estadounidenses en edad laboral sin título universitario. El patrón es más marcado en el 30 % inferior de ingreso.
+          La pérdida de empleos estables y con pensión en manufactura y servicios desde los años ochenta es la explicación más citada en la
+          literatura publicada.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:income");
+renderFooter();
+renderLateralNav("lateralNav", "income");
+
+// Life expectancy at age 40 by income percentile, from Chetty 2016, rounded.
+const incData = [
+  { pct: "1% superior",  men: 87.3, women: 88.9, color: "#065F46" },
+  { pct: "95-99%",      men: 85.5, women: 88.5, color: "#047857" },
+  { pct: "90-95%",      men: 84.7, women: 87.9, color: "#059669" },
+  { pct: "80-90%",      men: 83.6, women: 87.2, color: "#10B981" },
+  { pct: "70-80%",      men: 82.4, women: 86.5, color: "#0EA5E9" },
+  { pct: "60-70%",      men: 81.4, women: 85.8, color: "#0891B2" },
+  { pct: "50-60%",      men: 80.4, women: 85.1, color: "#1E40AF" },
+  { pct: "40-50%",      men: 79.4, women: 84.3, color: "#7C3AED" },
+  { pct: "30-40%",      men: 78.1, women: 83.5, color: "#A16207" },
+  { pct: "20-30%",      men: 77.0, women: 82.7, color: "#F59E0B" },
+  { pct: "10-20%",      men: 75.3, women: 81.5, color: "#EF4444" },
+  { pct: "5-10%",       men: 74.1, women: 80.5, color: "#DC2626" },
+  { pct: "1-5%",        men: 73.3, women: 79.8, color: "#B91C1C" },
+  { pct: "1% inferior", men: 72.7, women: 78.8, color: "#7F1D1D" }
+];
+
+function renderIncomeBars() {
+  const container = document.getElementById("incBars");
+  container.innerHTML = "";
+  const allVals = incData.flatMap(d => [d.men, d.women]);
+  const max = d3.max(allVals);
+  const min = d3.min(allVals) - 2;
+  incData.forEach(d => {
+    const menWidth = 5 + ((d.men - min) / (max - min)) * 92;
+    const womenWidth = 5 + ((d.women - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.style.alignItems = "flex-start";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.pct}</div>
+      <div class="fpd-bar-container" style="display:block;">
+        <div class="fpd-bar" style="width:${menWidth}%; background:${d.color}; margin-bottom:4px;">
+          <span>hombres ${d.men.toFixed(1)} años</span>
+        </div>
+        <div class="fpd-bar" style="width:${womenWidth}%; background:${d.color}; opacity:0.55;">
+          <span>mujeres ${d.women.toFixed(1)} años</span>
+        </div>
+      </div>
+      <div class="score">${d.men.toFixed(1)} / ${d.women.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderIncomeBars();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs County. IHME puts the US life expectancy gap at over 20 years between the highest and lowest counties. Summit County, Colorado vs Oglala Lakota County, South Dakota." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-county.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs County: 20-year gap inside one country | MortalityIndex" />
+<meta property="og:description" content="IHME US county life expectancy data. The highest and lowest counties differ by more than the gap between the US and North Korea." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-county.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs County | MortalityIndex" />
+<meta name="twitter:description" content="US life expectancy gaps at the county level." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs County | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, County</div>
+    <h1>A <span class="mark">20-year gap</span> inside one country.</h1>
+    <p class="lede">
+      Life expectancy at birth in Summit County, Colorado is about 86.8 years. Life expectancy in Oglala Lakota County, South Dakota is
+      about 66.8 years. That 20-year gap is inside one country, under one set of federal laws, with a shared currency and language. It is
+      a bigger gap than the one between the US national average and most low-income countries. The factors driving it are mapped: income,
+      housing, smoking, obesity, access to care, and exposure to violence. The factors have not moved.
+    </p>
+    <p class="lede small">
+      Sources: IHME US Health Map (county-level life expectancy), Dwyer-Lindgren et al JAMA Internal Medicine 2017, County Health Rankings
+      & Roadmaps (RWJF / University of Wisconsin Population Health Institute). County life expectancy values below are IHME 2014-2019
+      estimates rounded to one decimal.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Highest and lowest life expectancy US counties</h2>
+      <div class="sub">Life expectancy at birth, selected counties. The same country, the same federal laws.</div>
+    </div>
+    <div id="countyBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>County life expectancy vs peer nations</h2>
+      <div class="sub">US county life expectancies mapped onto the OECD ranking. The highest US counties rank above Japan. The lowest rank below Iraq.</div>
+    </div>
+    <div id="countryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Geography of American life and death</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">20-year intra-US gap</div><div class="ratio">Summit CO vs Oglala Lakota SD</div></div>
+        <div class="body">
+          A child born in Summit County, Colorado has about 20 more years of expected life than a child born in Oglala Lakota County,
+          South Dakota. Both are US-born citizens. The gap between the richest and poorest US counties is larger than the gap between
+          the US national mean and Vietnam's. No single policy lever closes it.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Native American reservations cluster at the bottom</div><div class="ratio">5 of lowest 10 counties</div></div>
+        <div class="body">
+          Five of the ten US counties with the lowest life expectancy are reservation counties in the northern plains. Buffalo County SD,
+          Todd County SD, Oglala Lakota SD, Sioux County ND, and McKinley County NM all sit in the 66 to 71 year range. Indian Health
+          Service per-capita funding runs roughly one-third of the Medicare per-capita rate.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Appalachia and the Mississippi Delta</div><div class="ratio">a continuous low-LE band</div></div>
+        <div class="body">
+          Outside reservations, the other persistent low-life-expectancy cluster is a band running from eastern Kentucky through West
+          Virginia and down into the Mississippi Delta. McDowell County WV, Clay County KY, Holmes County MS are representative. Median
+          household income in these counties runs half the US average; smoking prevalence and obesity rates run 1.5 to 2x.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Highest US counties rival Japan</div><div class="ratio">86+ years</div></div>
+        <div class="body">
+          Summit CO, Pitkin CO, Marin CA, Santa Clara CA, Douglas CO. The top dozen US counties all post life expectancy at or above
+          Japan's national mean of 84.6 years. Higher income, lower smoking, better-funded hospitals, more exercise. The American best
+          is among the world's best. The American worst is the American problem.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:county");
+renderFooter();
+renderLateralNav("lateralNav", "county");
+
+// Selected US counties, IHME 2014-2019 life expectancy at birth, rounded.
+const counties = [
+  { name: "Summit County, CO",        le: 86.8, color: "#059669", tag: "highest in US" },
+  { name: "Pitkin County, CO",        le: 86.5, color: "#10B981", tag: "ski-town cluster" },
+  { name: "Marin County, CA",         le: 85.0, color: "#0EA5E9", tag: "Bay Area high-LE" },
+  { name: "Santa Clara County, CA",   le: 84.3, color: "#0891B2", tag: "tech-sector county" },
+  { name: "Douglas County, CO",       le: 83.6, color: "#1E40AF", tag: "Denver suburbs" },
+  { name: "US national mean",         le: 77.5, color: "#6B7280", tag: "post-COVID baseline" },
+  { name: "McDowell County, WV",      le: 69.5, color: "#F59E0B", tag: "Central Appalachia" },
+  { name: "Holmes County, MS",        le: 69.2, color: "#EF4444", tag: "Mississippi Delta" },
+  { name: "Sioux County, ND",         le: 68.6, color: "#DC2626", tag: "Standing Rock reservation" },
+  { name: "Todd County, SD",          le: 67.8, color: "#B91C1C", tag: "Rosebud reservation" },
+  { name: "Buffalo County, SD",       le: 67.1, color: "#991B1B", tag: "Crow Creek reservation" },
+  { name: "Oglala Lakota County, SD", le: 66.8, color: "#7F1D1D", tag: "Pine Ridge reservation" }
+];
+
+// OECD/peer country life expectancy at birth, World Bank 2021-2022.
+const countries = [
+  { name: "Japan",        le: 84.6, color: "#059669" },
+  { name: "Switzerland",  le: 83.9, color: "#10B981" },
+  { name: "Spain",        le: 83.3, color: "#0EA5E9" },
+  { name: "Australia",    le: 83.2, color: "#0891B2" },
+  { name: "Italy",        le: 82.9, color: "#1E40AF" },
+  { name: "France",       le: 82.4, color: "#7C3AED" },
+  { name: "UK",           le: 80.7, color: "#A16207" },
+  { name: "US (national)",le: 77.5, color: "#EF4444" },
+  { name: "Mexico",       le: 75.0, color: "#F59E0B" },
+  { name: "Egypt",        le: 71.5, color: "#DB2777" },
+  { name: "India",        le: 70.1, color: "#DC2626" },
+  { name: "Iraq",         le: 70.5, color: "#991B1B" }
+];
+
+function renderCountyBars() {
+  const container = document.getElementById("countyBars");
+  container.innerHTML = "";
+  const sorted = [...counties].sort((a, b) => b.le - a.le);
+  const max = d3.max(sorted, d => d.le);
+  const min = d3.min(sorted, d => d.le) - 2;
+  sorted.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.tag}</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} yr</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderCountryBars() {
+  const container = document.getElementById("countryBars");
+  container.innerHTML = "";
+  const sorted = [...countries].sort((a, b) => b.le - a.le);
+  const max = d3.max(sorted, d => d.le);
+  const min = d3.min(sorted, d => d.le) - 2;
+  sorted.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>life expectancy at birth</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} yr</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCountyBars();
+renderCountryBars();
+</script>
+
+</body>
+</html>

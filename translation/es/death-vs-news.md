@@ -1,0 +1,34 @@
+# /death-vs-news/
+
+- **SEO title:** Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón | MortalityIndex
+- **SEO description:** Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes.
+- **Social title:** Muerte vs Cobertura mediática: por qué los medios cubren el homicidio 25× más que las enfermedades del corazón | MortalityIndex
+- **Social description:** Proporción de muertes en EE. UU. frente a proporción de cobertura en prensa, por causa. El homicidio, el terrorismo y los ataques de tiburón absorben órdenes de magnitud más atención de la que justifica su recuento de muertes.
+- **Kicker:** Muerte vs · Cobertura mediática
+- **H1:** Lo que las noticias muestran vs lo que las noticias son.
+- **Lede:** Los grandes periódicos dedican una parte de su cobertura sobre mortalidad a cada causa de muerte.
+- **Lede:** Las cifras de proporción de noticias están adaptadas de Shen et al. (2018), Death: Reality vs. Reported, resumido por Our World in Data, con las categorías posteriores a 2018 estimadas y rotuladas. El estudio original usó las bases de datos de artículos del New York Times y The Guardian.
+- **H2:** Muertes · Cobertura mediática
+- **Sub:** Cada causa está dibujada dos veces, dimensionada por muertes en EE. UU. y por su proporción de cobertura mediática. Las líneas conectan la misma causa en ambas columnas. Donde corren planas, la atención coincide con la realidad. Donde se inclinan, no. Agrega la columna de financiamiento →
+- **Button:** Ordenar por muertes
+- **Button:** Ordenar por cobertura mediática
+- **Lede:** Esa proporción casi nunca coincide con la proporción de estadounidenses que en realidad mueren por esa causa. El homicidio se cubre veinticinco veces más de lo que justificaría su saldo de muertes. Las enfermedades del corazón, que acaban con una de cada tres vidas estadounidenses, reciben cerca del 2,5 % de la cobertura.
+- **H2:** Proporción de muertes vs proporción de cobertura mediática
+- **Sub:** Izquierda: porcentaje de muertes en EE. UU. causadas por cada una. Derecha: porcentaje estimado de la cobertura mediática sobre mortalidad.
+- **H2:** Quién es dueño de los titulares
+- **Sub:** Cuatro fuerzas que deciden de qué muertes nos enteramos
+- **Card title:** Vívido, raro, políticamente potente
+- **Card stat:** Terrorismo
+- **Card body:** El terrorismo mata a cerca de una docena de estadounidenses al año y acapara alrededor del 35 % de la cobertura de prensa sobre mortalidad. Es la expresión más pura de la heurística de disponibilidad. Le damos demasiado peso a lo que es horroroso, fotografiable y de carga ideológica, y muy poco a lo que es crónico y silencioso.
+- **Card title:** Barato de cubrir a nivel local
+- **Card stat:** Homicidio
+- **Card body:** El homicidio representa menos del uno por ciento de las muertes en EE. UU., pero más del 22 % de la cobertura sobre mortalidad. La economía de las noticias locales explica la mayor parte: el homicidio es barato de cubrir, algorítmicamente pegajoso y retiene la atención sin falta. «Si sangra, encabeza» no es un cliché, sino una distorsión medible de la percepción pública.
+- **Card title:** Crónico, lento, ordinario
+- **Card stat:** Enfermedades del corazón
+- **Card body:** La principal causa de muerte del país, cubierta en un estimado 2,5 % de la cobertura sobre mortalidad. Crónica, de avance lento y difusa, la enfermedad del corazón no tiene ninguno de los rasgos narrativos que atraen la atención mediática. Tampoco tiene un lazo de color, ni una caminata benéfica con famosos, ni una campaña viral.
+- **Card title:** Estigmatizado
+- **Card stat:** EPOC
+- **Card body:** La EPOC (enfermedad pulmonar) mata a 145 000 estadounidenses al año y recibe muy por debajo del 1 % de la cobertura sobre mortalidad. La cuestión no es solo que sea crónica; es que el estigma del tabaquismo ahoga el activismo y la simpatía mediática. El mismo patrón apaga la cobertura del cáncer de pulmón y (de otra forma) de las muertes por sobredosis.
+- **H2:** ¿Quieres el índice de desajuste completo?
+- **Sub:** Cada causa ordenada según cuánto se sobrecubre o subcubre
+- **Paragraph:** El análisis a fondo Las Anomalías ordena cada causa por su razón logarítmica entre proporción de noticias y proporción de muertes. La tabla completa de los asesinos sobre y subcubiertos.

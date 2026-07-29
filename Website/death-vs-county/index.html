@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs County. IHME puts the US life expectancy gap at over 20 years between the highest and lowest counties. Summit County, Colorado vs Oglala Lakota County, South Dakota." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-county/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-county/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-county/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-county/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs County: 20-year gap inside one country — MortalityIndex" />
+<meta property="og:description" content="IHME US county life expectancy data. The highest and lowest counties differ by more than the gap between the US and North Korea." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-county/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-county.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs County — MortalityIndex" />
+<meta name="twitter:description" content="US life expectancy gaps at the county level." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-county.png?v=1" />
+<title>Death vs County — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+  .county-map-wrap { position: relative; margin-top: 8px; }
+  #countyMap { width: 100%; height: auto; display: block; }
+  #countyMap .state { stroke: var(--paper-warm); stroke-width: 0.6; }
+  #countyMap .state.nodata { fill: var(--paper-shade); }
+  #countyMap .cpin { stroke: var(--paper); stroke-width: 1.5; cursor: default; }
+  #countyMap .cpin-label { font-family: var(--grotesque); font-size: 11px; fill: var(--ink);
+                           font-weight: 600; paint-order: stroke; stroke: var(--paper-warm);
+                           stroke-width: 3px; }
+  .cm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 14px 2px 0;
+               font-family: var(--grotesque); font-size: 12px; color: var(--ink-medium); }
+  .cm-scale { display: inline-flex; align-items: center; gap: 8px; }
+  .cm-ramp { width: 190px; height: 11px;
+             background: linear-gradient(90deg, #C0392B 0%, #E7DECF 50%, #2E7D5B 100%); }
+  .cm-key { display: inline-flex; align-items: center; gap: 6px; }
+  .cm-key .dot { width: 11px; height: 11px; border-radius: 999px; border: 1.5px solid var(--paper); }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-county/#article",
+      "headline": "Death vs County",
+      "description": "Death vs County. IHME puts the US life expectancy gap at over 20 years between the highest and lowest counties. Summit County, Colorado vs Oglala Lakota County, South Dakota.",
+      "image": "https://mortalityindex.com/og/og-death-vs-county.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-county/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-county/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs County",
+          "item": "https://mortalityindex.com/death-vs-county/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, County</div>
+    <h1>A <span class="mark">20-year gap</span> inside one country.</h1>
+    <p class="lede">Life expectancy at birth in Summit County, Colorado is about 86.8 years.</p>
+    <p class="lede small">
+      Sources: IHME US Health Map (county-level life expectancy), Dwyer-Lindgren et al JAMA Internal Medicine 2017, County Health Rankings
+      & Roadmaps (RWJF / University of Wisconsin Population Health Institute). County life expectancy values below are IHME 2014-2019
+      estimates rounded to one decimal.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Life expectancy across the United States</h2>
+      <div class="sub">States shaded by life expectancy at birth. Circles mark the highest and lowest counties, where the gap doubles.</div>
+    </div>
+    <div class="county-map-wrap">
+      <svg id="countyMap" viewBox="0 0 960 610" role="img"
+           aria-label="Map of the United States shaded by state life expectancy, with the highest and lowest counties marked"></svg>
+    </div>
+    <div class="cm-legend">
+      <span class="cm-scale"><span>72 yrs</span><span class="cm-ramp"></span><span>80 yrs</span> &nbsp;state life expectancy</span>
+      <span class="cm-key"><span class="dot" style="background:#2E7D5B"></span>highest counties</span>
+      <span class="cm-key"><span class="dot" style="background:#C0392B"></span>lowest counties</span>
+    </div>
+    <p class="dc-src" style="font-family:var(--grotesque);font-size:12px;color:var(--muted);margin:14px 2px 0;line-height:1.5;">
+      States: NCHS US State Life Tables, 2021. Counties: IHME US Health Map / Dwyer-Lindgren et al, JAMA Internal Medicine 2017 (2014&ndash;2019 estimates). Life expectancy at birth, in years.
+    </p>
+  </div>
+
+  <p class="lede small">Life expectancy in Oglala Lakota County, South Dakota is
+      about 66.8 years. That 20-year gap is inside one country, under one set of federal laws, with a shared currency and language. It is
+      a bigger gap than the one between the US national average and most low-income countries. The factors driving it are mapped: income,
+      housing, smoking, obesity, access to care, and exposure to violence. The factors have not moved.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>County life expectancy vs peer nations</h2>
+      <div class="sub">US county life expectancies mapped onto the OECD ranking. The highest US counties rank above Japan. The lowest rank below Iraq.</div>
+    </div>
+    <div id="countryBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Geography of American life and death</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">20-year intra-US gap</div><div class="ratio">Summit CO vs Oglala Lakota SD</div></div>
+        <div class="body">
+          A child born in Summit County, Colorado has about 20 more years of expected life than a child born in Oglala Lakota County,
+          South Dakota. Both are US-born citizens. The gap between the richest and poorest US counties is larger than the gap between
+          the US national mean and Vietnam's. No single policy lever closes it.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Native American reservations cluster at the bottom</div><div class="ratio">5 of lowest 10 counties</div></div>
+        <div class="body">
+          Five of the ten US counties with the lowest life expectancy are reservation counties in the northern plains. Buffalo County SD,
+          Todd County SD, Oglala Lakota SD, Sioux County ND, and McKinley County NM all sit in the 66 to 71 year range. Indian Health
+          Service per-capita funding runs roughly one-third of the Medicare per-capita rate.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Appalachia and the Mississippi Delta</div><div class="ratio">a continuous low-LE band</div></div>
+        <div class="body">
+          Outside reservations, the other persistent low-life-expectancy cluster is a band running from eastern Kentucky through West
+          Virginia and down into the Mississippi Delta. McDowell County WV, Clay County KY, Holmes County MS are representative. Median
+          household income in these counties runs half the US average; smoking prevalence and obesity rates run 1.5 to 2x.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Highest US counties rival Japan</div><div class="ratio">86+ years</div></div>
+        <div class="body">
+          Summit CO, Pitkin CO, Marin CA, Santa Clara CA, Douglas CO. The top dozen US counties all post life expectancy at or above
+          Japan's national mean of 84.6 years. Higher income, lower smoking, better-funded hospitals, more exercise. The American best
+          is among the world's best. The American worst is the American problem.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:county");
+renderFooter();
+renderLateralNav("lateralNav", "county");
+
+// Selected US counties, IHME 2014-2019 life expectancy at birth, rounded.
+// lonlat = approximate county centroid, used to place the map pin.
+const NATIONAL_MEAN = 77.5;
+const counties = [
+  { name: "Summit County, CO",        le: 86.8, hi: true,  tag: "highest in US",           lonlat: [-106.12, 39.63] },
+  { name: "Pitkin County, CO",        le: 86.5, hi: true,  tag: "ski-town cluster",        lonlat: [-106.92, 39.22] },
+  { name: "Marin County, CA",         le: 85.0, hi: true,  tag: "Bay Area high-LE",        lonlat: [-122.75, 38.07] },
+  { name: "Santa Clara County, CA",   le: 84.3, hi: true,  tag: "tech-sector county",      lonlat: [-121.69, 37.23] },
+  { name: "Douglas County, CO",       le: 83.6, hi: true,  tag: "Denver suburbs",          lonlat: [-104.92, 39.30] },
+  { name: "McDowell County, WV",      le: 69.5, hi: false, tag: "Central Appalachia",      lonlat: [ -81.65, 37.38] },
+  { name: "Holmes County, MS",        le: 69.2, hi: false, tag: "Mississippi Delta",       lonlat: [ -90.09, 33.13] },
+  { name: "Sioux County, ND",         le: 68.6, hi: false, tag: "Standing Rock reservation",lonlat: [-101.00, 46.11] },
+  { name: "Todd County, SD",          le: 67.8, hi: false, tag: "Rosebud reservation",     lonlat: [-100.72, 43.19] },
+  { name: "Buffalo County, SD",       le: 67.1, hi: false, tag: "Crow Creek reservation",  lonlat: [ -99.21, 44.05] },
+  { name: "Oglala Lakota County, SD", le: 66.8, hi: false, tag: "Pine Ridge reservation",  lonlat: [-102.55, 43.33] }
+];
+
+// State life expectancy at birth, NCHS US State Life Tables 2021 (per state name).
+const STATE_LE = {
+  "Alabama":72.0,"Alaska":74.5,"Arizona":75.0,"Arkansas":72.5,"California":78.3,"Colorado":77.7,
+  "Connecticut":79.2,"Delaware":76.3,"District of Columbia":75.3,"Florida":76.1,"Georgia":74.3,
+  "Hawaii":79.9,"Idaho":77.2,"Illinois":77.1,"Indiana":74.6,"Iowa":77.7,"Kansas":76.0,
+  "Kentucky":72.3,"Louisiana":72.2,"Maine":76.7,"Maryland":77.2,"Massachusetts":79.6,"Michigan":75.7,
+  "Minnesota":78.8,"Mississippi":70.9,"Missouri":74.6,"Montana":75.8,"Nebraska":77.8,"Nevada":75.1,
+  "New Hampshire":78.5,"New Jersey":79.0,"New Mexico":73.0,"New York":79.0,"North Carolina":74.9,
+  "North Dakota":77.6,"Ohio":74.5,"Oklahoma":72.7,"Oregon":77.4,"Pennsylvania":76.4,"Rhode Island":78.5,
+  "South Carolina":73.5,"South Dakota":76.6,"Tennessee":72.4,"Texas":75.4,"Utah":78.2,"Vermont":78.4,
+  "Virginia":76.8,"Washington":78.2,"West Virginia":71.0,"Wisconsin":77.8,"Wyoming":75.0
+};
+
+function renderCountyMap() {
+  const svg = d3.select("#countyMap");
+  const W = 960, H = 610;
+  const color = d3.scaleLinear()
+    .domain([70.9, NATIONAL_MEAN, 79.9])
+    .range(["#C0392B", "#E7DECF", "#2E7D5B"]).clamp(true);
+  const tip = document.getElementById("tooltip");
+
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+    const states = topojson.feature(us, us.objects.states);
+    const proj = d3.geoAlbersUsa().fitSize([W, H - 10], states);
+    const path = d3.geoPath(proj);
+
+    // state choropleth
+    svg.append("g").selectAll("path").data(states.features).join("path")
+      .attr("class", d => "state" + (STATE_LE[d.properties.name] == null ? " nodata" : ""))
+      .attr("d", path)
+      .attr("fill", d => STATE_LE[d.properties.name] != null ? color(STATE_LE[d.properties.name]) : null)
+      .on("mousemove", (e, d) => {
+        const le = STATE_LE[d.properties.name];
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${d.properties.name}</strong><br>${le != null ? le.toFixed(1) + " yrs life expectancy" : "no data"}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+
+    // county extreme pins
+    const pins = counties.map(c => ({ ...c, xy: proj(c.lonlat) })).filter(c => c.xy);
+    const g = svg.append("g");
+    g.selectAll("circle").data(pins).join("circle")
+      .attr("class", "cpin")
+      .attr("cx", d => d.xy[0]).attr("cy", d => d.xy[1])
+      .attr("r", d => 4 + Math.abs(d.le - NATIONAL_MEAN) * 0.7)
+      .attr("fill", d => d.hi ? "#2E7D5B" : "#C0392B")
+      .on("mousemove", (e, d) => {
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${d.name}</strong><br>${d.le.toFixed(1)} yrs &middot; ${d.tag}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+
+    // label the two extremes
+    const labelled = { "Summit County, CO": [8, -6], "Oglala Lakota County, SD": [8, 14] };
+    g.selectAll("text").data(pins.filter(p => labelled[p.name])).join("text")
+      .attr("class", "cpin-label")
+      .attr("x", d => d.xy[0] + labelled[d.name][0])
+      .attr("y", d => d.xy[1] + labelled[d.name][1])
+      .text(d => `${d.name.split(" County")[0]} · ${d.le}`);
+  });
+}
+
+// OECD/peer country life expectancy at birth, World Bank 2021-2022.
+const countries = [
+  { name: "Japan",        le: 84.6, color: "#059669" },
+  { name: "Switzerland",  le: 83.9, color: "#10B981" },
+  { name: "Spain",        le: 83.3, color: "#0EA5E9" },
+  { name: "Australia",    le: 83.2, color: "#0891B2" },
+  { name: "Italy",        le: 82.9, color: "#1E40AF" },
+  { name: "France",       le: 82.4, color: "#7C3AED" },
+  { name: "UK",           le: 80.7, color: "#A16207" },
+  { name: "US (national)",le: 77.5, color: "#EF4444" },
+  { name: "Mexico",       le: 75.0, color: "#F59E0B" },
+  { name: "Egypt",        le: 71.5, color: "#DB2777" },
+  { name: "India",        le: 70.1, color: "#DC2626" },
+  { name: "Iraq",         le: 70.5, color: "#991B1B" }
+];
+
+function renderCountryBars() {
+  const container = document.getElementById("countryBars");
+  container.innerHTML = "";
+  const sorted = [...countries].sort((a, b) => b.le - a.le);
+  const max = d3.max(sorted, d => d.le);
+  const min = d3.min(sorted, d => d.le) - 2;
+  sorted.forEach(d => {
+    const width = 5 + ((d.le - min) / (max - min)) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>life expectancy at birth</span>
+        </div>
+      </div>
+      <div class="score">${d.le.toFixed(1)} yr</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderCountyMap();
+renderCountryBars();
+</script>
+
+</body>
+</html>

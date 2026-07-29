@@ -1,0 +1,24 @@
+# /about/
+
+- **SEO title:** El Manifiesto | MortalityIndex
+- **SEO description:** Por qué existe MortalityIndex. Tememos a las cosas equivocadas, y ese error cuesta vidas. Cada causa de muerte, medida de tres formas: por el financiamiento de investigación, por las vidas que se cobra, por la cobertura mediática. Cada cifra citada. CDC, WHO, IHME, NIH, NCHS.
+- **Social title:** El Manifiesto | MortalityIndex
+- **Social description:** Tememos a las cosas equivocadas, y ese error cuesta vidas. Por qué existe MortalityIndex, y cómo cuenta.
+- **Kicker:** El manifiesto
+- **H1:** Tememos a las cosas equivocadas. Y ese error **cuesta vidas**.  _(accent on "cuesta vidas")_
+- **Lead:** Cada año mueren sesenta y dos millones de personas. Dos por segundo. La lista de lo que de verdad las mata casi no cambia: enfermedades del corazón, cáncer, derrames cerebrales, lo lento y lo cotidiano. No es un misterio. Se mide, se cuenta y se publica cada año. Y casi nada de eso te llega.
+- **Paragraph:** Las noticias están hechas para lo contrario. Funcionan con lo raro, porque lo raro es lo que arma una historia: el avión que cayó, el tiburón, el atacante que golpeó. La cobertura fluye hacia la excepción. La muerte fluye hacia la regla. Así que la imagen que llevas en la cabeza, la que armaste con titulares, casi no se parece a la de las tablas de mortalidad.
+- **Pull quote:** La cobertura fluye hacia la excepción. La muerte fluye hacia la regla.
+- **Paragraph:** Esa brecha no es inofensiva. Financiamos lo que nos asusta y desatendemos lo que nos mata. El terrorismo, que se cobró dieciséis vidas estadounidenses en 2023, acapara cerca de un tercio de toda la cobertura sobre causas de muerte. Las enfermedades del corazón, que acaban con casi uno de cada tres de nosotros, reciben alrededor del dos y medio por ciento. El dinero, la atención, el miedo: apuntados, una y otra vez, a los blancos equivocados.
+- **Section label:** Qué es esto
+- **Paragraph:** MortalityIndex es esa brecha, trazada página por página. Cada causa importante de muerte, medida de tres formas: por los dólares de investigación que recibe, por las vidas que se cobra y por la cobertura que acapara. Donde las tres coinciden, la historia es honesta. Donde divergen, no lo es. Aquí hay ochenta páginas. Cada una es un desajuste único y específico, trazado con datos reales.
+- **Figure:** 62M — Muertes por año, en el mundo. — Dos por segundo. ONU WPP 2024.
+- **Figure:** 80+ — Páginas de análisis. — Un desajuste cada una, todo citado.
+- **Figure:** 100% — Citado. — Cada cifra rastreable hasta su fuente.
+- **Section label:** Cómo cuenta
+- **Paragraph:** Las cifras vienen de CDC WONDER, la Base de Datos de Mortalidad de la WHO, NCHS, NIH, IHME y el Banco Mundial. Nada se inventa para que un gráfico pegue más fuerte. Nada se redondea por efecto. Cada cifra es rastreable hasta su fuente, y cada fuente aparece nombrada en la página.
+- **Pull quote:** Si una cifra no está citada, no está aquí.
+- **Paragraph:** Esto no es neutral, y no pretende serlo. Temer a las cosas equivocadas moldea presupuestos, votos, leyes y vidas. Un país que gasta su atención en lo espectacular y su silencio en lo ordinario seguirá muriendo de lo ordinario. Contar con honestidad es el primer paso para elegir mejor.
+- **Closer:** Porque temer a las cosas equivocadas también cuesta vidas.
+- **Byline:** Hecho por John Luke
+- **CTA:** Empieza por las cifras →

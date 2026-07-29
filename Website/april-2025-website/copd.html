@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="COPD (chronic obstructive pulmonary disease, a long-term lung illness) kills 145,000 Americans a year, more than breast cancer, more than Alzheimer's, more than suicide. It receives $830 in research funding per death. The smoking stigma is why." />
+<link rel="canonical" href="https://mortalityindex.com/copd.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="COPD (lung disease): the quietest top-five US killer | MortalityIndex" />
+<meta property="og:description" content="State and world maps of chronic respiratory disease. 145,000 annual US deaths, $120M in research, roughly $830 per death, the worst ratio on the site." />
+<meta property="og:url" content="https://mortalityindex.com/copd.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="COPD (lung disease): the quietest top-five US killer | MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of chronic respiratory disease. 145,000 annual US deaths, $120M in research, roughly $830 per death, the worst ratio on the site." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>COPD (lung disease): 145,000 US deaths, $830 in research per death | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where COPD kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of copd mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where COPD kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of copd mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why COPD kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How COPD fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="death-vs-funding.html" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">COPD sits at the bottom of the funding-per-death leaderboard. The page shows why.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="death-vs-news.html" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Share of deaths vs share of mortality coverage. COPD is roughly 5% of deaths; well under 1% of coverage.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="cancer.html" style="--dv-accent:#C62828;">
+        <div class="dv-kicker">The twin epidemic</div>
+        <div class="dv-title"><strong>Cancer</strong></div>
+        <div class="dv-thesis">Lung cancer kills another 127,000 Americans a year. The same stigma maps onto both.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="disease-state-data.js"></script>
+<script src="disease-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "copd",
+"name": "COPD / chronic lower respiratory",
+"shortName": "COPD",
+"icd": "J40\u2013J44",
+"icdSuffix": "chronic lower respiratory diseases",
+"color": [
+"#14140a",
+"#06B6D4"
+],
+"heroH1": "The quietest of the <span class=\"mark\">top five US killers</span>.",
+"heroLede": "COPD \u2014 chronic obstructive pulmonary disease, the long-term lung illness that slowly makes it harder and harder to breathe \u2014 and related chronic lower respiratory diseases kill about <strong>145,000 Americans</strong> a year: more than Alzheimer's, more than stroke's one-year total, far more than breast cancer. It receives <strong>$830 in research funding per death</strong>: the worst ratio on this site.",
+"heroSmall": "\"COPD / CLRD\" is chronic obstructive pulmonary disease and related conditions (ICD-10 J40\u2013J44). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized for all chronic respiratory diseases (slightly broader than CLRD).",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "145,357",
+"unit": "4th leading US cause",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$120M",
+"unit": "NIH + COPD Foundation",
+"source": "NIH RCDC 2023"
+},
+{
+"label": "US medical spend",
+"value": "$49B",
+"unit": "CDC direct-cost estimate",
+"source": "CDC 2020 (inflated)"
+},
+{
+"label": "Research $ per death",
+"value": "$830",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "The smoking map, with 20 years of lag",
+"metric": "Late-stage",
+"body": "Kentucky (57 per 100k), West Virginia (56), Oklahoma (55), Tennessee (54), and Arkansas (52) lead the state map \u2014 all states with high adult-smoking rates through the 1970s, 80s, and 90s. Utah's 22 is essentially the LDS non-smoking effect. COPD is the map of what Americans inhaled two decades ago."
+},
+{
+"title": "Stigma is mortality",
+"metric": "<1%",
+"body": "The single largest driver of COPD's under-funding is smoking stigma: patients are often framed as having 'done this to themselves'. That moral framing suppresses advocacy groups, fundraising, and media coverage \u2014 you do not see COPD ribbons, COPD runs, or COPD campaigns. It gets well under 1% of mortality-related news coverage."
+},
+{
+"title": "The air is a factor too",
+"metric": "~15%",
+"body": "Globally, roughly 15% of chronic-respiratory mortality is attributable to outdoor air pollution, with another large share from indoor biomass cooking. The world map's high end \u2014 parts of South Asia, Central Asia, and the Pacific \u2014 reflects both smoking histories and air-quality burdens that rich countries have largely solved."
+},
+{
+"title": "$830 per death is not an accident",
+"metric": "$830",
+"body": "For every American who dies of COPD, US research spends less than one thousand dollars. For every American who dies of HIV/AIDS, research spends roughly $700,000 \u2014 about 840\u00d7 more. Neither number is wrong in isolation; together they describe how we allocate attention across diseases whose victims we see differently."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "COPD"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

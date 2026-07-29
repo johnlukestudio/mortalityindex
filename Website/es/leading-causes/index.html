@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="La principal causa de muerte en cada estado de EE. UU. Las enfermedades del corazón son la n.º 1 en 41 estados y DC; el cáncer las superó en 10, agrupados donde la mortalidad por enfermedad cardíaca es más baja. Mapa, datos reales del CDC." />
+<link rel="canonical" href="https://mortalityindex.com/es/leading-causes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/leading-causes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/leading-causes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/leading-causes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="La principal causa de muerte en cada estado de EE. UU. — MortalityIndex" />
+<meta property="og:description" content="Las enfermedades del corazón son la n.º 1 en 41 estados y DC. El cáncer las superó en 10, y se agrupan donde la enfermedad cardíaca mata menos." />
+<meta property="og:url" content="https://mortalityindex.com/es/leading-causes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-leading-causes-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="La principal causa de muerte en cada estado de EE. UU. — MortalityIndex" />
+<meta name="twitter:description" content="Enfermedad del corazón n.º 1 en 41 estados y DC; cáncer en 10. Datos del CDC, en un mapa." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-leading-causes-es.png?v=1" />
+<title>La principal causa de muerte en cada estado de EE. UU. — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<style>
+  .lc-map-wrap { position: relative; margin-top: 8px; }
+  #lcMap { width: 100%; height: auto; display: block; }
+  #lcMap .state { stroke: var(--paper-warm); stroke-width: 0.6; cursor: default; }
+  #lcMap .state.nodata { fill: var(--paper-shade); }
+  #lcMap .state-lab { font-family: var(--grotesque); font-size: 10px; fill: #F4EFE6;
+                      font-weight: 700; paint-order: stroke; text-anchor: middle; pointer-events: none; }
+  .lc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 16px 2px 0;
+               font-family: var(--grotesque); font-size: 13px; color: var(--ink-medium); }
+  .lc-key { display: inline-flex; align-items: center; gap: 8px; }
+  .lc-key .sw { width: 14px; height: 14px; flex: none; }
+  .lc-key b { color: var(--ink); }
+  .lc-src { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin: 14px 2px 0; line-height: 1.5; }
+
+  .lc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+  .lc-chip { font-family: var(--grotesque); font-size: 13px; color: var(--ink); background: var(--paper-warm);
+             border: 1px solid var(--line); padding: 6px 14px; }
+  .lc-chip b { color: #4C5D6E; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/leading-causes/#article",
+      "headline": "La principal causa de muerte en cada estado de EE. UU.",
+      "description": "La principal causa de muerte en cada estado de EE. UU. Las enfermedades del corazón son la n.º 1 en 41 estados y DC; el cáncer las superó en 10, agrupados donde la mortalidad por enfermedad cardíaca es más baja. Mapa, datos reales del CDC.",
+      "image": "https://mortalityindex.com/og/og-leading-causes-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/leading-causes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/leading-causes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "La principal causa de muerte en cada estado de EE. UU.",
+          "item": "https://mortalityindex.com/es/leading-causes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">El mapa · Principal causa de muerte</div>
+    <h1>La enfermedad del corazón predomina <span class="mark">casi</span> en todas partes.</h1>
+    <p class="lede">En 41 estados y DC, la causa de muerte más común es la enfermedad del corazón. En diez, el cáncer la superó.</p>
+    <p class="lede small">
+      «Principal causa» significa la causa con más muertes, tal como la clasifica el CDC, por número y no por tasa.
+      Fuente: CDC / NCHS, principales causas de muerte por estado, 2023&ndash;2024.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La causa de muerte n.º 1, estado por estado</h2>
+      <div class="sub">Dos causas se reparten el primer lugar en las 51 jurisdicciones. Pasa el cursor sobre cualquier estado.</div>
+    </div>
+    <div class="lc-map-wrap">
+      <svg id="lcMap" viewBox="0 0 960 600" role="img"
+           aria-label="Mapa de EE. UU. que muestra la principal causa de muerte en cada estado"></svg>
+    </div>
+    <div class="lc-legend">
+      <span class="lc-key"><span class="sw" style="background:#C33A34"></span><b>Enfermedad del corazón</b> &middot; 41 jurisdicciones</span>
+      <span class="lc-key"><span class="sw" style="background:#4C5D6E"></span><b>Cáncer</b> &middot; 10 estados</span>
+    </div>
+    <p class="lc-src">
+      Fuente: CDC / NCHS, principales causas de muerte por estado, 2023&ndash;2024. Ordenadas por número de muertes. Juntas, la enfermedad del corazón y el cáncer son cerca del 42 % de todas las muertes en EE. UU.
+    </p>
+  </div>
+
+  <p class="lede small">
+    Lo llamativo no es dónde predomina el cáncer, sino por qué. La enfermedad del corazón sigue siendo el asesino número uno
+    del país por amplio margen, así que los diez estados donde el cáncer la superó no son los más enfermos, sino de los
+    más sanos: Colorado, Minnesota, Massachusetts, Washington, Oregón, Nueva Hampshire. A medida que caen las muertes por
+    enfermedad cardíaca, el cáncer es simplemente lo siguiente que queda en pie. El mapa es menos una historia sobre el
+    cáncer en ascenso que sobre la enfermedad del corazón en retroceso, de forma despareja, por todo el país.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Los diez estados donde el cáncer es la n.º 1</h2>
+      <div class="sub">Donde la mortalidad por enfermedad cardíaca cayó lo suficiente para que el cáncer se quedara con el primer lugar.</div>
+    </div>
+    <div class="lc-chips" id="lcChips"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Un empate nacional entre dos enfermedades</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">La enfermedad del corazón retrocede, no desaparece</div><div class="ratio">aún la n.º 1 en 41</div></div>
+        <div class="body">
+          Las tasas de muerte por enfermedad cardíaca ajustadas por edad cayeron más de la mitad desde 1970, gracias a
+          las estatinas, los stents y la caída del tabaquismo. Donde esa caída llegó más lejos, el cáncer hereda el
+          primer lugar. Los estados donde el cáncer va primero son una especie de tabla de posiciones del progreso
+          cardiovascular.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Por número, no por tasa</div><div class="ratio">una nota metodológica</div></div>
+        <div class="body">
+          El CDC clasifica la principal causa por el número bruto de muertes. Clasifica los mismos estados por tasa
+          ajustada por edad y el panorama cambia, porque los estados más viejos registran más muertes por enfermedad
+          cardíaca simplemente por tener más gente mayor. Ambas vistas están en las páginas de
+          <a href="/es/heart-disease/">enfermedad del corazón</a> y de <a href="/es/cancer/">cáncer</a>.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Dos enfermedades, el 42 % de todas las muertes</div><div class="ratio">el resto es una cola larga</div></div>
+        <div class="body">
+          Ninguna tercera causa es la principal en ningún estado. Detrás de las dos primeras, el ranking se fragmenta:
+          sobredosis, derrame cerebral, accidentes, alzhéimer, todas concentradas por región. Esos mapas están repartidos
+          por la sección de <a href="/es/diseases/">enfermedades</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:leading-causes");
+renderFooter();
+
+// CDC / NCHS leading cause of death by state, 2023-2024. Heart disease everywhere
+// except these 10 states, where cancer is #1 (ranked by number of deaths).
+const CANCER_STATES = new Set([
+  "Alaska","Colorado","Delaware","Massachusetts","Minnesota",
+  "New Hampshire","North Carolina","Oregon","South Dakota","Washington"
+]);
+const CAUSE = {
+  heart:  { label: "Enfermedad del corazón", color: "#C33A34" },
+  cancer: { label: "Cáncer",                 color: "#4C5D6E" }
+};
+const leadingOf = name => CANCER_STATES.has(name) ? "cancer" : "heart";
+const esState = window.esState || (s => s);
+
+function renderLeadingMap() {
+  const svg = d3.select("#lcMap");
+  const W = 960, H = 600;
+  const tip = document.getElementById("tooltip");
+  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+    const states = topojson.feature(us, us.objects.states).features
+      .filter(d => STATE_ABBR[d.properties.name]); // 50 states + DC only
+    const proj = d3.geoAlbersUsa().fitSize([W, H - 10], { type: "FeatureCollection", features: states });
+    const path = d3.geoPath(proj);
+    const g = svg.append("g");
+    g.selectAll("path").data(states).join("path")
+      .attr("class", "state")
+      .attr("d", path)
+      .attr("fill", d => CAUSE[leadingOf(d.properties.name)].color)
+      .on("mousemove", (e, d) => {
+        const c = CAUSE[leadingOf(d.properties.name)];
+        tip.style.opacity = 1;
+        tip.style.left = (e.pageX + 14) + "px";
+        tip.style.top = (e.pageY - 12) + "px";
+        tip.innerHTML = `<strong>${esState(d.properties.name)}</strong><br>Causa n.º 1: ${c.label}`;
+      })
+      .on("mouseleave", () => { tip.style.opacity = 0; });
+    // small state abbreviations
+    g.selectAll("text").data(states).join("text")
+      .attr("class", "state-lab")
+      .attr("transform", d => { const c = path.centroid(d); return c[0] ? `translate(${c[0]},${c[1] + 3})` : "translate(-99,-99)"; })
+      .text(d => STATE_ABBR[d.properties.name]);
+  });
+}
+
+function renderChips() {
+  document.getElementById("lcChips").innerHTML =
+    [...CANCER_STATES].map(esState).sort((a, b) => a.localeCompare(b, "es"))
+      .map(s => `<span class="lc-chip"><b>&#9679;</b> ${s}</span>`).join("");
+}
+
+// state name -> postal abbreviation (for on-map labels)
+const STATE_ABBR = {
+  "Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO",
+  "Connecticut":"CT","Delaware":"DE","District of Columbia":"DC","Florida":"FL","Georgia":"GA",
+  "Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY",
+  "Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN",
+  "Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH",
+  "New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH",
+  "Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC",
+  "South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA",
+  "Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"
+};
+
+renderLeadingMap();
+renderChips();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-funding/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-funding/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-funding/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-funding/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida — MortalityIndex" />
+<meta property="og:description" content="Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-funding/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-death-vs-funding-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida — MortalityIndex" />
+<meta name="twitter:description" content="Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-funding-es.png?v=1" />
+<title>Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-funding/#article",
+      "headline": "Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida",
+      "description": "Financiamiento de investigación y de caridad en EE. UU. por muerte para cada causa principal. La proporción va desde 830 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 millones de dólares por muerte de terrorismo. Índice completo con datos del CDC + NIH.",
+      "image": "https://mortalityindex.com/og/og-death-vs-funding-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-funding/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-funding/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Financiamiento: dólares de investigación por vida estadounidense perdida",
+          "item": "https://mortalityindex.com/es/death-vs-funding/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Financiamiento</div>
+    <h1>¿Con cuánto se financia cada <span class="mark">vida</span>?</h1>
+    <p class="lede">Divide el financiamiento anual de cada causa en EE. UU. entre su número anual de muertes y obtienes una sola cifra incómoda:
+      los dólares asignados por vida estadounidense perdida.</p>
+    <p class="lede small">
+      La longitud de las barras usa una escala logarítmica porque el rango abarca cinco órdenes de magnitud. Con barras lineales, todo lo que está por debajo del terrorismo se colapsaría en una astilla invisible.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes &middot; Financiamiento</h2>
+      <div class="sub">Cada causa está dibujada dos veces, dimensionada por muertes en EE. UU. y por financiamiento en EE. UU. Las líneas conectan la misma causa en ambas columnas. Donde corren planas, el dinero sigue al recuento de muertes. Donde se inclinan, no. <a href="/death-vs-money-vs-media/" style="color:#F59E0B;">Agrega la columna de cobertura mediática &rarr;</a></div>
+    </div>
+    <div class="controls" id="fpdSortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="funding">Ordenar por financiamiento</button>
+    </div>
+    <svg class="bubble-chart" id="fpdBubbles" aria-label="Gráfico de burbujas de muertes y financiamiento"></svg>
+  </div>
+
+  <p class="lede small">La proporción va desde menos de 1000 dólares por muerte de EPOC (enfermedad pulmonar) hasta más de 30 000 000 de
+      dólares por muerte de terrorismo en EE. UU. La misma sociedad, financiando la prevención de formas radicalmente desiguales.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dólares financiados por muerte</h2>
+      <div class="sub">Ordenado de mayor a menor. El rojo marca el sobrefinanciamiento en relación con las muertes causadas (eventos raros pero de mucha atención).</div>
+    </div>
+    <div id="fpd"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Cuatro historias dentro de los datos</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">VIH/sida: el motor heredado</div><div class="ratio">$700k</div></div>
+        <div class="body">
+          Por muerte, el VIH/sida recauda cerca de 700 000 dólares, más que cualquier otra enfermedad. Unos 3500 millones al año fluyen frente a cerca de
+          5000 muertes anuales en EE. UU. Buena parte de esto es una historia de éxito: los antirretrovirales convirtieron el VIH de mortal en manejable,
+          y las muertes se desplomaron mientras la infraestructura de financiamiento construida en los años ochenta y noventa se mantuvo en pie. Pero también muestra
+          cómo un activismo duradero moldea los presupuestos durante décadas. La EPOC, que mata a 30 veces más estadounidenses, recibe menos del 1 % de la tasa por muerte.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Eventos raros de mucho miedo</div><div class="ratio">$20M+</div></div>
+        <div class="body">
+          El terrorismo, los accidentes de avión y los ataques de tiburón cuestan, cada uno, millones por muerte en gasto federal de investigación y respuesta.
+          Son eventos que la sociedad decide en conjunto que son inaceptables a cualquier tasa. El cálculo por muerte es extremo porque los denominadores
+          son diminutos, pero la historia de fondo es que financiamos la prevención de cosas que nos asustan de forma desproporcionada a su saldo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">EPOC: la muerte más barata</div><div class="ratio">$830</div></div>
+        <div class="body">
+          La EPOC y la enfermedad respiratoria crónica de las vías bajas matan a cerca de 145 000 estadounidenses al año, lo que la convierte en la cuarta causa de muerte.
+          Recibe unos 120 millones en financiamiento anual, cerca de 830 dólares por muerte. El estigma del tabaquismo, un avance lento y la falta de un padrino famoso
+          la han mantenido perpetuamente subfinanciada. Una sola dosis de un fármaco oncológico de vanguardia puede costar más que toda la asignación de investigación de por vida de un paciente con EPOC.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Armas de fuego: la investigación ausente</div><div class="ratio">$1,500</div></div>
+        <div class="body">
+          La Enmienda Dickey congeló en la práctica la investigación federal sobre lesiones por armas de fuego durante más de dos décadas. Incluso después de que se desbloqueara
+          en parte en 2019, la base es diminuta: unos 70 millones al año frente a casi 47 000 muertes por armas de fuego. Eso es 1500 dólares por muerte,
+          cerca de 500 veces menos de lo que recibe el alzhéimer por muerte. La capacidad de investigación todavía no se ha recuperado.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:funding");
+renderFooter();
+renderLateralNav("lateralNav", "funding");
+
+// ---------- Deaths | Funding 2-column bubble chart ----------
+let fpdSort = "deaths";
+function renderFpdBubbles() {
+  renderBubbles(document.getElementById("fpdBubbles"), causes, {
+    sort: fpdSort,
+    columns: ["deaths", "funding"]
+  });
+}
+document.querySelectorAll("#fpdSortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#fpdSortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    fpdSort = btn.dataset.sort;
+    renderFpdBubbles();
+  });
+});
+renderFpdBubbles();
+window.addEventListener("resize", renderFpdBubbles);
+
+function renderFundingPerDeath() {
+  const container = document.getElementById("fpd");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.perDeath - a.perDeath);
+  const maxLog = Math.log10(d3.max(sorted, d => d.perDeath));
+  const minLog = Math.log10(d3.min(sorted, d => d.perDeath));
+  sorted.forEach(d => {
+    const logFrac = (Math.log10(d.perDeath) - minLog) / (maxLog - minLog);
+    const width = 5 + logFrac * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    const amount = d.perDeath >= 1_000_000
+      ? "$" + (d.perDeath / 1_000_000).toFixed(1) + "M"
+      : d.perDeath >= 1000
+        ? "$" + Math.round(d.perDeath / 1000) + "k"
+        : "$" + Math.round(d.perDeath);
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};" title="${amount} por muerte">
+          <span>${d3.format(",")(d.deaths)} muertes · ${fmt$(d.funding)}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+renderFundingPerDeath();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Heat. CDC identifies ~1,700 direct US heat deaths per year, but temperature-attributable mortality studies put the real toll at 5,000 to 12,000. Heat is the #1 weather-related killer in the US." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-heat/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-heat/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-heat/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-heat/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Heat: the #1 weather killer — MortalityIndex" />
+<meta property="og:description" content="US heat mortality is undercounted. CDC direct vs temperature-attributable studies differ by 5x." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-heat/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Heat — MortalityIndex" />
+<meta name="twitter:description" content="US heat-attributable mortality." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Heat — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-heat/#article",
+      "headline": "Death vs Heat",
+      "description": "Death vs Heat. CDC identifies ~1,700 direct US heat deaths per year, but temperature-attributable mortality studies put the real toll at 5,000 to 12,000. Heat is the #1 weather-related killer in the US.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-heat/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-heat/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Heat",
+          "item": "https://mortalityindex.com/death-vs-heat/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Heat</div>
+    <h1>Heat kills <span class="mark">more Americans</span> than any other weather hazard.</h1>
+    <p class="lede">The US CDC attributes about 1,700 deaths a year directly to heat exposure.</p>
+    <p class="lede small">
+      Sources: CDC WONDER heat-cause ICD-10 X30, NWS StormData weather fatality series, Weinberger et al Environmental Epidemiology
+      2020 "Estimating the Number of Excess Deaths Attributable to Heat in 297 US Counties", Maricopa County Public Health 2023
+      Heat Report, Vicedo-Cabrera et al Nature Climate Change 2021 on climate attribution, EPA Climate Change Indicators heat deaths.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="htStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US weather-related deaths, annual average</h2>
+      <div class="sub">NWS 30-year average. Heat leads all weather hazards, by a wide margin.</div>
+    </div>
+    <div id="htWeatherBars"></div>
+  </div>
+
+  <p class="lede small">Temperature-attributable mortality studies, which
+      count deaths where heat was a contributing cause across cardiovascular, respiratory, and renal pathways, put the figure
+      between 5,000 and 12,000 a year. Maricopa County, Arizona alone recorded 645 heat-related deaths in 2023, more than the entire
+      US direct count for most years of the 1990s. Heat is the leading weather-related killer in the United States, outranking
+      hurricanes, tornadoes, floods, and cold combined.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Heat death estimates: direct vs attributable</h2>
+      <div class="sub">Published US heat-mortality figures. CDC direct count vs epidemiological attributable estimates.</div>
+    </div>
+    <div id="htEstimateBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">A climate signal hidden inside routine cause-of-death coding</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">CDC direct vs attributable: 5x gap</div><div class="ratio">1,700 vs ~8,500</div></div>
+        <div class="body">
+          The CDC direct count captures deaths where heat is coded as the underlying cause. Epidemiological studies using
+          temperature-mortality regression attribute roughly 5,000 to 12,000 US deaths a year to heat, most coded as cardiovascular,
+          respiratory, or renal. The underlying biology matches: heat drives cardiac output up and kidney perfusion down, pushing
+          vulnerable patients over the edge.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Maricopa County: 645 in 2023</div><div class="ratio">single-county, one year</div></div>
+        <div class="body">
+          Maricopa County, Arizona recorded 645 confirmed heat-related deaths in 2023, a new local record. That figure is about 38%
+          of the official national CDC direct count the same year. One county held 38% of the national total. Concentration reflects
+          both environmental extremity and surveillance quality: Maricopa's medical examiner system actively codes heat.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Heat deaths are rising</div><div class="ratio">EPA indicator</div></div>
+        <div class="body">
+          EPA Climate Change Indicators show US heat-related deaths have been rising since 2014 after a flat 2000-2014 period. The
+          2018-2022 average is about 40% above the 2000-2004 average. Urban heat-island effects, population aging, and rising
+          summer dew points all contribute.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Unhoused: 100-200x risk</div><div class="ratio">HUD / Maricopa</div></div>
+        <div class="body">
+          HUD and Maricopa County data show people experiencing homelessness die from heat at roughly 100 to 200 times the rate of
+          the general population during heat events. In 2023 Maricopa, about 45% of heat deaths occurred among unhoused individuals
+          despite being under 1% of the population. Climate-shelter capacity in US metros has not kept pace with heat extremes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:heat");
+renderFooter();
+renderLateralNav("lateralNav", "heat");
+
+const htStats = [
+  { label: "CDC direct heat deaths",        value: "~1,700", unit: "annual US, X30 coded",        source: "CDC WONDER" },
+  { label: "Attributable studies median",   value: "~8,500", unit: "annual US",                   source: "Env Epi" },
+  { label: "Maricopa County 2023",          value: "645",    unit: "county, confirmed",           source: "MCPH" },
+  { label: "Trend since 2014",              value: "+40%",   unit: "vs 2000-2004 baseline",       source: "EPA" }
+];
+
+(function(){
+  const host = document.getElementById("htStats");
+  host.innerHTML = "";
+  htStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// US weather deaths, 30-year NWS average, annual.
+const htWeather = [
+  { name: "Heat",          deaths: 1700, color: "#B91C1C" },
+  { name: "Flood",         deaths:  103, color: "#0EA5E9" },
+  { name: "Tornado",       deaths:   71, color: "#DC2626" },
+  { name: "Cold",          deaths:   65, color: "#1E40AF" },
+  { name: "Lightning",     deaths:   28, color: "#F59E0B" },
+  { name: "Hurricane",     deaths:   46, color: "#7C3AED" },
+  { name: "Rip current",   deaths:   74, color: "#0891B2" },
+  { name: "Winter storm",  deaths:   29, color: "#6B7280" }
+];
+
+// Published heat-mortality estimates for the US.
+const htEstimates = [
+  { name: "Vicedo-Cabrera (attributable)",           deaths: 12000, color: "#7F1D1D" },
+  { name: "Shindell et al 2020",                     deaths: 10800, color: "#991B1B" },
+  { name: "Weinberger et al Env Epi 2020",           deaths:  5600, color: "#B91C1C" },
+  { name: "Anderson & Bell 2011",                    deaths:  4200, color: "#DC2626" },
+  { name: "CDC direct ICD-10 X30",                   deaths:  1700, color: "#EF4444" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} US deaths, annual</span>
+        </div>
+      </div>
+      <div class="score">${d3.format(",")(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("htWeatherBars", htWeather);
+renderBarList("htEstimateBars", htEstimates);
+</script>
+
+</body>
+</html>

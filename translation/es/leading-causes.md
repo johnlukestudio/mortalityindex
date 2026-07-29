@@ -1,0 +1,27 @@
+# /leading-causes/
+
+- **SEO title:** La principal causa de muerte en cada estado de EE. UU. | MortalityIndex
+- **SEO description:** La principal causa de muerte en cada estado de EE. UU. Las enfermedades del corazón son la n.º 1 en 41 estados y DC; el cáncer las superó en 10, agrupados donde la mortalidad por enfermedad cardíaca es más baja. Mapa, datos reales del CDC.
+- **Social title:** La principal causa de muerte en cada estado de EE. UU. | MortalityIndex
+- **Social description:** Las enfermedades del corazón son la n.º 1 en 41 estados y DC. El cáncer las superó en 10, y se agrupan donde la enfermedad cardíaca mata menos.
+- **Kicker:** El mapa · Principal causa de muerte
+- **H1:** La enfermedad del corazón gana **casi** en todas partes.  _(accent on "casi")_
+- **Lede:** En 41 estados y DC, la causa de muerte más común es la enfermedad del corazón. En diez, el cáncer la superó.
+- **Lede:** «Principal causa» significa la causa con más muertes, tal como la clasifica el CDC, por número y no por tasa. Fuente: CDC / NCHS, principales causas de muerte por estado, 2023-2024.
+- **H2:** La causa de muerte n.º 1, estado por estado
+- **Sub:** Dos causas se reparten el primer lugar en las 51 jurisdicciones. Pasa el cursor sobre cualquier estado.
+- **Paragraph:** Fuente: CDC / NCHS, principales causas de muerte por estado, 2023-2024. Ordenadas por número de muertes. Juntas, la enfermedad del corazón y el cáncer son cerca del 42 % de todas las muertes en EE. UU.
+- **Lede:** Lo llamativo no es dónde gana el cáncer, sino por qué. La enfermedad del corazón sigue siendo el asesino número uno del país por amplio margen, así que los diez estados donde el cáncer la superó no son los más enfermos, sino de los más sanos: Colorado, Minnesota, Massachusetts, Washington, Oregón, Nuevo Hampshire. A medida que caen las muertes por enfermedad cardíaca, el cáncer es simplemente lo siguiente que queda en pie. El mapa es menos una historia sobre el cáncer en ascenso que sobre la enfermedad del corazón en retroceso, de forma despareja, por todo el país.
+- **H2:** Los diez estados donde el cáncer es la n.º 1
+- **Sub:** Donde la mortalidad por enfermedad cardíaca cayó lo suficiente para que el cáncer se quedara con el primer lugar.
+- **H2:** Lo que esto revela
+- **Sub:** Un empate nacional entre dos enfermedades
+- **Card title:** La enfermedad del corazón retrocede, no desaparece
+- **Card stat:** aún la n.º 1 en 41
+- **Card body:** Las tasas de muerte por enfermedad cardíaca ajustadas por edad cayeron más de la mitad desde 1970, gracias a las estatinas, los stents y la caída del tabaquismo. Donde esa caída llegó más lejos, el cáncer hereda el primer lugar. Los estados donde el cáncer va primero son una especie de tabla de posiciones del progreso cardiovascular.
+- **Card title:** Por número, no por tasa
+- **Card stat:** una nota metodológica
+- **Card body:** El CDC clasifica la principal causa por el número bruto de muertes. Clasifica los mismos estados por tasa ajustada por edad y el panorama cambia, porque los estados más viejos registran más muertes por enfermedad cardíaca simplemente por tener más gente mayor. Ambas vistas están en las páginas de enfermedad del corazón y de cáncer.
+- **Card title:** Dos enfermedades, el 42 % de todas las muertes
+- **Card stat:** el resto es una cola larga
+- **Card body:** Ninguna tercera causa es la principal en ningún estado. Detrás de las dos primeras, el ranking se fragmenta: sobredosis, derrame cerebral, accidentes, alzhéimer, todas concentradas por región. Esos mapas están repartidos por la sección de enfermedades.

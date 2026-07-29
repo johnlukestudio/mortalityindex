@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Agresión con agravantes en EE. UU., tasas FBI UCR 2024 por cada 100 000 residentes, por estado. Nuevo México, Alaska, Tennessee, DC y Arkansas encabezan la lista. Maine, Nueva Hampshire y Connecticut son los más bajos. Una brecha de 10.7× entre estados." />
+<link rel="canonical" href="https://mortalityindex.com/es/aggravated-assault/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/aggravated-assault/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/aggravated-assault/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/aggravated-assault/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Agresión con agravantes: brecha de 10.7× entre estados — MortalityIndex" />
+<meta property="og:description" content="Mapa estatal de tasas de agresión con agravantes, datos FBI UCR 2024. Los estados del suroeste y el Golfo lideran; Nueva Inglaterra es la más baja." />
+<meta property="og:url" content="https://mortalityindex.com/es/aggravated-assault/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agresión con agravantes: brecha de 10.7× entre estados — MortalityIndex" />
+<meta name="twitter:description" content="Mapa estatal de tasas de agresión con agravantes, datos FBI UCR 2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Agresión con agravantes en Estados Unidos — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/aggravated-assault/#article",
+      "headline": "Agresión con agravantes en Estados Unidos",
+      "description": "Agresión con agravantes en EE. UU., tasas FBI UCR 2024 por cada 100 000 residentes, por estado. Nuevo México, Alaska, Tennessee, DC y Arkansas encabezan la lista. Maine, Nueva Hampshire y Connecticut son los más bajos. Una brecha de 10.7× entre estados.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/aggravated-assault/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/aggravated-assault/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Agresión con agravantes en Estados Unidos",
+          "item": "https://mortalityindex.com/es/aggravated-assault/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde se concentra la agresión con agravantes</h2>
+      <div class="sub">Agresiones con agravantes por cada 100 000 residentes, por estado (FBI UCR 2024). Nuevo México, Alaska, Tennessee, DC y Arkansas superan los 460. Maine, Nueva Hampshire y Connecticut están por debajo de 80, una brecha de casi 11× entre los estados de EE. UU.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de tasas de agresión con agravantes"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Tasa más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Tasa más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- METHODOLOGY / NO WORLD MAP -->
+  <div class="chart-card" style="background: rgba(255,255,255,0.02);">
+    <div class="chart-title">
+      <h2 style="font-size: 16px;">Por qué esta página no tiene mapa mundial</h2>
+      <div class="sub" style="max-width: 760px;">
+        La UNODC publica tasas de agresión por país, pero las definiciones subyacentes varían enormemente: algunos países solo cuentan los ataques que causan lesiones corporales graves, otros cuentan cualquier agresión denunciada a la policía, y las tasas de denuncia dependen más de la confianza en la policía que de la violencia real. Para el homicidio, el recuento de cuerpos es inequívoco; para la agresión, no lo es. En lugar de mostrar un mapa coroplético mundial que confundiría más de lo que aclararía, esta página se queda solo con datos de EE. UU. La definición del FBI UCR usada en el mapa estatal de arriba es: <em>ataque ilegal de una persona contra otra con la intención de infligir una lesión corporal grave o agravada, por lo general acompañado del uso de un arma u otro medio capaz de producir la muerte o un daño corporal grave.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué la agresión con agravantes se distribuye así</h2>
+      <div class="sub">Cuatro fuerzas detrás del mapa de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja la agresión con agravantes en el resto de la violencia en EE. UU.</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/homicide/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">HOMICIDIO</div>
+        <div class="dv-title">Homicidio</div>
+        <div class="dv-thesis">El extremo letal de la escala de agresión. Aproximadamente 1 de cada 40 agresiones con agravantes termina en muerte, y el mismo patrón del mapa estatal aparece en ambas.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/firearm-deaths/" style="--dv-accent:#EF4444;">
+        <div class="dv-kicker">MUERTES POR ARMAS DE FUEGO</div>
+        <div class="dv-title">Muertes por armas de fuego</div>
+        <div class="dv-thesis">Cerca de una cuarta parte de las agresiones con agravantes en EE. UU. involucra un arma de fuego. Cuando hay un arma presente, la probabilidad de muerte aumenta de forma pronunciada.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/crime/" style="--dv-accent:#6B7280;">
+        <div class="dv-kicker">ÍNDICE DE CRIMEN</div>
+        <div class="dv-title">Todos los delitos</div>
+        <div class="dv-thesis">Homicidio, encarcelamiento, robo con violencia, agresión, violación, cada uno con su propio mapa estatal, cada uno con fuente en FBI UCR, BJS, UNODC o el World Prison Brief.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/crime-state-data.js"></script>
+<script src="/crime-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("crime:aggravated-assault");
+renderFooter();
+
+const ASSAULT_CONFIG = {
+  slug: "aggravated_assault",
+  name: "Agresión con agravantes",
+  shortName: "Agresión con agravantes",
+  icd: "Delito violento (Parte I)",
+  icdLabel: "FBI UCR",
+  icdSuffix: "ataque con intención de causar una lesión grave (por lo general con un arma)",
+  color: ["#1a0a0a", "#B91C1C"],
+  heroH1: "Nuevo México reporta 587 agresiones con agravantes por cada 100 000, 11× la tasa de Maine.",
+  heroLede: "En el FBI UCR 2024, todos los estados de EE. UU. reportan una tasa de agresión con agravantes. Nuevo México, Alaska, Tennessee, DC y Arkansas superan los 460 por cada 100 000 residentes. Maine, Nueva Hampshire y Connecticut están por debajo de 80. El patrón nacional refleja el del homicidio: un cinturón de tasas altas en el suroeste, el Golfo y el sur profundo, frente a un piso en Nueva Inglaterra, pero la magnitud de la brecha es mayor, porque las agresiones no letales son mucho más comunes que los homicidios.",
+  heroSmall: "El mapa de abajo muestra dónde se concentra la agresión con agravantes. El texto que sigue explica por qué los mismos estados encabezan ambos mapas, el papel de las armas de fuego, y por qué la brecha entre UCR y NCVS hace que el mapa subestime lo que realmente ocurre sobre el terreno.",
+  stats: [
+    { label: "Tasa estatal más alta (NM)",        value: "587.5",  unit: "por cada 100 000 residentes",               source: "FBI UCR 2024" },
+    { label: "Tasa estatal más baja (ME)",         value: "55.0",   unit: "por cada 100 000 residentes",               source: "FBI UCR 2024" },
+    { label: "Tasa media estatal sin ponderar",    value: "~252",   unit: "por cada 100 000 residentes",               source: "FBI UCR 2024, media de 51 estados" },
+    { label: "Brecha entre estados de EE. UU.",    value: "10.7×",  unit: "entre el más alto y el más bajo",           source: "FBI UCR 2024" }
+  ],
+  narrative: [
+    {
+      direction: "under",
+      title: "El mismo cinturón vuelve a aparecer",
+      metric: "NM 587 · AK 513 · TN 488 · DC 463 · AR 463 · LA 436",
+      body: "La parte alta del mapa de agresión es la misma región que encabeza el mapa de homicidio: Luisiana, Tennessee, Arkansas, Nuevo México, DC. La relación es mecánica: la agresión es lo que parece el homicidio cuando la víctima sobrevive. Los estados con tasas altas de crimen violento no letal casi siempre también tienen tasas altas de homicidio, porque la tasa de agresión subyacente y la tasa de letalidad de los casos empujan en la misma dirección."
+    },
+    {
+      direction: "under",
+      title: "El piso de Nueva Inglaterra",
+      metric: "Maine 55 · NH 62 · Connecticut 77 · Rhode Island 99",
+      body: "La parte baja del mapa es Nueva Inglaterra más un puñado de estados de la región Mountain West (Wyoming, Utah) y Hawái. Estos estados reportan tasas de agresión con agravantes de aproximadamente 1/10 de las que encabezan el mapa, comparables a las tasas de Europa Occidental. Tanto la mayor confianza en las instituciones (y por tanto más denuncias) como tasas de agresión genuinamente más bajas contribuyen a esto; separar ambos factores es difícil."
+    },
+    {
+      direction: "under",
+      title: "La brecha UCR-NCVS",
+      metric: "El UCR capta ~40-50% de las agresiones con agravantes reales (NCVS)",
+      body: "La cifra del FBI UCR corresponde a <em>agresiones denunciadas a la policía</em>. La Encuesta Nacional de Victimización por Crimen (NCVS) pregunta directamente a las víctimas, y por lo general encuentra una tasa cercana al doble de la que reporta el UCR. Las brechas entre estados provienen en parte de diferencias reales en la violencia y en parte de diferencias en la cultura de denuncia. El mapa acierta en la dirección de qué estados son altos y cuáles bajos, pero no refleja la tasa real."
+    },
+    {
+      direction: "under",
+      title: "El factor del arma",
+      metric: "Participación de armas de fuego en la agresión con agravantes de EE. UU.: ~26% (UCR 2023)",
+      body: "Cerca de una cuarta parte de las agresiones con agravantes en EE. UU. involucra un arma de fuego; alrededor de un tercio involucra armas personales (puños, pies); el resto involucra cuchillos, objetos contundentes o vehículos. La variación estatal en la prevalencia de armas de fuego explica parte de la variación del mapa de arriba —los estados con las tasas más altas también son estados con alta presencia de armas de fuego—, pero la correlación es más débil que en el homicidio, porque la mayoría de las agresiones no termina en muerte."
+    }
+  ],
+  usSource: "Agresiones con agravantes denunciadas · FBI UCR 2024",
+  usUnit: "por 100k",
+  usLegendLabel: "Agresiones con agravantes por cada 100 000 residentes (FBI UCR 2024)",
+  stateSource: CRIME_STATES,
+  worldSource: CRIME_WORLD,
+  skipWorld: true
+};
+
+renderDiseasePage(ASSAULT_CONFIG);
+</script>
+</body>
+</html>

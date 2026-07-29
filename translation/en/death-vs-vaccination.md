@@ -1,0 +1,52 @@
+# /death-vs-vaccination/
+
+- **SEO title:** Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19 | MortalityIndex
+- **SEO description:** Does more vaccination mean longer life? The US routine childhood schedule grew from 4 vaccines in 1950 to 19 today. Under-5 mortality fell 87% over the same window. US measles cases collapsed 99.96% after the 1963 vaccine.
+- **Social title:** Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19 | MortalityIndex
+- **Social description:** 4 vaccines in 1950. 19 today. Under-5 mortality fell 87% over the same period. A real-data look at what vaccines moved, and what they didn't.
+- **Kicker:** Death vs · Vaccination
+- **H1:** 4 vaccines in 1950. 19 today. It's more complicated than either side says.
+- **Lede:** Both sides cite real data.
+- **Toggle:** Sources
+- **Lede:** CDC ACIP routine childhood immunization schedule archives 1950–2024; CDC MMWR historic measles case counts; UN IGME / World Bank US under-5 mortality rate 1950–2023; HRSA VICP statistics report 2024; FDA adverse-event determinations; CDC ADDM Network autism surveillance 2000–2020; Fombonne 2003 for pre-ADDM autism prevalence; GBD 2021 vaccine-preventable disease mortality; WHO Immunization Dashboard 2024; BMJ 2011 Wakefield investigation; Hviid et al. 2019 (Annals of Internal Medicine).
+- **H2:** US measles cases, 1950 → 2024. Before the vaccine, 763,000 a year. After, basically zero.
+- **Sub:** Log scale. The 1963 collapse is the clearest before/after in US public-health history.
+- **Paragraph:** Vaccine licensed 1963. Elimination declared 2000. The 2019 and 2024–25 bumps are concentrated in communities where MMR coverage has slipped below 90%.
+- **Lede:** This page holds all of it, the case for the schedule, the documented harms ($5.4B paid by the US injury program), and the seven specific claims at the heart of the debate, including the ones RFK Jr. raises.
+- **H2:** Vaccines in the US childhood schedule vs under-5 mortality, 1950 → 2024
+- **Sub:** Left axis: count of distinct antigens in the CDC/ACIP routine child schedule (0–18). Right axis: US deaths per 1,000 live births before age 5.
+- **Paragraph:** The schedule grew from 4 vaccines (1950) to 19 (2024). Under-5 mortality fell from ~47 to 6.3 per 1,000. The two curves track closely. But correlation isn't proof. Antibiotics, NICU care, sanitation improvements, prenatal care, and car seats all advanced over the same decades, each of them moved the mortality line too. Vaccines get credit for the disease-specific collapses (measles after 1963, Hib meningitis after 1990, pneumococcal after 2000, rotavirus hospitalizations after 2006, each well-documented in cause-specific data), but the overall under-5 mortality decline is multi-causal.
+- **H2:** Documented vaccine safety events that changed policy
+- **Sub:** These are not vaccine-hesitancy talking points, these are events where regulators found real signals, published findings, and changed recommendations. Data: FDA, CDC, EMA, HRSA.
+- **Paragraph:** Rates are rounded orders of magnitude from regulator-published incidence estimates. The scale is important: most of these events are on the order of 1 per 10,000 to 1 per 1,000,000 doses. They are rare, and they are real. Acknowledging them is what lets the benefit–risk case for each vaccine be honest.
+- **H2:** US Vaccine Injury Compensation Program: $5.4B paid, 1988 → 2024
+- **Sub:** The US runs a no-fault injury compensation program for routine vaccines. These are adjudicated, paid claims, not allegations. Source: HRSA VICP Data & Statistics Report, FY2024.
+- **Paragraph:** ~26,000 petitions filed since 1988. Roughly 10,900 compensated to date. Cumulative payouts ~$5.4 billion. For the denominator: the US administers on the order of 400 million vaccine doses per year, so the per-dose paid-injury rate is very low, but the absolute payouts are not small and the program exists precisely because the harms are real.
+- **H2:** The correlation vaccine skeptics cite, shown honestly
+- **Sub:** Robert F. Kennedy Jr. and the broader vaccine-skeptic movement point to one chart above all others: the US childhood schedule grew, and autism prevalence rose alongside it. Here is that correlation, drawn the way they draw it.
+- **Paragraph:** Between 1980 and 2024 the schedule roughly doubled and autism prevalence climbed many times over. This is the correlation, the fact that the two lines rise together is not a trick, it's real. The disagreement is about what caused the autism rise: the vaccines themselves, the ingredients in them (thimerosal, aluminum), the sheer schedule load, or the diagnostic criteria, screening, and awareness changes that happened over the same decades. The rest of this section walks each specific claim through what the evidence actually says.
+- **H2:** The specific claims, one by one
+- **Sub:** What vaccine skeptics (including RFK Jr.) actually argue, and where each claim stands in the current evidence. Not cherry-picked from either side, each entry cites what is true, what is disputed, and what has been tested.
+- **Paragraph:** Each claim has history worth knowing. Some of these are factually true and deserve serious engagement, the schedule did grow, aluminum adjuvant exposure did increase, no full-schedule randomized trial exists, VAERS is a real signal system, and the 2014 CDC internal dispute (Thompson/Hooker) involved real CDC data. Others have been studied at scale and the predicted effect has not been found in the data. The cards walk each claim through what's true, who cites it, and where the research stands, so you can decide for yourself.
+- **H2:** What actually happened, 1998 → 2019
+- **Sub:** The paper that launched modern vaccine skepticism, the FDA's precautionary response, and the studies that followed.
+- **Paragraph:** The 2019 Danish cohort, 657,461 children, 5 million person-years of follow-up, is the largest single study on the question. It found no elevated autism risk in MMR-vaccinated children versus unvaccinated, and no clustering of cases after vaccination. That's the strongest evidence in the mainstream epidemiological literature. The public conversation, as you may have noticed, continues, in part because trust in public-health institutions has itself become one of the variables in the debate.
+- **H2:** What vaccine-preventable diseases still kill, cause by cause
+- **Sub:** Annual worldwide deaths (WHO/IHME 2021). Right column is current global coverage of the primary vaccine.
+- **Paragraph:** HPV vaccine coverage is only 27%, and 342,000 women die of cervical cancer every year. That gap is the most leveraged intervention on this list.
+- **H2:** Four numbers that hold the tension
+- **Sub:** Two wins that are as clean as public-health wins get. Two complications that are not talking points, they are documented.
+- **Card title:** US measles cases, 1958 → 2023
+- **Card stat:** −99.96%
+- **Card body:** 763,094 cases in 1958. 58 in 2023. A four-order-of-magnitude drop, one vaccine, one generation. No public-health intervention in the US has a cleaner before/after. 2024–25 is climbing again in communities where MMR coverage has slipped under 90%, which is itself a data point about what happens when coverage falls.
+- **Card title:** Hib meningitis in US kids
+- **Card stat:** −99%+
+- **Card body:** Before the Hib conjugate vaccine (1990 routine), Hib caused ~20,000 invasive infections a year in US children under 5, killing ~1,000 and leaving thousands with permanent neurologic damage. Today there are fewer than 40 US cases a year . It is the vaccine success story that doesn't get discussed.
+- **Card title:** Vaccines withdrawn or restricted
+- **Card stat:** 6 events
+- **Card body:** Six cases since 1976 where regulators found real safety signals and changed policy: 1976 swine flu (halted), 1999 RotaShield (withdrawn), 2010 Pandemrix (discontinued in Europe), 2013 HPV in Japan (suspended for nine years), 2023 J&J COVID (US supply ended), 2021–22 mRNA myocarditis signal (dose spacing changed). Acknowledging these is what makes the rest of the schedule credible.
+- **Card title:** US VICP paid out 1988 → 2024
+- **Card stat:** $5.4B
+- **Card body:** The Vaccine Injury Compensation Program has paid ~$5.4 billion on roughly 10,900 compensated claims for routine-schedule vaccines. Per dose it is a small rate against ~400 million US doses per year. In absolute dollars it is not small. Both statements are true.
+
+<a id="death-vs-value-of-life"></a>

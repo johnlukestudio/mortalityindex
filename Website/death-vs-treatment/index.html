@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Research dollars funded per death plotted against the cost of treating one patient. The gap shows where the US health system optimizes for treatment over prevention." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-treatment/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-treatment/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-treatment/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-treatment/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Treatment Cost: Where prevention is losing to treatment — MortalityIndex" />
+<meta property="og:description" content="Research dollars funded per death plotted against the cost of treating one patient. The gap shows where the US health system optimizes for treatment over prevention." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-treatment/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Treatment Cost: Where prevention is losing to treatment — MortalityIndex" />
+<meta name="twitter:description" content="Research dollars funded per death plotted against the cost of treating one patient. The gap shows where the US health system optimizes for treatment over prevention." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Treatment Cost: Where prevention is losing to treatment — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-treatment/#article",
+      "headline": "Death vs Treatment Cost: Where prevention is losing to treatment",
+      "description": "Research dollars funded per death plotted against the cost of treating one patient. The gap shows where the US health system optimizes for treatment over prevention.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-treatment/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-treatment/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Treatment Cost: Where prevention is losing to treatment",
+          "item": "https://mortalityindex.com/death-vs-treatment/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · Treatment Cost</div>
+    <h1><span class="mark">$</span> per death vs. $ per patient.</h1>
+    <p class="lede">
+      For every American who dies of a given cause, how many dollars of research and charitable funding get directed at that cause?
+      And how much does treating one patient with that condition actually cost? The gap between those two numbers tells you where
+      the money is flowing, and where it isn't.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Funding per death vs. treatment cost per patient</h2>
+      <div class="sub">Each dot is a cause. Horizontal: annual US funding ÷ annual deaths. Vertical: typical cost of treating one affected person. Both axes log scale.</div>
+    </div>
+    <svg class="scatter" id="scatter"></svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The leaderboard</h2>
+      <div class="sub">Sorted by funding per death. Reveals which causes are most and least funded relative to their human toll.</div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="lead" id="leadTable">
+        <thead>
+          <tr>
+            <th>Cause</th>
+            <th>Annual deaths</th>
+            <th>Annual funding ($M)</th>
+            <th>$ per death</th>
+            <th>Avg. treatment cost</th>
+            <th>Ratio (funding ÷ treatment)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:treatment");
+renderFooter();
+renderLateralNav("lateralNav", "treatment");
+
+function renderScatter() {
+  const svgEl = document.getElementById("scatter");
+  const svg = d3.select(svgEl);
+  svg.selectAll("*").remove();
+  const W = svgEl.clientWidth || 1100;
+  const H = svgEl.clientHeight || 560;
+  const margin = { top: 30, right: 30, bottom: 60, left: 80 };
+
+  const x = d3.scaleLog()
+    .domain([d3.min(causes, c => c.perDeath) * 0.7, d3.max(causes, c => c.perDeath) * 1.3])
+    .range([margin.left, W - margin.right]);
+  const y = d3.scaleLog()
+    .domain([d3.min(causes, c => c.treatment) * 0.5, d3.max(causes, c => c.treatment) * 2])
+    .range([H - margin.bottom, margin.top]);
+  const r = d3.scaleSqrt()
+    .domain([d3.min(causes, c => c.deaths), d3.max(causes, c => c.deaths)])
+    .range([5, 32]);
+
+  const xTicks = x.ticks(6);
+  const yTicks = y.ticks(6);
+  const grid = svg.append("g").attr("class", "sc-grid");
+  xTicks.forEach(t => grid.append("line").attr("x1", x(t)).attr("x2", x(t)).attr("y1", margin.top).attr("y2", H - margin.bottom));
+  yTicks.forEach(t => grid.append("line").attr("y1", y(t)).attr("y2", y(t)).attr("x1", margin.left).attr("x2", W - margin.right));
+
+  const diag = svg.append("g");
+  const diagRange = d3.range(Math.log10(x.domain()[0]), Math.log10(x.domain()[1]) + 0.05, 0.05);
+  const diagPts = diagRange.map(e => {
+    const v = Math.pow(10, e);
+    return { x: x(v), y: y(v) };
+  }).filter(p => p.y >= margin.top && p.y <= H - margin.bottom);
+  if (diagPts.length > 1) {
+    diag.append("path").attr("d", d3.line().x(p => p.x).y(p => p.y)(diagPts)).attr("stroke", "#3c4150").attr("stroke-dasharray", "4 4").attr("fill", "none");
+    diag.append("text").attr("x", diagPts[diagPts.length - 1].x - 6).attr("y", diagPts[diagPts.length - 1].y - 6).attr("text-anchor", "end").attr("class", "sc-label").text("$1 funded per $1 treatment");
+  }
+
+  const xAxis = d3.axisBottom(x).tickValues([1000, 10000, 100000, 1_000_000, 10_000_000, 100_000_000]).tickFormat(d => "$" + d3.format(".2s")(d).replace("G", "B"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(0, ${H - margin.bottom})`).call(xAxis);
+  const yAxis = d3.axisLeft(y).tickValues([1000, 10000, 100000, 1_000_000]).tickFormat(d => "$" + d3.format(".2s")(d).replace("G", "B"));
+  svg.append("g").attr("class", "sc-axis").attr("transform", `translate(${margin.left}, 0)`).call(yAxis);
+
+  svg.append("text").attr("class", "sc-label").attr("x", W / 2).attr("y", H - 18).attr("text-anchor", "middle").text("→ Funding per death (log scale)");
+  svg.append("text").attr("class", "sc-label").attr("transform", `rotate(-90)`).attr("x", -H / 2).attr("y", 20).attr("text-anchor", "middle").text("→ Treatment cost per patient (log scale)");
+
+  const dotG = svg.append("g");
+  causes.forEach(c => {
+    const g = dotG.append("g").attr("class", "sc-dot").attr("transform", `translate(${x(c.perDeath)}, ${y(c.treatment)})`)
+      .on("mouseenter", (ev) => showDotTip(ev, c))
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+    g.append("circle").attr("r", r(c.deaths)).attr("fill", c.color).attr("fill-opacity", 0.8).attr("stroke", "#fff").attr("stroke-opacity", 0.15);
+    g.append("text").attr("class", "sc-name").attr("text-anchor", "middle").attr("y", -r(c.deaths) - 4).text(c.name);
+  });
+}
+
+function showDotTip(ev, c) {
+  tooltip.innerHTML = `
+    <h4 style="color:${c.color}">${c.name}</h4>
+    <div class="row"><span>Annual deaths</span><span>${d3.format(",")(c.deaths)}</span></div>
+    <div class="row"><span>Annual funding</span><span>${fmt$(c.funding)}</span></div>
+    <div class="row"><span>Funding per death</span><span>${fmt$full(c.perDeath)}</span></div>
+    <div class="row"><span>Treatment cost</span><span>${fmt$full(c.treatment)}</span></div>
+    <div class="row"><span>Ratio</span><span>${c.ratio.toFixed(2)}×</span></div>
+    <div style="color:#66707f; margin-top:6px; font-size:11px;">${c.treatmentNote}</div>
+  `;
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+function renderTable() {
+  const tbody = document.querySelector("#leadTable tbody");
+  tbody.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.perDeath - a.perDeath);
+  sorted.forEach(c => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="dot-color" style="background:${c.color}"></span>${c.name}</td>
+      <td>${d3.format(",")(c.deaths)}</td>
+      <td>${fmt$(c.funding)}</td>
+      <td class="strong">${fmt$full(c.perDeath)}</td>
+      <td>${fmt$full(c.treatment)}</td>
+      <td class="strong" style="color:${c.ratio > 1 ? '#ef5350' : '#66bb6a'}">${c.ratio.toFixed(2)}×</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+renderScatter();
+renderTable();
+window.addEventListener("resize", renderScatter);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Subtipos de sobredosis. Los opioides sintéticos (fentanilo) causan cerca de 74 000 de las ~107 000 muertes por sobredosis en EE. UU. en 2023. Los psicoestimulantes (metanfetamina), la cocaína, las benzodiacepinas y las combinaciones de polisustancia conforman el resto. CDC NCHS." />
+<link rel="canonical" href="https://mortalityindex.com/es/overdose-subtypes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/overdose-subtypes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/overdose-subtypes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/overdose-subtypes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Subtipos de sobredosis: la crisis de polisustancia entre fentanilo y estimulantes — MortalityIndex" />
+<meta property="og:description" content="La epidemia de sobredosis en EE. UU. hoy es, sobre todo, opioides sintéticos más estimulantes. Así se compone." />
+<meta property="og:url" content="https://mortalityindex.com/es/overdose-subtypes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Subtipos de sobredosis — MortalityIndex" />
+<meta name="twitter:description" content="Fentanilo, metanfetamina, cocaína, benzodiacepinas: lo que realmente mata." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Subtipos de sobredosis — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/overdose-subtypes/#article",
+      "headline": "Subtipos de sobredosis",
+      "description": "Subtipos de sobredosis. Los opioides sintéticos (fentanilo) causan cerca de 74 000 de las ~107 000 muertes por sobredosis en EE. UU. en 2023. Los psicoestimulantes (metanfetamina), la cocaína, las benzodiacepinas y las combinaciones de polisustancia conforman el resto. CDC NCHS.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/overdose-subtypes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/overdose-subtypes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subtipos de sobredosis",
+          "item": "https://mortalityindex.com/es/overdose-subtypes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Sobredosis por droga</div>
+    <h1>La crisis de sobredosis ahora es, sobre todo, <span class="mark">fentanilo + estimulantes</span>.</h1>
+    <p class="lede">Las muertes por sobredosis en EE. UU. alcanzaron un pico de cerca de 111 029 en 2022 y bajaron a aproximadamente 107 543 en 2023 (CDC NCHS, cifra provisional).</p>
+    <p class="lede small">
+      Fuentes: CDC NCHS Vital Statistics Rapid Release, Drug Overdose Deaths in the US 1999-2023; CDC WONDER Multiple Cause of Death
+      ICD-10 T40.1-T40.4 opioides, T40.5 cocaína, T43.6 psicoestimulantes, T42.4 benzodiacepinas; NIDA Overdose Death Rates 2024;
+      DEA National Drug Threat Assessment 2024.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="odStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes por sobredosis en EE. UU. según clase de droga implicada, 2023</h2>
+      <div class="sub">CDC NCHS. La mayoría de las muertes implica más de una clase, por lo que las barras suman más que el total.</div>
+    </div>
+    <div id="odBars"></div>
+  </div>
+
+  <p class="lede small">Dentro de esa cifra, la composición ha cambiado radicalmente en una década. Los opioides recetados alcanzaron su pico en 2011 y han caído desde entonces.
+      La heroína llegó a su punto más alto en 2016 y se ha desplomado, desplazada en gran medida. Los opioides sintéticos (fentanilo y análogos) han subido cada año
+      desde 2013 y ahora matan a cerca de 74 000 estadounidenses al año. Los psicoestimulantes, sobre todo la metanfetamina, han subido en paralelo
+      y estuvieron implicados en cerca de 36 000 muertes en 2023. La mayoría de las muertes de 2023 implicó más de una clase de droga.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Tres epidemias de sobredosis, una encima de otra</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">El fentanilo es el motor dominante</div><div class="ratio">~74k de ~107k</div></div>
+        <div class="body">
+          Los opioides sintéticos distintos de la metadona (CIE-10 T40.4), casi todos fentanilo de fabricación ilícita y sus análogos,
+          estuvieron implicados en cerca de 74 000 muertes por sobredosis en EE. UU. en 2023. Esa sola clase de droga representa hoy
+          cerca del 69 % de toda la mortalidad por sobredosis en EE. UU. y ha superado a todos los demás opioides combinados cada año desde 2016.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los estimulantes son una epidemia paralela</div><div class="ratio">metanfetamina + cocaína ~65k</div></div>
+        <div class="body">
+          Los psicoestimulantes con potencial de abuso (T43.6, sobre todo metanfetamina) estuvieron implicados en cerca de 36 000 muertes
+          en EE. UU. en 2023. La cocaína (T40.5) estuvo implicada en cerca de 30 000. Ambas clases han subido de forma continua desde 2013.
+          La mayor parte de las muertes por estimulantes también implica fentanilo, ya sea por consumo combinado o por contaminación del suministro de estimulantes.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los opioides recetados han caído</div><div class="ratio">pico en 2011, ahora en descenso</div></div>
+        <div class="body">
+          Las muertes por opioides naturales y semisintéticos (T40.2, sobre todo hidrocodona y oxicodona) alcanzaron su pico alrededor de 2017
+          con cerca de 14 500 y han caído desde entonces a medida que se impusieron restricciones a la prescripción. Las muertes por metadona
+          (T40.3) alcanzaron su pico en 2007. La respuesta de política pública de la década de 2010 comprimió la ola de recetas, pero no impidió
+          la migración hacia la heroína y luego hacia el fentanilo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las muertes por polisustancia son la regla</div><div class="ratio">NIDA</div></div>
+        <div class="body">
+          La mayoría de las muertes por sobredosis en EE. UU. en 2023 implicó dos o más clases de droga. Fentanilo más estimulantes es la
+          combinación de más rápido crecimiento y hoy supera al fentanilo solo en muchas jurisdicciones. Las benzodiacepinas (T42.4) estuvieron
+          implicadas en cerca de 10 000 muertes, casi siempre junto con opioides. La sobredosis de un solo agente es hoy una minoría de la mortalidad por sobredosis.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:overdose-subtypes");
+renderFooter();
+
+const odStats = [
+  { label: "Total de muertes por sobredosis en EE. UU.", value: "107,543",  unit: "2023, cifra provisional, CDC", source: "NCHS VSRR" },
+  { label: "Opioides sintéticos implicados",              value: "74,702",  unit: "fentanilo y análogos",         source: "T40.4" },
+  { label: "Psicoestimulantes implicados",                value: "36,251",  unit: "sobre todo metanfetamina",     source: "T43.6" },
+  { label: "Cocaína implicada",                            value: "29,918",  unit: "a menudo mezclada con fentanilo", source: "T40.5" }
+];
+
+(function(){
+  const host = document.getElementById("odStats");
+  host.innerHTML = "";
+  odStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const odClasses = [
+  { name: "Opioides sintéticos (T40.4)",         deaths: 74702, color: "#7F1D1D" },
+  { name: "Psicoestimulantes (T43.6)",           deaths: 36251, color: "#B91C1C" },
+  { name: "Cocaína (T40.5)",                     deaths: 29918, color: "#DC2626" },
+  { name: "Natural / semisintético (T40.2)",     deaths: 11000, color: "#EF4444" },
+  { name: "Heroína (T40.1)",                     deaths: 5871,  color: "#F59E0B" },
+  { name: "Benzodiacepinas (T42.4)",             deaths: 10964, color: "#F97316" },
+  { name: "Metadona (T40.3)",                    deaths: 3300,  color: "#FBBF24" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d.deaths)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("odBars", odClasses, v => d3.format(",")(v), "muertes en EE. UU. 2023");
+</script>
+
+</body>
+</html>

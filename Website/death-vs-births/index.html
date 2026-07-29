@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Annual US births (3.6M) vs annual deaths (3.1M), segmented by cause. The chronic killers quietly offset half of every year's newborns, without a headline." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-births/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-births/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-births/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-births/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs New Births: Heart disease cancels 19% of America's birth cohort — MortalityIndex" />
+<meta property="og:description" content="Annual US births (3.6M) vs annual deaths (3.1M), segmented by cause. The chronic killers quietly offset half of every year's newborns, without a headline." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-births/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs New Births: Heart disease cancels 19% of America's birth cohort — MortalityIndex" />
+<meta name="twitter:description" content="Annual US births (3.6M) vs annual deaths (3.1M), segmented by cause. The chronic killers quietly offset half of every year's newborns, without a headline." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs New Births: Heart disease cancels 19% of America's birth cohort — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-births/#article",
+      "headline": "Death vs New Births: Heart disease cancels 19% of America's birth cohort",
+      "description": "Annual US births (3.6M) vs annual deaths (3.1M), segmented by cause. The chronic killers quietly offset half of every year's newborns, without a headline.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-births/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-births/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs New Births: Heart disease cancels 19% of America's birth cohort",
+          "item": "https://mortalityindex.com/death-vs-births/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · New Births</div>
+    <h1>Every year, <span class="mark">3.6M</span> Americans are born. <br/>Then 3.1M die.</h1>
+    <p class="lede">For every 100 babies born in the United States in 2023, 86 Americans died.</p>
+    <p class="lede small">
+      Births: 3,596,017 (CDC NCHS, 2023 provisional). All-cause deaths: 3,090,582 (CDC NVSS, 2023).
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The annual ledger</h2>
+      <div class="sub">Top: every US birth in 2023. Bottom: every US death, segmented by leading cause.</div>
+    </div>
+    <svg class="cb-chart" id="cohortChart"></svg>
+  </div>
+
+  <p class="lede small">The gap between those two numbers is the
+      natural increase of the country, about 505,000 people a year before immigration. Stacking the annual death toll by cause
+      against the annual birth cohort shows how much of that next generation is effectively being replaced by each of our top killers.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Each cause as a share of the birth cohort</h2>
+      <div class="sub">If every death from this cause took the place of a newborn, this is how big that share would be.</div>
+    </div>
+    <div id="birthRatio"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">Three ways to read the replacement math</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">The heart-disease cohort</div><div class="ratio">19%</div></div>
+        <div class="body">
+          Heart disease alone claims the equivalent of about 19 out of every 100 American births each year, 683,000 deaths
+          against 3.6M births. Put differently: roughly one in five newborns, if matched against the year's deaths, is "replacing"
+          someone lost to heart disease. No other cause comes close.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Three causes = half the cohort</div><div class="ratio">47%</div></div>
+        <div class="body">
+          Heart disease, cancer, and stroke together kill about 1.47 million Americans a year, almost half the 3.6M birth cohort.
+          These are the diffuse, chronic, unphotogenic deaths that the news cycle mostly ignores. They are also the ones that most shape
+          the country's demographic future.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Overdose + suicide + firearms</div><div class="ratio">5.6%</div></div>
+        <div class="body">
+          The "despair deaths", drug overdose (105,007), suicide (49,476), and firearm deaths (46,728), total roughly 201,000
+          a year. That's about 5.6% of the entire US birth cohort, and most of these deaths hit people in their 20s, 30s and 40s,
+          meaning their impact on the next generation is sharper than raw numbers suggest.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Shark attacks &amp; terrorism</div><div class="ratio">0.0005%</div></div>
+        <div class="body">
+          Together, these account for roughly 18 deaths a year in a country of 334 million. Against a 3.6M birth cohort, they represent
+          five ten-thousandths of one percent. They are statistically indistinguishable from rounding error, yet they absorb
+          outsized shares of media coverage and federal attention.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Zoom out: who's failing to replace themselves?</h2>
+      <div class="sub">Births vs deaths, but at the level of whole countries</div>
+    </div>
+    <p style="color:#c9cdd6; font-size:14px; margin:8px 0 14px;">
+      The US is already below replacement at 1.62 children per woman. Every major high-income country is. South Korea has collapsed to 0.72.
+      The Replacement Map deep dive charts this for every country in the world, who's shrinking, who's growing, and where the next three billion people will be born.
+    </p>
+    <a class="btn primary" href="/replacement/">Open the Replacement Map →</a>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:births");
+renderFooter();
+renderLateralNav("lateralNav", "births");
+
+// Build segments: top N causes explicit, "all other deaths" rolled up
+function buildCohortChart() {
+  const topN = 10;
+  const sorted = [...causes].sort((a, b) => b.deaths - a.deaths);
+  const top = sorted.slice(0, topN);
+  const restTotal = sorted.slice(topN).reduce((s, c) => s + c.deaths, 0);
+  const allCauseDeaths = populationContext.totalDeaths;
+  const otherTotal = allCauseDeaths - top.reduce((s, c) => s + c.deaths, 0);
+
+  const segs = [
+    ...top.map(c => ({ name: c.name, value: c.deaths, color: c.color })),
+    { name: "All other causes", value: Math.max(otherTotal, 0), color: "#3c4150" }
+  ];
+
+  renderCohortBar(document.getElementById("cohortChart"), {
+    rows: [
+      {
+        label: "Births (2023)",
+        sublabel: "New Americans in one year",
+        valueLabel: d3.format(",")(populationContext.totalBirths),
+        value: populationContext.totalBirths,
+        barText: d3.format(",")(populationContext.totalBirths) + " births",
+        color: "#10B981"
+      },
+      {
+        label: "Deaths (2023)",
+        sublabel: "by leading cause",
+        valueLabel: d3.format(",")(populationContext.totalDeaths),
+        segments: segs
+      }
+    ],
+    caption: "Green bar represents the annual birth cohort. Below, each segment is deaths from one cause, in order of size."
+  });
+}
+
+function renderBirthRatio() {
+  const container = document.getElementById("birthRatio");
+  container.innerHTML = "";
+  const sorted = [...causes].sort((a, b) => b.pctOfBirths - a.pctOfBirths);
+  const maxPct = sorted[0].pctOfBirths;
+  sorted.forEach(d => {
+    const width = 5 + (d.pctOfBirths / maxPct) * 92;
+    const pctLabel = d.pctOfBirths >= 0.01
+      ? (d.pctOfBirths * 100).toFixed(1) + "%"
+      : d.pctOfBirths >= 0.0001
+        ? (d.pctOfBirths * 100).toFixed(3) + "%"
+        : (d.pctOfBirths * 1_000_000).toFixed(1) + " per million";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths vs ${d3.format(",")(populationContext.totalBirths)} births</span>
+        </div>
+      </div>
+      <div class="score">${pctLabel}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+buildCohortChart();
+renderBirthRatio();
+window.addEventListener("resize", buildCohortChart);
+</script>
+
+</body>
+</html>

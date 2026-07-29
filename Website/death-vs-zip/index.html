@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs ZIP. Chicago neighborhoods 9 miles apart differ by 30 years of life expectancy. New York 11 years. New Orleans 25 years. A subway stop can be a decade of life." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-zip/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-zip/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-zip/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-zip/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs ZIP: a subway stop can be a decade of life — MortalityIndex" />
+<meta property="og:description" content="Big-city life expectancy gaps at the ZIP and census-tract level. RWJF, VCU Center on Society and Health." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-zip/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs ZIP — MortalityIndex" />
+<meta name="twitter:description" content="Life expectancy gaps inside single US cities." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs ZIP — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-zip/#article",
+      "headline": "Death vs ZIP",
+      "description": "Death vs ZIP. Chicago neighborhoods 9 miles apart differ by 30 years of life expectancy. New York 11 years. New Orleans 25 years. A subway stop can be a decade of life.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-zip/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-zip/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs ZIP",
+          "item": "https://mortalityindex.com/death-vs-zip/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, ZIP</div>
+    <h1>A <span class="mark">9-minute ride</span> can be a 30-year gap.</h1>
+    <p class="lede">In Chicago, life expectancy in Streeterville (60611) is about 90 years.</p>
+    <p class="lede small">
+      Sources: NYU School of Medicine City Health Dashboard, RWJF Robert Wood Johnson Foundation "Life Expectancy by Neighborhood"
+      series, VCU Center on Society and Health mapping, NCHS US Small-Area Life Expectancy Estimates Project (USALEEP) 2010-2015.
+      Values below are rounded ZIP- or tract-level central estimates from the published sources.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Big-city ZIP life expectancy gaps</h2>
+      <div class="sub">Highest and lowest life expectancy neighborhoods for selected major US metros. Miles apart, years apart.</div>
+    </div>
+    <div id="zipBars"></div>
+  </div>
+
+  <p class="lede small">In Englewood (60621), nine miles south on the Red Line,
+      it is about 60. That is a 30-year gap between two ZIP codes in the same city, under the same mayor, funded by the same state
+      taxes. Similar gaps run through every major US metro. New Orleans posts a 25-year ZIP gap, DC 25 years, Baltimore 20 years, New
+      York 11 years. The pattern shows up even at the census-tract scale, on the order of single neighborhoods.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The same city, different countries</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Chicago Red Line, 30 years</div><div class="ratio">Streeterville vs Englewood</div></div>
+        <div class="body">
+          Ride the Chicago Red Line from Chicago/State southbound for 30 minutes and you will pass through neighborhoods whose life
+          expectancies span 30 years. Streeterville's 90-year average is Japan-grade. Englewood's 60-year average is lower than
+          Afghanistan's national life expectancy. The neighborhoods are 9 miles apart on the same rail line.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">NYC subway: 11-year gap</div><div class="ratio">Murray Hill vs Brownsville</div></div>
+        <div class="body">
+          Murray Hill's life expectancy is about 86 years; Brownsville's about 75. Both are in Brooklyn or adjacent Manhattan. The
+          11-year gap is smaller than Chicago's but still larger than the US vs Cuba gap. Subway station is a bigger predictor of age
+          at death than smoking status in the aggregated data.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Small-area driver mix</div><div class="ratio">income, pollution, policing, smoke</div></div>
+        <div class="body">
+          The RWJF and VCU literature converges on a small set of drivers: income, housing stability, exposure to violence, exposure
+          to air pollution, access to primary care, and food environment. No single one accounts for a majority. The cluster accounts
+          for about 75% of ZIP-level life-expectancy variance.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Mobility does not wash it out</div><div class="ratio">long-run persistence</div></div>
+        <div class="body">
+          ZIP life expectancy persists across decades. Neighborhoods that ranked lowest in 1990 still rank lowest in 2020. Gentrification
+          changes who lives there; it does not automatically change the mortality rate of longtime residents, who often display the
+          mortality pattern of the old neighborhood even after demographic change.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:zip");
+renderFooter();
+renderLateralNav("lateralNav", "zip");
+
+// Representative big-city ZIP / tract life expectancy gaps.
+// Source: RWJF City Life Expectancy, NYU City Health Dashboard, USALEEP 2010-2015.
+const cities = [
+  { city: "Chicago",      hi: 90, hiName: "Streeterville (60611)",   lo: 60, loName: "Englewood (60621)",        miles: 9,   color: "#DC2626" },
+  { city: "New Orleans",  hi: 80, hiName: "Navarre (70124)",         lo: 55, loName: "Iberville (70113)",         miles: 3,   color: "#B91C1C" },
+  { city: "Washington DC",hi: 89, hiName: "Georgetown (20007)",      lo: 64, loName: "Anacostia (20020)",         miles: 6,   color: "#EF4444" },
+  { city: "Baltimore",    hi: 84, hiName: "Roland Park (21210)",     lo: 65, loName: "Downtown (21202)",          miles: 5,   color: "#F59E0B" },
+  { city: "St. Louis",    hi: 82, hiName: "Central West End",         lo: 67, loName: "North City",                miles: 5,   color: "#7C3AED" },
+  { city: "Philadelphia", hi: 87, hiName: "Society Hill (19106)",    lo: 68, loName: "Strawberry Mansion (19132)",miles: 5,   color: "#0891B2" },
+  { city: "Cleveland",    hi: 88, hiName: "Lakewood",                 lo: 64, loName: "Hough",                     miles: 6,   color: "#059669" },
+  { city: "Atlanta",      hi: 84, hiName: "Buckhead (30327)",         lo: 68, loName: "Bankhead (30318)",          miles: 7,   color: "#DB2777" },
+  { city: "Los Angeles",  hi: 90, hiName: "Beverly Hills (90210)",   lo: 77, loName: "Watts (90002)",             miles: 15,  color: "#1E40AF" },
+  { city: "New York",     hi: 86, hiName: "Murray Hill (10016)",     lo: 75, loName: "Brownsville (11212)",       miles: 8,   color: "#0EA5E9" }
+];
+
+function renderZipBars() {
+  const container = document.getElementById("zipBars");
+  container.innerHTML = "";
+  const sorted = [...cities].sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+  const maxGap = d3.max(sorted, d => d.hi - d.lo);
+  sorted.forEach(d => {
+    const gap = d.hi - d.lo;
+    const width = 5 + (gap / maxGap) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.city}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.hiName} (${d.hi}) vs ${d.loName} (${d.lo}), ${d.miles} mi apart</span>
+        </div>
+      </div>
+      <div class="score">${gap} yr gap</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderZipBars();
+</script>
+
+</body>
+</html>

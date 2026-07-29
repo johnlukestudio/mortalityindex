@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Dónde mata el suicidio a los estadounidenses, encabezan Wyoming, Montana, Alaska, y dónde mata en el mundo. El acceso a armas de fuego es el mayor factor explicativo. 49 000 muertes en EE. UU.; 240 millones en investigación." />
+<link rel="canonical" href="https://mortalityindex.com/es/suicide/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/suicide/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/suicide/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/suicide/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Suicidio: un mapa del Oeste Montañoso — MortalityIndex" />
+<meta property="og:description" content="Mapas estatal y mundial de la mortalidad por suicidio. Las armas de fuego son el mayor factor explicativo de la variación entre estados de EE. UU. A nivel mundial: encabezan Europa del Este y Corea." />
+<meta property="og:url" content="https://mortalityindex.com/es/suicide/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-suicide-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Suicidio: un mapa del Oeste Montañoso — MortalityIndex" />
+<meta name="twitter:description" content="Mapas estatal y mundial de la mortalidad por suicidio. Las armas de fuego son el mayor factor explicativo de la variación entre estados de EE. UU. A nivel mundial: encabezan Europa del Este y Corea." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-suicide-es.png?v=1" />
+<title>Suicidio: 49 000 muertes en EE. UU., un mapa del Oeste Montañoso, una historia de armas de fuego — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/suicide/#article",
+      "headline": "Suicidio: 49 000 muertes en EE. UU., un mapa del Oeste Montañoso, una historia de armas de fuego",
+      "description": "Dónde mata el suicidio a los estadounidenses, encabezan Wyoming, Montana, Alaska, y dónde mata en el mundo. El acceso a armas de fuego es el mayor factor explicativo. 49 000 muertes en EE. UU.; 240 millones en investigación.",
+      "image": "https://mortalityindex.com/og/og-suicide-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/suicide/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/suicide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Suicidio: 49 000 muertes en EE. UU., un mapa del Oeste Montañoso, una historia de armas de fuego",
+          "item": "https://mortalityindex.com/es/suicide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el suicidio a los estadounidenses</h2>
+      <div class="sub">Muertes ajustadas por edad por cada 100 000, por estado (CDC WONDER 2022). La diferencia entre el estado más alto y el más bajo es de cerca de 2×.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="Mapa de estados de EE. UU. de la mortalidad por suicidio"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Dónde mata el suicidio en el mundo</h2>
+      <div class="sub">Muertes estandarizadas por edad por cada 100 000, 2023 (IHME GBD). La diferencia entre el país más alto y el más bajo puede superar 10×.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="Mapa mundial de la mortalidad por suicidio"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Mortalidad más alta</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Mortalidad más baja</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Por qué el suicidio mata como mata</h2>
+      <div class="sub">Cuatro fuerzas detrás de los mapas de arriba</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El panorama más amplio</h2>
+      <div class="sub">Cómo encaja el suicidio en el conjunto completo de la mortalidad estadounidense</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/es/firearm-deaths/" style="--dv-accent:#DC2626;">
+        <div class="dv-kicker">El método</div>
+        <div class="dv-title"><strong>Muertes por armas de fuego</strong></div>
+        <div class="dv-thesis">El 54 % de las muertes por arma de fuego en EE. UU. son suicidios. Mismos estados. Misma demografía. Mismo debate de políticas.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/drug-overdose/" style="--dv-accent:#F43F5E;">
+        <div class="dv-kicker">Muertes por desesperación</div>
+        <div class="dv-title"><strong>Sobredosis de drogas</strong></div>
+        <div class="dv-thesis">Suicidio + sobredosis + enfermedad hepática alcohólica forman el trío de las «muertes por desesperación». Comparten geografía en los Apalaches y el oeste rural.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+      <a class="dv-card" href="/es/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Cobertura vs realidad</div>
+        <div class="dv-title">Muerte vs <strong>Noticias</strong></div>
+        <div class="dv-thesis">El suicidio recibe cerca del 11 % de la cobertura sobre mortalidad frente a un 1,6 % de las muertes, sobrecubierto, con un debate de ética periodística sobre si eso ayuda o perjudica.</div>
+        <div class="dv-arrow">ABRIR →</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/disease-data-es.js?v=1"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/peer-countries.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "suicide",
+"name": "Suicidio",
+"shortName": "Suicidio",
+"icd": "X60–X84",
+"icdSuffix": "autolesión intencional",
+"color": [
+"#0f0f1f",
+"#4F46E5"
+],
+"heroH1": "Un <span class=\"mark\">mapa del Oeste Montañoso</span>, y sobre todo, una historia de armas de fuego.",
+"heroLede": "El suicidio mata a cerca de <strong>49 500 estadounidenses</strong> cada año. El mapa estatal muestra un pico marcado en el Oeste Montañoso — Wyoming, Montana, Alaska, Nuevo México, Idaho — y una base más baja en el noreste y California. El acceso a armas de fuego es la variable explicativa individual más importante.",
+"heroSmall": "«Suicidio» es la autolesión intencional (ICD-10 X60–X84). Datos por estado: CDC WONDER 2022, ajustados por edad. Datos mundiales: IHME GBD 2023, estandarizados por edad.",
+"stats": [
+{
+"label": "Muertes en EE. UU. / año",
+"value": "49,476",
+"unit": "11.ª causa de muerte",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "Financiamiento de investigación en EE. UU.",
+"value": "$240M",
+"unit": "NIH $211M + AFSP ~$30M",
+"source": "NIH RCDC 2023"
+},
+{
+"label": "Gasto médico en EE. UU.",
+"value": "$70B",
+"unit": "crisis de salud mental y gastos relacionados",
+"source": "Estimación del CDC 2022"
+},
+{
+"label": "$ de investigación por muerte",
+"value": "$4,850",
+"unit": "financiamiento de investigación ÷ muertes anuales",
+"source": "Derivado de NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "El método es una historia de armas de fuego",
+"metric": "54%",
+"body": "Cerca del 54 % de los suicidios en EE. UU. son con arma de fuego. Los intentos de suicidio con arma de fuego son mortales en cerca del 90 % de los casos; los intentos por cualquier otro método combinado son mortales en apenas un 4 %. Esa brecha en la letalidad — no la intención — es la razón individual más importante por la que la tasa de suicidio en EE. UU. es de 2 a 4 veces la de países pares con menor acceso a armas de fuego."
+},
+{
+"title": "Rural, mayor y hombre",
+"metric": "4×",
+"body": "La tasa de suicidio en EE. UU. entre hombres rurales de 55 años o más es cerca de 4 veces la de las mujeres urbanas de cualquier edad. Ese grupo demográfico también tiene la tasa más alta de propiedad de armas de fuego. Wyoming (30 por 100 000), Montana (32) y Alaska (31) concentran las tres señales — rural, hombre mayor, alta presencia de armas — en un mismo lugar."
+},
+{
+"title": "El mapa mundial es menos intuitivo",
+"metric": "—",
+"body": "A nivel mundial, las tasas estandarizadas por edad más altas se registran en partes de Europa del Este, Corea del Sur, Groenlandia y algunos países subsaharianos — no en EE. UU. Corea del Sur, en particular, tiene la tasa más alta entre los países de la OCDE (cerca de 25 por 100 000), con un subpatrón particular de mujeres mayores impulsado por la pobreza rural y el estigma cultural hacia la enfermedad mental."
+},
+{
+"title": "La restricción de medios funciona",
+"metric": "-30%",
+"body": "Los países que restringieron el acceso a un método de suicidio específico y dominante localmente — redes en puentes en Corea del Sur, carbón vegetal en Hong Kong, paracetamol en el Reino Unido, plaguicidas en Sri Lanka — registraron caídas de 10 % a 30 % en la tasa total de suicidios, sin sustitución por otros métodos. La política de almacenamiento seguro de armas de fuego es la versión estadounidense de este debate."
+}
+],
+"usSource": "Ajustada por edad · CDC WONDER 2022",
+"usUnit": "por 100k",
+"usLegendLabel": "Muertes por 100 000 (ajustada por edad)",
+"worldRowLabel": "Suicidio"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

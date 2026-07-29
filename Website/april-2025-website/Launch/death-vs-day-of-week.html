@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Death vs Day of Week. Heart attacks spike on Mondays. Homicides cluster on weekends. Fatal drunk-driving crashes peak Friday and Saturday nights. The calendar shapes the US death ledger." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-day-of-week.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Death vs Day of Week: Monday cardiac, weekend homicide | MortalityIndex" />
+<meta property="og:description" content="Day-of-week patterns in US cause-specific mortality. Heart attack Monday, MVC Saturday, homicide weekend." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-day-of-week.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Day of Week | MortalityIndex" />
+<meta name="twitter:description" content="Weekly US mortality patterns by cause." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Death vs Day of Week | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .dow-row { display:grid; grid-template-columns:minmax(180px, 220px) 1fr; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+  .dow-row .label { font-weight:600; }
+  .dow-bars { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; align-items:end; height:70px; }
+  .dow-tick { background:#E5E7EB; border-radius:3px; position:relative; min-height:6px; }
+  .dow-tick span { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:0.7rem; color:#374151; }
+  .dow-labels { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; font-size:0.75rem; color:#6B7280; text-align:center; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs, Day of Week</div>
+    <h1>Mondays kill with heart attacks. <span class="mark">Weekends</span> kill with everything else.</h1>
+    <p class="lede">
+      The 7-day calendar shapes American mortality more than most people realize. Myocardial infarction admissions run about 20% higher
+      on Mondays than Saturdays, a pattern replicated across multiple national datasets and first named by Willich in 1994. Homicide
+      rates roughly double from Tuesday to Saturday. Fatal alcohol-involved crashes peak on Friday and Saturday nights. The calm-day
+      baseline is Tuesday; the dangerous day depends on how you die.
+    </p>
+    <p class="lede small">
+      Sources: Willich et al Circulation 1994 (Monday cardiac effect), Witte et al AJPH 2005 weekend-effect replication, NHTSA FARS
+      day-of-week crash tables, FBI Supplementary Homicide Reports (SHR) weekly distribution, Peduzzi et al Ann Intern Med 2020 (weekend
+      hospital mortality). Values normalized to Tuesday = 100 baseline.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Day-of-week mortality index</h2>
+      <div class="sub">Relative risk by day, Tuesday = 100. Higher bars mean more deaths.</div>
+    </div>
+    <div id="dowChart"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What this reveals</h2>
+      <div class="sub">The week itself is a risk factor</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Monday MI: +20% vs Saturday</div><div class="ratio">Willich 1994</div></div>
+        <div class="body">
+          Acute myocardial infarction incidence is measurably higher on Mondays. Theories center on return-to-work psychological stress
+          raising cortisol and catecholamines, and on weekend alcohol rebound. The effect persists across countries, cultures, and
+          decades. Retirees show a flatter curve, suggesting work itself is a factor.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Saturday MVC fatals +60%</div><div class="ratio">NHTSA FARS</div></div>
+        <div class="body">
+          Saturday is the deadliest day on US roads. Fatal crashes run about 60% above the Tuesday baseline. Alcohol-involved fatal
+          crashes more than double. The Friday evening to Saturday night window concentrates about 40% of the annual drunk-driving
+          death total.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Homicide: weekend concentration</div><div class="ratio">SHR 2010-2022</div></div>
+        <div class="body">
+          FBI Supplementary Homicide Reports show a consistent weekend spike. About 32% of US homicides occur Friday or Saturday,
+          versus about 13% on Tuesdays. The pattern intensifies for firearm homicides in urban neighborhoods, where it tracks social
+          gathering and alcohol consumption patterns rather than any planning effect.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">The weekend hospital effect</div><div class="ratio">+7% inpatient mortality</div></div>
+        <div class="body">
+          Patients admitted to US hospitals over the weekend face roughly 7% higher inpatient mortality for the same acuity level,
+          per multiple replications of the original Bell & Redelmeier finding. Staffing ratios, senior-physician presence, and
+          specialty consult availability explain most of the gap.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="viz.js"></script>
+<script>
+renderNav("death-vs:day-of-week");
+renderFooter();
+renderLateralNav("lateralNav", "day-of-week");
+
+// Day-of-week relative risk (Tue = 100). Representative of cited literature.
+const dowCauses = [
+  { name: "Heart attack (MI)",    color: "#EF4444",
+    values: { Sun: 102, Mon: 120, Tue: 100, Wed:  98, Thu:  99, Fri: 101, Sat:  97 } },
+  { name: "Stroke",               color: "#0EA5E9",
+    values: { Sun:  98, Mon: 115, Tue: 100, Wed:  99, Thu:  99, Fri: 100, Sat:  98 } },
+  { name: "Fatal MVC",            color: "#0891B2",
+    values: { Sun: 135, Mon:  88, Tue: 100, Wed: 100, Thu: 112, Fri: 140, Sat: 160 } },
+  { name: "Homicide",             color: "#B91C1C",
+    values: { Sun: 165, Mon:  90, Tue: 100, Wed:  95, Thu: 110, Fri: 155, Sat: 180 } },
+  { name: "Suicide",              color: "#1E40AF",
+    values: { Sun:  95, Mon: 115, Tue: 100, Wed: 102, Thu:  98, Fri:  95, Sat:  90 } },
+  { name: "All natural causes",   color: "#6B7280",
+    values: { Sun: 103, Mon: 105, Tue: 100, Wed:  99, Thu:  99, Fri:  98, Sat:  99 } }
+];
+
+const dayOrder = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function renderDow() {
+  const host = document.getElementById("dowChart");
+  host.innerHTML = "";
+  dowCauses.forEach(c => {
+    const vals = dayOrder.map(d => c.values[d]);
+    const max = Math.max(...vals);
+    const bars = vals.map(v => {
+      const h = (v / max) * 100;
+      return `<div class="dow-tick" style="height:${h}%; background:${c.color};"><span>${v}</span></div>`;
+    }).join("");
+    const row = document.createElement("div");
+    row.className = "dow-row";
+    row.innerHTML = `
+      <div class="label" style="color:${c.color}">${c.name}</div>
+      <div>
+        <div class="dow-bars">${bars}</div>
+        <div class="dow-labels">${dayOrder.map(d => `<span>${d}</span>`).join("")}</div>
+      </div>
+    `;
+    host.appendChild(row);
+  });
+}
+
+renderDow();
+</script>
+
+</body>
+</html>

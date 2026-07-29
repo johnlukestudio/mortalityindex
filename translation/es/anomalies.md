@@ -1,0 +1,40 @@
+# /anomalies/
+
+- **SEO title:** Las Anomalías: cada causa de muerte ordenada por el desajuste de cobertura | MortalityIndex
+- **SEO description:** La tabla completa. Cada causa importante de muerte en EE. UU. ordenada según cuánto se sobrecubre o subcubre en las noticias en relación con su verdadero recuento de muertes. Homicidio y terrorismo frente a enfermedades del corazón y EPOC (enfermedad pulmonar).
+- **Social title:** Las Anomalías: cada causa de muerte ordenada por el desajuste de cobertura | MortalityIndex
+- **Social description:** La tabla completa. Cada causa importante de muerte en EE. UU. ordenada según cuánto se sobrecubre o subcubre en las noticias en relación con su verdadero recuento de muertes. Homicidio y terrorismo frente a enfermedades del corazón y EPOC (enfermedad pulmonar).
+- **Kicker:** MortalityIndex · Las Anomalías
+- **H1:** Donde las noticias y la realidad se separan.
+- **Lede:** El índice de desajuste divide la proporción de cobertura mediática de cada causa entre su proporción de muertes.
+- **Lede:** El cálculo es una razón logarítmica de proporciones normalizadas: la proporción de noticias dividida entre la proporción de muertes, expresada como un multiplicador. Los valores positivos (a la derecha del centro) significan sobrecubierta. Los negativos (a la izquierda), subcubierta.
+- **H2:** El índice de desajuste
+- **Sub:** Barras a la derecha del centro = sobrecubierta. Barras a la izquierda = subcubierta.
+- **Lede:** Todo lo que está muy por encima de 1 es una causa sobre la que los medios se vuelcan de más. Todo lo que está muy por debajo es una causa de la que morimos en silencio mientras nadie mira.
+- **H2:** Las más sobrecubiertas
+- **Sub:** Cuatro causas de las que los medios no pueden dejar de hablar
+- **Card title:** Terrorismo
+- **Card stat:** ~18,000×
+- **Card body:** 16 muertes en EE. UU. en 2023. Cerca del 35 % de toda la cobertura sobre mortalidad en los grandes periódicos. Es el caso canónico de la heurística de disponibilidad: los eventos vívidos, horrorosos y políticamente potentes desplazan a los asesinos lentos. La brecha se ha estrechado un poco desde el 11-S, pero el terrorismo sigue siendo la causa de muerte más sobrerrepresentada en los medios occidentales.
+- **Card title:** Ataques de tiburón
+- **Card stat:** ~2,700×
+- **Card body:** Una o dos muertes en EE. UU. al año, cubiertas sin falta cada verano. Las máquinas expendedoras, los rayos, las vacas y los muebles que se caen matan a más estadounidenses cada uno. La disparidad recuerda que la cobertura suele seguir la potencia narrativa (un miedo primario, un escenario de playa) más que el riesgo real.
+- **Card title:** Homicidio
+- **Card stat:** ~43×
+- **Card body:** Cerca de 25 000 homicidios en EE. UU. al año, o alrededor del 0,9 % de todas las muertes, pero más del 22 % de la cobertura sobre mortalidad. La economía de las noticias locales (el homicidio es barato de cubrir y algorítmicamente pegajoso) explica la mayor parte de la brecha. «Si sangra, encabeza» no es un cliché: es una distorsión de la percepción pública medible empíricamente.
+- **Card title:** Suicidio
+- **Card stat:** ~5×
+- **Card body:** Cerca de 49 000 suicidios en EE. UU. al año. Sobrecubierto a razón de unas cinco veces su proporción de muertes, a menudo por los picos en torno a muertes de celebridades y a las coberturas de aniversario. Existen pautas de salud pública sobre la cobertura responsable del suicidio (ver Recommendations for Reporting on Suicide), pero se siguen de forma despareja.
+- **H2:** Los asesinos más silenciosos
+- **Sub:** Cuatro causas que matan a más estadounidenses mientras reciben la menor atención
+- **Card title:** EPOC (enfermedad pulmonar)
+- **Card stat:** ~1/15
+- **Card body:** 145 000 muertes en EE. UU. al año. Cuarta causa de muerte del país. Su proporción de cobertura es unas quince veces menor de lo que sugeriría su proporción de muertes. Sin lazo de color, sin vocero famoso, sin un gran mes de concientización. Es quizá la enfermedad más subcubierta del país.
+- **Card title:** Enfermedad renal
+- **Card body:** 58 000 muertes en EE. UU. al año, con más de medio millón de estadounidenses en diálisis. La enfermedad renal le cuesta a Medicare más de 100 000 millones de dólares al año y, aun así, suele quedar cerca del fondo en concientización pública. La National Kidney Foundation lleva décadas empujando para darle visibilidad, con resultados limitados.
+- **Card title:** Enfermedades del corazón
+- **Card stat:** ~1/14
+- **Card body:** La principal causa de muerte en Estados Unidos por amplio margen. Cerca del 30 % de todas las muertes de EE. UU. Cubierta en un estimado 2,5 % de la cobertura sobre mortalidad. Crónica, de avance lento y difusa, la enfermedad del corazón no tiene ninguno de los rasgos narrativos que atraen la atención mediática, a pesar de matar a más estadounidenses cada año que cualquier otra causa individual.
+- **Card title:** Derrame cerebral
+- **Card stat:** ~1/8
+- **Card body:** 167 000 muertes en EE. UU. al año, más los sobrevivientes que quedan con una discapacidad permanente. El derrame cerebral está justo detrás de las enfermedades del corazón y el cáncer como gran asesino, pero comparte el problema narrativo de la enfermedad cardíaca: crónico, poco dramático y rara vez la nota principal. El conocimiento público de las señales de alarma FAST sigue tercamente bajo.

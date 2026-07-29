@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #07090d;
+  color: #e7edf5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.005em;
+}
+
+/* Subtle radial glow on hero */
+.hero-gradient {
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(255, 90, 60, 0.08), transparent 60%),
+    radial-gradient(40% 35% at 85% 20%, rgba(74, 163, 255, 0.06), transparent 60%),
+    radial-gradient(50% 40% at 15% 40%, rgba(60, 207, 122, 0.05), transparent 60%);
+}
+
+/* Scrollbar */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: #1e2631; border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: #2b3442; }
+
+/* Chart container tweaks */
+.echart-container canvas {
+  outline: none;
+}
+
+/* Table niceties */
+table.qk-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+table.qk-table th {
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9aa6b8;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1e2631;
+  position: sticky;
+  top: 0;
+  background: #0d1117;
+}
+table.qk-table td {
+  padding: 12px;
+  border-bottom: 1px solid #141922;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+table.qk-table tbody tr:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Utility: faint divider */
+.hairline { border-color: #1e2631; }
+
+/* Button */
+.qk-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #141922;
+  border: 1px solid #1e2631;
+  color: #e7edf5;
+  font-size: 12px;
+  transition: all 120ms ease;
+}
+.qk-btn:hover { background: #1b2230; border-color: #2b3442; }
+.qk-btn[data-active="true"] {
+  background: #1b2230; border-color: #3a475a; color: #fff;
+}
+
+.qk-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #1e2631;
+  background: #0d1117;
+  font-size: 11px;
+  color: #9aa6b8;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: fadeInUp 350ms ease-out both; }

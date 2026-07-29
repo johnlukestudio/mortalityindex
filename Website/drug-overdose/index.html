@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="West Virginia leads US states at 81 per 100k overdose deaths. The world map is a global proxy. 105,000 US deaths a year; $915M in research; $8,700 per death." />
+<link rel="canonical" href="https://mortalityindex.com/drug-overdose/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/drug-overdose/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/drug-overdose/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/drug-overdose/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Drug overdose: the US map the fentanyl era redrew — MortalityIndex" />
+<meta property="og:description" content="State and world maps of overdose mortality. West Virginia 81, DC 72, Tennessee 57, the fentanyl era is visible from space." />
+<meta property="og:url" content="https://mortalityindex.com/drug-overdose/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-drug-overdose.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Drug overdose: the US map the fentanyl era redrew — MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of overdose mortality. West Virginia 81, DC 72, Tennessee 57, the fentanyl era is visible from space." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-drug-overdose.png?v=1" />
+<title>Drug overdose: 105,000 US deaths, the map the fentanyl era redrew — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/drug-overdose/#article",
+      "headline": "Drug overdose: 105,000 US deaths, the map the fentanyl era redrew",
+      "description": "West Virginia leads US states at 81 per 100k overdose deaths. The world map is a global proxy. 105,000 US deaths a year; $915M in research; $8,700 per death.",
+      "image": "https://mortalityindex.com/og/og-drug-overdose.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/drug-overdose/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/drug-overdose/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Drug overdose: 105,000 US deaths, the map the fentanyl era redrew",
+          "item": "https://mortalityindex.com/drug-overdose/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Overdose kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of overdose mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Overdose kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of overdose mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Overdose kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Overdose fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Overdose funding has risen sharply post-2017 but still trails the death curve.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/suicide/" style="--dv-accent:#4F46E5;">
+        <div class="dv-kicker">The other death of despair</div>
+        <div class="dv-title"><strong>Suicide</strong></div>
+        <div class="dv-thesis">Overdose + suicide + alcoholic liver disease form the 'deaths of despair' category. Shared geography, shared cause.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Overdose at ~3% of mortality news coverage, roughly in proportion to deaths, unusually accurate.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "drug_overdose",
+"name": "Drug overdose",
+"shortName": "Overdose",
+"icd": "T36\u2013T50 \u00b7 X40\u2013X44",
+"icdSuffix": "poisoning by drugs",
+"color": [
+"#24100a",
+"#F43F5E"
+],
+"heroH1": "The map the <span class=\"mark\">fentanyl era</span> redrew.",
+"heroLede": "Drug-overdose deaths killed about <strong>105,000 Americans</strong> in 2023. That is more than the peak of the 1988 AIDS death toll, more than Vietnam, every year. The state map looks nothing like it did in 2015 \u2014 synthetic opioids have rewritten geography.",
+"heroSmall": "\"Drug overdose\" on the US side is all drug-poisoning deaths, all intents (ICD-10 T36\u2013T50, X40\u2013X44, X60\u2013X64, X85, Y10\u2013Y14), using CDC WONDER 2022 rates. The world map uses IHME GBD 2023's age-standardized deaths from drug-use disorders \u2014 a narrower definition that's still globally comparable.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "105,007",
+"unit": "~1 every 5 minutes",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$915M",
+"unit": "NIH substance-abuse + HHS",
+"source": "NIH RCDC 2023"
+},
+{
+"label": "US medical spend",
+"value": "$35B",
+"unit": "direct treatment + ER",
+"source": "SAMHSA + NIDA 2023"
+},
+{
+"label": "Research $ per death",
+"value": "$8,700",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "Fentanyl redrew the map",
+"metric": "2015 \u2192 2023",
+"body": "Before 2015, overdose mortality peaked in Appalachia. Today it is national. West Virginia still leads (81 per 100k), but DC (72), Tennessee (57), Louisiana (56), Kentucky (55), and Delaware (54) are all at rates that would have been unimaginable in the 2000s. Nebraska and South Dakota remain under 15 \u2014 geography still matters, but less."
+},
+{
+"title": "The world map is the quietest one",
+"metric": "\u2014",
+"body": "Outside the US, Canada, Australia, parts of Russia, and Estonia, overdose mortality is dramatically lower. That's partly a real effect \u2014 synthetic opioids have not yet saturated most markets \u2014 and partly that death-certificate coding for overdose is inconsistent abroad. Most African, Asian, and Latin American countries report rates under 2 per 100k."
+},
+{
+"title": "Treatment saves lives, slowly",
+"metric": "50%",
+"body": "Medication for opioid-use disorder (methadone, buprenorphine, naltrexone) roughly halves all-cause mortality among people with opioid-use disorder. Roughly one in five who need it receive it. The US has not funded a distribution scale-up that matches the scale of the crisis."
+},
+{
+"title": "Narcan everywhere",
+"metric": "~40%",
+"body": "Over-the-counter naloxone (Narcan) reached pharmacies in 2023. Community distribution reverses perhaps 40% of witnessed overdoses when available. It is one of the highest-leverage public-health interventions of the decade \u2014 and arrived roughly a decade after the fentanyl wave had already reset the map."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Overdose"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

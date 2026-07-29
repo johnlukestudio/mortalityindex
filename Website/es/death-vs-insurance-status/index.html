@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Cobertura de seguro. No tener seguro médico en EE. UU. se asocia con 25 000 a 45 000 muertes en exceso al año. Los estados con expansión de Medicaid muestran mejoras de mortalidad medibles frente a los estados sin expansión." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-insurance-status/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-insurance-status/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-insurance-status/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-insurance-status/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Cobertura de seguro: el costo en mortalidad de no tener seguro médico — MortalityIndex" />
+<meta property="og:description" content="Evidencia cuasiexperimental de IOM 2002, Wilper 2009 y la expansión de Medicaid sobre cobertura médica y muerte." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-insurance-status/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Cobertura de seguro — MortalityIndex" />
+<meta name="twitter:description" content="El costo en mortalidad de no tener seguro médico en EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Cobertura de seguro — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-insurance-status/#article",
+      "headline": "Muerte vs Cobertura de seguro",
+      "description": "Muerte vs Cobertura de seguro. No tener seguro médico en EE. UU. se asocia con 25 000 a 45 000 muertes en exceso al año. Los estados con expansión de Medicaid muestran mejoras de mortalidad medibles frente a los estados sin expansión.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-insurance-status/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-insurance-status/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Cobertura de seguro",
+          "item": "https://mortalityindex.com/es/death-vs-insurance-status/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Cobertura de seguro</div>
+    <h1>Estar sin seguro médico mata a <span class="mark">cerca de 30 000</span> estadounidenses al año.</h1>
+    <p class="lede">El informe de 2002 del Institute of Medicine (IOM) estimó 18 000 muertes en exceso al año entre adultos estadounidenses sin seguro médico.</p>
+    <p class="lede small">
+      Fuentes: IOM «Care Without Coverage: Too Little, Too Late» 2002; Wilper et al., AJPH 2009, «Health Insurance and Mortality in US
+      Adults»; Sommers et al., NEJM 2012, «Mortality and Access to Care among Adults after State Medicaid Expansions»; Miller et al.,
+      QJE 2021, «Medicaid and Mortality: New Evidence from Linked Survey and Administrative Data»; tendencias de cobertura de KFF 2023.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="insStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes anuales en exceso estimadas en EE. UU. por falta de seguro médico</h2>
+      <div class="sub">Estimaciones publicadas por estudio. Todas miden el exceso de mortalidad entre adultos estadounidenses de 18 a 64 años sin seguro médico.</div>
+    </div>
+    <div id="insStudyBars"></div>
+  </div>
+
+  <p class="lede small">El estudio de 2009 de Wilper y coautores en el American Journal of Public Health, con seguimiento de la
+      encuesta NHANES, situó la cifra en cerca de 45 000. El estudio de 2012 de Sommers, Baicker y Epstein en el NEJM, sobre tres
+      expansiones estatales de Medicaid, encontró una caída de 6,1 % en la mortalidad de los condados con expansión frente a los
+      condados de control. Desde la expansión de Medicaid de 2014 bajo la ACA, los estudios cuasiexperimentales encuentran de forma
+      consistente una menor mortalidad por todas las causas en los estados con expansión. La estimación intermedia: no tener
+      seguro médico se asocia con entre 25 000 y 45 000 muertes prevenibles al año en EE. UU.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Estados con expansión de Medicaid frente a estados sin expansión</h2>
+      <div class="sub">Diferencia de mortalidad adulta tras la expansión de Medicaid de la ACA en 2014. Los estados con expansión registraron menor mortalidad por todas las causas.</div>
+    </div>
+    <div id="insStateBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La cobertura médica es una variable de mortalidad, no solo financiera</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">~30 000 muertes en exceso al año</div><div class="ratio">estimación intermedia</div></div>
+        <div class="body">
+          Entre el IOM 2002, Wilper 2009 y el panel de Medicaid y mortalidad de Miller (QJE 2021), la estimación de consenso
+          para las muertes en exceso en EE. UU. asociadas a la falta de seguro médico va de 25 000 a 45 000 adultos al año. Para
+          dar una idea de escala, es del mismo orden de magnitud que el total de muertes por vehículos de motor en EE. UU. o el
+          total de suicidios con arma de fuego en EE. UU.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La expansión de Medicaid redujo la mortalidad</div><div class="ratio">Miller QJE 2021</div></div>
+        <div class="body">
+          El artículo de 2021 de Miller, Johnson y Wherry en el Quarterly Journal of Economics usó registros vinculados de censo,
+          IRS y defunciones para mostrar que la expansión de Medicaid de la ACA redujo la mortalidad adulta por todas las causas
+          en 0,13 puntos porcentuales, con efectos mayores entre los adultos mayores y las personas con enfermedades crónicas.
+          Los autores estiman 19 200 muertes evitadas entre personas de 55 a 64 años entre 2014 y 2017.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Los vacíos de cobertura se concentran en 10 estados</div><div class="ratio">KFF 2023</div></div>
+        <div class="body">
+          Hacia 2024, 10 estados de EE. UU. no habían adoptado la expansión de Medicaid de la ACA. Las tasas de personas sin
+          seguro médico en esos estados son de 2 a 3 veces el promedio de los estados con expansión. La población en el «vacío
+          de cobertura» (adultos por debajo de la línea de pobreza en estados sin expansión que ganan muy poco para calificar a
+          los subsidios del mercado de seguros médicos) es de cerca de 1,5 millones de personas, concentrada en Texas, Florida,
+          Georgia y Mississippi.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El cierre de hospitales sigue a la no expansión</div><div class="ratio">Sheps Center UNC</div></div>
+        <div class="body">
+          Los cierres de hospitales rurales desde 2010 se han concentrado en los estados sin expansión de Medicaid. El Sheps
+          Center de la UNC reporta que el 75 % de los hospitales rurales cerrados desde 2013 están en estados sin expansión. El
+          cierre de un hospital es un factor de riesgo independiente para la mortalidad local, en particular para afecciones
+          sensibles al tiempo como el infarto, el derrame cerebral y los traumatismos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:insurance-status");
+renderFooter();
+renderLateralNav("lateralNav", "insurance-status");
+
+const insStats = [
+  { label: "Estimación IOM 2002",              value: "18,000",   unit: "muertes en exceso anuales en EE. UU.", source: "IOM 2002" },
+  { label: "Estimación Wilper 2009",           value: "44,800",   unit: "muertes en exceso anuales en EE. UU.", source: "AJPH 2009" },
+  { label: "Efecto de la expansión de Medicaid", value: "0.13 pp", unit: "menor mortalidad por todas las causas", source: "Miller QJE 2021" },
+  { label: "Estados sin expansión",            value: "10",       unit: "a partir de 2024",                     source: "KFF" }
+];
+
+(function(){
+  const host = document.getElementById("insStats");
+  host.innerHTML = "";
+  insStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Published estimates of US excess deaths from uninsurance, annual.
+const insStudies = [
+  { name: "Wilper et al (AJPH 2009)",           deaths: 44800, color: "#7F1D1D" },
+  { name: "Dor et al (Urban Institute 2008)",    deaths: 35327, color: "#B91C1C" },
+  { name: "Woolhandler / Himmelstein 2017",      deaths: 29000, color: "#DC2626" },
+  { name: "IOM Care Without Coverage 2002",      deaths: 18000, color: "#EF4444" },
+  { name: "KFF / Commonwealth synthesis 2020",   deaths: 26000, color: "#F59E0B" }
+];
+
+// Mortality gap after 2014 Medicaid expansion. Annual all-cause deaths per 100k adults 20-64.
+const insStates = [
+  { name: "Estados con expansión, promedio 2014-2017",   rate: 320, color: "#065F46" },
+  { name: "Estados sin expansión, 2014-2017",             rate: 362, color: "#DC2626" },
+  { name: "Cohorte de 55 a 64 años, con expansión",       rate: 740, color: "#059669" },
+  { name: "Cohorte de 55 a 64 años, sin expansión",       rate: 846, color: "#B91C1C" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => (b.deaths ?? b.rate) - (a.deaths ?? a.rate));
+  const max = d3.max(sorted, d => d.deaths ?? d.rate);
+  sorted.forEach(d => {
+    const val = d.deaths ?? d.rate;
+    const width = 5 + (val / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(val)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(val)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("insStudyBars", insStudies, v => d3.format(",")(v), "muertes anuales en EE. UU.");
+renderBarList("insStateBars", insStates,  v => d3.format(",")(v), "por 100 000 adultos de 20 a 64 años");
+</script>
+
+</body>
+</html>

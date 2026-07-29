@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Why MortalityIndex exists. We are afraid of the wrong things, and it has a body count. Every cause of death, measured three ways: by research funding, by lives taken, by news coverage. Every figure cited. CDC, WHO, IHME, NIH, NCHS." />
+<link rel="canonical" href="https://mortalityindex.com/about/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/about/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/about/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/about/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="The Manifesto — MortalityIndex" />
+<meta property="og:description" content="We are afraid of the wrong things, and it has a body count. Why MortalityIndex exists, and how it counts." />
+<meta property="og:url" content="https://mortalityindex.com/about/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-about.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Manifesto — MortalityIndex" />
+<meta name="twitter:description" content="We are afraid of the wrong things, and it has a body count." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-about.png?v=1" />
+<title>The Manifesto — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  /* ---- Manifesto (editorial long-form) ---- */
+  .manifesto { max-width: 1180px; }
+  .m-hero { padding: 20px 0 8px; }
+  .m-kicker {
+    font-family: var(--grotesque);
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium); margin-bottom: 26px;
+    display: inline-flex; align-items: center;
+  }
+  .m-kicker::before {
+    content: ""; display: inline-block; width: 28px; height: 1px;
+    background: var(--accent); margin-right: 12px;
+  }
+  .m-hero h1 {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(40px, 6.4vw, 92px); line-height: 1.0;
+    letter-spacing: -0.03em; color: var(--ink);
+    margin: 0; max-width: 15ch;
+  }
+  .m-hero h1 .mark { color: var(--accent); }
+
+  .m-body { max-width: 680px; margin: 64px 0 0; }
+  .m-body p {
+    font-family: var(--grotesque);
+    font-size: 19px; line-height: 1.72; color: var(--ink-soft);
+    margin: 0 0 26px;
+  }
+  .m-body p strong { color: var(--ink); font-weight: 600; }
+  .m-body p.lead::first-letter {
+    font-family: var(--display); font-weight: 600; color: var(--accent);
+    font-size: 82px; line-height: 0.72; float: left; margin: 10px 14px 0 0;
+  }
+  .m-section-label {
+    font-family: var(--grotesque);
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 700;
+    color: var(--muted); margin: 48px 0 18px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  }
+
+  .m-quote {
+    font-family: var(--display); font-weight: 500;
+    font-size: clamp(26px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 52px 0; padding-left: 26px;
+    border-left: 2px solid var(--accent);
+    max-width: 940px;
+  }
+  .m-quote .em { color: var(--accent); }
+
+  .m-figures {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+    margin: 48px 0; max-width: 940px;
+  }
+  .m-fig { background: var(--paper); padding: 26px 24px; }
+  .m-fig .n {
+    font-family: var(--display); font-weight: 700; letter-spacing: -0.025em;
+    font-size: clamp(30px, 3.4vw, 48px); color: var(--accent); line-height: 1;
+    font-feature-settings: "tnum" 1;
+  }
+  .m-fig .l { color: var(--ink); font-size: 13px; font-weight: 600; margin-top: 12px; }
+  .m-fig .s { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 3px; }
+  @media (max-width: 720px) { .m-figures { grid-template-columns: 1fr; } }
+
+  .m-sign {
+    max-width: 680px; margin: 64px 0 0; padding-top: 34px;
+    border-top: 1px solid var(--line);
+  }
+  .m-sign .closer {
+    font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
+    font-size: clamp(24px, 3vw, 38px); line-height: 1.1; color: var(--ink);
+    margin: 0 0 32px; max-width: 16ch;
+  }
+  .m-byline {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--grotesque); font-size: 14px; color: var(--ink-medium);
+    margin-bottom: 32px;
+  }
+  .m-byline a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .m-byline a:hover { color: var(--accent); }
+  .m-byline svg { height: 20px; width: auto; }
+  .m-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: var(--grotesque); font-size: 13px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+    padding: 12px 0; border-bottom: 1px solid var(--accent);
+    transition: gap 0.18s, color 0.18s;
+  }
+  .m-cta:hover { gap: 18px; color: var(--accent-hover); border-color: var(--accent-hover); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s, transform 0.8s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/about/#article",
+      "headline": "The Manifesto",
+      "description": "Why MortalityIndex exists. We are afraid of the wrong things, and it has a body count. Every cause of death, measured three ways: by research funding, by lives taken, by news coverage. Every figure cited. CDC, WHO, IHME, NIH, NCHS.",
+      "image": "https://mortalityindex.com/og/og-about.png",
+      "inLanguage": "en",
+      "datePublished": "2026-07-14",
+      "dateModified": "2026-07-14",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/about/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/about/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "The Manifesto",
+          "item": "https://mortalityindex.com/about/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav" role="navigation" aria-label="Primary"></nav>
+
+<main class="wrap manifesto" id="main">
+
+  <header class="m-hero">
+    <div class="m-kicker">The manifesto</div>
+    <h1>We are afraid of the wrong things. It has a <span class="mark">body count</span>.</h1>
+  </header>
+
+  <article class="m-body">
+    <p class="lead reveal">
+      Every year, sixty-two million people die. Two every second. The list of what actually
+      ends them barely changes: heart disease, cancer, stroke, the slow and the ordinary.
+      It is not a mystery. It is measured, counted, and published every year. And almost
+      none of it reaches you.
+    </p>
+
+    <p class="reveal">
+      The news is built to do the opposite. It runs on what is rare, because rare is what makes
+      a story: the plane that fell, the shark, the attacker who struck. Coverage flows toward the
+      exception. Death flows toward the rule. So the picture in your head, the one assembled from
+      headlines, looks almost nothing like the one in the mortality tables.
+    </p>
+
+    <blockquote class="m-quote reveal">Coverage flows toward the exception. Death flows toward the rule.</blockquote>
+
+    <p class="reveal">
+      That gap is not harmless. We fund what frightens us and starve what kills us. Terrorism,
+      which took <strong>sixteen</strong> American lives in 2023, commands roughly a third of all
+      cause-of-death coverage. Heart disease, which ends nearly <strong>one in three</strong> of us,
+      gets about two and a half percent. The money, the attention, the fear: pointed, again and
+      again, at the wrong targets.
+    </p>
+
+    <div class="m-section-label reveal">What this is</div>
+
+    <p class="reveal">
+      MortalityIndex is that gap, drawn out page by page. Every major cause of death, measured
+      three ways: by the <strong>research dollars</strong> it receives, by the <strong>lives</strong>
+      it takes, and by the <strong>coverage</strong> it commands. Where those three line up, the
+      story is honest. Where they diverge, it is not. There are eighty pages here. Each one is a
+      single, specific mismatch, drawn with real data.
+    </p>
+
+    <div class="m-figures reveal">
+      <div class="m-fig"><div class="n">62M</div><div class="l">Deaths per year, globally.</div><div class="s">Two every second. UN WPP 2024.</div></div>
+      <div class="m-fig"><div class="n">80+</div><div class="l">Pages of analysis.</div><div class="s">One mismatch each, fully cited.</div></div>
+      <div class="m-fig"><div class="n">100%</div><div class="l">Cited.</div><div class="s">Every figure traceable to its source.</div></div>
+    </div>
+
+    <div class="m-section-label reveal">How it counts</div>
+
+    <p class="reveal">
+      The numbers come from CDC WONDER, the WHO Mortality Database, NCHS, NIH, IHME, and the
+      World Bank. Nothing is synthesized to make a chart land harder. Nothing is rounded for effect.
+      Every figure is traceable to its source, and every source is named on the page.
+    </p>
+
+    <blockquote class="m-quote reveal">If a number is not <span class="em">cited</span>, it is not here.</blockquote>
+
+    <p class="reveal">
+      This is not neutral, and it does not pretend to be. Fearing the wrong things shapes budgets,
+      votes, laws, and lives. A country that spends its attention on the spectacular and its silence
+      on the ordinary will keep dying of the ordinary. Counting honestly is the first step toward
+      choosing better.
+    </p>
+  </article>
+
+  <div class="m-sign">
+    <p class="closer reveal">Because fearing the wrong things has a body count too.</p>
+    <div class="m-byline reveal">
+      Built by
+      <a href="https://johnluke.com" target="_blank" rel="noopener" aria-label="John Luke Studio">
+        <svg viewBox="0 0 53 53" fill="none" aria-hidden="true">
+          <path d="M29.0752 7.51074H34.3993V44.4133H29.0752V7.51074Z" fill="currentColor"/>
+          <path d="M18.2969 7.51074H23.621V44.4133H18.2969V7.51074Z" fill="currentColor"/>
+          <path d="M45.1791 44.4124H39.8555V33.0596H45.1791V44.4124Z" fill="currentColor"/>
+          <path d="M12.8344 44.4124H7.51074V33.0596H12.8344V44.4124Z" fill="currentColor"/>
+        </svg>
+        John Luke
+      </a>
+    </div>
+    <a class="m-cta reveal" href="/funding-deaths-news/">Start with the numbers &rarr;</a>
+  </div>
+
+</main>
+
+<footer id="sitefooter"></footer>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+  if (typeof renderNav === "function") renderNav("about");
+  if (typeof renderFooter === "function") renderFooter();
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>

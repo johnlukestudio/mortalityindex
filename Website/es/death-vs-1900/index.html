@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs 1900. Las 10 principales causas de muerte en EE. UU. en 1900 eran infecciosas: neumonía, tuberculosis, diarrea. En 2024: enfermedades del corazón, cáncer, sobredosis. La esperanza de vida subió de 47 a 78 años." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-1900/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-1900/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-1900/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-1900/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs 1900: una reclasificación total — MortalityIndex" />
+<meta property="og:description" content="Las principales causas de muerte en EE. UU., 1900 vs 2024. Las enfermedades infecciosas fueron reemplazadas por las crónicas." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-1900/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs 1900 — MortalityIndex" />
+<meta name="twitter:description" content="Causas de muerte en EE. UU., 1900 vs 2024." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs 1900 — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-1900/#article",
+      "headline": "Muerte vs 1900",
+      "description": "Muerte vs 1900. Las 10 principales causas de muerte en EE. UU. en 1900 eran infecciosas: neumonía, tuberculosis, diarrea. En 2024: enfermedades del corazón, cáncer, sobredosis. La esperanza de vida subió de 47 a 78 años.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-1900/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-1900/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs 1900",
+          "item": "https://mortalityindex.com/es/death-vs-1900/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · 1900 vs hoy</div>
+    <h1>En 1900, los estadounidenses morían de <span class="mark">infecciones.</span> Hoy mueren de enfermedades crónicas.</h1>
+    <p class="lede">Las tres principales causas de muerte en EE. UU. en 1900 fueron neumonía/influenza, tuberculosis e infecciones gastrointestinales.</p>
+    <p class="lede small">
+      Fuentes: CDC MMWR Achievements in Public Health 1900-1999, Linder &amp; Grove Vital Statistics Rates 1900-1940 US Public Health
+      Service 1943, CDC NCHS National Vital Statistics Report 2024, McKeown «The Modern Rise of Population» 1976, Cutler, Deaton y
+      Lleras-Muney «The Determinants of Mortality» JEP 2006. Las tasas son por 100 000 habitantes.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="yearStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Las 10 principales causas de muerte en EE. UU., 1900</h2>
+      <div class="sub">Tasa bruta de mortalidad por 100 000 habitantes, 1900. Dominan las causas infecciosas.</div>
+    </div>
+    <div id="d1900Bars"></div>
+  </div>
+
+  <p class="lede small">Juntas mataron a unos 580 estadounidenses por cada 100 000. En 2024, las tres principales son enfermedades del corazón, cáncer y
+      sobredosis de drogas. La esperanza de vida al nacer en EE. UU. subió de 47 años en 1900 a 78 en 2024. La ganancia no viene sobre todo de la
+      medicina: el agua potable, el alcantarillado, la refrigeración y la inocuidad alimentaria explican, juntos, la mayor parte de la ganancia de
+      esperanza de vida del siglo XX, según la tesis de McKeown y los estudios posteriores de demografía histórica.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Las 10 principales causas de muerte en EE. UU., 2024</h2>
+      <div class="sub">Tasa bruta de mortalidad por 100 000 habitantes, NCHS 2024. Dominan las causas crónicas y autoinfligidas.</div>
+    </div>
+    <div id="d2024Bars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Avance y retroceso, lado a lado</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">La TB cayó 99%</div><div class="ratio">194 a ~0.2 por 100k</div></div>
+        <div class="body">
+          La mortalidad bruta por tuberculosis cayó de unos 194 por 100 000 en 1900 a 0,2 por 100 000 en 2023: una reducción de más del 99 %.
+          La mayor parte del descenso ocurrió antes de los antibióticos; la mejora en nutrición, vivienda y condiciones laborales hizo el trabajo
+          pesado. La estreptomicina (1944) y la terapia multidroga moderna cerraron la brecha final.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La mortalidad infantil cayó 30×</div><div class="ratio">~165 a 5.6 por 1,000</div></div>
+        <div class="body">
+          La mortalidad infantil en EE. UU. cayó de unos 165 por 1000 nacidos vivos en 1900 a 5,6 en 2023. Esa reducción de 30 veces es el motor
+          individual más grande de la ganancia de 31 años en esperanza de vida. El agua potable, la pasteurización, el apoyo a la lactancia, las
+          vacunas, los cuidados intensivos neonatales y la terapia con surfactante para bebés prematuros contribuyeron todos.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Enfermedades del corazón: una categoría casi nueva</div><div class="ratio">12% a 20% de las muertes</div></div>
+        <div class="body">
+          Las enfermedades del corazón no estaban entre las tres primeras causas en 1900; no se registraban de forma sistemática como categoría
+          CIE. Hacia la década de 1950 ya eran la principal causa de muerte. No porque se hubieran inventado de la nada, sino porque la población
+          vivía lo suficiente para desarrollarlas, y porque la capacidad diagnóstica por fin alcanzó a la biología real.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La sobredosis entró al top 10</div><div class="ratio">después de 2000</div></div>
+        <div class="body">
+          La sobredosis de drogas no era una causa registrable en las estadísticas vitales de EE. UU. en 1900. Entró por primera vez a las 10
+          principales causas de muerte del país a comienzos de la década de 2010 y se ha mantenido ahí desde entonces. Con unas 107 000 muertes en
+          2023, es la principal causa de muerte entre los estadounidenses de 18 a 45 años y uno de los motores centrales de la caída de la
+          esperanza de vida en EE. UU. entre 2015 y 2022.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:1900");
+renderFooter();
+renderLateralNav("lateralNav", "1900");
+
+const yearStats = [
+  { label: "Esperanza de vida en EE. UU., 1900", value: "47 años", unit: "al nacer",                source: "NCHS" },
+  { label: "Esperanza de vida en EE. UU., 2024", value: "78 años", unit: "al nacer",                source: "NCHS" },
+  { label: "Mortalidad infantil, 1900",          value: "~165",    unit: "por 1000 nacidos vivos",   source: "Linder & Grove" },
+  { label: "Mortalidad infantil, 2023",          value: "5.6",     unit: "por 1000 nacidos vivos",   source: "NCHS" }
+];
+
+(function(){
+  const host = document.getElementById("yearStats");
+  host.innerHTML = "";
+  yearStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+// Top causes US 1900, per 100k. Linder & Grove 1943, CDC MMWR 1999.
+const d1900 = [
+  { name: "Neumonía / influenza",           rate: 202.2, color: "#7F1D1D" },
+  { name: "Tuberculosis (todas las formas)", rate: 194.4, color: "#991B1B" },
+  { name: "Diarrea / enteritis",            rate: 142.7, color: "#B91C1C" },
+  { name: "Enfermedades del corazón",       rate: 137.4, color: "#DC2626" },
+  { name: "Derrame cerebral",               rate: 106.9, color: "#EF4444" },
+  { name: "Nefritis (renal)",               rate:  81.0, color: "#F59E0B" },
+  { name: "Accidentes (todos)",             rate:  72.3, color: "#A16207" },
+  { name: "Cáncer / neoplasias malignas",   rate:  64.0, color: "#7C3AED" },
+  { name: "Senilidad (mal definida)",       rate:  50.2, color: "#0891B2" },
+  { name: "Difteria",                       rate:  40.3, color: "#1E40AF" }
+];
+
+// Top causes US 2024 (provisional NCHS), per 100k.
+const d2024 = [
+  { name: "Enfermedades del corazón",              rate: 210.1, color: "#7F1D1D" },
+  { name: "Cáncer (todas las neoplasias malignas)", rate: 173.0, color: "#991B1B" },
+  { name: "Sobredosis / intoxicación por drogas",   rate:  32.3, color: "#B91C1C" },
+  { name: "Accidentes (no relacionados con drogas)", rate:  48.5, color: "#DC2626" },
+  { name: "Derrame cerebral",                       rate:  47.6, color: "#EF4444" },
+  { name: "EPOC / vías resp. bajas",                rate:  42.6, color: "#F59E0B" },
+  { name: "Enfermedad de Alzhéimer",                rate:  35.7, color: "#A16207" },
+  { name: "Diabetes",                               rate:  29.8, color: "#7C3AED" },
+  { name: "Enfermedad renal",                       rate:  16.8, color: "#0891B2" },
+  { name: "Suicidio",                               rate:  14.2, color: "#1E40AF" }
+];
+
+function renderBarList(containerId, items) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.rate - a.rate);
+  const max = d3.max(sorted, d => d.rate);
+  sorted.forEach(d => {
+    const width = 5 + (d.rate / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.rate.toFixed(1)} por 100 000</span>
+        </div>
+      </div>
+      <div class="score">${d.rate.toFixed(1)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("d1900Bars", d1900);
+renderBarList("d2024Bars", d2024);
+</script>
+
+</body>
+</html>

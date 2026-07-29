@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Código postal. En Chicago, vecindarios a 9 millas de distancia difieren en 30 años de esperanza de vida. Nueva York, 11 años. Nueva Orleans, 25 años. Una parada de metro puede ser una década de vida." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-zip/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-zip/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-zip/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-zip/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Código postal: una parada de metro puede ser una década de vida — MortalityIndex" />
+<meta property="og:description" content="Brechas de esperanza de vida en grandes ciudades de EE. UU., a nivel de código postal y sector censal. RWJF, VCU Center on Society and Health." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-zip/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Código postal — MortalityIndex" />
+<meta name="twitter:description" content="Brechas de esperanza de vida dentro de una misma ciudad de EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Código postal — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-zip/#article",
+      "headline": "Muerte vs Código postal",
+      "description": "Muerte vs Código postal. En Chicago, vecindarios a 9 millas de distancia difieren en 30 años de esperanza de vida. Nueva York, 11 años. Nueva Orleans, 25 años. Una parada de metro puede ser una década de vida.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-zip/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-zip/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Código postal",
+          "item": "https://mortalityindex.com/es/death-vs-zip/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Código postal</div>
+    <h1>Un <span class="mark">viaje de 9 minutos</span> puede ser una brecha de 30 años.</h1>
+    <p class="lede">En Chicago, la esperanza de vida en Streeterville (60611) es de unos 90 años.</p>
+    <p class="lede small">
+      Fuentes: NYU School of Medicine City Health Dashboard, serie «Life Expectancy by Neighborhood» de la RWJF Robert Wood Johnson
+      Foundation, mapeo del VCU Center on Society and Health, NCHS US Small-Area Life Expectancy Estimates Project (USALEEP) 2010-2015.
+      Los valores de abajo son estimaciones centrales redondeadas a nivel de código postal o sector censal, tomadas de las fuentes publicadas.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Brechas de esperanza de vida por código postal en grandes ciudades</h2>
+      <div class="sub">Vecindarios con la esperanza de vida más alta y más baja en las principales áreas metropolitanas de EE. UU. Millas de distancia, años de diferencia.</div>
+    </div>
+    <div id="zipBars"></div>
+  </div>
+
+  <p class="lede small">En Englewood (60621), nueve millas al sur por la línea roja,
+      es de unos 60. Esa es una brecha de 30 años entre dos códigos postales de la misma ciudad, bajo el mismo alcalde, financiados con
+      los mismos impuestos estatales. Brechas similares atraviesan todas las grandes áreas metropolitanas de EE. UU. Nueva Orleans
+      registra una brecha de 25 años por código postal, Washington D. C. 25 años, Baltimore 20 años, Nueva York 11 años. El patrón
+      aparece incluso a escala de sector censal, del orden de un solo vecindario.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">La misma ciudad, países distintos</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Línea roja de Chicago, 30 años</div><div class="ratio">Streeterville vs Englewood</div></div>
+        <div class="body">
+          Viaja en la línea roja de Chicago desde Chicago/State hacia el sur durante 30 minutos y pasarás por vecindarios cuya esperanza
+          de vida abarca 30 años. El promedio de 90 años de Streeterville está al nivel de Japón. El promedio de 60 años de Englewood es
+          menor que la esperanza de vida nacional de Afganistán. Los vecindarios están a 9 millas de distancia, sobre la misma línea de tren.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Metro de Nueva York: brecha de 11 años</div><div class="ratio">Murray Hill vs Brownsville</div></div>
+        <div class="body">
+          La esperanza de vida de Murray Hill es de unos 86 años; la de Brownsville, unos 75. Ambos barrios están en Brooklyn o en el
+          Manhattan colindante. La brecha de 11 años es menor que la de Chicago, pero sigue siendo mayor que la brecha entre EE. UU. y
+          Cuba. En los datos agregados, la estación de metro predice mejor la edad de muerte que el estatus de fumador.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La mezcla de factores a escala local</div><div class="ratio">ingreso, contaminación, vigilancia policial, humo</div></div>
+        <div class="body">
+          La literatura de la RWJF y el VCU converge en un pequeño conjunto de factores: ingreso, estabilidad de la vivienda, exposición
+          a la violencia, exposición a la contaminación del aire, acceso a atención primaria y entorno alimentario. Ninguno por sí solo
+          explica la mayoría. El conjunto explica cerca del 75 % de la varianza de esperanza de vida a nivel de código postal.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La movilidad no la borra</div><div class="ratio">persistencia a largo plazo</div></div>
+        <div class="body">
+          La esperanza de vida por código postal persiste a través de las décadas. Los vecindarios que ocupaban los últimos lugares en
+          1990 siguen ahí en 2020. La gentrificación cambia quién vive en el lugar; no cambia automáticamente la tasa de mortalidad de
+          los residentes de siempre, que a menudo mantienen el patrón de mortalidad del vecindario antiguo incluso después del cambio
+          demográfico.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:zip");
+renderFooter();
+renderLateralNav("lateralNav", "zip");
+
+// Representative big-city ZIP / tract life expectancy gaps.
+// Source: RWJF City Life Expectancy, NYU City Health Dashboard, USALEEP 2010-2015.
+const cities = [
+  { city: "Chicago",         hi: 90, hiName: "Streeterville (60611)",   lo: 60, loName: "Englewood (60621)",        miles: 9,   color: "#DC2626" },
+  { city: "Nueva Orleans",   hi: 80, hiName: "Navarre (70124)",         lo: 55, loName: "Iberville (70113)",         miles: 3,   color: "#B91C1C" },
+  { city: "Washington D. C.",hi: 89, hiName: "Georgetown (20007)",      lo: 64, loName: "Anacostia (20020)",         miles: 6,   color: "#EF4444" },
+  { city: "Baltimore",       hi: 84, hiName: "Roland Park (21210)",     lo: 65, loName: "Downtown (21202)",          miles: 5,   color: "#F59E0B" },
+  { city: "St. Louis",       hi: 82, hiName: "Central West End",         lo: 67, loName: "North City",                miles: 5,   color: "#7C3AED" },
+  { city: "Filadelfia",      hi: 87, hiName: "Society Hill (19106)",    lo: 68, loName: "Strawberry Mansion (19132)",miles: 5,   color: "#0891B2" },
+  { city: "Cleveland",       hi: 88, hiName: "Lakewood",                 lo: 64, loName: "Hough",                     miles: 6,   color: "#059669" },
+  { city: "Atlanta",         hi: 84, hiName: "Buckhead (30327)",         lo: 68, loName: "Bankhead (30318)",          miles: 7,   color: "#DB2777" },
+  { city: "Los Ángeles",     hi: 90, hiName: "Beverly Hills (90210)",   lo: 77, loName: "Watts (90002)",             miles: 15,  color: "#1E40AF" },
+  { city: "Nueva York",      hi: 86, hiName: "Murray Hill (10016)",     lo: 75, loName: "Brownsville (11212)",       miles: 8,   color: "#0EA5E9" }
+];
+
+function renderZipBars() {
+  const container = document.getElementById("zipBars");
+  container.innerHTML = "";
+  const sorted = [...cities].sort((a, b) => (b.hi - b.lo) - (a.hi - a.lo));
+  const maxGap = d3.max(sorted, d => d.hi - d.lo);
+  sorted.forEach(d => {
+    const gap = d.hi - d.lo;
+    const width = 5 + (gap / maxGap) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.city}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.hiName} (${d.hi}) vs ${d.loName} (${d.lo}), a ${d.miles} millas</span>
+        </div>
+      </div>
+      <div class="score">${gap} años</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderZipBars();
+</script>
+
+</body>
+</html>

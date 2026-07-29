@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Subtipos de enfermedades del corazón. 695 547 muertes por enfermedades del corazón en EE. UU. en 2022, desglosadas en isquémica, hipertensiva, insuficiencia cardíaca, miocardiopatía, arritmia y derrame cerebral. CDC WONDER ICD-10." />
+<link rel="canonical" href="https://mortalityindex.com/es/heart-disease-subtypes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/heart-disease-subtypes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/heart-disease-subtypes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/heart-disease-subtypes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Las 695 000 muertes por el corazón, abiertas en canal — MortalityIndex" />
+<meta property="og:description" content="Las enfermedades del corazón no son una sola enfermedad. Dentro del principal asesino de EE. UU., subtipo por subtipo." />
+<meta property="og:url" content="https://mortalityindex.com/es/heart-disease-subtypes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Subtipos de enfermedades del corazón — MortalityIndex" />
+<meta name="twitter:description" content="Dentro de las 695k muertes por enfermedades del corazón en EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Subtipos de enfermedades del corazón — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/heart-disease-subtypes/#article",
+      "headline": "Subtipos de enfermedades del corazón",
+      "description": "Subtipos de enfermedades del corazón. 695 547 muertes por enfermedades del corazón en EE. UU. en 2022, desglosadas en isquémica, hipertensiva, insuficiencia cardíaca, miocardiopatía, arritmia y derrame cerebral. CDC WONDER ICD-10.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/heart-disease-subtypes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/heart-disease-subtypes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Subtipos de enfermedades del corazón",
+          "item": "https://mortalityindex.com/es/heart-disease-subtypes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Enfermedades del corazón por subtipo</div>
+    <h1>Las <span class="mark">695 000</span> muertes por el corazón, abiertas en canal.</h1>
+    <p class="lede">Las enfermedades del corazón son el principal asesino de EE. UU., reducidas a una sola línea en una tabla.</p>
+    <p class="lede small">
+      Fuentes: CDC WONDER Multiple Cause of Death 2022, agrupaciones ICD-10 de causa subyacente I20-I25 (isquémica), I11/I13 (hipertensiva),
+      I50 (insuficiencia cardíaca), I42 (miocardiopatía), I44-I49 (arritmia y trastornos de conducción), I60-I69 (cerebrovascular / derrame cerebral). AHA
+      Heart Disease and Stroke Statistics 2024 Update.
+    </p>
+  </header>
+
+  <div class="dx-stats" id="hdStats"></div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Muertes en EE. UU. por subtipo de enfermedad del corazón, 2022</h2>
+      <div class="sub">Causa subyacente, CDC WONDER, agrupaciones ICD-10. El derrame cerebral se muestra por separado.</div>
+    </div>
+    <div id="hdBars"></div>
+  </div>
+
+  <p class="lede small">Dentro de esa línea hay cinco enfermedades distintas, con cinco
+      perfiles de riesgo, historias de prevención y regímenes de tratamiento diferentes. La cardiopatía isquémica (enfermedad coronaria e
+      infartos) representa más de la mitad del total. La cardiopatía hipertensiva, la insuficiencia cardíaca, la miocardiopatía y la
+      arritmia conforman el resto. El derrame cerebral se registra por separado en la lista de causas principales del CDC, pero comparte
+      la mayoría de los mismos factores de riesgo y se muestra abajo para comparar.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Un solo grupo, cinco enfermedades</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">La isquémica es más de la mitad</div><div class="ratio">~54 % de las muertes cardíacas</div></div>
+        <div class="body">
+          La cardiopatía isquémica, el paraguas que cubre la enfermedad coronaria, la angina estable y el infarto agudo de miocardio, mata
+          a cerca de 375 000 estadounidenses al año. La tasa de mortalidad isquémica ajustada por edad en EE. UU. ha caído cerca de dos
+          tercios desde 1970, impulsada por la reducción del tabaquismo, las estatinas y las mejoras en la revascularización aguda. Sigue
+          siendo la causa individual de muerte más grande dentro del grupo de enfermedades del corazón.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">La insuficiencia cardíaca va en aumento</div><div class="ratio">~85k muertes, en aumento</div></div>
+        <div class="body">
+          La insuficiencia cardíaca (ICD-10 I50) es un síndrome en etapa terminal, no una sola enfermedad. Cerca de 6,7 millones de adultos
+          estadounidenses tienen el diagnóstico. Su número de muertes ha subido a medida que más pacientes sobreviven a eventos agudos y
+          viven más tiempo con disfunción cardíaca crónica. La mortalidad a cinco años tras un diagnóstico de insuficiencia cardíaca todavía
+          ronda el 50 %, comparable a la de muchos cánceres.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Muerte cardíaca súbita</div><div class="ratio">~300k al año, AHA</div></div>
+        <div class="body">
+          La muerte cardíaca súbita (MCS), un paro por arritmia ventricular sin aviso previo, la AHA la estima en cerca de 300 000 a
+          450 000 eventos al año en EE. UU. Los casos de MCS se distribuyen entre subtipos isquémicos y no isquémicos en lugar de
+          concentrarse en una sola línea del ICD-10, así que la fila de «arritmia» de abajo subestima la verdadera incidencia poblacional
+          de la falla eléctrica fatal.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El derrame cerebral: ~163k aparte</div><div class="ratio">grupo aparte del CDC</div></div>
+        <div class="body">
+          El CDC registra la enfermedad cerebrovascular (ICD-10 I60-I69) por separado de las «enfermedades del corazón» en su lista de
+          causas principales. Esa decisión contable importa: el derrame cerebral es la quinta causa de muerte de EE. UU. tal como se
+          registra, pero combinado con las enfermedades del corazón, el total cardiovascular supera las 858 000 muertes en EE. UU., más
+          que el cáncer y los accidentes juntos. La mayor parte del derrame cerebral comparte sus factores de riesgo con la cardiopatía
+          isquémica.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:heart-subtypes");
+renderFooter();
+
+const hdStats = [
+  { label: "Muertes totales por enfermedades del corazón en EE. UU.",  value: "695,547",  unit: "2022, CDC WONDER",                 source: "CDC 2022" },
+  { label: "Proporción isquémica",                                     value: "54%",      unit: "del total de enfermedades del corazón", source: "I20-I25" },
+  { label: "Muertes cerebrovasculares en EE. UU.",                     value: "162,890",  unit: "derrame cerebral, registrado aparte",   source: "I60-I69" },
+  { label: "Total combinado de ECV",                                   value: "858,000",  unit: "corazón + derrame, EE. UU. 2022",       source: "AHA 2024" }
+];
+
+(function(){
+  const host = document.getElementById("hdStats");
+  host.innerHTML = "";
+  hdStats.forEach(s => {
+    const el = document.createElement("div");
+    el.className = "dx-stat";
+    el.innerHTML = `
+      <div class="dx-stat-val">${s.value}</div>
+      <div class="dx-stat-label">${s.label}</div>
+      <div class="dx-stat-unit">${s.unit}</div>
+      <div class="dx-stat-source">${s.source}</div>
+    `;
+    host.appendChild(el);
+  });
+})();
+
+const hdSubtypes = [
+  { name: "Cardiopatía isquémica (I20-I25)",              deaths: 375000, color: "#B91C1C", note: "enfermedad coronaria, infarto, angina" },
+  { name: "Derrame cerebral / cerebrovascular (I60-I69)", deaths: 162890, color: "#7F1D1D", note: "registrado aparte por el CDC, se muestra para comparar" },
+  { name: "Cardiopatía hipertensiva (I11/I13)",           deaths: 95000,  color: "#DC2626", note: "daño cardíaco por hipertensión de largo plazo" },
+  { name: "Insuficiencia cardíaca (I50)",                 deaths: 85000,  color: "#EF4444", note: "disfunción terminal de bombeo" },
+  { name: "Miocardiopatía (I42)",                         deaths: 41000,  color: "#F59E0B", note: "subgrupo de enfermedad muscular" },
+  { name: "Arritmia y trastornos de conducción (I44-I49)", deaths: 35000, color: "#F97316", note: "subestimación frente a la verdadera incidencia de MCS" },
+  { name: "Otras enfermedades del corazón (I30-I41, I51)", deaths: 70000, color: "#FBBF24", note: "valvular, pericárdica, residual" }
+];
+
+function renderBarList(containerId, items, formatter, suffix) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  const sorted = [...items].sort((a, b) => b.deaths - a.deaths);
+  const max = d3.max(sorted, d => d.deaths);
+  sorted.forEach(d => {
+    const width = 5 + (d.deaths / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${formatter(d.deaths)} ${suffix}</span>
+        </div>
+      </div>
+      <div class="score">${formatter(d.deaths)}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBarList("hdBars", hdSubtypes, v => d3.format(",")(v), "muertes en EE. UU. 2022");
+</script>
+
+</body>
+</html>

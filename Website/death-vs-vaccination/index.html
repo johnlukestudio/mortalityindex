@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Does more vaccination mean longer life? The US routine childhood schedule grew from 4 vaccines in 1950 to 19 today. Under-5 mortality fell 87% over the same window. US measles cases collapsed 99.96% after the 1963 vaccine." />
+<link rel="canonical" href="https://mortalityindex.com/death-vs-vaccination/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-vaccination/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-vaccination/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-vaccination/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19 — MortalityIndex" />
+<meta property="og:description" content="4 vaccines in 1950. 19 today. Under-5 mortality fell 87% over the same period. A real-data look at what vaccines moved, and what they didn't." />
+<meta property="og:url" content="https://mortalityindex.com/death-vs-vaccination/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19 — MortalityIndex" />
+<meta name="twitter:description" content="4 vaccines in 1950. 19 today. Under-5 mortality fell 87% over the same period. A real-data look at what vaccines moved, and what they didn't." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19 — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<style>
+  .v-chart-wrap {
+    background: #E4DED2; border: 1px solid #E4DED2;
+    border-radius: 10px; padding: 12px 6px 8px;
+    margin-top: 8px;
+  }
+  .v-chart-wrap svg { display: block; width: 100%; }
+  .v-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .v-chart-wrap .axis path,
+  .v-chart-wrap .axis line { stroke: #E4DED2; }
+  .v-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
+  .v-chart-wrap .grid path { stroke: transparent; }
+  .v-chart-wrap .event-line { stroke: #C33A34; stroke-width: 1.5; stroke-dasharray: 4,3; }
+  .v-chart-wrap .event-label { fill: #C33A34; font-size: 12px; font-weight: 600; }
+  .v-chart-wrap .measles-line { fill: none; stroke: #F59E0B; stroke-width: 2; }
+  .v-chart-wrap .country-dot { stroke: #E4DED2; stroke-width: 1; cursor: pointer; }
+  .v-chart-wrap .country-dot.outlier { stroke: #1E1B18; stroke-width: 2; }
+  .v-chart-wrap .trend-line { fill: none; stroke: #3B82F6; stroke-width: 2; stroke-dasharray: 4,4; opacity: 0.6; }
+  .v-chart-wrap .outlier-label { fill: #3A342D; font-size: 11px; font-weight: 600; pointer-events: none; }
+  .v-caption {
+    color: #8C8478; font-size: 12px;
+    margin: 6px 6px 0; line-height: 1.5;
+  }
+  .v-region-legend {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px;
+    font-size: 12px; color: #3A342D;
+  }
+  .v-region-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .v-region-legend i {
+    width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+  }
+
+  /* Thimerosal/MMR-autism timeline */
+  .vax-timeline {
+    position: relative;
+    margin: 8px 0 4px;
+    padding: 4px 6px;
+  }
+  .vax-timeline::before {
+    content: "";
+    position: absolute;
+    left: 88px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: #E4DED2;
+  }
+  .vax-timeline-row {
+    display: grid;
+    grid-template-columns: 72px 18px 1fr;
+    gap: 0;
+    align-items: flex-start;
+    padding: 10px 0;
+    position: relative;
+  }
+  .vax-timeline-year {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 700;
+    padding-top: 2px;
+    text-align: right;
+    padding-right: 12px;
+  }
+  .vax-timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 6px 0 0 3px;
+    border: 3px solid #E4DED2;
+    box-shadow: 0 0 0 1px #E4DED2;
+    position: relative;
+    z-index: 2;
+  }
+  .vax-timeline-body {
+    padding-left: 14px;
+    padding-right: 8px;
+  }
+  .vax-timeline-kind {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .vax-timeline-title {
+    color: #f3f4f6;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .vax-timeline-text {
+    color: #a8acb8;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  @media (max-width: 620px) {
+    .vax-timeline::before { left: 68px; }
+    .vax-timeline-row { grid-template-columns: 52px 18px 1fr; }
+    .vax-timeline-year { font-size: 13px; padding-right: 8px; }
+  }
+
+  /* Skeptic claims cards */
+  .skeptic-claims {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 8px 0 4px;
+  }
+  .skeptic-claim {
+    border: 1px solid #E4DED2;
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .skeptic-claim .sc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .skeptic-claim .sc-claim {
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.35;
+    flex: 1 1 auto;
+    min-width: 180px;
+    overflow-wrap: anywhere;
+  }
+  .skeptic-claim .sc-status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .skeptic-claim .sc-line {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 14px;
+    padding: 5px 0;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .skeptic-claim .sc-label {
+    color: #8C8478;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    padding-top: 1px;
+  }
+  .skeptic-claim .sc-text {
+    color: #3A342D;
+  }
+  @media (max-width: 620px) {
+    .skeptic-claim .sc-line { grid-template-columns: 1fr; gap: 2px; }
+    .skeptic-claim .sc-label { padding-bottom: 2px; }
+    .skeptic-claim .sc-claim { min-width: 0; }
+    .skeptic-claim .sc-text, .skeptic-claim .sc-label { overflow-wrap: anywhere; word-break: break-word; }
+    .skeptic-claim .sc-status { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+  }
+
+  /* Hero stat grid in lede */
+  .vax-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 14px 0 10px;
+  }
+  .vax-stats .vs-cell {
+    background: #E4DED2;
+    border: 1px solid #E4DED2;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .vax-stats .vs-num {
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+  .vax-stats .vs-lbl {
+    color: #8C8478;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  @media (max-width: 800px) {
+    .vax-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 440px) {
+    .vax-stats { grid-template-columns: 1fr; }
+  }
+
+  .vax-sources { margin-top: 8px; }
+  .vax-sources summary {
+    cursor: pointer;
+    color: #8C8478;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 0;
+    list-style: none;
+  }
+  .vax-sources summary::-webkit-details-marker { display: none; }
+  .vax-sources summary::before {
+    content: "+ ";
+    color: #3A342D;
+    font-weight: 700;
+  }
+  .vax-sources[open] summary::before { content: "− "; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/death-vs-vaccination/#article",
+      "headline": "Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19",
+      "description": "Does more vaccination mean longer life? The US routine childhood schedule grew from 4 vaccines in 1950 to 19 today. Under-5 mortality fell 87% over the same window. US measles cases collapsed 99.96% after the 1963 vaccine.",
+      "image": "https://mortalityindex.com/og/og-default.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/death-vs-vaccination/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/death-vs-vaccination/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Death vs Vaccination: the US childhood schedule went from 4 vaccines to 19",
+          "item": "https://mortalityindex.com/death-vs-vaccination/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Death vs · Vaccination</div>
+    <h1>4 vaccines in 1950. 19 today. <span class="mark">It's more complicated than either side says.</span></h1>
+    <p class="lede">Both sides cite real data.</p>
+
+    <div class="vax-stats">
+      <div class="vs-cell"><div class="vs-num" style="color:#3B82F6">4 → 19</div><div class="vs-lbl">Vaccines in US routine childhood schedule, 1950 → 2024</div></div>
+      <div class="vs-cell"><div class="vs-num" style="color:#10B981">−99.96%</div><div class="vs-lbl">US measles cases, 1958 → 2023 (CDC MMWR)</div></div>
+      <div class="vs-cell"><div class="vs-num" style="color:#F59E0B">$5.4B</div><div class="vs-lbl">Paid out by US VICP for adjudicated injuries since 1988</div></div>
+      <div class="vs-cell"><div class="vs-num" style="color:#C33A34">6 events</div><div class="vs-lbl">Vaccines withdrawn or restricted by regulators since 1976</div></div>
+    </div>
+
+    <details class="vax-sources">
+      <summary>Sources</summary>
+      <p class="lede small" style="margin-top: 6px;">
+        CDC ACIP routine childhood immunization schedule archives 1950–2024; CDC MMWR historic measles case counts;
+        UN IGME / World Bank US under-5 mortality rate 1950–2023; HRSA VICP statistics report 2024; FDA adverse-event
+        determinations; CDC ADDM Network autism surveillance 2000–2020; Fombonne 2003 for pre-ADDM autism prevalence;
+        GBD 2021 vaccine-preventable disease mortality; WHO Immunization Dashboard 2024; BMJ 2011 Wakefield investigation;
+        Hviid et al. 2019 (Annals of Internal Medicine).
+      </p>
+    </details>
+  </header>
+
+  <!-- Chart 1: Measles before and after the vaccine -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US measles cases, 1950 → 2024. Before the vaccine, 763,000 a year. After, basically zero.</h2>
+      <div class="sub">Log scale. The 1963 collapse is the clearest before/after in US public-health history.</div>
+    </div>
+    <div class="v-chart-wrap">
+      <svg id="measlesChart" aria-label="US measles cases 1950-2024"></svg>
+    </div>
+    <p class="v-caption">
+      Vaccine licensed 1963. Elimination declared 2000. The 2019 and 2024–25 bumps are concentrated in communities where MMR coverage has slipped below 90%.
+    </p>
+  </div>
+
+  <p class="lede small">This page holds all of it, the case for the schedule, the documented harms
+      ($5.4B paid by the US injury program), and the seven specific claims at the heart of the debate,
+      including the ones RFK Jr. raises.</p>
+
+  <!-- Chart 2: US childhood schedule size vs under-5 mortality -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Vaccines in the US childhood schedule vs under-5 mortality, 1950 → 2024</h2>
+      <div class="sub">Left axis: count of distinct antigens in the CDC/ACIP routine child schedule (0–18). Right axis: US deaths per 1,000 live births before age 5.</div>
+    </div>
+    <div class="v-region-legend" id="scheduleLegend">
+      <span><i style="background:#3B82F6"></i>Vaccines in routine schedule (count)</span>
+      <span><i style="background:#C33A34"></i>Under-5 mortality (per 1,000)</span>
+    </div>
+    <div class="v-chart-wrap">
+      <svg id="scheduleChart" aria-label="US childhood vaccine schedule growth vs under-5 mortality"></svg>
+    </div>
+    <p class="v-caption">
+      The schedule grew from 4 vaccines (1950) to 19 (2024). Under-5 mortality fell from ~47 to 6.3 per 1,000.
+      The two curves track closely. <strong>But correlation isn't proof.</strong> Antibiotics, NICU care,
+      sanitation improvements, prenatal care, and car seats all advanced over the same decades, each of them
+      moved the mortality line too. Vaccines get credit for the disease-specific collapses (measles after 1963,
+      Hib meningitis after 1990, pneumococcal after 2000, rotavirus hospitalizations after 2006, each
+      well-documented in cause-specific data), but the overall under-5 mortality decline is multi-causal.
+    </p>
+  </div>
+
+  <!-- Chart 2b: Real vaccine safety events, the other side of the story -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Documented vaccine safety events that changed policy</h2>
+      <div class="sub">These are not vaccine-hesitancy talking points, these are events where regulators found real signals, published findings, and changed recommendations. Data: FDA, CDC, EMA, HRSA.</div>
+    </div>
+    <div id="safetyEvents"></div>
+    <p class="v-caption">
+      Rates are rounded orders of magnitude from regulator-published incidence estimates. The scale is important:
+      most of these events are on the order of 1 per 10,000 to 1 per 1,000,000 doses. They are rare, and they are real.
+      Acknowledging them is what lets the benefit–risk case for each vaccine be honest.
+    </p>
+  </div>
+
+  <!-- Chart 2c: VICP compensation paid out -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>US Vaccine Injury Compensation Program: $5.4B paid, 1988 → 2024</h2>
+      <div class="sub">The US runs a no-fault injury compensation program for routine vaccines. These are adjudicated, paid claims, not allegations. Source: HRSA VICP Data &amp; Statistics Report, FY2024.</div>
+    </div>
+    <div class="v-chart-wrap">
+      <svg id="vicpChart" aria-label="VICP claims and payouts by period"></svg>
+    </div>
+    <p class="v-caption">
+      ~26,000 petitions filed since 1988. Roughly 10,900 compensated to date. Cumulative payouts ~$5.4 billion.
+      For the denominator: the US administers on the order of 400 million vaccine doses per year, so the
+      per-dose paid-injury rate is very low, but the absolute payouts are not small and the program exists
+      precisely because the harms are real.
+    </p>
+  </div>
+
+  <!-- Chart 2c-bis: The skeptic argument, steelmanned -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The correlation vaccine skeptics cite, shown honestly</h2>
+      <div class="sub">Robert F. Kennedy Jr. and the broader vaccine-skeptic movement point to one chart above all others: the US childhood schedule grew, and autism prevalence rose alongside it. Here is that correlation, drawn the way they draw it.</div>
+    </div>
+    <div class="v-region-legend">
+      <span><i style="background:#3B82F6"></i>Vaccines in US routine childhood schedule (count, 0–18)</span>
+      <span><i style="background:#C33A34"></i>Autism prevalence, CDC ADDM (per 1,000 8-year-olds)</span>
+    </div>
+    <div class="v-chart-wrap">
+      <svg id="skepticCorrelationChart" aria-label="US vaccine schedule size versus autism prevalence 1980-2024"></svg>
+    </div>
+    <p class="v-caption">
+      Between 1980 and 2024 the schedule roughly doubled and autism prevalence climbed many times over. This is the correlation,
+      the fact that the two lines rise together is not a trick, it's real. The disagreement is about what caused the autism rise:
+      the vaccines themselves, the ingredients in them (thimerosal, aluminum), the sheer schedule load, or the diagnostic criteria,
+      screening, and awareness changes that happened over the same decades. The rest of this section walks each specific claim
+      through what the evidence actually says.
+    </p>
+  </div>
+
+  <!-- Chart 2c-tris: Specific claims, honest status for each -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The specific claims, one by one</h2>
+      <div class="sub">What vaccine skeptics (including RFK Jr.) actually argue, and where each claim stands in the current evidence. Not cherry-picked from either side, each entry cites what is true, what is disputed, and what has been tested.</div>
+    </div>
+    <div id="skepticClaims"></div>
+    <p class="v-caption">
+      Each claim has history worth knowing. Some of these are factually true and deserve serious engagement,
+      the schedule did grow, aluminum adjuvant exposure did increase, no full-schedule randomized trial exists,
+      VAERS is a real signal system, and the 2014 CDC internal dispute (Thompson/Hooker) involved real CDC data.
+      Others have been studied at scale and the predicted effect has not been found in the data. The cards walk each
+      claim through what's true, who cites it, and where the research stands, so you can decide for yourself.
+    </p>
+  </div>
+
+  <!-- Chart 2e: Timeline of the claim itself -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What actually happened, 1998 → 2019</h2>
+      <div class="sub">The paper that launched modern vaccine skepticism, the FDA's precautionary response, and the studies that followed.</div>
+    </div>
+    <div id="vaxTimeline"></div>
+    <p class="v-caption">
+      The 2019 Danish cohort, 657,461 children, 5 million person-years of follow-up, is the largest single study on the question.
+      It found no elevated autism risk in MMR-vaccinated children versus unvaccinated, and no clustering of cases after vaccination.
+      That's the strongest evidence in the mainstream epidemiological literature. The public conversation, as you may have noticed,
+      continues, in part because trust in public-health institutions has itself become one of the variables in the debate.
+    </p>
+  </div>
+
+  <!-- Chart 3: Still killing, cause by cause -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>What vaccine-preventable diseases still kill, cause by cause</h2>
+      <div class="sub">Annual worldwide deaths (WHO/IHME 2021). Right column is current global coverage of the primary vaccine.</div>
+    </div>
+    <div id="vpdChart"></div>
+    <p class="v-caption">
+      HPV vaccine coverage is only 27%, and 342,000 women die of cervical cancer every year. That gap is the most leveraged intervention on this list.
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Four numbers that hold the tension</h2>
+      <div class="sub">Two wins that are as clean as public-health wins get. Two complications that are not talking points, they are documented.</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">US measles cases, 1958 → 2023</div><div class="ratio">−99.96%</div></div>
+        <div class="body">
+          <strong>763,094 cases in 1958. 58 in 2023.</strong> A four-order-of-magnitude drop, one vaccine, one generation.
+          No public-health intervention in the US has a cleaner before/after. 2024–25 is climbing again in communities
+          where MMR coverage has slipped under 90%, which is itself a data point about what happens when coverage falls.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Hib meningitis in US kids</div><div class="ratio">−99%+</div></div>
+        <div class="body">
+          Before the Hib conjugate vaccine (1990 routine), Hib caused <strong>~20,000 invasive infections a year</strong>
+          in US children under 5, killing ~1,000 and leaving thousands with permanent neurologic damage. Today there are
+          <strong>fewer than 40 US cases a year</strong>. It is the vaccine success story that doesn't get discussed.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Vaccines withdrawn or restricted</div><div class="ratio">6 events</div></div>
+        <div class="body">
+          Six cases since 1976 where regulators found real safety signals and changed policy: 1976 swine flu (halted),
+          1999 RotaShield (withdrawn), 2010 Pandemrix (discontinued in Europe), 2013 HPV in Japan (suspended for nine
+          years), 2023 J&amp;J COVID (US supply ended), 2021–22 mRNA myocarditis signal (dose spacing changed). Acknowledging
+          these is what makes the rest of the schedule credible.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">US VICP paid out 1988 → 2024</div><div class="ratio">$5.4B</div></div>
+        <div class="body">
+          The Vaccine Injury Compensation Program has paid <strong>~$5.4 billion</strong> on roughly <strong>10,900
+          compensated claims</strong> for routine-schedule vaccines. Per dose it is a small rate against ~400 million
+          US doses per year. In absolute dollars it is not small. Both statements are true.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("death-vs:vaccination");
+renderFooter();
+renderLateralNav("lateralNav", "vaccination");
+
+function moveTip(ev) {
+  const tip = document.getElementById("tooltip");
+  const pad = 14;
+  let tx = ev.clientX + pad, ty = ev.clientY + pad;
+  const rect = tip.getBoundingClientRect();
+  if (tx + rect.width > window.innerWidth) tx = ev.clientX - rect.width - pad;
+  if (ty + rect.height > window.innerHeight) ty = ev.clientY - rect.height - pad;
+  tip.style.left = (tx + window.scrollX) + "px";
+  tip.style.top  = (ty + window.scrollY) + "px";
+}
+
+// ============================================================
+// Chart 1: US measles cases 1950-2024 (CDC MMWR)
+// ============================================================
+const measlesData = [
+  { year: 1950, cases: 319000 }, { year: 1952, cases: 683000 }, { year: 1954, cases: 683000 },
+  { year: 1956, cases: 612000 }, { year: 1958, cases: 763094 }, { year: 1960, cases: 442000 },
+  { year: 1962, cases: 482000 }, { year: 1963, cases: 385156 },
+  { year: 1964, cases: 458083 }, { year: 1965, cases: 261904 }, { year: 1967, cases: 62705 },
+  { year: 1968, cases: 22231 },  { year: 1970, cases: 47351 },  { year: 1972, cases: 32275 },
+  { year: 1975, cases: 24374 },  { year: 1978, cases: 26871 },  { year: 1980, cases: 13506 },
+  { year: 1983, cases: 1497 },   { year: 1985, cases: 2822 },   { year: 1989, cases: 18193 },
+  { year: 1990, cases: 27786 },  { year: 1991, cases: 9643 },   { year: 1993, cases: 312 },
+  { year: 1995, cases: 309 },    { year: 1998, cases: 89 },     { year: 2000, cases: 86 },
+  { year: 2004, cases: 37 },     { year: 2008, cases: 140 },    { year: 2011, cases: 220 },
+  { year: 2014, cases: 667 },    { year: 2017, cases: 120 },    { year: 2019, cases: 1274 },
+  { year: 2020, cases: 13 },     { year: 2022, cases: 121 },    { year: 2023, cases: 58 },
+  { year: 2024, cases: 285 }
+];
+
+(function drawMeasles() {
+  const el = document.getElementById("measlesChart");
+  const W = Math.max(560, el.parentNode.clientWidth - 12);
+  const H = Math.min(420, Math.max(320, Math.round(W * 0.48)));
+  const margin = { top: 20, right: 20, bottom: 40, left: 62 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const svg = d3.select(el).attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleLinear().domain([1950, 2024]).range([0, innerW]);
+  const y = d3.scaleLog().domain([10, 1000000]).range([innerH, 0]);
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).ticks(6).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(6).tickFormat(d => {
+      if (d === 10) return "10";
+      if (d === 100) return "100";
+      if (d === 1000) return "1K";
+      if (d === 10000) return "10K";
+      if (d === 100000) return "100K";
+      if (d === 1000000) return "1M";
+      return "";
+    }));
+
+  const line = d3.line().x(d => x(d.year)).y(d => y(d.cases)).curve(d3.curveMonotoneX);
+  g.append("path").attr("class", "measles-line").attr("d", line(measlesData));
+
+  // Vaccine event line
+  g.append("line").attr("class", "event-line")
+    .attr("x1", x(1963)).attr("x2", x(1963)).attr("y1", 0).attr("y2", innerH);
+  g.append("text").attr("class", "event-label")
+    .attr("x", x(1963) + 6).attr("y", 14)
+    .text("1963: Measles vaccine licensed");
+
+  g.append("line").attr("class", "event-line").attr("stroke", "#10B981")
+    .attr("x1", x(2000)).attr("x2", x(2000)).attr("y1", 0).attr("y2", innerH);
+  g.append("text").attr("class", "event-label").attr("fill", "#10B981")
+    .attr("x", x(2000) + 6).attr("y", 30)
+    .text("2000: Elimination declared");
+
+  // Dots
+  g.selectAll("circle").data(measlesData).join("circle")
+    .attr("cx", d => x(d.year)).attr("cy", d => y(d.cases))
+    .attr("r", 3).attr("fill", "#F59E0B").attr("stroke", "#E4DED2").attr("stroke-width", 1)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
+        <div class="row"><span>US measles cases</span><span>${d3.format(",")(d.cases)}</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">CDC MMWR, annual reported cases</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+})();
+
+// ============================================================
+// Chart 2: US routine childhood schedule growth vs under-5 mortality
+// Sources:
+//   vaccines: CDC/ACIP routine child/adolescent schedule archives
+//     (count of distinct antigens routinely recommended 0-18, by year)
+//   u5m:      UN IGME / World Bank US under-5 mortality per 1,000 live births
+// ============================================================
+const scheduleData = [
+  { year: 1950, vaccines: 4,  u5m: 47.0 },
+  { year: 1955, vaccines: 4,  u5m: 37.0 },
+  { year: 1960, vaccines: 5,  u5m: 30.1 },
+  { year: 1965, vaccines: 6,  u5m: 25.5 },
+  { year: 1970, vaccines: 6,  u5m: 22.3 },
+  { year: 1975, vaccines: 7,  u5m: 17.0 },
+  { year: 1980, vaccines: 7,  u5m: 14.3 },
+  { year: 1985, vaccines: 7,  u5m: 12.5 },
+  { year: 1990, vaccines: 9,  u5m: 11.0 },
+  { year: 1995, vaccines: 11, u5m:  9.2 },
+  { year: 2000, vaccines: 13, u5m:  8.2 },
+  { year: 2005, vaccines: 14, u5m:  7.6 },
+  { year: 2010, vaccines: 15, u5m:  7.2 },
+  { year: 2015, vaccines: 16, u5m:  6.6 },
+  { year: 2020, vaccines: 18, u5m:  6.4 },
+  { year: 2024, vaccines: 19, u5m:  6.3 }
+];
+
+const vaccineEvents = [
+  { year: 1955, label: "IPV (Salk)" },
+  { year: 1963, label: "Measles" },
+  { year: 1971, label: "MMR combined" },
+  { year: 1990, label: "Hib routine" },
+  { year: 1995, label: "Varicella" },
+  { year: 2000, label: "PCV + HepA" },
+  { year: 2006, label: "Rotavirus + HPV" },
+  { year: 2011, label: "MenACWY" },
+  { year: 2021, label: "COVID-19" }
+];
+
+(function drawSchedule() {
+  const el = document.getElementById("scheduleChart");
+  const W = Math.max(560, el.parentNode.clientWidth - 12);
+  const H = Math.min(460, Math.max(360, Math.round(W * 0.52)));
+  const margin = { top: 30, right: 68, bottom: 48, left: 58 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const svg = d3.select(el).attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x  = d3.scaleLinear().domain([1950, 2024]).range([0, innerW]);
+  const yL = d3.scaleLinear().domain([0, 22]).range([innerH, 0]);   // vaccine count
+  const yR = d3.scaleLinear().domain([0, 50]).range([innerH, 0]);   // under-5 mortality
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(yL).ticks(6).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(yL).ticks(6));
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(${innerW},0)`)
+    .call(d3.axisRight(yR).ticks(6));
+
+  g.append("text").attr("fill", "#3B82F6").attr("font-size", 12).attr("font-weight", 600)
+    .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", -42).attr("text-anchor", "middle")
+    .text("Vaccines in routine schedule (count)");
+  g.append("text").attr("fill", "#C33A34").attr("font-size", 12).attr("font-weight", 600)
+    .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", innerW + 52).attr("text-anchor", "middle")
+    .text("Under-5 mortality (per 1,000)");
+
+  // Vaccine count, step line (left axis)
+  const stepLine = d3.line().x(d => x(d.year)).y(d => yL(d.vaccines)).curve(d3.curveStepAfter);
+  g.append("path").attr("fill", "none").attr("stroke", "#3B82F6").attr("stroke-width", 2.4)
+    .attr("d", stepLine(scheduleData));
+
+  // Under-5 mortality, smooth line (right axis)
+  const mortLine = d3.line().x(d => x(d.year)).y(d => yR(d.u5m)).curve(d3.curveMonotoneX);
+  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2.4)
+    .attr("d", mortLine(scheduleData));
+
+  // Event marker lines
+  g.selectAll("line.event-line").data(vaccineEvents).join("line")
+    .attr("class", "event-line")
+    .attr("x1", d => x(d.year)).attr("x2", d => x(d.year))
+    .attr("y1", 0).attr("y2", innerH)
+    .attr("stroke", "#3B82F6").attr("stroke-width", 1).attr("stroke-dasharray", "3,3")
+    .attr("opacity", 0.35);
+
+  // Event labels (staggered to avoid overlap)
+  g.selectAll("text.event-label").data(vaccineEvents).join("text")
+    .attr("class", "event-label")
+    .attr("fill", "#8aa7e3").attr("font-size", 10).attr("font-weight", 600)
+    .attr("x", d => x(d.year) + 3)
+    .attr("y", (d, i) => 10 + (i % 2) * 12)
+    .text(d => d.label);
+
+  // Vaccine-count hover dots
+  g.selectAll("circle.vax").data(scheduleData).join("circle")
+    .attr("class", "vax")
+    .attr("cx", d => x(d.year)).attr("cy", d => yL(d.vaccines))
+    .attr("r", 3.5).attr("fill", "#3B82F6").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
+        <div class="row"><span>Vaccines in schedule</span><span>${d.vaccines}</span></div>
+        <div class="row"><span>Under-5 mortality</span><span>${d.u5m.toFixed(1)} / 1,000</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">CDC ACIP schedule · UN IGME</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+
+  // Mortality hover dots
+  g.selectAll("circle.mort").data(scheduleData).join("circle")
+    .attr("class", "mort")
+    .attr("cx", d => x(d.year)).attr("cy", d => yR(d.u5m))
+    .attr("r", 3.5).attr("fill", "#C33A34").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
+        <div class="row"><span>Under-5 mortality</span><span>${d.u5m.toFixed(1)} / 1,000</span></div>
+        <div class="row"><span>Vaccines in schedule</span><span>${d.vaccines}</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">UN IGME · CDC ACIP schedule</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+})();
+
+// ============================================================
+// Chart 2b: Documented vaccine safety events
+// Sources: FDA/CDC/EMA public findings + HRSA VICP data
+// Rates rounded to orders of magnitude from published incidence estimates
+// ============================================================
+const safetyEvents = [
+  {
+    year: 1976, vaccine: "Swine flu (A/New Jersey, 1976)",
+    signal: "Guillain-Barré syndrome",
+    rate: "~1 per 100,000 doses",
+    outcome: "Program halted Dec 1976 after ~450 GBS cases / ~25 deaths",
+    color: "#C33A34"
+  },
+  {
+    year: 1999, vaccine: "RotaShield (rotavirus, 1st gen)",
+    signal: "Intussusception",
+    rate: "~1 per 10,000 vaccinated",
+    outcome: "Withdrawn Oct 1999. Later rotavirus vaccines cleared and now routine.",
+    color: "#C33A34"
+  },
+  {
+    year: 2010, vaccine: "Pandemrix (H1N1, 2009-10 Europe)",
+    signal: "Narcolepsy in children & adolescents",
+    rate: "~1 per 15,000 vaccinated",
+    outcome: "Use discontinued. Case linkage confirmed by EMA & Scandinavian registries.",
+    color: "#F59E0B"
+  },
+  {
+    year: 2013, vaccine: "HPV (Japan)",
+    signal: "Chronic pain / autonomic symptoms reported",
+    rate: "Incidence not confirmed above background",
+    outcome: "Japan suspended proactive HPV recommendation 2013–2022. Coverage fell from ~70% to <1%. Policy reversed 2022.",
+    color: "#F59E0B"
+  },
+  {
+    year: 2021, vaccine: "J&J / Janssen COVID (Ad26)",
+    signal: "Vaccine-induced thrombotic thrombocytopenia (VITT)",
+    rate: "~3 per 1,000,000 doses",
+    outcome: "CDC pause Apr 2021; use restricted; US supply discontinued May 2023.",
+    color: "#C33A34"
+  },
+  {
+    year: 2021, vaccine: "mRNA COVID (Pfizer/Moderna)",
+    signal: "Myocarditis/pericarditis, young males 12–29",
+    rate: "~40–70 per 1,000,000 second doses in that subgroup",
+    outcome: "Dose spacing guidance updated. Most cases mild and resolved; signal confirmed by FDA/CDC/EMA.",
+    color: "#F59E0B"
+  }
+];
+
+(function drawSafetyEvents() {
+  const root = document.getElementById("safetyEvents");
+  root.innerHTML = "";
+  safetyEvents.forEach(ev => {
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${ev.color}; min-width: 170px;">${ev.year} · ${ev.vaccine}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width: 92%; background: ${ev.color}; opacity: 0.85;">
+          <span><strong>${ev.signal}</strong> · ${ev.rate} · ${ev.outcome}</span>
+        </div>
+      </div>
+      <div class="score" style="min-width: 110px;">regulator-confirmed</div>
+    `;
+    root.appendChild(row);
+  });
+})();
+
+// ============================================================
+// Chart 2c: VICP compensation paid out, 1988-2024
+// Source: HRSA VICP Data & Statistics, FY2024 report
+// Cumulative payouts by decade (nominal USD, millions)
+// ============================================================
+const vicpData = [
+  { period: "1988–1999", claims: 5500, comp: 1900, total: 900  },   // millions USD
+  { period: "2000–2009", claims: 4700, comp: 1400, total: 1200 },
+  { period: "2010–2019", claims: 11000, comp: 5500, total: 2600 },
+  { period: "2020–2024", claims: 4800, comp: 2100, total:  700 }
+];
+
+(function drawVICP() {
+  const el = document.getElementById("vicpChart");
+  const W = Math.max(560, el.parentNode.clientWidth - 12);
+  const H = Math.min(340, Math.max(280, Math.round(W * 0.38)));
+  const margin = { top: 24, right: 24, bottom: 48, left: 64 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const svg = d3.select(el).attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleBand().domain(vicpData.map(d => d.period)).range([0, innerW]).padding(0.28);
+  const y = d3.scaleLinear().domain([0, 3000]).range([innerH, 0]);
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(y).ticks(5).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(5).tickFormat(d => "$" + d + "M"));
+
+  g.selectAll("rect.vicp").data(vicpData).join("rect")
+    .attr("class", "vicp")
+    .attr("x", d => x(d.period))
+    .attr("y", d => y(d.total))
+    .attr("width", x.bandwidth())
+    .attr("height", d => innerH - y(d.total))
+    .attr("fill", "#F59E0B")
+    .attr("opacity", 0.9)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.period}</h4>
+        <div class="row"><span>Paid out</span><span>$${d.total}M</span></div>
+        <div class="row"><span>Petitions filed</span><span>${d3.format(",")(d.claims)}</span></div>
+        <div class="row"><span>Compensated</span><span>${d3.format(",")(d.comp)}</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">HRSA VICP Data &amp; Statistics Report</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+
+  g.selectAll("text.vicp-label").data(vicpData).join("text")
+    .attr("class", "vicp-label")
+    .attr("x", d => x(d.period) + x.bandwidth() / 2)
+    .attr("y", d => y(d.total) - 6)
+    .attr("text-anchor", "middle")
+    .attr("fill", "#3A342D")
+    .attr("font-size", 12)
+    .attr("font-weight", 600)
+    .text(d => "$" + d.total + "M");
+})();
+
+// ============================================================
+// Chart 2c-bis: The skeptic correlation, vaccines on schedule vs autism
+// Data:
+//   vaccine count, from scheduleData (CDC ACIP archives), interpolated annually
+//   autism, CDC ADDM 2000-2020 + pre-2000 estimates from Fombonne 2003 / CDC
+//            historical reviews (with the caveat that pre-ADDM methodology differed)
+// ============================================================
+const skepticSchedule = [
+  { year: 1980, v: 7 },  { year: 1985, v: 7 },  { year: 1990, v: 9 },
+  { year: 1995, v: 11 }, { year: 2000, v: 13 }, { year: 2005, v: 14 },
+  { year: 2010, v: 15 }, { year: 2015, v: 16 }, { year: 2020, v: 18 },
+  { year: 2024, v: 19 }
+];
+
+const skepticAutism = [
+  { year: 1980, rate: 0.4,  source: "pre-DSM-III-R era estimate" },
+  { year: 1985, rate: 0.7,  source: "Fombonne 2003 review" },
+  { year: 1990, rate: 1.0,  source: "Fombonne 2003 review" },
+  { year: 1995, rate: 2.0,  source: "Fombonne 2003 review" },
+  { year: 2000, rate: 6.7,  source: "CDC ADDM" },
+  { year: 2002, rate: 6.6,  source: "CDC ADDM" },
+  { year: 2004, rate: 8.0,  source: "CDC ADDM" },
+  { year: 2006, rate: 9.0,  source: "CDC ADDM" },
+  { year: 2008, rate: 11.3, source: "CDC ADDM" },
+  { year: 2010, rate: 14.7, source: "CDC ADDM" },
+  { year: 2012, rate: 14.5, source: "CDC ADDM" },
+  { year: 2014, rate: 16.8, source: "CDC ADDM" },
+  { year: 2016, rate: 18.5, source: "CDC ADDM" },
+  { year: 2018, rate: 23.0, source: "CDC ADDM" },
+  { year: 2020, rate: 27.6, source: "CDC ADDM" }
+];
+
+(function drawSkepticCorrelation() {
+  const el = document.getElementById("skepticCorrelationChart");
+  const W = Math.max(560, el.parentNode.clientWidth - 12);
+  const H = Math.min(460, Math.max(360, Math.round(W * 0.52)));
+  const margin = { top: 30, right: 68, bottom: 48, left: 58 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const svg = d3.select(el).attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x  = d3.scaleLinear().domain([1980, 2024]).range([0, innerW]);
+  const yL = d3.scaleLinear().domain([0, 22]).range([innerH, 0]);   // vaccine count
+  const yR = d3.scaleLinear().domain([0, 30]).range([innerH, 0]);   // autism per 1,000
+
+  g.append("g").attr("class", "grid")
+    .call(d3.axisLeft(yL).ticks(5).tickSize(-innerW).tickFormat(""))
+    .call(gg => gg.select(".domain").remove());
+
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(yL).ticks(5));
+  g.append("g").attr("class", "axis")
+    .attr("transform", `translate(${innerW},0)`)
+    .call(d3.axisRight(yR).ticks(5));
+
+  g.append("text").attr("fill", "#3B82F6").attr("font-size", 12).attr("font-weight", 600)
+    .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", -42).attr("text-anchor", "middle")
+    .text("Vaccines in routine schedule (count)");
+  g.append("text").attr("fill", "#C33A34").attr("font-size", 12).attr("font-weight", 600)
+    .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", innerW + 52).attr("text-anchor", "middle")
+    .text("Autism prevalence (per 1,000)");
+
+  // Vaccines, step line
+  const vLine = d3.line().x(d => x(d.year)).y(d => yL(d.v)).curve(d3.curveStepAfter);
+  g.append("path").attr("fill", "none").attr("stroke", "#3B82F6").attr("stroke-width", 2.4)
+    .attr("d", vLine(skepticSchedule));
+
+  // Autism, smooth line; dashed for pre-ADDM era to flag methodology
+  const autPre = skepticAutism.filter(d => d.year <= 2000);
+  const autADDM = skepticAutism.filter(d => d.year >= 2000);
+  const aLine = d3.line().x(d => x(d.year)).y(d => yR(d.rate)).curve(d3.curveMonotoneX);
+  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2)
+    .attr("stroke-dasharray", "5,4").attr("opacity", 0.8)
+    .attr("d", aLine(autPre));
+  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2.6)
+    .attr("d", aLine(autADDM));
+
+  // DSM boundary markers
+  [
+    { year: 1994, label: "DSM-IV (Asperger's added)" },
+    { year: 2000, label: "CDC ADDM begins" },
+    { year: 2013, label: "DSM-5 (ASD consolidated)" }
+  ].forEach((ev, i) => {
+    g.append("line").attr("class", "event-line")
+      .attr("x1", x(ev.year)).attr("x2", x(ev.year))
+      .attr("y1", 0).attr("y2", innerH)
+      .attr("stroke", "#8C8478").attr("stroke-dasharray", "3,3").attr("opacity", 0.5);
+    g.append("text").attr("class", "event-label")
+      .attr("fill", "#a8acb8").attr("font-size", 10).attr("font-weight", 600)
+      .attr("x", x(ev.year) + 4).attr("y", 14 + (i % 2) * 14)
+      .text(ev.label);
+  });
+
+  // Hover dots
+  g.selectAll("circle.sv").data(skepticSchedule).join("circle")
+    .attr("class", "sv")
+    .attr("cx", d => x(d.year)).attr("cy", d => yL(d.v))
+    .attr("r", 3.5).attr("fill", "#3B82F6").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
+        <div class="row"><span>Vaccines in schedule</span><span>${d.v}</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">CDC/ACIP routine childhood schedule</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+
+  g.selectAll("circle.sa").data(skepticAutism).join("circle")
+    .attr("class", "sa")
+    .attr("cx", d => x(d.year)).attr("cy", d => yR(d.rate))
+    .attr("r", 3.5).attr("fill", "#C33A34").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .on("mouseenter", (ev, d) => {
+      const tip = document.getElementById("tooltip");
+      const oneIn = d.rate > 0 ? Math.round(1000 / d.rate) : "n/a";
+      tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
+        <div class="row"><span>Autism prevalence</span><span>${d.rate.toFixed(1)} / 1,000</span></div>
+        <div class="row"><span>Equivalent</span><span>1 in ${oneIn}</span></div>
+        <div class="muted" style="font-size:11px; margin-top:4px;">${d.source}</div>`;
+      tip.style.opacity = 1; moveTip(ev);
+    })
+    .on("mousemove", moveTip)
+    .on("mouseleave", () => { document.getElementById("tooltip").style.opacity = 0; });
+})();
+
+// ============================================================
+// Chart 2c-tris: The specific skeptic claims + honest evidentiary status
+// ============================================================
+const skepticClaims = [
+  {
+    claim: "Thimerosal (ethyl-mercury preservative) in childhood vaccines drives autism",
+    citedBy: "RFK Jr., Children's Health Defense, original 1999 concern",
+    factual: "Thimerosal was in multi-dose DTwP, HepB, and Hib vials through the 1990s. FDA/AAP asked for its removal in 1999 as a precaution, not because of proven harm. Effectively removed from US routine childhood schedule by 2002. Still in trace amounts in some multi-dose flu vials.",
+    evidence: "The natural experiment ran: thimerosal was effectively removed from the US routine childhood schedule by 2002, and autism prevalence continued rising (CDC ADDM: 6.7 per 1,000 in 2000 → 27.6 per 1,000 by 2020). 2019 Danish cohort (657,461 children) found no link. 2014 meta-analysis across 1.26M children found no link.",
+    status: "disproven",
+    statusLabel: "tested; effect not found"
+  },
+  {
+    claim: "The 1998 Wakefield Lancet paper showing an MMR–autism link",
+    citedBy: "Foundational to the modern vaccine-autism narrative; still cited in documentaries and social media",
+    factual: "Case series of 12 children, published in The Lancet February 1998. Not a controlled study and never independently replicated.",
+    evidence: "Retracted by The Lancet in full in 2010. Author Andrew Wakefield lost his UK medical license the same year. 2011 BMJ investigation by Brian Deer documented data fraud, patient records had been altered. Subsequent studies across >1.5M children find no MMR-autism association.",
+    status: "disproven",
+    statusLabel: "paper retracted 2010"
+  },
+  {
+    claim: "The CDC \"whistleblower\" / MMR and African-American boys (2014)",
+    citedBy: "Brian Hooker, the film Vaxxed, RFK Jr.'s Thimerosal: Let the Science Speak",
+    factual: "CDC biochemist William Thompson provided documents to Brian Hooker claiming a suppressed signal for autism in Black boys who received MMR before 36 months. Hooker's 2014 reanalysis was published in Translational Neurodegeneration.",
+    evidence: "Hooker's paper was retracted later in 2014 for undisclosed conflicts of interest and methodological errors (selection bias, subgroup cherry-picking). Re-examination of the full CDC dataset did not reproduce the signal at the population level. Thompson remains employed at CDC; he never alleged fraud, only disagreement about subgroup reporting.",
+    status: "disproven",
+    statusLabel: "reanalysis retracted 2014"
+  },
+  {
+    claim: "Aluminum adjuvants accumulate in infants and cause neurological harm",
+    citedBy: "RFK Jr., Informed Consent Action Network, pediatrician Dr. Paul Thomas",
+    factual: "Aluminum salts (hydroxide, phosphate) are adjuvants in several vaccines (HepB, DTaP, Hib, PCV13, HPV, HepA). Cumulative exposure from the current schedule in the first 6 months is on the order of 4-5 mg, meaningfully more than in the 1980s schedule. This part is factual.",
+    evidence: "FDA pharmacokinetic modeling (Mitkus et al. 2011) and the 2011 IOM Adverse Effects of Vaccines review concluded the evidence does not support a causal link between aluminum adjuvants and autism or chronic neurodevelopmental harm at typical exposures. Debate continues at the methodological level about pharmacokinetic models in infants; no epidemiological study has found the predicted effect.",
+    status: "partial",
+    statusLabel: "exposure real; effect actively debated"
+  },
+  {
+    claim: "\"Too many, too soon\", the schedule overwhelms the infant immune system",
+    citedBy: "Bob Sears (alternative schedule), Generation Rescue, RFK Jr.",
+    factual: "The CDC routine schedule did grow from 4 vaccines in 1950 to 19 in 2024 (see chart above). That part is true.",
+    evidence: "The immunologic-overload mechanism isn't supported by the numbers: the antigen load of the 1960 schedule (whole-cell pertussis, live smallpox, OPV) was higher than today's, because modern vaccines are mostly subunit or conjugate. Iqbal et al. 2013 (NIH) and DeStefano 2013 (JAMA Pediatrics) tested antigen-count vs autism risk directly and found no association.",
+    status: "partial",
+    statusLabel: "schedule did grow; overload mechanism not shown"
+  },
+  {
+    claim: "HHS has never conducted a full vaccinated-vs-unvaccinated clinical trial",
+    citedBy: "RFK Jr.'s 2008 HHS petition, Del Bigtree (ICAN)",
+    factual: "True, in a strict sense: no randomized, placebo-controlled trial of the full US childhood schedule vs no vaccination has been conducted, and would not be approvable today on ethical grounds. Individual vaccines are trialed against placebo or active comparator; full-schedule outcomes are studied observationally.",
+    evidence: "Large observational comparisons exist, e.g., Mawson 2017 and Hooker-Miller 2020 are often cited on the skeptic side, but both have been heavily critiqued for selection bias, parent-reported diagnoses, and small samples. Mainstream epidemiology relies on disease-specific comparisons and cohort surveillance rather than a full-schedule RCT.",
+    status: "partial",
+    statusLabel: "correct, full RCT doesn't exist"
+  },
+  {
+    claim: "The US VAERS database shows vaccines cause widespread harm",
+    citedBy: "Many skeptic outlets; RFK Jr.'s books cite VAERS throughout",
+    factual: "VAERS is the US passive Vaccine Adverse Event Reporting System. Anyone, patient, parent, clinician, can file a report. Reports include serious events (hospitalization, death) temporally following vaccination. Reports are counted, not adjudicated.",
+    evidence: "VAERS is designed to flag signals, not establish causation, a report is an allegation, not a finding. Real signals have come out of VAERS (myocarditis, VITT, RotaShield intussusception, 1976 GBS, narcolepsy from Pandemrix in Europe). Most raw counts don't survive epidemiological review because temporal association ≠ causation in a population of hundreds of millions of doses a year.",
+    status: "partial",
+    statusLabel: "real signal system; reports unadjudicated"
+  }
+];
+
+(function drawSkepticClaims() {
+  const root = document.getElementById("skepticClaims");
+  root.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "skeptic-claims";
+  skepticClaims.forEach(c => {
+    const palette = {
+      disproven: { bg: "#F7ECE9", border: "#E3C4BE", accent: "#C33A34" },
+      partial:   { bg: "#F8F1E2", border: "#E6D4A8", accent: "#B9822A" },
+      supported: { bg: "#EAF1EA", border: "#C4D8C4", accent: "#2E7D5B" }
+    }[c.status];
+    const card = document.createElement("div");
+    card.className = "skeptic-claim";
+    card.style.background = palette.bg;
+    card.style.borderColor = palette.border;
+    card.innerHTML = `
+      <div class="sc-head">
+        <div class="sc-claim">${c.claim}</div>
+        <div class="sc-status" style="background:${palette.accent}; color:#E4DED2;">${c.statusLabel}</div>
+      </div>
+      <div class="sc-line"><span class="sc-label">Cited by</span><span class="sc-text">${c.citedBy}</span></div>
+      <div class="sc-line"><span class="sc-label">What's true</span><span class="sc-text">${c.factual}</span></div>
+      <div class="sc-line"><span class="sc-label">What the evidence says</span><span class="sc-text">${c.evidence}</span></div>
+    `;
+    wrap.appendChild(card);
+  });
+  root.appendChild(wrap);
+})();
+
+// ============================================================
+// Chart 2e: Timeline of the thimerosal / MMR-autism claim
+// ============================================================
+const vaxTimelineData = [
+  {
+    year: 1998, kind: "claim",
+    title: "Wakefield et al. publish in The Lancet",
+    body: "Case series of 12 children proposing an MMR–autism link. Not a causal study, not peer-reproduced. Launched the modern vaccine-autism narrative."
+  },
+  {
+    year: 1999, kind: "policy",
+    title: "FDA/AAP joint statement on thimerosal",
+    body: "Precautionary, not based on evidence of harm. Requested manufacturers reduce ethyl-mercury exposure in infant vaccines to a minimum."
+  },
+  {
+    year: 2001, kind: "policy",
+    title: "Thimerosal effectively removed from US routine childhood schedule",
+    body: "All routine 0–6-month childhood vaccines reformulated to thimerosal-free or trace amounts. Only multi-dose influenza vials still contain it."
+  },
+  {
+    year: 2004, kind: "study",
+    title: "Institute of Medicine: no causal link",
+    body: "IOM's Immunization Safety Review concludes the evidence does not support a causal association between MMR or thimerosal-containing vaccines and autism."
+  },
+  {
+    year: 2010, kind: "retraction",
+    title: "The Lancet retracts Wakefield's paper",
+    body: "Retracted in full after the UK General Medical Council found the research dishonest and unethical. Wakefield loses his UK medical license the same year."
+  },
+  {
+    year: 2011, kind: "retraction",
+    title: "BMJ documents data fraud",
+    body: "Investigative series by Brian Deer, published in the BMJ, concludes Wakefield's paper was not just wrong but fraudulent, patient records were altered."
+  },
+  {
+    year: 2014, kind: "study",
+    title: "Meta-analysis of 1.26 million children",
+    body: "Taylor, Swerdfeger & Eslick pool ten studies across 1.26M children. No association between vaccination and autism. No association between MMR or thimerosal specifically."
+  },
+  {
+    year: 2019, kind: "study",
+    title: "Danish cohort of 657,461 children",
+    body: "Hviid et al., Annals of Internal Medicine. Largest single study on the question. No elevated autism risk after MMR. No clustering post-vaccination. Effect size indistinguishable from zero."
+  }
+];
+
+(function drawVaxTimeline() {
+  const root = document.getElementById("vaxTimeline");
+  root.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "vax-timeline";
+  vaxTimelineData.forEach(ev => {
+    const kindColor = {
+      claim:      "#C33A34",
+      policy:     "#F59E0B",
+      study:      "#3B82F6",
+      retraction: "#10B981"
+    }[ev.kind];
+    const kindLabel = {
+      claim:      "claim",
+      policy:     "policy response",
+      study:      "large study",
+      retraction: "retraction"
+    }[ev.kind];
+    const row = document.createElement("div");
+    row.className = "vax-timeline-row";
+    row.innerHTML = `
+      <div class="vax-timeline-year" style="color:${kindColor}">${ev.year}</div>
+      <div class="vax-timeline-dot" style="background:${kindColor}"></div>
+      <div class="vax-timeline-body">
+        <div class="vax-timeline-kind" style="color:${kindColor}">${kindLabel}</div>
+        <div class="vax-timeline-title">${ev.title}</div>
+        <div class="vax-timeline-text">${ev.body}</div>
+      </div>
+    `;
+    wrap.appendChild(row);
+  });
+  root.appendChild(wrap);
+})();
+
+// ============================================================
+// Chart 3: VPD bar chart (kept as reference)
+// ============================================================
+const vpd = [
+  { name: "Tuberculosis",        deaths: 1300000, coverage: 88, vaccine: "BCG (partial)",      color: "#C62828" },
+  { name: "Hepatitis B",         deaths:  820000, coverage: 84, vaccine: "HepB birth dose",    color: "#AD1457" },
+  { name: "Hib + pneumococcal",  deaths:  670000, coverage: 76, vaccine: "Hib + PCV",          color: "#6A1B9A" },
+  { name: "Influenza",           deaths:  400000, coverage: 49, vaccine: "Annual flu vaccine", color: "#283593" },
+  { name: "Cervical cancer (HPV)", deaths: 342000, coverage: 27, vaccine: "HPV",                color: "#1565C0" },
+  { name: "Rotavirus",           deaths:  200000, coverage: 58, vaccine: "RotaTeq / Rotarix",  color: "#00838F" },
+  { name: "Pertussis",           deaths:  160000, coverage: 84, vaccine: "DTP (3rd dose)",     color: "#2E7D32" },
+  { name: "Measles",             deaths:  136000, coverage: 83, vaccine: "MCV1",               color: "#558B2F" },
+  { name: "COVID-19 (2023)",     deaths:  100000, coverage: 67, vaccine: "COVID-19 primary",   color: "#9E9D24" },
+  { name: "Tetanus",             deaths:   34000, coverage: 84, vaccine: "DTP (3rd dose)",     color: "#EF6C00" },
+  { name: "Yellow fever",        deaths:   30000, coverage: 47, vaccine: "YF",                 color: "#D84315" },
+  { name: "Diphtheria",          deaths:    6000, coverage: 84, vaccine: "DTP (3rd dose)",     color: "#4E342E" },
+  { name: "Polio (wild, WPV)",   deaths:      12, coverage: 84, vaccine: "IPV + OPV",          color: "#5D4037" }
+];
+vpd.sort((a, b) => b.deaths - a.deaths);
+
+(function renderVPDChart() {
+  const container = document.getElementById("vpdChart");
+  container.innerHTML = "";
+  const maxDeaths = vpd[0].deaths;
+  vpd.forEach(d => {
+    const width = 5 + (d.deaths / maxDeaths) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d3.format(",")(d.deaths)} deaths/yr · ${d.vaccine}</span>
+        </div>
+      </div>
+      <div class="score">${d.coverage}% coverage</div>
+    `;
+    container.appendChild(row);
+  });
+})();
+</script>
+
+</body>
+</html>

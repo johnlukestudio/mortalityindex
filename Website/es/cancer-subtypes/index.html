@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Dentro de las 619 000 muertes anuales por cáncer en EE. UU. Cada subtipo clasificado por muertes, financiamiento de investigación y porcentaje de cobertura mediática. El índice de desajuste, a nivel de subtipo." />
+<link rel="canonical" href="https://mortalityindex.com/es/cancer-subtypes/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/cancer-subtypes/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/cancer-subtypes/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/cancer-subtypes/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Cáncer por subtipo: el de pulmón mata 3× más que el de mama, con una fracción de la cobertura" />
+<meta property="og:description" content="Dentro de las 619 000 muertes anuales por cáncer en EE. UU. Cada subtipo clasificado por muertes, financiamiento de investigación y porcentaje de cobertura mediática. El índice de desajuste, a nivel de subtipo." />
+<meta property="og:url" content="https://mortalityindex.com/es/cancer-subtypes/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cáncer por subtipo: el de pulmón mata 3× más que el de mama, con una fracción de la cobertura" />
+<meta name="twitter:description" content="Dentro de las 619 000 muertes anuales por cáncer en EE. UU. Cada subtipo clasificado por muertes, financiamiento de investigación y porcentaje de cobertura mediática. El índice de desajuste, a nivel de subtipo." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Cáncer por subtipo: el de pulmón mata 3× más que el de mama, con una fracción de la cobertura — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/cancer-subtypes/#article",
+      "headline": "Cáncer por subtipo: el de pulmón mata 3× más que el de mama, con una fracción de la cobertura",
+      "description": "Dentro de las 619 000 muertes anuales por cáncer en EE. UU. Cada subtipo clasificado por muertes, financiamiento de investigación y porcentaje de cobertura mediática. El índice de desajuste, a nivel de subtipo.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/cancer-subtypes/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/cancer-subtypes/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cáncer por subtipo: el de pulmón mata 3× más que el de mama, con una fracción de la cobertura",
+          "item": "https://mortalityindex.com/es/cancer-subtypes/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">MortalityIndex · Dentro de la burbuja del cáncer</div>
+    <h1>Las 619 876 muertes por <span class="mark">cáncer</span>, desglosadas.</h1>
+    <p class="lede">El cáncer no es una sola enfermedad.</p>
+    <div class="hint">Pasa el cursor sobre un círculo para seguir un cáncer en las tres columnas. Haz clic para fijarlo.</div>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Financiamiento · Muertes · Cobertura mediática</h2>
+      <div class="sub">La misma vista de tres columnas, aplicada a los subtipos de cáncer</div>
+    </div>
+    <div class="controls" id="sortControls">
+      <button class="btn active" data-sort="deaths">Ordenar por muertes</button>
+      <button class="btn" data-sort="funding">Ordenar por financiamiento</button>
+      <button class="btn" data-sort="news">Ordenar por cobertura mediática</button>
+    </div>
+    <svg class="bubble-chart" id="cancerBubbles"></svg>
+  </div>
+
+  <p class="lede small">Dentro de la burbuja del cáncer en la página principal, la misma historia de desajuste se repite a menor escala.
+      El cáncer de pulmón mata a casi tres veces más estadounidenses que el de mama, y recibe una fracción de la atención.
+      El cáncer de páncreas mata a casi tantos como el colorrectal y tiene una de las tasas de supervivencia más bajas de la medicina, pero recibe apenas una porción mínima del financiamiento.
+      Los colores de abajo siguen el lazo de concientización oficial de cada tipo.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>La historia del lazo</h2>
+      <div class="sub">Los cánceres que más ves en octubre no son los que más matan</div>
+    </div>
+    <div class="anomaly-grid ribbon-story">
+      <div class="anomaly" style="--ribbon:#EC4899">
+        <div class="top"><div class="name">Cáncer de mama</div><div class="ratio">32% de la cobertura de cáncer</div></div>
+        <div class="body">
+          Cerca de 43 000 muertes al año en EE. UU., y aun así el cáncer de mama concentra un estimado 32 % de la cobertura noticiosa sobre cáncer y el
+          mayor fondo individual de donaciones benéficas contra el cáncer. Octubre rosa, la temporada del lazo rosa de la NFL y Susan G. Komen construyeron
+          la marca de concientización sobre enfermedades más exitosa de la historia estadounidense. El resultado: diagnóstico más rápido, mejor tratamiento, mortalidad a la baja.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#D1D5DB">
+        <div class="top"><div class="name">Cáncer de pulmón</div><div class="ratio">127 070 muertes</div></div>
+        <div class="body">
+          El cáncer más letal de Estados Unidos, que mata a casi tres veces más personas que el de mama. No tiene una gran caminata benéfica de consumo masivo.
+          El estigma del tabaquismo hace que muchos pacientes sientan que se les culpa por su propia enfermedad, lo que reduce el activismo y la recaudación de fondos.
+          El financiamiento por muerte queda por debajo del de próstata y colorrectal pese a duplicar la mortalidad.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#A855F7">
+        <div class="top"><div class="name">Cáncer de páncreas</div><div class="ratio">12% de supervivencia a 5 años</div></div>
+        <div class="body">
+          Cerca de 50 550 muertes al año en EE. UU., con una tasa de supervivencia a cinco años cercana al 12 %, una de las peores entre los cánceres comunes.
+          El financiamiento ha crecido gracias a la Pancreatic Cancer Action Network, pero todavía va por detrás del de mama, próstata y colorrectal
+          pese a una mortalidad comparable o mayor.
+        </div>
+      </div>
+      <div class="anomaly" style="--ribbon:#FBBF24">
+        <div class="top"><div class="name">Cánceres infantiles</div><div class="ratio">14% de la cobertura de cáncer</div></div>
+        <div class="body">
+          Cerca de 1800 muertes al año, una fracción de uno por ciento del total de muertes por cáncer en EE. UU. Pero los cánceres infantiles concentran una
+          porción desproporcionada de la cobertura mediática y la filantropía relacionadas con el cáncer, lo cual tiene sentido: la sociedad está dispuesta a pagar
+          casi cualquier precio para salvar a un niño. El financiamiento por muerte queda cerca de la cima de la lista del cáncer.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:cancer");
+renderFooter();
+
+let sort = "deaths";
+function renderCancer() {
+  renderBubbles(document.getElementById("cancerBubbles"), cancerSubtypes, {
+    sort,
+    height: 1100,
+    deathUnit: "Muertes en EE. UU., 2023 (estimado SEER)",
+    fundingUnit: "NCI + organizaciones benéficas de cáncer, aprox. $M/año",
+    newsUnit: "Porcentaje de cobertura de cáncer, est.",
+    nameOf: (d) => (window.esCancer ? window.esCancer(d.id, d.name) : d.name)
+  });
+}
+document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sortControls .btn[data-sort]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    sort = btn.dataset.sort;
+    renderCancer();
+  });
+});
+renderCancer();
+window.addEventListener("resize", renderCancer);
+</script>
+
+</body>
+</html>

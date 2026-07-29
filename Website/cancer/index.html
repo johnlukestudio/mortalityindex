@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where cancer kills Americans, where it kills the world, and how the $9B research engine + $1.25B breast cancer fundraising compares to 127,000 lung-cancer deaths." />
+<link rel="canonical" href="https://mortalityindex.com/cancer/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/cancer/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/cancer/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/cancer/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:title" content="Cancer: the second-biggest US killer, and the most unevenly funded — MortalityIndex" />
+<meta property="og:description" content="Age-adjusted state map, world map, research dollars per death, and why breast gets a fifth of the coverage while lung kills three times as many Americans." />
+<meta property="og:url" content="https://mortalityindex.com/cancer/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-cancer.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Cancer: the second-biggest US killer, and the most unevenly funded — MortalityIndex" />
+<meta name="twitter:description" content="Age-adjusted state map, world map, research dollars per death, and why breast gets a fifth of the coverage while lung kills three times as many Americans." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-cancer.png?v=1" />
+<title>Cancer: ~620,000 US deaths a year, 14% of mortality news — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/cancer/#article",
+      "headline": "Cancer: ~620,000 US deaths a year, 14% of mortality news",
+      "description": "Where cancer kills Americans, where it kills the world, and how the $9B research engine + $1.25B breast cancer fundraising compares to 127,000 lung-cancer deaths.",
+      "image": "https://mortalityindex.com/og/og-cancer.png",
+      "inLanguage": "en",
+      "datePublished": "2026-04-21",
+      "dateModified": "2026-04-21",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/cancer/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/cancer/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mortalityindex.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cancer: ~620,000 US deaths a year, 14% of mortality news",
+          "item": "https://mortalityindex.com/cancer/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Cancer kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of cancer mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Cancer kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of cancer mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Cancer kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Cancer fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="/cancer-subtypes/" style="--dv-accent:#EC4899;">
+        <div class="dv-kicker">Inside the bubble</div>
+        <div class="dv-title">Cancer <strong>Subtypes</strong></div>
+        <div class="dv-thesis">Breast vs lung vs pancreatic, 18 cancers ranked by deaths, funding, and news coverage.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Where cancer sits on the leaderboard of research dollars per American life lost.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="/death-vs-news/" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Share of deaths vs share of mortality coverage, cause by cause.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/disease-state-data.js"></script>
+<script src="/disease-world-data.js"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script src="/trend-data.js"></script>
+<script src="/disease-page.js?v=3"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "cancer",
+"name": "Cancer (all cancers)",
+"shortName": "Cancer",
+"icd": "C00\u2013D49",
+"icdSuffix": "malignant neoplasms",
+"color": [
+"#180a0e",
+"#C62828"
+],
+"heroH1": "The <span class=\"mark\">second-biggest killer</span>, and the most unevenly funded one.",
+"heroLede": "Cancer kills about <strong>620,000 Americans</strong> every year. It absorbs 14% of mortality-related news coverage \u2014 more than any other disease \u2014 but most of that attention goes to a small number of charismatic subtypes.",
+"heroSmall": "\"Cancer\" on this page is all malignant neoplasms combined (ICD-10 C00\u2013D49, plus early-stage D00\u2013D48). Subtypes are broken out on the <a href=\"cancer-subtypes.html\">Cancer Subtypes</a> page. State data: CDC WONDER 2022 age-adjusted. World data: IHME GBD 2023 age-standardized.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "619,876",
+"unit": "~1 every 51 seconds",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$9.0B",
+"unit": "NIH NCI $7.6B + ACS $1.4B",
+"source": "NIH RCDC 2023 \u00b7 ACS 2023"
+},
+{
+"label": "US medical spend",
+"value": "$209B",
+"unit": "direct medical cost, all cancers",
+"source": "NCI 2020 (inflated 2023)"
+},
+{
+"label": "Research $ per death",
+"value": "$14,500",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NIH + CDC"
+}
+],
+"narrative": [
+{
+"title": "The only disease with its own news brand",
+"metric": "14%",
+"body": "Cancer alone absorbs roughly 14% of mortality-related news coverage in major US newspapers. That is closer to its share of deaths (~23%) than any other major disease, but the coverage is dominated by breast, pediatric, and prostate cancer \u2014 which together are less than 15% of US cancer deaths."
+},
+{
+"title": "Lung kills the most, breast raises the most",
+"metric": "3\u00d7",
+"body": "Lung cancer kills 127,000 Americans a year \u2014 3\u00d7 as many as breast cancer \u2014 yet breast receives roughly $1.25B in research funding against lung's ~$620M. The pink-ribbon fundraising engine is a remarkable civic achievement. The lung-cancer gap is its cost."
+},
+{
+"title": "Childhood cancer is small and loud",
+"metric": "14% / 0.3%",
+"body": "Childhood cancers account for ~1,800 US deaths a year \u2014 0.3% of the cancer death toll \u2014 and attract roughly 14% of cancer news coverage. That ratio is not wrong; children's deaths are uniquely awful. It is, however, the reverse of the adult-cancer ratio for lung, colon, liver, and pancreatic."
+},
+{
+"title": "Pancreatic and liver still have no scalable tool",
+"metric": "<12%",
+"body": "Five-year survival for pancreatic cancer is under 12%. Liver cancer is similar. Both kill more Americans than leukemia but get a fraction of leukemia's coverage and little of its research dollars. The pattern repeats: slow-moving, adult, hard-to-photograph cancers lose the attention competition."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Cancer"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

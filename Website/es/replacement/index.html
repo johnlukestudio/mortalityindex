@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Un mapa mundial de la fecundidad por debajo y por encima del nivel de reemplazo. Corea del Sur en 0,72. Níger en 6,68. Proyecciones de la ONU (WPP 2024) por país hasta 2100: quién se achica, quién crece y cuánto." />
+<link rel="canonical" href="https://mortalityindex.com/es/replacement/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/replacement/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/replacement/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/replacement/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="El Mapa de Reemplazo: ¿qué poblaciones están desapareciendo? — MortalityIndex" />
+<meta property="og:description" content="Un mapa mundial de la fecundidad por debajo y por encima del nivel de reemplazo. Corea del Sur en 0,72. Níger en 6,68. Proyecciones de la ONU (WPP 2024) por país hasta 2100: quién se achica, quién crece y cuánto." />
+<meta property="og:url" content="https://mortalityindex.com/es/replacement/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="El Mapa de Reemplazo: ¿qué poblaciones están desapareciendo? — MortalityIndex" />
+<meta name="twitter:description" content="Fecundidad por país: Corea del Sur en 0,72, Níger en 6,68. Proyecciones de la ONU (WPP 2024) hasta 2100." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>El Mapa de Reemplazo: ¿qué poblaciones están desapareciendo? — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/replacement/#article",
+      "headline": "El Mapa de Reemplazo: ¿qué poblaciones están desapareciendo?",
+      "description": "Un mapa mundial de la fecundidad por debajo y por encima del nivel de reemplazo. Corea del Sur en 0,72. Níger en 6,68. Proyecciones de la ONU (WPP 2024) por país hasta 2100: quién se achica, quién crece y cuánto.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-20",
+      "dateModified": "2026-04-20",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/replacement/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/replacement/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "El Mapa de Reemplazo: ¿qué poblaciones están desapareciendo?",
+          "item": "https://mortalityindex.com/es/replacement/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Análisis a fondo · Nacimientos, muertes y la línea de reemplazo</div>
+    <h1>¿Qué poblaciones están <span class="mark">desapareciendo</span>?</h1>
+    <p class="lede">Un país se reemplaza a sí mismo cuando cada mujer tiene, en promedio, unos 2,1 hijos.</p>
+    <p class="lede small">
+      Fecundidad y proyecciones a 2100 según las Perspectivas de la Población Mundial de la ONU 2024 (variante media). La tasa
+      de reemplazo se fija convencionalmente en 2,1 nacimientos vivos por mujer. Taiwán se muestra por separado; sus datos no
+      están incluidos en las cifras de China.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El mapa de reemplazo</h2>
+      <div class="sub">Cada país coloreado según su tasa de fecundidad total. Rojo = por debajo del reemplazo (se achica). Verde = por encima.</div>
+    </div>
+    <div class="map-legend" id="mapLegend"></div>
+    <div class="map-container">
+      <svg class="world-map" id="worldMap"></svg>
+    </div>
+    <p class="map-caption">Pasa el cursor sobre cualquier país para ver su tasa de fecundidad, su población de 2023 y su proyección a 2100.</p>
+  </div>
+
+  <p class="lede small">Por debajo de esa línea, la población se achica desde dentro: la inmigración es lo único que evita que
+      colapse. El mapa de abajo colorea cada país según qué tan cerca está su tasa de fecundidad del reemplazo. Rojo se achica.
+      Verde crece.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Los diez países que se achican más rápido</h2>
+      <div class="sub">Cambio porcentual proyectado en la población, 2023 → 2100.</div>
+    </div>
+    <div id="shrinkTable"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Los diez países que crecen más rápido</h2>
+      <div class="sub">Dónde nacerán los próximos tres mil millones de africanos, surasiáticos y habitantes de Medio Oriente.</div>
+    </div>
+    <div id="growTable"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Cuatro patrones que redibujan el mundo para 2100</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Corea del Sur · el mínimo histórico</div><div class="ratio">0.72</div></div>
+        <div class="body">
+          Corea del Sur tiene la tasa de fecundidad nacional más baja registrada en la historia moderna, 0,72 hijos por mujer,
+          poco más de un tercio de la tasa de reemplazo. A este ritmo, el país pierde cerca del 60 % de su población para 2100.
+          Cada generación es un tercio del tamaño de la anterior. Los demógrafos ya tratan a Corea como el canario en la mina
+          de toda economía de altos ingresos del este de Asia.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">China · la inflexión</div><div class="ratio">1.02</div></div>
+        <div class="body">
+          La tasa de fecundidad de China ha caído a cerca de 1,02. Su población alcanzó su máximo hacia 2022 y ya va en
+          descenso. Las proyecciones de la ONU sitúan su población de 2100 en unos 633 millones, una pérdida de alrededor de
+          777 millones de personas desde 2023. Ningún país se ha reducido tan rápido sin guerra ni hambruna. La mayoría de
+          los pronósticos todavía no ha incorporado las consecuencias políticas y económicas.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Europa del sur y del este</div><div class="ratio">1.2–1.5</div></div>
+        <div class="body">
+          Italia, España, Grecia, Polonia, Ucrania, Portugal: todos muy por debajo del reemplazo. Sin inmigración, la mayor
+          parte del sur de Europa pierde entre el 30 % y el 50 % de su población este siglo. Solo Italia tiene proyectado caer
+          de 59M a 37M. Ucrania, golpeada por la guerra y la emigración, cae por debajo de los 20M.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">África subsahariana · el giro</div><div class="ratio">4–7</div></div>
+        <div class="body">
+          Níger (6,68), República Democrática del Congo (6,07), Somalia (6,07), Chad (5,98). Más de la mitad del crecimiento
+          poblacional mundial de este siglo vendrá del África subsahariana. Nigeria, con 224M hoy, tiene una proyección de
+          477M para 2100, más que Estados Unidos. La República Democrática del Congo se cuadruplica. El centro de gravedad
+          demográfica del mapa se desplaza decisivamente hacia el ecuador.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/country-fertility.js"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+renderNav("deep-dives:replacement");
+renderFooter();
+renderLateralNav("lateralNav", null);
+
+// Safe country-name aliases (i18n-es.js keys by ISO-3166 numeric; this dataset uses that too)
+const esC  = (iso, fallback) => (typeof window.esCountry === "function") ? window.esCountry(iso, fallback) : fallback;
+
+// Region labels: country-fertility.js keys c.region in English; this only controls display.
+const REGION_ES = {
+  "East Asia": "Asia oriental",
+  "Southeast Asia": "Sudeste asiático",
+  "South Asia": "Asia meridional",
+  "Middle East": "Medio Oriente",
+  "North Africa": "Norte de África",
+  "Sub-Saharan Africa": "África subsahariana",
+  "Europe": "Europa",
+  "Americas": "América",
+  "Oceania": "Oceanía"
+};
+const esRegion = r => REGION_ES[r] || r;
+
+// ---------------- World map ----------------
+const mapEl  = document.getElementById("worldMap");
+const svg    = d3.select(mapEl);
+const margin = { top: 10, right: 10, bottom: 10, left: 10 };
+
+// Color scale: log-ish around replacement, symmetric
+// -1 (way below, red) ... 0 (replacement, grey) ... +1 (way above, green)
+function fertilityColor(tfr) {
+  if (tfr == null) return "#242832";
+  const lo = 0.5, hi = 7.0, mid = 2.1;
+  if (tfr <= mid) {
+    const t = Math.max(0, (tfr - lo) / (mid - lo));
+    return d3.interpolateRgb("#b30016", "#8b93a1")(t);
+  } else {
+    const t = Math.min(1, (tfr - mid) / (hi - mid));
+    return d3.interpolateRgb("#8b93a1", "#0f8a3d")(t);
+  }
+}
+
+function renderLegend() {
+  const stops = [0.7, 1.0, 1.5, 2.1, 3.0, 4.5, 6.5];
+  const root = document.getElementById("mapLegend");
+  root.innerHTML = `
+    <span class="legend-label">Fecundidad (hijos por mujer)</span>
+    <div class="legend-bar">
+      ${stops.map(v => `<div class="legend-step" style="background:${fertilityColor(v)};" title="Tasa de fecundidad ${v}"><span>${v}</span></div>`).join("")}
+    </div>
+    <span class="legend-marker">2,1 = reemplazo</span>
+  `;
+}
+renderLegend();
+
+function drawMap() {
+  svg.selectAll("*").remove();
+  const W = Math.max(600, mapEl.clientWidth || 1100);
+  const H = Math.round(W * 0.52);
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("height", H);
+
+  const projection = d3.geoNaturalEarth1().translate([W / 2, H / 2]).scale(W / 6);
+  const path = d3.geoPath(projection);
+
+  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+    const countries = topojson.feature(topo, topo.objects.countries).features;
+
+    svg.append("rect").attr("x", 0).attr("y", 0).attr("width", W).attr("height", H)
+      .attr("fill", "#0b0c10").attr("stroke", "none");
+
+    const g = svg.append("g");
+    g.selectAll("path.country")
+      .data(countries)
+      .join("path")
+      .attr("class", "country")
+      .attr("d", path)
+      .attr("fill", d => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryFertility[iso];
+        return fertilityColor(c ? c.tfr : null);
+      })
+      .attr("stroke", "#16181d")
+      .attr("stroke-width", 0.5)
+      .on("mouseenter", (ev, d) => {
+        const iso = String(d.id).padStart(3, "0");
+        const c = countryFertility[iso];
+        showCountryTip(ev, c, esC(iso, d.properties && d.properties.name));
+      })
+      .on("mousemove", (ev) => moveTip(ev))
+      .on("mouseleave", () => hideTip());
+  }).catch(err => {
+    svg.append("text").attr("x", W / 2).attr("y", H / 2).attr("text-anchor", "middle")
+      .attr("fill", "#c9cdd6").text("No se pudo cargar la topología del mapa mundial.");
+    console.error(err);
+  });
+}
+
+function showCountryTip(ev, c, fallbackName) {
+  if (!c) {
+    tooltip.innerHTML = `
+      <h4 style="color:#c9cdd6">${fallbackName || "Desconocido"}</h4>
+      <div class="muted" style="font-size:11px">No hay datos de la ONU (WPP 2024) cargados para este país.</div>
+    `;
+  } else {
+    const gap = c.replacementGap;
+    const dir = gap >= 0 ? "por encima del reemplazo" : "por debajo del reemplazo";
+    const color = gap >= 0 ? "#0f8a3d" : "#e63946";
+    const change = c.popChangePct;
+    tooltip.innerHTML = `
+      <h4 style="color:${color}">${esC(c.iso, c.name)}</h4>
+      <div class="row"><span>Tasa de fecundidad</span><span>${c.tfr.toFixed(2)}</span></div>
+      <div class="row muted"><span></span><span>${Math.abs(gap).toFixed(2)} ${dir}</span></div>
+      <div class="row"><span>Población 2023</span><span>${c.pop2023.toFixed(1)}M</span></div>
+      <div class="row"><span>Proyección 2100</span><span>${c.pop2100.toFixed(1)}M</span></div>
+      <div class="mismatch" style="color:${change >= 0 ? '#0f8a3d' : '#e63946'}">
+        ${change >= 0 ? '+' : ''}${change.toFixed(0)}% de cambio poblacional para 2100
+      </div>
+      <div class="muted" style="margin-top:6px; font-size:11px;">${esRegion(c.region)}</div>
+    `;
+  }
+  tooltip.style.opacity = 1;
+  moveTip(ev);
+}
+
+drawMap();
+window.addEventListener("resize", drawMap);
+
+// ---------------- Shrinking / growing tables ----------------
+function renderCountryTable(containerId, rows, { direction }) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = "";
+  const maxAbs = d3.max(rows, r => Math.abs(r.popChangePct));
+  rows.slice(0, 10).forEach(r => {
+    const pct = r.popChangePct;
+    const width = 6 + Math.min(1, Math.abs(pct) / maxAbs) * 90;
+    const color = pct >= 0 ? "#0f8a3d" : "#e63946";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${color}">${esC(r.iso, r.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${color};">
+          <span>Fecundidad ${r.tfr.toFixed(2)} · ${r.pop2023.toFixed(0)}M → ${r.pop2100.toFixed(0)}M</span>
+        </div>
+      </div>
+      <div class="score">${pct >= 0 ? '+' : ''}${pct.toFixed(0)}%</div>
+    `;
+    el.appendChild(row);
+  });
+}
+renderCountryTable("shrinkTable", shrinkingCountries, { direction: "shrink" });
+renderCountryTable("growTable",   growingCountries,   { direction: "grow" });
+</script>
+
+</body>
+</html>

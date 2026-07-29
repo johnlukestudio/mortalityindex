@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs AVAD. Años de vida ajustados por discapacidad del Global Burden of Disease del IHME, EE. UU. El dolor lumbar y la depresión dominan el registro de AVAD sin matar a nadie. Sufrimiento, no solo muerte." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-dalys/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-dalys/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-dalys/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-dalys/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs AVAD: el sufrimiento que no mata — MortalityIndex" />
+<meta property="og:description" content="Datos del Global Burden of Disease del IHME, EE. UU. El dolor lumbar, la depresión y la ansiedad están entre las principales causas de AVAD sin matar a nadie. El registro completo de la pérdida de salud." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-dalys/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs AVAD — MortalityIndex" />
+<meta name="twitter:description" content="Datos del IHME sobre años de vida ajustados por discapacidad perdidos en EE. UU." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs AVAD — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-dalys/#article",
+      "headline": "Muerte vs AVAD",
+      "description": "Muerte vs AVAD. Años de vida ajustados por discapacidad del Global Burden of Disease del IHME, EE. UU. El dolor lumbar y la depresión dominan el registro de AVAD sin matar a nadie. Sufrimiento, no solo muerte.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-dalys/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-dalys/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs AVAD",
+          "item": "https://mortalityindex.com/es/death-vs-dalys/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · AVAD</div>
+    <h1>Lo que te quita, no solo lo que te <span class="mark">mata</span>.</h1>
+    <p class="lede">Contar muertes subestima el sufrimiento.</p>
+    <p class="lede small">
+      Datos: IHME Global Burden of Disease, extracto de EE. UU., 2021. Cifras redondeadas a la centena de mil años de vida ajustados
+      por discapacidad (AVAD) más cercana. Algunas causas se superponen categóricamente (los trastornos por consumo de drogas
+      duplican en parte las muertes por sobredosis); consulta las notas metodológicas del sitio del IHME para la jerarquía exacta.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>AVAD de EE. UU. por causa, 2021</h2>
+      <div class="sub">Miles de años de vida ajustados por discapacidad al año. Las causas que solo matan, como el homicidio, quedan por debajo de afecciones discapacitantes no letales, como la migraña y el dolor lumbar.</div>
+    </div>
+    <div id="dalyBars"></div>
+  </div>
+
+  <p class="lede small">Una enfermedad que discapacita a una persona de 30 años durante 40 años nunca entra en la columna de mortalidad,
+      pero consume una porción real de la vida de alguien. El Institute for Health Metrics, de la Universidad de Washington,
+      publica cada año una cifra de AVAD: el estudio de carga de enfermedad que da nombre al Global Burden of Disease. Un AVAD
+      es un año de vida sana perdido, ya sea por muerte prematura o por vivir con discapacidad. En el registro de AVAD, el dolor
+      lumbar supera al derrame cerebral. La depresión supera a la diabetes. La migraña supera al homicidio.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Principales causas de AVAD sin muertes</h2>
+      <div class="sub">Afecciones que consumen millones de años de vida sana sin aparecer nunca en las tablas de mortalidad.</div>
+    </div>
+    <div id="nonFatalBars"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Por qué el recuento de muertes no es todo el registro</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Dolor lumbar, ~6M AVAD, 0 muertes directas</div><div class="ratio">n.º 3 en AVAD de EE. UU.</div></div>
+        <div class="body">
+          El dolor lumbar es una de las tres causas principales de pérdida de salud en Estados Unidos medida en AVAD. No mata a
+          nadie directamente. Discapacita a decenas de millones de estadounidenses, impulsa una porción enorme de las primeras
+          recetas de opioides y es la causa principal de las reclamaciones por discapacidad laboral. En el ranking basado solo
+          en mortalidad, es invisible.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Depresión, ~4M AVAD</div><div class="ratio">n.º 4 en AVAD de EE. UU.</div></div>
+        <div class="body">
+          El trastorno depresivo mayor y la distimia suman en conjunto cerca de 4 millones de AVAD al año en EE. UU. La depresión
+          contribuye a la columna de suicidios, pero no se cuenta ella misma como causa de muerte. Cada año, los estadounidenses
+          pierden a causa de la depresión casi tantos años de vida sana como a la enfermedad cardíaca en su componente de años
+          de vida potencial perdidos (YLL), una vez aplicado el ajuste por edad avanzada.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Enfermedad cardíaca, ~17M AVAD (sigue siendo la n.º 1)</div><div class="ratio">domina en volumen</div></div>
+        <div class="body">
+          La enfermedad cardíaca sigue siendo la primera causa de AVAD por volumen, pero su ventaja sobre el cáncer (~15M AVAD)
+          es más estrecha que su ventaja en muertes (683 000 frente a 620 000). Y la caída desde la enfermedad cardíaca hasta el
+          dolor lumbar, cáncer incluido, es menor de lo que la mayoría supondría. El lado de la discapacidad en el registro
+          aplana el ranking.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Trastornos por consumo de drogas, ~4M AVAD</div><div class="ratio">muertes + discapacidad combinadas</div></div>
+        <div class="body">
+          El total de muertes por sobredosis es de 105 000 al año. El total de AVAD por trastornos de consumo de drogas es unas
+          40 veces mayor en años de vida sana perdidos, porque el trastorno en sí (no solo la sobredosis final) consume años de
+          productividad reducida, comorbilidad y costo familiar. La cifra de mortalidad por sí sola deja fuera la mayor parte de
+          la carga real.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:dalys");
+renderFooter();
+renderLateralNav("lateralNav", "dalys");
+
+// Non-fatal top DALY causes from IHME, US, 2021 (rounded, thousands of DALYs).
+const nonFatalDalys = [
+  { name: "Dolor lumbar",                        dalys: 6000, color: "#F59E0B" },
+  { name: "Trastornos depresivos",               dalys: 4000, color: "#7C3AED" },
+  { name: "Trastornos de ansiedad",               dalys: 2500, color: "#DB2777" },
+  { name: "Migraña",                             dalys: 2000, color: "#0891B2" },
+  { name: "Dolor cervical",                      dalys: 1500, color: "#A16207" },
+  { name: "Otros trastornos musculoesqueléticos",dalys: 2200, color: "#B91C1C" },
+  { name: "Piel y órganos de los sentidos",       dalys: 1200, color: "#059669" },
+  { name: "Caídas (parte no mortal)",             dalys: 1100, color: "#6B7280" }
+];
+
+function renderDalyBars() {
+  const container = document.getElementById("dalyBars");
+  container.innerHTML = "";
+  const items = [
+    ...causes.filter(c => c.dalysThousand > 0).map(c => ({ name: esCause(c.id, c.name), dalys: c.dalysThousand, color: c.color, note: d3.format(",")(c.deaths) + " muertes" })),
+    ...nonFatalDalys.map(d => ({ ...d, note: "sin muertes directas" }))
+  ].sort((a, b) => b.dalys - a.dalys);
+  const max = d3.max(items, d => d.dalys);
+  items.forEach(d => {
+    const width = 5 + (d.dalys / max) * 92;
+    const amount = d.dalys >= 1000 ? (d.dalys / 1000).toFixed(1) + "M" : d.dalys + "k";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${d.note}</span>
+        </div>
+      </div>
+      <div class="score">${amount} AVAD</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderNonFatal() {
+  const container = document.getElementById("nonFatalBars");
+  container.innerHTML = "";
+  const items = [...nonFatalDalys].sort((a, b) => b.dalys - a.dalys);
+  const max = d3.max(items, d => d.dalys);
+  items.forEach(d => {
+    const width = 5 + (d.dalys / max) * 92;
+    const amount = d.dalys >= 1000 ? (d.dalys / 1000).toFixed(1) + "M" : d.dalys + "k";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${d.name}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>IHME 2021, EE. UU., redondeado</span>
+        </div>
+      </div>
+      <div class="score">${amount} AVAD</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderDalyBars();
+renderNonFatal();
+</script>
+
+</body>
+</html>

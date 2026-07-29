@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Muerte vs Gasto federal. El gasto federal de EE. UU., línea por línea, comparado con el presupuesto de investigación preventiva de cada causa principal de muerte. Defensa: 842 000 millones de dólares vs NIH: 48 000 millones." />
+<link rel="canonical" href="https://mortalityindex.com/es/death-vs-federal-spending/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/death-vs-federal-spending/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/death-vs-federal-spending/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/death-vs-federal-spending/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Muerte vs Gasto federal: dónde queda la investigación en la lista de prioridades — MortalityIndex" />
+<meta property="og:description" content="El gasto federal de EE. UU. comparado línea por línea con el presupuesto de investigación preventiva. El NIH es el 3 % del gasto en defensa; el CDC es un error de redondeo frente a Medicare." />
+<meta property="og:url" content="https://mortalityindex.com/es/death-vs-federal-spending/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muerte vs Gasto federal — MortalityIndex" />
+<meta name="twitter:description" content="Los presupuestos de investigación frente al resto del gasto federal." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Muerte vs Gasto federal — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=5" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://mortalityindex.com/es/death-vs-federal-spending/#article",
+      "headline": "Muerte vs Gasto federal",
+      "description": "Muerte vs Gasto federal. El gasto federal de EE. UU., línea por línea, comparado con el presupuesto de investigación preventiva de cada causa principal de muerte. Defensa: 842 000 millones de dólares vs NIH: 48 000 millones.",
+      "image": "https://mortalityindex.com/og/og-default-es.png",
+      "inLanguage": "es",
+      "datePublished": "2026-04-22",
+      "dateModified": "2026-04-22",
+      "isAccessibleForFree": true,
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mortalityindex.com/es/death-vs-federal-spending/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "John Luke",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "John Luke Studio"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://mortalityindex.com/mi-logo.svg"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/death-vs-federal-spending/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Muerte vs Gasto federal",
+          "item": "https://mortalityindex.com/es/death-vs-federal-spending/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Muerte vs · Gasto federal</div>
+    <h1>Lo que el <span class="mark">presupuesto</span> dice que valoramos.</h1>
+    <p class="lede">El presupuesto federal es preferencia revelada a la escala de una nación.</p>
+    <p class="lede small">
+      Fuentes: presupuesto de la OMB para el año fiscal 2023, gasto categórico de NIH RePORTER, informes del CRS, BJS. Todas las cifras son desembolsos o asignaciones del año fiscal 2023,
+      redondeadas al millar de millones más cercano. Algunas entradas (subsidios a combustibles fósiles) son estimaciones con rangos bien documentados.
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>El gasto federal, en escala logarítmica</h2>
+      <div class="sub">Cada partida dimensionada frente a las demás. Defensa, Medicare y el Seguro Social empequeñecen todo lo demás por casi dos órdenes de magnitud.</div>
+    </div>
+    <div id="budgetBars"></div>
+  </div>
+
+  <p class="lede small">EE. UU. gasta cerca de 842 000 millones de dólares en defensa, 839 000 millones en
+      Medicare, 616 000 millones en Medicaid y 48 000 millones en toda la investigación del NIH combinada. La asignación total del CDC es de unos 9000 millones de dólares,
+      una noventava parte del tamaño del Pentágono. Por cada dólar que gastamos tratando enfermedades a través de Medicare, gastamos apenas seis centavos
+      estudiando cómo prevenirlas.</p>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Proporción investigación-tratamiento</h2>
+      <div class="sub">Para cada enfermedad principal, la proporción entre los dólares de investigación preventiva y el gasto de Medicare en el último año de vida por esa causa.</div>
+    </div>
+    <div id="prevRatio"></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Lo que esto revela</h2>
+      <div class="sub">Adónde va en realidad el presupuesto</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">NIH, 6 % de Medicare</div><div class="ratio">$48B vs $839B</div></div>
+        <div class="body">
+          La asignación total de investigación del NIH es de unos 48 000 millones de dólares al año. Medicare por sí solo gasta 839 000 millones. Por cada dólar
+          que el gobierno federal pone en investigación médica, paga cerca de 17 dólares en beneficios de Medicare para enfermedades cuya prevención se
+          supone que esa investigación debe financiar. El desequilibrio no es un escándalo, pero vale la pena nombrarlo.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Investigación del CDC sobre armas de fuego, $25M</div><div class="ratio">0.003% de defensa</div></div>
+        <div class="body">
+          La investigación del CDC sobre lesiones por armas de fuego estuvo prohibida entre 1996 y 2020 bajo la Enmienda Dickey. Se restableció con unos
+          25 millones de dólares al año, cerca de una cuatromilésima parte de los ingresos anuales de la industria de armas de fuego en EE. UU., y cerca de
+          una treintamilésima parte del presupuesto de defensa. 47 000 estadounidenses mueren cada año por lesiones de arma de fuego.
+        </div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Subsidios agrícolas y a combustibles fósiles, $50B combinados</div><div class="ratio">mayor que el NIH</div></div>
+        <div class="body">
+          Los subsidios agrícolas de EE. UU. (unos 30 000 millones de dólares) más los subsidios estimados a combustibles fósiles (unos 20 000 millones)
+          suman cerca de 50 000 millones de dólares al año, más que el presupuesto total de investigación del NIH. Una parte considerable de ambas
+          corrientes de subsidios financia productos con costos de salud medibles río abajo.
+        </div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Intereses netos de la deuda, $659B</div><div class="ratio">14x el NIH</div></div>
+        <div class="body">
+          Los pagos de intereses de la deuda nacional ya superan la parte federal de Medicaid y se acercan al presupuesto de Medicare. Los intereses son
+          la partida de más rápido crecimiento en el presupuesto federal, y se proyecta que superen a defensa dentro de pocos años. Nada de eso trata ni
+          previene una sola muerte. Es, simplemente, el costo de decisiones pasadas.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lateral" id="lateralNav"></div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=5"></script>
+<script src="/lang-switch.js"></script>
+<script src="/viz.js?v=13"></script>
+<script>
+const esCause = window.esCause || ((id,f)=>f);
+renderNav("death-vs:federal-spending");
+renderFooter();
+renderLateralNav("lateralNav", "federal-spending");
+
+// federalSpending (data.js) keeps English label/note fields; translate at render time here
+// rather than touching the shared data file.
+const fsLabelES = {
+  "Defense (DoD budget)": "Defensa (presupuesto del Pentágono)",
+  "Social Security": "Seguro Social",
+  "Medicare": "Medicare",
+  "Medicaid": "Medicaid",
+  "Net interest on debt": "Intereses netos de la deuda",
+  "K-12 + higher ed (federal)": "Educación K-12 + superior (federal)",
+  "Veterans affairs": "Asuntos de veteranos",
+  "NIH (all research)": "NIH (toda la investigación)",
+  "CDC (all activities)": "CDC (todas las actividades)",
+  "Farm subsidies": "Subsidios agrícolas",
+  "Fossil-fuel subsidies (est.)": "Subsidios a combustibles fósiles (est.)",
+  "NIH heart disease research": "Investigación del NIH sobre enfermedades del corazón",
+  "NIH cancer research (NCI)": "Investigación del NIH sobre cáncer (NCI)",
+  "NIH Alzheimer's research": "Investigación del NIH sobre alzhéimer",
+  "CDC firearm injury research": "Investigación del CDC sobre lesiones por armas de fuego"
+};
+const fsNoteES = {
+  "FY2023 enacted": "año fiscal 2023, promulgado",
+  "FY2023 outlays": "año fiscal 2023, desembolsos",
+  "FY2023 federal share": "año fiscal 2023, parte federal",
+  "FY2023, rising fast": "año fiscal 2023, en alza rápida",
+  "DoED + Pell + loans": "Educación + becas Pell + préstamos",
+  "VA medical + benefits": "Salud y beneficios de la VA",
+  "FY2023 appropriation": "asignación del año fiscal 2023",
+  "USDA commodity + crop ins.": "USDA, productos básicos + seguro de cosechas",
+  "CRS + Oil Change Intl, est.": "CRS + Oil Change Intl, est.",
+  "RePORTER 'Heart Disease'": "RePORTER, categoría «Enfermedades del corazón»",
+  "NCI FY2023": "NCI, año fiscal 2023",
+  "NIH Alzheimer's line": "Partida de alzhéimer del NIH",
+  "~$25M since reinstated 2020": "~$25M desde su restablecimiento en 2020"
+};
+
+function renderBudget() {
+  const container = document.getElementById("budgetBars");
+  container.innerHTML = "";
+  const items = [...federalSpending].sort((a, b) => b.amount - a.amount);
+  const max = d3.max(items, d => d.amount);
+  const min = d3.min(items, d => d.amount);
+  const maxLog = Math.log10(max);
+  const minLog = Math.log10(Math.max(0.01, min));
+  items.forEach(d => {
+    const logFrac = (Math.log10(Math.max(0.01, d.amount)) - minLog) / (maxLog - minLog);
+    const width = 4 + logFrac * 93;
+    const amount = d.amount >= 100 ? "$" + Math.round(d.amount) + "B"
+                  : d.amount >= 1  ? "$" + d.amount.toFixed(1) + "B"
+                  :                  "$" + Math.round(d.amount * 1000) + "M";
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${fsLabelES[d.label] || d.label}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>${fsNoteES[d.note] || d.note}</span>
+        </div>
+      </div>
+      <div class="score">${amount}</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function renderPrevRatio() {
+  const container = document.getElementById("prevRatio");
+  container.innerHTML = "";
+  const items = [...causes].filter(c => c.funding > 0 && c.eolTotal > 0).map(c => ({
+    ...c,
+    ratio: c.eolTotal / c.funding
+  })).sort((a, b) => b.ratio - a.ratio);
+  const max = d3.max(items, d => d.ratio);
+  items.forEach(d => {
+    const width = 5 + (d.ratio / max) * 92;
+    const row = document.createElement("div");
+    row.className = "fpd-row";
+    row.innerHTML = `
+      <div class="name" style="color:${d.color}">${esCause(d.id, d.name)}</div>
+      <div class="fpd-bar-container">
+        <div class="fpd-bar" style="width:${width}%; background:${d.color};">
+          <span>$${d.funding}M investigación, $${(d.eolTotal/1000).toFixed(1)}B atención del último año de vida</span>
+        </div>
+      </div>
+      <div class="score">${Math.round(d.ratio)}×</div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+renderBudget();
+renderPrevRatio();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Where car crashes kill Americans, Mississippi, Montana, Wyoming, South Carolina lead, and where they kill the world. Rural driving + DUI + seatbelt laws shape the state map." />
+<link rel="canonical" href="https://mortalityindex.com/motor-vehicle.html" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:title" content="Motor-vehicle deaths: a rural-density map | MortalityIndex" />
+<meta property="og:description" content="State and world maps of road traffic mortality. Mississippi 28, Montana 23. Global: sub-Saharan Africa and South Asia still lead; the EU has cut rates by half since 2000." />
+<meta property="og:url" content="https://mortalityindex.com/motor-vehicle.html" />
+<meta property="og:image" content="https://mortalityindex.com/og.png?v=2" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Motor-vehicle deaths: a rural-density map | MortalityIndex" />
+<meta name="twitter:description" content="State and world maps of road traffic mortality. Mississippi 28, Montana 23. Global: sub-Saharan Africa and South Asia still lead; the EU has cut rates by half since 2000." />
+<meta name="twitter:image" content="https://mortalityindex.com/og.png?v=2" />
+<title>Motor vehicle deaths: 41,000 US, the rural-density map | MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+
+  <header class="page dx-hero" id="dxHero"></header>
+
+  <!-- STAT STRIP -->
+  <div class="dx-stats" id="dxStats"></div>
+
+  <!-- US MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Motor vehicle kills Americans</h2>
+      <div class="sub">Age-adjusted deaths per 100,000, by state (CDC WONDER 2022). The gap between the highest and lowest state is roughly 2&times;.</div>
+    </div>
+    <div id="usLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="usMap" aria-label="US state map of motor vehicle mortality"></svg>
+    </div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="usTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="usBot"></div></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where Motor vehicle kills the world</h2>
+      <div class="sub">Age-standardized deaths per 100,000, 2023 (IHME GBD). The gap between the highest and lowest country can exceed 10&times;.</div>
+    </div>
+    <div id="worldLegend" class="dx-legend"></div>
+    <div class="dx-map-wrap">
+      <svg id="worldMap" aria-label="World map of motor vehicle mortality"></svg>
+    </div>
+    <div class="dx-proxy-note" id="worldProxyNote"></div>
+    <div class="dx-ranks">
+      <div><div class="dx-rank-title">Highest mortality</div><div id="worldTop"></div></div>
+      <div><div class="dx-rank-title">Lowest mortality</div><div id="worldBot"></div></div>
+    </div>
+  </div>
+
+  <!-- NARRATIVE -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Why Motor vehicle kills the way it does</h2>
+      <div class="sub">Four forces behind the maps above</div>
+    </div>
+    <div class="anomaly-grid" id="dxNarrative"></div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>The bigger picture</h2>
+      <div class="sub">How Motor vehicle fits into the full set of American mortality</div>
+    </div>
+    <div class="dv-grid">
+      <a class="dv-card" href="death-vs-funding.html" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">$ per death</div>
+        <div class="dv-title">Death vs <strong>Funding</strong></div>
+        <div class="dv-thesis">Motor-vehicle research sits near the high end for per-death spending, but unlike most, it's mostly engineering, not medicine.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="atlas.html" style="--dv-accent:#E63946;">
+        <div class="dv-kicker">Atlas overlays</div>
+        <div class="dv-title">The <strong>Atlas</strong></div>
+        <div class="dv-thesis">Compare motor-vehicle mortality against PM2.5, homicide, income, and work hours on one world map.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+      <a class="dv-card" href="death-vs-news.html" style="--dv-accent:#F59E0B;">
+        <div class="dv-kicker">Coverage vs reality</div>
+        <div class="dv-title">Death vs <strong>News</strong></div>
+        <div class="dv-thesis">Motor-vehicle deaths get roughly 2.5% of mortality coverage against 1.3% of deaths, close to accurate, rare on this site.</div>
+        <div class="dv-arrow">OPEN &rarr;</div>
+      </a>
+    </div>
+  </div>
+
+  <footer id="sitefooter"></footer>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script src="data.js"></script>
+<script src="disease-state-data.js"></script>
+<script src="disease-world-data.js"></script>
+<script src="viz.js"></script>
+<script src="trend-data.js"></script>
+<script src="peer-countries.js"></script>
+<script src="disease-page.js"></script>
+<script>
+renderNav("");
+renderFooter();
+
+const DISEASE_PAGE_CONFIG = {
+"slug": "motor_vehicle",
+"name": "Motor-vehicle deaths",
+"shortName": "Motor vehicle",
+"icd": "V01\u2013V89",
+"icdSuffix": "all road traffic",
+"color": [
+"#0a1a1a",
+"#0891B2"
+],
+"heroH1": "A <span class=\"mark\">rural-density map</span>, and a deeply solvable problem.",
+"heroLede": "Road traffic kills about <strong>41,000 Americans</strong> every year \u2014 the US rate is roughly double that of Western Europe, entirely because Americans drive more, in rural conditions, with lower seatbelt compliance, and with more alcohol involvement.",
+"heroSmall": "\"Motor-vehicle deaths\" covers all road traffic (ICD-10 V01\u2013V89). State data: CDC WONDER 2022, age-adjusted. World data: IHME GBD 2023, age-standardized motor-vehicle road-injury deaths.",
+"stats": [
+{
+"label": "US deaths / year",
+"value": "40,901",
+"unit": "~1 every 13 minutes",
+"source": "CDC NVSS 2023"
+},
+{
+"label": "US research funding",
+"value": "$1.0B",
+"unit": "NHTSA research budget",
+"source": "NHTSA FY2023"
+},
+{
+"label": "US medical spend",
+"value": "$30B",
+"unit": "direct medical, NHTSA",
+"source": "NHTSA 2023"
+},
+{
+"label": "Research $ per death",
+"value": "$24,500",
+"unit": "research funding \u00f7 annual deaths",
+"source": "Derived from NHTSA + CDC"
+}
+],
+"narrative": [
+{
+"title": "More miles, more deaths",
+"metric": "2\u00d7",
+"body": "Americans drive roughly twice as many miles per person per year as Western Europeans. Per-mile fatality rates are only modestly higher; the total gap is overwhelmingly about exposure. Mississippi (28 per 100k), Montana (23), Wyoming (23), South Carolina (22), and Louisiana (20) lead because rural distances force more driving, often on undivided roads at higher speeds."
+},
+{
+"title": "The EU halved its rate. The US did not",
+"metric": "-50%",
+"body": "Between 2000 and 2022, the European Union reduced road deaths by about 50% through 'Vision Zero' policies \u2014 lower urban speed limits, protected bike and pedestrian infrastructure, automated enforcement, mandatory driver-assist technology. US road deaths rose in the same period. Some of this is geography. Most of it is policy."
+},
+{
+"title": "A solvable problem, globally",
+"metric": "1.3M",
+"body": "The WHO counts 1.3 million road-traffic deaths globally each year. Sub-Saharan Africa, South Asia, and parts of Southeast Asia carry a disproportionate share \u2014 lower vehicle-safety standards, mixed traffic with heavy pedestrian and two-wheeler volume, and weaker trauma systems. Unlike most diseases, this one has a decades-long track record of being cut with known interventions."
+},
+{
+"title": "Pedestrians are dying more, not less",
+"metric": "+80%",
+"body": "Pedestrian deaths in the US have risen roughly 80% since 2010 \u2014 even as overall miles driven have been flat or declining. Larger vehicles (SUVs and pickups), brighter headlights that blind other road users, and distraction all contribute. Almost none of the $1B NHTSA research budget goes to pedestrian-vehicle design rules that the EU has used to flatten this curve."
+}
+],
+"usSource": "Age-adjusted \u00b7 CDC WONDER 2022",
+"usUnit": "per 100k",
+"usLegendLabel": "Deaths per 100,000 (age-adjusted)",
+"worldRowLabel": "Motor vehicle"
+};
+
+renderDiseasePage(DISEASE_PAGE_CONFIG);
+</script>
+</body>
+</html>

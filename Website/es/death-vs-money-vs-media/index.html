@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
 <title>Dinero vs Medios: el mapa en 3 vías de lo que realmente mata a los estadounidenses — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -43,14 +43,14 @@
     margin-top: 8px;
   }
   .mm-scatter-wrap svg { display: block; width: 100%; }
-  .mm-scatter-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .mm-scatter-wrap .axis text { fill: #6F6759; font-size: 11px; }
   .mm-scatter-wrap .axis path,
   .mm-scatter-wrap .axis line { stroke: #E4DED2; }
   .mm-scatter-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
   .mm-scatter-wrap .grid path { stroke: transparent; }
   .mm-scatter-wrap .parity-line { stroke: #C6BEAF; stroke-dasharray: 4,4; }
   .mm-scatter-wrap .quadrant-label {
-    fill: #8C8478;
+    fill: #6F6759;
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -70,11 +70,11 @@
     gap: 16px;
     flex-wrap: wrap;
     font-size: 12px;
-    color: #8C8478;
+    color: #6F6759;
     margin: 10px 6px 0;
   }
   .mm-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .mm-caption { color: #8C8478; font-size: 12px; margin: 10px 8px 0; line-height: 1.55; }
+  .mm-caption { color: #6F6759; font-size: 12px; margin: 10px 8px 0; line-height: 1.55; }
 </style>
 <script type="application/ld+json">
 {
@@ -148,6 +148,11 @@
       Eje Y: cuánta cobertura mediática recibe, en relación con su proporción de muertes. Una causa que cayera en (1, 1) sería perfectamente proporcional
      , financiada y cubierta en la misma proporción en que mata. Casi nada cae ahí.
     </p>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-04-22">22 de abril de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
   </header>
 
   <!-- Chart 1: the 3-column bubble chart (shared primitive) -->
@@ -170,8 +175,8 @@
     </div>
     <div class="mm-legend">
       <span><i style="width:10px;height:10px;border-radius:50%;background:#66bb6a;display:inline-block;"></i>Financiada y cubierta en proporción (poco común)</span>
-      <span><i style="width:10px;height:10px;border-radius:50%;background:#C33A34;display:inline-block;"></i>Sobreatendida en al menos un eje</span>
-      <span><i style="width:10px;height:10px;border-radius:50%;background:#8C8478;display:inline-block;"></i>Subatendida en al menos un eje</span>
+      <span><i style="width:10px;height:10px;border-radius:50%;background:#B83530;display:inline-block;"></i>Sobreatendida en al menos un eje</span>
+      <span><i style="width:10px;height:10px;border-radius:50%;background:#6F6759;display:inline-block;"></i>Subatendida en al menos un eje</span>
     </div>
     <div class="mm-scatter-wrap">
       <svg id="mmScatter" aria-label="Gráfico de dispersión del sesgo de financiamiento frente al sesgo mediático para las principales causas de muerte en EE. UU."></svg>
@@ -250,7 +255,7 @@
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=5"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 const esCause = window.esCause || ((id,f)=>f);
 renderNav("death-vs:money-vs-media");
@@ -304,7 +309,7 @@ renderBubbles(document.getElementById("mmBubbles"), causes, {
 
   // Quadrant tints
   const mid = { x: x(1), y: y(1) };
-  g.append("rect").attr("class", "quadrant-bg").attr("fill", "#C33A34")
+  g.append("rect").attr("class", "quadrant-bg").attr("fill", "#B83530")
     .attr("x", mid.x).attr("y", 0).attr("width", innerW - mid.x).attr("height", mid.y);
   g.append("rect").attr("class", "quadrant-bg").attr("fill", "#66bb6a")
     .attr("x", 0).attr("y", mid.y).attr("width", mid.x).attr("height", innerH - mid.y);

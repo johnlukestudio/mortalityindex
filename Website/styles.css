@@ -706,11 +706,11 @@ footer a { color: #b0b5c1; text-decoration: underline; }
   --ink: #1E1B18;
   --ink-soft: #3A342D;
   --ink-medium: #6A6459;
-  --muted: #8C8478;
+  --muted: #6F6759;
   --line: #C6BEAF;
   --line-soft: #D6CFC0;
-  --accent: #C33A34;
-  --accent-hover: #A22E28;
+  --accent: #B83530;
+  --accent-hover: #93251F;
   --card-bg: #F4EFE6;
   --card-border: #CFC6B5;
   --display: "corsario-variable", "Fraunces", Georgia, "Times New Roman", serif;
@@ -940,3 +940,55 @@ table.lead td.strong { color: var(--ink) !important; }
 /* ============================================================
    END PAPER EDITION
    ============================================================ */
+
+/* Byline + last-updated. Visible provenance: who made this and when it was
+   last checked. The same author/date is in each page's JSON-LD. */
+.page-byline {
+  font-family: var(--grotesque); font-size: 13px; color: var(--ink-medium);
+  margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line-soft);
+  display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center;
+}
+.page-byline a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.page-byline a:hover { color: var(--accent); border-color: var(--accent); }
+.page-byline time { font-variant-numeric: tabular-nums; }
+
+/* ---------- Embeddable charts ----------------------------------
+   .embed-page is the standalone /embed/<slug>/ view served in an iframe.
+   .mi-embed-tool is the copy-the-code button shown on the site itself. */
+body.embed-page { background: var(--paper); margin: 0; padding: 0; }
+.embed-shell { padding: 22px 24px 0; max-width: 1100px; margin: 0 auto; }
+.embed-shell h1 {
+  font-family: var(--display); font-weight: 500; font-size: 25px;
+  letter-spacing: -0.02em; color: var(--ink); margin: 0 0 6px;
+}
+.embed-shell .embed-sub { font-family: var(--grotesque); font-size: 14px; line-height: 1.5; color: var(--ink-soft); margin: 0 0 18px; max-width: 76ch; }
+.embed-chart { margin: 0; }
+.embed-chart svg { width: 100%; height: auto; display: block; }
+.embed-credit {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 1100px; margin: 18px auto 0; padding: 12px 24px 20px;
+  border-top: 1px solid var(--line); font-family: var(--grotesque); font-size: 12px; color: var(--ink-medium);
+}
+.embed-credit a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.embed-credit a:hover { color: var(--accent); }
+.embed-credit .src { color: var(--muted); }
+.embed-credit svg { height: 17px; width: auto; vertical-align: middle; }
+
+.mi-embed-tool { margin-top: 12px; }
+.mi-embed-btn {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  font-family: var(--grotesque); font-size: 12px; font-weight: 600; color: var(--ink-medium);
+  background: var(--paper-warm); border: 1px solid var(--line); border-radius: 7px; padding: 6px 11px;
+}
+.mi-embed-btn:hover { color: var(--ink); border-color: var(--ink-medium); }
+.mi-embed-panel { margin-top: 9px; display: flex; gap: 8px; align-items: flex-start; }
+.mi-embed-panel textarea {
+  flex: 1; font-family: var(--font-mono, monospace); font-size: 11px; line-height: 1.5; color: var(--ink-soft);
+  background: var(--paper-warm); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; resize: vertical;
+}
+.mi-embed-copy {
+  cursor: pointer; font-family: var(--grotesque); font-size: 12px; font-weight: 600; color: #fff;
+  background: var(--accent); border: 1px solid var(--accent); border-radius: 7px; padding: 8px 14px; white-space: nowrap;
+}
+.mi-embed-copy:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+@media (max-width: 620px) { .mi-embed-panel { flex-direction: column; } .mi-embed-copy { width: 100%; } }

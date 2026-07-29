@@ -109,15 +109,15 @@ TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
   .logo {{ height:34px; width:auto; display:block; }}
   .kicker {{
     font-size:19px; letter-spacing:0.22em; text-transform:uppercase; font-weight:600;
-    color:#8C8478; margin-top:46px; display:flex; align-items:center; gap:15px;
+    color:#6F6759; margin-top:46px; display:flex; align-items:center; gap:15px;
   }}
-  .kicker::before {{ content:""; width:38px; height:2px; background:#C33A34; display:inline-block; }}
+  .kicker::before {{ content:""; width:38px; height:2px; background:#B83530; display:inline-block; }}
   .headline {{
-    font-family:'corsario-variable','Fraunces','Georgia',serif; font-weight:600;
+    font-family:'corsario-variable','Fraunces','Georgia',serif; font-weight:500;
     font-size:{fs}px; line-height:1.03; letter-spacing:-0.02em; color:#1E1B18;
     margin-top:26px; max-width:17ch;
   }}
-  .headline .m {{ color:#C33A34; }}
+  .headline .m {{ color:#B83530; }}
   .spacer {{ flex:1; }}
   .sub {{ font-size:26px; line-height:1.42; color:#6A6459; max-width:42ch; font-weight:400; }}
   .foot {{
@@ -125,7 +125,7 @@ TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
     margin-top:30px; padding-top:26px; border-top:1px solid #C6BEAF;
   }}
   .url {{ font-size:23px; font-weight:600; color:#1E1B18; letter-spacing:0.005em; }}
-  .studio {{ font-size:17px; color:#8C8478; font-weight:500; }}
+  .studio {{ font-size:17px; color:#6F6759; font-weight:500; }}
 </style></head>
 <body><div class="card">
   {logo}

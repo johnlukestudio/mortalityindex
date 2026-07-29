@@ -26,9 +26,9 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-country.png?v=1" />
 <title>Death vs Country — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
+<script src="/vendor/topojson.v3.min.js"></script>
 <style>
   .world-map-wrap { position: relative; margin-top: 8px; }
   #countryMap { width: 100%; height: auto; display: block; }
@@ -128,6 +128,11 @@
     <p class="lede small">
       Life expectancy at birth, every country, 2023. Source: UN World Population Prospects via Our World in Data.
     </p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-07-14">14 July 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
+    </p>
   </header>
 
   <div class="chart-card">
@@ -212,7 +217,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("death-vs:country");
 renderFooter();
@@ -432,7 +437,7 @@ const tip = document.getElementById("tooltip");
 function renderWorldMap() {
   const svg = d3.select("#countryMap");
   const W = 960, H = 500;
-  d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(topo => {
+  d3.json("/vendor/countries-110m.json").then(topo => {
     const feats = topojson.feature(topo, topo.objects.countries).features
       .filter(d => String(d.id) !== "010"); // drop Antarctica
     const proj = d3.geoNaturalEarth1().fitSize([W, H], { type: "FeatureCollection", features: feats });

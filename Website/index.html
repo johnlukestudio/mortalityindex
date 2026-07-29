@@ -35,8 +35,8 @@
 <link rel="preconnect" href="https://use.typekit.net" crossorigin />
 <link rel="stylesheet" href="https://use.typekit.net/kdx4ebb.css" />
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="/vendor/d3.v7.min.js"></script>
+<script src="/vendor/topojson-client.v3.min.js"></script>
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
@@ -58,13 +58,13 @@
     --ink: #1E1B18;
     --ink-soft: #3A342D;
     --ink-medium: #6A6459;
-    --muted: #8C8478;
+    --muted: #6F6759;
     --line: #C6BEAF;
     --line-soft: #D6CFC0;
-    --accent: #C33A34;
-    --accent-hover: #A22E28;
+    --accent: #B83530;
+    --accent-hover: #93251F;
     --map: #B4AC98;
-    --map-line: #8C8478;
+    --map-line: #6F6759;
     --card-bg: #F4EFE6;
     --card-border: #CFC6B5;
     /* Leading-cause choropleth palette — muted risograph earth tones on cream */
@@ -1333,7 +1333,7 @@
 
     let world;
     try {
-      world = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json").then(r => r.json());
+      world = await fetch("/vendor/countries-110m.json").then(r => r.json());
     } catch (e) { console.warn("world-atlas fetch failed", e); return; }
     const countries = topojson.feature(world, world.objects.countries).features;
 
@@ -1364,12 +1364,15 @@
     }
 
     // ---- Auto-rotate (pauses on interaction / hover) ----
+    // Anyone who asks the OS for reduced motion gets a still globe. It stays
+    // draggable, so the content is unchanged, it just does not spin on its own.
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let lastT = performance.now();
     let paused = false, resumeAt = 0;
     function tick(t) {
       const dt = t - lastT; lastT = t;
       if (paused && t >= resumeAt) paused = false;
-      if (!paused) {
+      if (!paused && !reduceMotion.matches) {
         rotation[0] += dt * 0.011;
         if (rotation[0] >= 360) rotation[0] -= 360;
         redraw();
@@ -1600,7 +1603,7 @@
       news: document.getElementById("gapTipNews"),
       note: document.getElementById("gapTipNote"),
     };
-    const nodeColor = d => d.tag === "over" ? "#C33A34"
+    const nodeColor = d => d.tag === "over" ? "#B83530"
       : d.tag === "under" ? "#1E1B18" : "rgba(30,27,24,0.55)";
     const bignum = x =>
       x >= 1000 ? "over 1,000" :

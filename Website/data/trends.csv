@@ -1,0 +1,167 @@
+series,year,value,unit,source
+heart,1999,725192,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2002,696947,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2005,652091,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2008,616828,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2010,596577,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2012,599711,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2014,614348,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2016,635260,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2018,655381,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2020,696962,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2021,695547,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2022,702880,US deaths / year,CDC WONDER (ICD I20-I25)
+heart,2023,683491,US deaths / year,CDC WONDER (ICD I20-I25)
+cancer,1999,549838,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2005,559312,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2010,574743,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2015,595930,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2018,599108,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2020,602350,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2022,608366,US deaths / year,CDC WONDER (ICD C00-D48)
+cancer,2023,619876,US deaths / year,CDC WONDER (ICD C00-D48)
+stroke,1999,167366,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2005,143579,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2010,129476,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2015,140323,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2018,147810,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2020,160264,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2022,165393,US deaths / year,CDC WONDER (ICD I60-I69)
+stroke,2023,166852,US deaths / year,CDC WONDER (ICD I60-I69)
+alzheimers,1999,44536,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2005,71599,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2010,83494,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2014,93541,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2017,121404,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2019,121499,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2020,134242,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2022,120122,US deaths / year,CDC WONDER (ICD G30)
+alzheimers,2023,116022,US deaths / year,CDC WONDER (ICD G30)
+diabetes,1999,68399,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2005,75119,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2010,69071,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2015,79535,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2018,84946,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2020,102188,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2022,101209,US deaths / year,CDC WONDER (ICD E10-E14)
+diabetes,2023,94445,US deaths / year,CDC WONDER (ICD E10-E14)
+copd,1999,124181,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2005,126005,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2010,138080,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2015,155041,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2018,156979,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2020,152657,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2022,146369,US deaths / year,CDC WONDER (ICD J40-J44)
+copd,2023,145357,US deaths / year,CDC WONDER (ICD J40-J44)
+drug_overdose,1999,16849,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2005,29813,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2010,38329,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2013,43982,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2015,52404,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2017,70237,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2019,70630,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2020,91799,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2021,106699,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2022,107941,US deaths / year,CDC WONDER (T36-T50)
+drug_overdose,2023,105007,US deaths / year,CDC WONDER (T36-T50)
+suicide,1999,29199,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2005,32637,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2010,38364,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2015,44193,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2018,48344,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2020,45979,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2022,49449,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+suicide,2023,49476,US deaths / year,"CDC WONDER (ICD X60-X84, Y87.0)"
+firearm,1999,28874,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2005,30694,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2010,31672,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2014,33599,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2017,39773,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2019,39707,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2020,45222,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2021,48830,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2022,48117,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+firearm,2023,46728,US deaths / year,"CDC WONDER (W32-W34, X72-X74, X93-X95)"
+motor_vehicle,1999,42401,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2005,45343,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2010,34485,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2014,32675,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2016,37806,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2019,36355,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2020,38824,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2021,42939,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2022,42514,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+motor_vehicle,2023,40901,US deaths / year,CDC WONDER (V01-V99) / NHTSA FARS
+homicide,1991,9.8,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,1995,8.2,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2000,5.5,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2005,5.6,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2010,4.8,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2014,4.4,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2019,5,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2020,6.5,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2021,6.8,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2022,6.3,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+homicide,2023,5.7,US rate / 100k,FBI UCR (murder + non-negligent manslaughter)
+aggravated_assault,1993,440.3,US rate / 100k,FBI UCR
+aggravated_assault,2000,324,US rate / 100k,FBI UCR
+aggravated_assault,2005,290.8,US rate / 100k,FBI UCR
+aggravated_assault,2010,252.3,US rate / 100k,FBI UCR
+aggravated_assault,2014,231.1,US rate / 100k,FBI UCR
+aggravated_assault,2019,250.2,US rate / 100k,FBI UCR
+aggravated_assault,2020,282.7,US rate / 100k,FBI UCR
+aggravated_assault,2021,279.7,US rate / 100k,FBI UCR
+aggravated_assault,2022,268.2,US rate / 100k,FBI UCR
+aggravated_assault,2023,252.4,US rate / 100k,FBI UCR
+robbery,1991,272.7,US rate / 100k,FBI UCR
+robbery,1995,220.9,US rate / 100k,FBI UCR
+robbery,2000,145,US rate / 100k,FBI UCR
+robbery,2005,140.8,US rate / 100k,FBI UCR
+robbery,2010,119.3,US rate / 100k,FBI UCR
+robbery,2014,101.3,US rate / 100k,FBI UCR
+robbery,2019,81.6,US rate / 100k,FBI UCR
+robbery,2020,72.2,US rate / 100k,FBI UCR
+robbery,2022,66.1,US rate / 100k,FBI UCR
+robbery,2023,59.4,US rate / 100k,FBI UCR
+rape,2013,37.8,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2015,39.3,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2017,42.5,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2019,44.2,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2020,40.2,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2022,41.3,US rate / 100k,FBI UCR (revised definition from 2013)
+rape,2023,39.8,US rate / 100k,FBI UCR (revised definition from 2013)
+burglary,1980,1684.1,US rate / 100k,FBI UCR
+burglary,1990,1232.2,US rate / 100k,FBI UCR
+burglary,1995,987,US rate / 100k,FBI UCR
+burglary,2000,728.8,US rate / 100k,FBI UCR
+burglary,2005,726.9,US rate / 100k,FBI UCR
+burglary,2010,701,US rate / 100k,FBI UCR
+burglary,2015,491.4,US rate / 100k,FBI UCR
+burglary,2019,375.7,US rate / 100k,FBI UCR
+burglary,2020,314.2,US rate / 100k,FBI UCR
+burglary,2022,268.5,US rate / 100k,FBI UCR
+burglary,2023,270,US rate / 100k,FBI UCR
+motor_vehicle_theft,1991,659,US rate / 100k,FBI UCR
+motor_vehicle_theft,1995,560.4,US rate / 100k,FBI UCR
+motor_vehicle_theft,2000,412.2,US rate / 100k,FBI UCR
+motor_vehicle_theft,2005,417.2,US rate / 100k,FBI UCR
+motor_vehicle_theft,2010,239.1,US rate / 100k,FBI UCR
+motor_vehicle_theft,2014,219,US rate / 100k,FBI UCR
+motor_vehicle_theft,2017,238,US rate / 100k,FBI UCR
+motor_vehicle_theft,2019,219.9,US rate / 100k,FBI UCR
+motor_vehicle_theft,2020,246,US rate / 100k,FBI UCR
+motor_vehicle_theft,2021,263.8,US rate / 100k,FBI UCR
+motor_vehicle_theft,2022,282.7,US rate / 100k,FBI UCR
+incarceration,1980,139,US rate / 100k,BJS Prisoners series
+incarceration,1990,297,US rate / 100k,BJS Prisoners series
+incarceration,1995,411,US rate / 100k,BJS Prisoners series
+incarceration,2000,478,US rate / 100k,BJS Prisoners series
+incarceration,2005,491,US rate / 100k,BJS Prisoners series
+incarceration,2008,506,US rate / 100k,BJS Prisoners series
+incarceration,2012,480,US rate / 100k,BJS Prisoners series
+incarceration,2014,471,US rate / 100k,BJS Prisoners series
+incarceration,2017,440,US rate / 100k,BJS Prisoners series
+incarceration,2019,419,US rate / 100k,BJS Prisoners series
+incarceration,2020,358,US rate / 100k,BJS Prisoners series
+incarceration,2022,355,US rate / 100k,BJS Prisoners series
+incarceration,2023,355,US rate / 100k,BJS Prisoners series

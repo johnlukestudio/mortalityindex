@@ -1,0 +1,252 @@
+fips,state,state_abbr,offence_key,offence,value,unit,source
+10,Delaware,DE,homicide,Homicide,4.6,"per 100,000 residents",BJS 2023
+10,Delaware,DE,incarceration,Incarceration rate,275,"prisoners per 100,000",BJS 2023
+10,Delaware,DE,robbery,Robbery,47,"per 100,000",FBI UCR 2024
+10,Delaware,DE,aggravated_assault,Aggravated assault,292.4,"per 100,000",FBI UCR 2024
+10,Delaware,DE,rape,Rape / sexual assault,15.7,"per 100,000",FBI UCR 2024
+11,DC,DC,homicide,Homicide,39,"per 100,000 residents",BJS 2023
+11,DC,DC,robbery,Robbery,481.5,"per 100,000",FBI UCR 2024
+11,DC,DC,aggravated_assault,Aggravated assault,463.9,"per 100,000",FBI UCR 2024
+11,DC,DC,rape,Rape / sexual assault,34.6,"per 100,000",FBI UCR 2024
+12,Florida,FL,homicide,Homicide,6,"per 100,000 residents",BJS 2023
+12,Florida,FL,incarceration,Incarceration rate,382,"prisoners per 100,000",BJS 2023
+12,Florida,FL,robbery,Robbery,38.2,"per 100,000",FBI UCR 2024
+12,Florida,FL,aggravated_assault,Aggravated assault,197.1,"per 100,000",FBI UCR 2024
+12,Florida,FL,rape,Rape / sexual assault,27.9,"per 100,000",FBI UCR 2024
+13,Georgia,GA,homicide,Homicide,6.9,"per 100,000 residents",BJS 2023
+13,Georgia,GA,incarceration,Incarceration rate,449,"prisoners per 100,000",BJS 2023
+13,Georgia,GA,robbery,Robbery,40.8,"per 100,000",FBI UCR 2024
+13,Georgia,GA,aggravated_assault,Aggravated assault,245.9,"per 100,000",FBI UCR 2024
+13,Georgia,GA,rape,Rape / sexual assault,32.2,"per 100,000",FBI UCR 2024
+15,Hawaii,HI,incarceration,Incarceration rate,165,"prisoners per 100,000",BJS 2023
+15,Hawaii,HI,robbery,Robbery,41.3,"per 100,000",FBI UCR 2024
+15,Hawaii,HI,aggravated_assault,Aggravated assault,136,"per 100,000",FBI UCR 2024
+15,Hawaii,HI,rape,Rape / sexual assault,38.9,"per 100,000",FBI UCR 2024
+16,Idaho,ID,homicide,Homicide,2.5,"per 100,000 residents",BJS 2023
+16,Idaho,ID,incarceration,Incarceration rate,490,"prisoners per 100,000",BJS 2023
+16,Idaho,ID,robbery,Robbery,7,"per 100,000",FBI UCR 2024
+16,Idaho,ID,aggravated_assault,Aggravated assault,177.3,"per 100,000",FBI UCR 2024
+16,Idaho,ID,rape,Rape / sexual assault,44.7,"per 100,000",FBI UCR 2024
+17,Illinois,IL,homicide,Homicide,7.4,"per 100,000 residents",BJS 2023
+17,Illinois,IL,incarceration,Incarceration rate,238,"prisoners per 100,000",BJS 2023
+17,Illinois,IL,robbery,Robbery,90.2,"per 100,000",FBI UCR 2024
+17,Illinois,IL,aggravated_assault,Aggravated assault,146.3,"per 100,000",FBI UCR 2024
+17,Illinois,IL,rape,Rape / sexual assault,46.9,"per 100,000",FBI UCR 2024
+18,Indiana,IN,homicide,Homicide,5.8,"per 100,000 residents",BJS 2023
+18,Indiana,IN,incarceration,Incarceration rate,351,"prisoners per 100,000",BJS 2023
+18,Indiana,IN,robbery,Robbery,34.5,"per 100,000",FBI UCR 2024
+18,Indiana,IN,aggravated_assault,Aggravated assault,239.4,"per 100,000",FBI UCR 2024
+18,Indiana,IN,rape,Rape / sexual assault,33.5,"per 100,000",FBI UCR 2024
+19,Iowa,IA,homicide,Homicide,2.5,"per 100,000 residents",BJS 2023
+19,Iowa,IA,incarceration,Incarceration rate,274,"prisoners per 100,000",BJS 2023
+19,Iowa,IA,robbery,Robbery,18.7,"per 100,000",FBI UCR 2024
+19,Iowa,IA,aggravated_assault,Aggravated assault,187.2,"per 100,000",FBI UCR 2024
+19,Iowa,IA,rape,Rape / sexual assault,35.2,"per 100,000",FBI UCR 2024
+20,Kansas,KS,homicide,Homicide,5.9,"per 100,000 residents",BJS 2023
+20,Kansas,KS,incarceration,Incarceration rate,305,"prisoners per 100,000",BJS 2023
+20,Kansas,KS,robbery,Robbery,30.9,"per 100,000",FBI UCR 2024
+20,Kansas,KS,aggravated_assault,Aggravated assault,359.9,"per 100,000",FBI UCR 2024
+20,Kansas,KS,rape,Rape / sexual assault,44.1,"per 100,000",FBI UCR 2024
+21,Kentucky,KY,homicide,Homicide,6.1,"per 100,000 residents",BJS 2023
+21,Kentucky,KY,incarceration,Incarceration rate,423,"prisoners per 100,000",BJS 2023
+21,Kentucky,KY,robbery,Robbery,35.1,"per 100,000",FBI UCR 2024
+21,Kentucky,KY,aggravated_assault,Aggravated assault,139.5,"per 100,000",FBI UCR 2024
+21,Kentucky,KY,rape,Rape / sexual assault,32.4,"per 100,000",FBI UCR 2024
+22,Louisiana,LA,homicide,Homicide,9.7,"per 100,000 residents",BJS 2023
+22,Louisiana,LA,incarceration,Incarceration rate,617,"prisoners per 100,000",BJS 2023
+22,Louisiana,LA,robbery,Robbery,39.4,"per 100,000",FBI UCR 2024
+22,Louisiana,LA,aggravated_assault,Aggravated assault,436,"per 100,000",FBI UCR 2024
+22,Louisiana,LA,rape,Rape / sexual assault,33.7,"per 100,000",FBI UCR 2024
+23,Maine,ME,homicide,Homicide,4.3,"per 100,000 residents",BJS 2023
+23,Maine,ME,incarceration,Incarceration rate,119,"prisoners per 100,000",BJS 2023
+23,Maine,ME,robbery,Robbery,11,"per 100,000",FBI UCR 2024
+23,Maine,ME,aggravated_assault,Aggravated assault,55,"per 100,000",FBI UCR 2024
+23,Maine,ME,rape,Rape / sexual assault,31.7,"per 100,000",FBI UCR 2024
+24,Maryland,MD,homicide,Homicide,8.4,"per 100,000 residents",BJS 2023
+24,Maryland,MD,incarceration,Incarceration rate,261,"prisoners per 100,000",BJS 2023
+24,Maryland,MD,robbery,Robbery,123.2,"per 100,000",FBI UCR 2024
+24,Maryland,MD,aggravated_assault,Aggravated assault,257,"per 100,000",FBI UCR 2024
+24,Maryland,MD,rape,Rape / sexual assault,33,"per 100,000",FBI UCR 2024
+25,Massachusetts,MA,homicide,Homicide,2,"per 100,000 residents",BJS 2023
+25,Massachusetts,MA,incarceration,Incarceration rate,96,"prisoners per 100,000",BJS 2023
+25,Massachusetts,MA,robbery,Robbery,36,"per 100,000",FBI UCR 2024
+25,Massachusetts,MA,aggravated_assault,Aggravated assault,249.3,"per 100,000",FBI UCR 2024
+25,Massachusetts,MA,rape,Rape / sexual assault,27.6,"per 100,000",FBI UCR 2024
+26,Michigan,MI,homicide,Homicide,6,"per 100,000 residents",BJS 2023
+26,Michigan,MI,incarceration,Incarceration rate,328,"prisoners per 100,000",BJS 2023
+26,Michigan,MI,robbery,Robbery,31.3,"per 100,000",FBI UCR 2024
+26,Michigan,MI,aggravated_assault,Aggravated assault,341.3,"per 100,000",FBI UCR 2024
+26,Michigan,MI,rape,Rape / sexual assault,56.5,"per 100,000",FBI UCR 2024
+27,Minnesota,MN,homicide,Homicide,3.2,"per 100,000 residents",BJS 2023
+27,Minnesota,MN,incarceration,Incarceration rate,152,"prisoners per 100,000",BJS 2023
+27,Minnesota,MN,robbery,Robbery,48.9,"per 100,000",FBI UCR 2024
+27,Minnesota,MN,aggravated_assault,Aggravated assault,168,"per 100,000",FBI UCR 2024
+27,Minnesota,MN,rape,Rape / sexual assault,36.8,"per 100,000",FBI UCR 2024
+28,Mississippi,MS,homicide,Homicide,9.5,"per 100,000 residents",BJS 2023
+28,Mississippi,MS,incarceration,Incarceration rate,652,"prisoners per 100,000",BJS 2023
+28,Mississippi,MS,robbery,Robbery,18.5,"per 100,000",FBI UCR 2024
+28,Mississippi,MS,aggravated_assault,Aggravated assault,155.4,"per 100,000",FBI UCR 2024
+28,Mississippi,MS,rape,Rape / sexual assault,29.3,"per 100,000",FBI UCR 2024
+29,Missouri,MO,homicide,Homicide,9.3,"per 100,000 residents",BJS 2023
+29,Missouri,MO,incarceration,Incarceration rate,385,"prisoners per 100,000",BJS 2023
+29,Missouri,MO,robbery,Robbery,51.5,"per 100,000",FBI UCR 2024
+29,Missouri,MO,aggravated_assault,Aggravated assault,357.5,"per 100,000",FBI UCR 2024
+29,Missouri,MO,rape,Rape / sexual assault,45.2,"per 100,000",FBI UCR 2024
+30,Montana,MT,homicide,Homicide,3.1,"per 100,000 residents",BJS 2023
+30,Montana,MT,incarceration,Incarceration rate,438,"prisoners per 100,000",BJS 2023
+30,Montana,MT,robbery,Robbery,19.1,"per 100,000",FBI UCR 2024
+30,Montana,MT,aggravated_assault,Aggravated assault,342.5,"per 100,000",FBI UCR 2024
+30,Montana,MT,rape,Rape / sexual assault,59.2,"per 100,000",FBI UCR 2024
+31,Nebraska,NE,homicide,Homicide,2.6,"per 100,000 residents",BJS 2023
+31,Nebraska,NE,incarceration,Incarceration rate,295,"prisoners per 100,000",BJS 2023
+31,Nebraska,NE,robbery,Robbery,20.5,"per 100,000",FBI UCR 2024
+31,Nebraska,NE,aggravated_assault,Aggravated assault,154.5,"per 100,000",FBI UCR 2024
+31,Nebraska,NE,rape,Rape / sexual assault,43.5,"per 100,000",FBI UCR 2024
+32,Nevada,NV,homicide,Homicide,6.9,"per 100,000 residents",BJS 2023
+32,Nevada,NV,incarceration,Incarceration rate,327,"prisoners per 100,000",BJS 2023
+32,Nevada,NV,robbery,Robbery,63.1,"per 100,000",FBI UCR 2024
+32,Nevada,NV,aggravated_assault,Aggravated assault,281,"per 100,000",FBI UCR 2024
+32,Nevada,NV,rape,Rape / sexual assault,51.8,"per 100,000",FBI UCR 2024
+33,New Hampshire,NH,homicide,Homicide,2.3,"per 100,000 residents",BJS 2023
+33,New Hampshire,NH,incarceration,Incarceration rate,151,"prisoners per 100,000",BJS 2023
+33,New Hampshire,NH,robbery,Robbery,12.6,"per 100,000",FBI UCR 2024
+33,New Hampshire,NH,aggravated_assault,Aggravated assault,62.8,"per 100,000",FBI UCR 2024
+33,New Hampshire,NH,rape,Rape / sexual assault,33.7,"per 100,000",FBI UCR 2024
+34,New Jersey,NJ,homicide,Homicide,2.7,"per 100,000 residents",BJS 2023
+34,New Jersey,NJ,incarceration,Incarceration rate,125,"prisoners per 100,000",BJS 2023
+34,New Jersey,NJ,robbery,Robbery,49.3,"per 100,000",FBI UCR 2024
+34,New Jersey,NJ,aggravated_assault,Aggravated assault,148.8,"per 100,000",FBI UCR 2024
+34,New Jersey,NJ,rape,Rape / sexual assault,17.3,"per 100,000",FBI UCR 2024
+35,New Mexico,NM,homicide,Homicide,11.1,"per 100,000 residents",BJS 2023
+35,New Mexico,NM,incarceration,Incarceration rate,259,"prisoners per 100,000",BJS 2023
+35,New Mexico,NM,robbery,Robbery,65.3,"per 100,000",FBI UCR 2024
+35,New Mexico,NM,aggravated_assault,Aggravated assault,587.5,"per 100,000",FBI UCR 2024
+35,New Mexico,NM,rape,Rape / sexual assault,53.8,"per 100,000",FBI UCR 2024
+36,New York,NY,homicide,Homicide,3,"per 100,000 residents",BJS 2023
+36,New York,NY,incarceration,Incarceration rate,167,"prisoners per 100,000",BJS 2023
+36,New York,NY,robbery,Robbery,96.1,"per 100,000",FBI UCR 2024
+36,New York,NY,aggravated_assault,Aggravated assault,259.6,"per 100,000",FBI UCR 2024
+36,New York,NY,rape,Rape / sexual assault,21.7,"per 100,000",FBI UCR 2024
+37,North Carolina,NC,homicide,Homicide,8,"per 100,000 residents",BJS 2023
+37,North Carolina,NC,incarceration,Incarceration rate,275,"prisoners per 100,000",BJS 2023
+37,North Carolina,NC,robbery,Robbery,50.2,"per 100,000",FBI UCR 2024
+37,North Carolina,NC,aggravated_assault,Aggravated assault,290.1,"per 100,000",FBI UCR 2024
+37,North Carolina,NC,rape,Rape / sexual assault,28,"per 100,000",FBI UCR 2024
+38,North Dakota,ND,homicide,Homicide,3.4,"per 100,000 residents",BJS 2023
+38,North Dakota,ND,incarceration,Incarceration rate,240,"prisoners per 100,000",BJS 2023
+38,North Dakota,ND,robbery,Robbery,27.4,"per 100,000",FBI UCR 2024
+38,North Dakota,ND,aggravated_assault,Aggravated assault,174.5,"per 100,000",FBI UCR 2024
+38,North Dakota,ND,rape,Rape / sexual assault,49.8,"per 100,000",FBI UCR 2024
+39,Ohio,OH,homicide,Homicide,5.6,"per 100,000 residents",BJS 2023
+39,Ohio,OH,incarceration,Incarceration rate,394,"prisoners per 100,000",BJS 2023
+39,Ohio,OH,robbery,Robbery,45.5,"per 100,000",FBI UCR 2024
+39,Ohio,OH,aggravated_assault,Aggravated assault,197.4,"per 100,000",FBI UCR 2024
+39,Ohio,OH,rape,Rape / sexual assault,45.7,"per 100,000",FBI UCR 2024
+40,Oklahoma,OK,homicide,Homicide,6.1,"per 100,000 residents",BJS 2023
+40,Oklahoma,OK,incarceration,Incarceration rate,545,"prisoners per 100,000",BJS 2023
+40,Oklahoma,OK,robbery,Robbery,38.2,"per 100,000",FBI UCR 2024
+40,Oklahoma,OK,aggravated_assault,Aggravated assault,318.7,"per 100,000",FBI UCR 2024
+40,Oklahoma,OK,rape,Rape / sexual assault,59.7,"per 100,000",FBI UCR 2024
+41,Oregon,OR,homicide,Homicide,4.5,"per 100,000 residents",BJS 2023
+41,Oregon,OR,incarceration,Incarceration rate,291,"prisoners per 100,000",BJS 2023
+41,Oregon,OR,robbery,Robbery,57,"per 100,000",FBI UCR 2024
+41,Oregon,OR,aggravated_assault,Aggravated assault,229.1,"per 100,000",FBI UCR 2024
+41,Oregon,OR,rape,Rape / sexual assault,41.2,"per 100,000",FBI UCR 2024
+42,Pennsylvania,PA,homicide,Homicide,7.2,"per 100,000 residents",BJS 2023
+42,Pennsylvania,PA,incarceration,Incarceration rate,300,"prisoners per 100,000",BJS 2023
+42,Pennsylvania,PA,robbery,Robbery,51.4,"per 100,000",FBI UCR 2024
+42,Pennsylvania,PA,aggravated_assault,Aggravated assault,161.4,"per 100,000",FBI UCR 2024
+42,Pennsylvania,PA,rape,Rape / sexual assault,27.8,"per 100,000",FBI UCR 2024
+44,Rhode Island,RI,homicide,Homicide,2.6,"per 100,000 residents",BJS 2023
+44,Rhode Island,RI,incarceration,Incarceration rate,122,"prisoners per 100,000",BJS 2023
+44,Rhode Island,RI,robbery,Robbery,22.2,"per 100,000",FBI UCR 2024
+44,Rhode Island,RI,aggravated_assault,Aggravated assault,99.8,"per 100,000",FBI UCR 2024
+44,Rhode Island,RI,rape,Rape / sexual assault,29.5,"per 100,000",FBI UCR 2024
+45,South Carolina,SC,homicide,Homicide,8.9,"per 100,000 residents",BJS 2023
+45,South Carolina,SC,incarceration,Incarceration rate,299,"prisoners per 100,000",BJS 2023
+45,South Carolina,SC,robbery,Robbery,35.1,"per 100,000",FBI UCR 2024
+45,South Carolina,SC,aggravated_assault,Aggravated assault,357.1,"per 100,000",FBI UCR 2024
+45,South Carolina,SC,rape,Rape / sexual assault,37.1,"per 100,000",FBI UCR 2024
+46,South Dakota,SD,homicide,Homicide,3.1,"per 100,000 residents",BJS 2023
+46,South Dakota,SD,incarceration,Incarceration rate,405,"prisoners per 100,000",BJS 2023
+46,South Dakota,SD,robbery,Robbery,22.6,"per 100,000",FBI UCR 2024
+46,South Dakota,SD,aggravated_assault,Aggravated assault,283.6,"per 100,000",FBI UCR 2024
+46,South Dakota,SD,rape,Rape / sexual assault,51.5,"per 100,000",FBI UCR 2024
+47,Tennessee,TN,homicide,Homicide,10,"per 100,000 residents",BJS 2023
+47,Tennessee,TN,incarceration,Incarceration rate,341,"prisoners per 100,000",BJS 2023
+47,Tennessee,TN,robbery,Robbery,58.4,"per 100,000",FBI UCR 2024
+47,Tennessee,TN,aggravated_assault,Aggravated assault,488.6,"per 100,000",FBI UCR 2024
+47,Tennessee,TN,rape,Rape / sexual assault,37.4,"per 100,000",FBI UCR 2024
+48,Texas,TX,homicide,Homicide,6.1,"per 100,000 residents",BJS 2023
+48,Texas,TX,incarceration,Incarceration rate,477,"prisoners per 100,000",BJS 2023
+48,Texas,TX,robbery,Robbery,63.5,"per 100,000",FBI UCR 2024
+48,Texas,TX,aggravated_assault,Aggravated assault,270.7,"per 100,000",FBI UCR 2024
+48,Texas,TX,rape,Rape / sexual assault,50,"per 100,000",FBI UCR 2024
+49,Utah,UT,homicide,Homicide,2,"per 100,000 residents",BJS 2023
+49,Utah,UT,incarceration,Incarceration rate,186,"prisoners per 100,000",BJS 2023
+49,Utah,UT,robbery,Robbery,27.3,"per 100,000",FBI UCR 2024
+49,Utah,UT,aggravated_assault,Aggravated assault,141.7,"per 100,000",FBI UCR 2024
+49,Utah,UT,rape,Rape / sexual assault,58,"per 100,000",FBI UCR 2024
+50,Vermont,VT,homicide,Homicide,2.5,"per 100,000 residents",BJS 2023
+50,Vermont,VT,incarceration,Incarceration rate,124,"prisoners per 100,000",BJS 2023
+50,Vermont,VT,robbery,Robbery,14.2,"per 100,000",FBI UCR 2024
+50,Vermont,VT,aggravated_assault,Aggravated assault,166.8,"per 100,000",FBI UCR 2024
+50,Vermont,VT,rape,Rape / sexual assault,34.7,"per 100,000",FBI UCR 2024
+51,Virginia,VA,homicide,Homicide,6,"per 100,000 residents",BJS 2023
+51,Virginia,VA,incarceration,Incarceration rate,314,"prisoners per 100,000",BJS 2023
+51,Virginia,VA,robbery,Robbery,33.1,"per 100,000",FBI UCR 2024
+51,Virginia,VA,aggravated_assault,Aggravated assault,152.2,"per 100,000",FBI UCR 2024
+51,Virginia,VA,rape,Rape / sexual assault,27.8,"per 100,000",FBI UCR 2024
+53,Washington,WA,homicide,Homicide,4.8,"per 100,000 residents",BJS 2023
+53,Washington,WA,incarceration,Incarceration rate,181,"prisoners per 100,000",BJS 2023
+53,Washington,WA,robbery,Robbery,67.5,"per 100,000",FBI UCR 2024
+53,Washington,WA,aggravated_assault,Aggravated assault,217,"per 100,000",FBI UCR 2024
+53,Washington,WA,rape,Rape / sexual assault,37.8,"per 100,000",FBI UCR 2024
+54,West Virginia,WV,homicide,Homicide,5.9,"per 100,000 residents",BJS 2023
+54,West Virginia,WV,incarceration,Incarceration rate,328,"prisoners per 100,000",BJS 2023
+54,West Virginia,WV,robbery,Robbery,9.7,"per 100,000",FBI UCR 2024
+54,West Virginia,WV,aggravated_assault,Aggravated assault,185.8,"per 100,000",FBI UCR 2024
+54,West Virginia,WV,rape,Rape / sexual assault,48,"per 100,000",FBI UCR 2024
+55,Wisconsin,WI,homicide,Homicide,4.9,"per 100,000 residents",BJS 2023
+55,Wisconsin,WI,incarceration,Incarceration rate,346,"prisoners per 100,000",BJS 2023
+55,Wisconsin,WI,robbery,Robbery,39.4,"per 100,000",FBI UCR 2024
+55,Wisconsin,WI,aggravated_assault,Aggravated assault,200.1,"per 100,000",FBI UCR 2024
+55,Wisconsin,WI,rape,Rape / sexual assault,34.8,"per 100,000",FBI UCR 2024
+56,Wyoming,WY,homicide,Homicide,3.1,"per 100,000 residents",BJS 2023
+56,Wyoming,WY,incarceration,Incarceration rate,378,"prisoners per 100,000",BJS 2023
+56,Wyoming,WY,robbery,Robbery,7.1,"per 100,000",FBI UCR 2024
+56,Wyoming,WY,aggravated_assault,Aggravated assault,135.8,"per 100,000",FBI UCR 2024
+56,Wyoming,WY,rape,Rape / sexual assault,58,"per 100,000",FBI UCR 2024
+01,Alabama,AL,homicide,Homicide,10,"per 100,000 residents",BJS 2023
+01,Alabama,AL,incarceration,Incarceration rate,394,"prisoners per 100,000",BJS 2023
+01,Alabama,AL,robbery,Robbery,34,"per 100,000",FBI UCR 2024
+01,Alabama,AL,aggravated_assault,Aggravated assault,291.4,"per 100,000",FBI UCR 2024
+01,Alabama,AL,rape,Rape / sexual assault,25.8,"per 100,000",FBI UCR 2024
+02,Alaska,AK,incarceration,Incarceration rate,202,"prisoners per 100,000",BJS 2023
+02,Alaska,AK,robbery,Robbery,82,"per 100,000",FBI UCR 2024
+02,Alaska,AK,aggravated_assault,Aggravated assault,513,"per 100,000",FBI UCR 2024
+02,Alaska,AK,rape,Rape / sexual assault,122.1,"per 100,000",FBI UCR 2024
+04,Arizona,AZ,incarceration,Incarceration rate,448,"prisoners per 100,000",BJS 2023
+04,Arizona,AZ,robbery,Robbery,64.6,"per 100,000",FBI UCR 2024
+04,Arizona,AZ,aggravated_assault,Aggravated assault,312.4,"per 100,000",FBI UCR 2024
+04,Arizona,AZ,rape,Rape / sexual assault,40,"per 100,000",FBI UCR 2024
+05,Arkansas,AR,homicide,Homicide,9.3,"per 100,000 residents",BJS 2023
+05,Arkansas,AR,incarceration,Incarceration rate,596,"prisoners per 100,000",BJS 2023
+05,Arkansas,AR,robbery,Robbery,38.6,"per 100,000",FBI UCR 2024
+05,Arkansas,AR,aggravated_assault,Aggravated assault,463.5,"per 100,000",FBI UCR 2024
+05,Arkansas,AR,rape,Rape / sexual assault,70,"per 100,000",FBI UCR 2024
+06,California,CA,homicide,Homicide,5.3,"per 100,000 residents",BJS 2023
+06,California,CA,incarceration,Incarceration rate,246,"prisoners per 100,000",BJS 2023
+06,California,CA,robbery,Robbery,119.1,"per 100,000",FBI UCR 2024
+06,California,CA,aggravated_assault,Aggravated assault,325.8,"per 100,000",FBI UCR 2024
+06,California,CA,rape,Rape / sexual assault,36.6,"per 100,000",FBI UCR 2024
+08,Colorado,CO,homicide,Homicide,5.4,"per 100,000 residents",BJS 2023
+08,Colorado,CO,incarceration,Incarceration rate,290,"prisoners per 100,000",BJS 2023
+08,Colorado,CO,robbery,Robbery,63,"per 100,000",FBI UCR 2024
+08,Colorado,CO,aggravated_assault,Aggravated assault,350.5,"per 100,000",FBI UCR 2024
+08,Colorado,CO,rape,Rape / sexual assault,58.3,"per 100,000",FBI UCR 2024
+09,Connecticut,CT,homicide,Homicide,3.7,"per 100,000 residents",BJS 2023
+09,Connecticut,CT,incarceration,Incarceration rate,183,"prisoners per 100,000",BJS 2023
+09,Connecticut,CT,robbery,Robbery,38.1,"per 100,000",FBI UCR 2024
+09,Connecticut,CT,aggravated_assault,Aggravated assault,77.6,"per 100,000",FBI UCR 2024
+09,Connecticut,CT,rape,Rape / sexual assault,17.9,"per 100,000",FBI UCR 2024

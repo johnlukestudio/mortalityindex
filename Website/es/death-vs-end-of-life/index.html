@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
 <title>Muerte vs Cuidados al final de la vida — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -103,6 +103,11 @@
     <p class="lede small">
       Fuentes: Kaiser Family Foundation, Dartmouth Atlas of Health Care, tablas de inscripción y gasto de Medicare de los CMS. La cifra del 25 %
       es un promedio entre los beneficiarios de Medicare fallecidos; la distribución está muy sesgada hacia la derecha, con las muertes en cuidados intensivos costando de 3 a 4 veces más.
+    </p>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-04-22">22 de abril de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
     </p>
   </header>
 
@@ -185,7 +190,7 @@
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=5"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 const esCause = window.esCause || ((id,f)=>f);
 renderNav("death-vs:end-of-life");

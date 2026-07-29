@@ -1,0 +1,511 @@
+fips,state,state_abbr,cause_key,cause,value,unit,source
+10,Delaware,DE,heart_disease,Heart disease,161,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,cancer,All cancers,155,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,alzheimers,Alzheimer's disease,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,diabetes,Diabetes,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,drug_overdose,Drug overdose,54,"deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,suicide,Suicide,13,"deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+10,Delaware,DE,motor_vehicle,Motor vehicle deaths,14,"deaths per 100,000",CDC WONDER 2022
+11,DC,DC,heart_disease,Heart disease,188,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,cancer,All cancers,142,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,stroke,Stroke,42,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,diabetes,Diabetes,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,copd,COPD / CLRD,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+11,DC,DC,drug_overdose,Drug overdose,72,"deaths per 100,000",CDC WONDER 2022
+11,DC,DC,suicide,Suicide,9,"deaths per 100,000",CDC WONDER 2022
+11,DC,DC,firearm,Firearm deaths,24,"deaths per 100,000",CDC WONDER 2022
+11,DC,DC,motor_vehicle,Motor vehicle deaths,6,"deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,heart_disease,Heart disease,151,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,cancer,All cancers,137,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,stroke,Stroke,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,alzheimers,Alzheimer's disease,34,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,diabetes,Diabetes,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,drug_overdose,Drug overdose,36,"deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,firearm,Firearm deaths,14,"deaths per 100,000",CDC WONDER 2022
+12,Florida,FL,motor_vehicle,Motor vehicle deaths,16,"deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,heart_disease,Heart disease,183,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,cancer,All cancers,153,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,stroke,Stroke,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,alzheimers,Alzheimer's disease,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,drug_overdose,Drug overdose,26,"deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,firearm,Firearm deaths,20,"deaths per 100,000",CDC WONDER 2022
+13,Georgia,GA,motor_vehicle,Motor vehicle deaths,17,"deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,heart_disease,Heart disease,123,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,cancer,All cancers,120,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,stroke,Stroke,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,alzheimers,Alzheimer's disease,19,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,diabetes,Diabetes,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,copd,COPD / CLRD,19,"age-adjusted deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,drug_overdose,Drug overdose,16,"deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,firearm,Firearm deaths,5,"deaths per 100,000",CDC WONDER 2022
+15,Hawaii,HI,motor_vehicle,Motor vehicle deaths,10,"deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,heart_disease,Heart disease,149,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,cancer,All cancers,134,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,stroke,Stroke,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,alzheimers,Alzheimer's disease,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,drug_overdose,Drug overdose,20,"deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,suicide,Suicide,24,"deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,firearm,Firearm deaths,16,"deaths per 100,000",CDC WONDER 2022
+16,Idaho,ID,motor_vehicle,Motor vehicle deaths,17,"deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,heart_disease,Heart disease,164,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,cancer,All cancers,150,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,alzheimers,Alzheimer's disease,24,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,drug_overdose,Drug overdose,35,"deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,suicide,Suicide,12,"deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+17,Illinois,IL,motor_vehicle,Motor vehicle deaths,13,"deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,heart_disease,Heart disease,192,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,cancer,All cancers,165,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,stroke,Stroke,43,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,diabetes,Diabetes,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,copd,COPD / CLRD,48,"age-adjusted deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,drug_overdose,Drug overdose,45,"deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,firearm,Firearm deaths,19,"deaths per 100,000",CDC WONDER 2022
+18,Indiana,IN,motor_vehicle,Motor vehicle deaths,13,"deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,heart_disease,Heart disease,160,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,cancer,All cancers,155,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,stroke,Stroke,34,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,alzheimers,Alzheimer's disease,24,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,drug_overdose,Drug overdose,19,"deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,firearm,Firearm deaths,12,"deaths per 100,000",CDC WONDER 2022
+19,Iowa,IA,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,heart_disease,Heart disease,165,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,cancer,All cancers,147,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,stroke,Stroke,41,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,alzheimers,Alzheimer's disease,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,copd,COPD / CLRD,43,"age-adjusted deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,drug_overdose,Drug overdose,24,"deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,suicide,Suicide,19,"deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+20,Kansas,KS,motor_vehicle,Motor vehicle deaths,14,"deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,heart_disease,Heart disease,206,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,cancer,All cancers,197,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,stroke,Stroke,42,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,alzheimers,Alzheimer's disease,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,diabetes,Diabetes,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,copd,COPD / CLRD,57,"age-adjusted deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,drug_overdose,Drug overdose,55,"deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,suicide,Suicide,18,"deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,firearm,Firearm deaths,19,"deaths per 100,000",CDC WONDER 2022
+21,Kentucky,KY,motor_vehicle,Motor vehicle deaths,17,"deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,heart_disease,Heart disease,221,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,cancer,All cancers,173,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,stroke,Stroke,46,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,alzheimers,Alzheimer's disease,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,diabetes,Diabetes,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,copd,COPD / CLRD,41,"age-adjusted deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,drug_overdose,Drug overdose,56,"deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,suicide,Suicide,16,"deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,firearm,Firearm deaths,29,"deaths per 100,000",CDC WONDER 2022
+22,Louisiana,LA,motor_vehicle,Motor vehicle deaths,20,"deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,heart_disease,Heart disease,132,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,cancer,All cancers,158,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,stroke,Stroke,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,alzheimers,Alzheimer's disease,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,diabetes,Diabetes,23,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,copd,COPD / CLRD,41,"age-adjusted deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,drug_overdose,Drug overdose,46,"deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,suicide,Suicide,18,"deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,firearm,Firearm deaths,11,"deaths per 100,000",CDC WONDER 2022
+23,Maine,ME,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,heart_disease,Heart disease,168,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,cancer,All cancers,149,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,copd,COPD / CLRD,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,drug_overdose,Drug overdose,44,"deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,suicide,Suicide,10,"deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,firearm,Firearm deaths,13,"deaths per 100,000",CDC WONDER 2022
+24,Maryland,MD,motor_vehicle,Motor vehicle deaths,10,"deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,heart_disease,Heart disease,131,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,cancer,All cancers,141,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,stroke,Stroke,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,alzheimers,Alzheimer's disease,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,diabetes,Diabetes,18,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,copd,COPD / CLRD,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,drug_overdose,Drug overdose,34,"deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,suicide,Suicide,9,"deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,firearm,Firearm deaths,4,"deaths per 100,000",CDC WONDER 2022
+25,Massachusetts,MA,motor_vehicle,Motor vehicle deaths,7,"deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,heart_disease,Heart disease,189,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,cancer,All cancers,158,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,alzheimers,Alzheimer's disease,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,diabetes,Diabetes,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,copd,COPD / CLRD,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,drug_overdose,Drug overdose,40,"deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+26,Michigan,MI,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,heart_disease,Heart disease,113,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,cancer,All cancers,134,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,stroke,Stroke,27,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,alzheimers,Alzheimer's disease,24,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,diabetes,Diabetes,19,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,copd,COPD / CLRD,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,drug_overdose,Drug overdose,26,"deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,suicide,Suicide,14,"deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,firearm,Firearm deaths,10,"deaths per 100,000",CDC WONDER 2022
+27,Minnesota,MN,motor_vehicle,Motor vehicle deaths,8,"deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,heart_disease,Heart disease,262,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,cancer,All cancers,181,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,stroke,Stroke,55,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,alzheimers,Alzheimer's disease,47,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,diabetes,Diabetes,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,copd,COPD / CLRD,48,"age-adjusted deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,drug_overdose,Drug overdose,33,"deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,firearm,Firearm deaths,33,"deaths per 100,000",CDC WONDER 2022
+28,Mississippi,MS,motor_vehicle,Motor vehicle deaths,28,"deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,heart_disease,Heart disease,205,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,cancer,All cancers,164,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,stroke,Stroke,42,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,alzheimers,Alzheimer's disease,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,diabetes,Diabetes,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,copd,COPD / CLRD,49,"age-adjusted deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,drug_overdose,Drug overdose,44,"deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,suicide,Suicide,19,"deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,firearm,Firearm deaths,24,"deaths per 100,000",CDC WONDER 2022
+29,Missouri,MO,motor_vehicle,Motor vehicle deaths,17,"deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,heart_disease,Heart disease,157,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,cancer,All cancers,144,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,stroke,Stroke,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,alzheimers,Alzheimer's disease,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,copd,COPD / CLRD,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,drug_overdose,Drug overdose,23,"deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,suicide,Suicide,32,"deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,firearm,Firearm deaths,26,"deaths per 100,000",CDC WONDER 2022
+30,Montana,MT,motor_vehicle,Motor vehicle deaths,23,"deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,heart_disease,Heart disease,146,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,cancer,All cancers,144,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,stroke,Stroke,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,alzheimers,Alzheimer's disease,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,diabetes,Diabetes,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,drug_overdose,Drug overdose,12,"deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,suicide,Suicide,14,"deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,firearm,Firearm deaths,11,"deaths per 100,000",CDC WONDER 2022
+31,Nebraska,NE,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,heart_disease,Heart disease,186,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,cancer,All cancers,151,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,alzheimers,Alzheimer's disease,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,diabetes,Diabetes,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,copd,COPD / CLRD,41,"age-adjusted deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,drug_overdose,Drug overdose,35,"deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,suicide,Suicide,22,"deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,firearm,Firearm deaths,18,"deaths per 100,000",CDC WONDER 2022
+32,Nevada,NV,motor_vehicle,Motor vehicle deaths,15,"deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,heart_disease,Heart disease,139,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,cancer,All cancers,148,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,stroke,Stroke,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,copd,COPD / CLRD,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,drug_overdose,Drug overdose,39,"deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,firearm,Firearm deaths,10,"deaths per 100,000",CDC WONDER 2022
+33,New Hampshire,NH,motor_vehicle,Motor vehicle deaths,10,"deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,heart_disease,Heart disease,161,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,cancer,All cancers,142,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,stroke,Stroke,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,alzheimers,Alzheimer's disease,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,copd,COPD / CLRD,27,"age-adjusted deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,drug_overdose,Drug overdose,33,"deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,suicide,Suicide,9,"deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,firearm,Firearm deaths,5,"deaths per 100,000",CDC WONDER 2022
+34,New Jersey,NJ,motor_vehicle,Motor vehicle deaths,8,"deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,heart_disease,Heart disease,156,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,cancer,All cancers,128,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,stroke,Stroke,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,alzheimers,Alzheimer's disease,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,diabetes,Diabetes,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,copd,COPD / CLRD,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,drug_overdose,Drug overdose,50,"deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,suicide,Suicide,26,"deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,firearm,Firearm deaths,27,"deaths per 100,000",CDC WONDER 2022
+35,New Mexico,NM,motor_vehicle,Motor vehicle deaths,20,"deaths per 100,000",CDC WONDER 2022
+36,New York,NY,heart_disease,Heart disease,183,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,cancer,All cancers,134,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,stroke,Stroke,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,alzheimers,Alzheimer's disease,16,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,diabetes,Diabetes,19,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,copd,COPD / CLRD,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+36,New York,NY,drug_overdose,Drug overdose,33,"deaths per 100,000",CDC WONDER 2022
+36,New York,NY,suicide,Suicide,9,"deaths per 100,000",CDC WONDER 2022
+36,New York,NY,firearm,Firearm deaths,5,"deaths per 100,000",CDC WONDER 2022
+36,New York,NY,motor_vehicle,Motor vehicle deaths,8,"deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,heart_disease,Heart disease,161,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,cancer,All cancers,153,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,stroke,Stroke,46,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,alzheimers,Alzheimer's disease,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,diabetes,Diabetes,24,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,drug_overdose,Drug overdose,41,"deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,firearm,Firearm deaths,17,"deaths per 100,000",CDC WONDER 2022
+37,North Carolina,NC,motor_vehicle,Motor vehicle deaths,15,"deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,heart_disease,Heart disease,144,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,cancer,All cancers,144,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,stroke,Stroke,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,alzheimers,Alzheimer's disease,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,diabetes,Diabetes,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,drug_overdose,Drug overdose,22,"deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,suicide,Suicide,21,"deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,firearm,Firearm deaths,13,"deaths per 100,000",CDC WONDER 2022
+38,North Dakota,ND,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,heart_disease,Heart disease,190,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,cancer,All cancers,165,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,stroke,Stroke,41,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,copd,COPD / CLRD,48,"age-adjusted deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,drug_overdose,Drug overdose,48,"deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,firearm,Firearm deaths,16,"deaths per 100,000",CDC WONDER 2022
+39,Ohio,OH,motor_vehicle,Motor vehicle deaths,13,"deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,heart_disease,Heart disease,244,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,cancer,All cancers,175,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,stroke,Stroke,48,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,alzheimers,Alzheimer's disease,34,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,diabetes,Diabetes,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,copd,COPD / CLRD,55,"age-adjusted deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,drug_overdose,Drug overdose,28,"deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,suicide,Suicide,22,"deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,firearm,Firearm deaths,22,"deaths per 100,000",CDC WONDER 2022
+40,Oklahoma,OK,motor_vehicle,Motor vehicle deaths,18,"deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,heart_disease,Heart disease,131,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,cancer,All cancers,141,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,stroke,Stroke,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,alzheimers,Alzheimer's disease,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,drug_overdose,Drug overdose,33,"deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,suicide,Suicide,20,"deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,firearm,Firearm deaths,14,"deaths per 100,000",CDC WONDER 2022
+41,Oregon,OR,motor_vehicle,Motor vehicle deaths,13,"deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,heart_disease,Heart disease,170,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,cancer,All cancers,157,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,stroke,Stroke,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,alzheimers,Alzheimer's disease,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,diabetes,Diabetes,23,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,copd,COPD / CLRD,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,drug_overdose,Drug overdose,48,"deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,suicide,Suicide,15,"deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+42,Pennsylvania,PA,motor_vehicle,Motor vehicle deaths,11,"deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,heart_disease,Heart disease,159,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,cancer,All cancers,152,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,stroke,Stroke,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,alzheimers,Alzheimer's disease,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,copd,COPD / CLRD,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,drug_overdose,Drug overdose,47,"deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,suicide,Suicide,13,"deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,firearm,Firearm deaths,4,"deaths per 100,000",CDC WONDER 2022
+44,Rhode Island,RI,motor_vehicle,Motor vehicle deaths,7,"deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,heart_disease,Heart disease,179,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,cancer,All cancers,160,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,stroke,Stroke,47,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,alzheimers,Alzheimer's disease,34,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,diabetes,Diabetes,27,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,copd,COPD / CLRD,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,drug_overdose,Drug overdose,40,"deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,firearm,Firearm deaths,23,"deaths per 100,000",CDC WONDER 2022
+45,South Carolina,SC,motor_vehicle,Motor vehicle deaths,22,"deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,heart_disease,Heart disease,155,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,cancer,All cancers,146,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,stroke,Stroke,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,alzheimers,Alzheimer's disease,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,diabetes,Diabetes,27,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,copd,COPD / CLRD,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,drug_overdose,Drug overdose,14,"deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,suicide,Suicide,22,"deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,firearm,Firearm deaths,15,"deaths per 100,000",CDC WONDER 2022
+46,South Dakota,SD,motor_vehicle,Motor vehicle deaths,16,"deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,heart_disease,Heart disease,203,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,cancer,All cancers,170,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,stroke,Stroke,47,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,alzheimers,Alzheimer's disease,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,diabetes,Diabetes,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,copd,COPD / CLRD,54,"age-adjusted deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,drug_overdose,Drug overdose,57,"deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,firearm,Firearm deaths,24,"deaths per 100,000",CDC WONDER 2022
+47,Tennessee,TN,motor_vehicle,Motor vehicle deaths,16,"deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,heart_disease,Heart disease,166,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,cancer,All cancers,138,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,alzheimers,Alzheimer's disease,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,diabetes,Diabetes,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,copd,COPD / CLRD,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,drug_overdose,Drug overdose,19,"deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,suicide,Suicide,14,"deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,firearm,Firearm deaths,16,"deaths per 100,000",CDC WONDER 2022
+48,Texas,TX,motor_vehicle,Motor vehicle deaths,15,"deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,heart_disease,Heart disease,132,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,cancer,All cancers,107,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,stroke,Stroke,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,alzheimers,Alzheimer's disease,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,copd,COPD / CLRD,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,drug_overdose,Drug overdose,26,"deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,suicide,Suicide,21,"deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,firearm,Firearm deaths,14,"deaths per 100,000",CDC WONDER 2022
+49,Utah,UT,motor_vehicle,Motor vehicle deaths,11,"deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,heart_disease,Heart disease,137,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,cancer,All cancers,148,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,stroke,Stroke,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,alzheimers,Alzheimer's disease,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,diabetes,Diabetes,16,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,copd,COPD / CLRD,38,"age-adjusted deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,drug_overdose,Drug overdose,54,"deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,suicide,Suicide,19,"deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,firearm,Firearm deaths,13,"deaths per 100,000",CDC WONDER 2022
+50,Vermont,VT,motor_vehicle,Motor vehicle deaths,10,"deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,heart_disease,Heart disease,156,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,cancer,All cancers,148,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,stroke,Stroke,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,alzheimers,Alzheimer's disease,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,diabetes,Diabetes,24,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,copd,COPD / CLRD,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,drug_overdose,Drug overdose,33,"deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,suicide,Suicide,14,"deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,firearm,Firearm deaths,13,"deaths per 100,000",CDC WONDER 2022
+51,Virginia,VA,motor_vehicle,Motor vehicle deaths,12,"deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,heart_disease,Heart disease,128,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,cancer,All cancers,140,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,stroke,Stroke,39,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,alzheimers,Alzheimer's disease,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,diabetes,Diabetes,21,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,copd,COPD / CLRD,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,drug_overdose,Drug overdose,35,"deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,suicide,Suicide,17,"deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,firearm,Firearm deaths,12,"deaths per 100,000",CDC WONDER 2022
+53,Washington,WA,motor_vehicle,Motor vehicle deaths,11,"deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,heart_disease,Heart disease,219,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,cancer,All cancers,190,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,stroke,Stroke,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,alzheimers,Alzheimer's disease,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,diabetes,Diabetes,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,copd,COPD / CLRD,56,"age-adjusted deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,drug_overdose,Drug overdose,81,"deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,suicide,Suicide,20,"deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,firearm,Firearm deaths,19,"deaths per 100,000",CDC WONDER 2022
+54,West Virginia,WV,motor_vehicle,Motor vehicle deaths,18,"deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,heart_disease,Heart disease,150,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,cancer,All cancers,146,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,stroke,Stroke,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,alzheimers,Alzheimer's disease,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,diabetes,Diabetes,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,copd,COPD / CLRD,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,drug_overdose,Drug overdose,30,"deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,suicide,Suicide,16,"deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,firearm,Firearm deaths,11,"deaths per 100,000",CDC WONDER 2022
+55,Wisconsin,WI,motor_vehicle,Motor vehicle deaths,11,"deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,heart_disease,Heart disease,168,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,cancer,All cancers,139,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,stroke,Stroke,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,alzheimers,Alzheimer's disease,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,diabetes,Diabetes,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,copd,COPD / CLRD,42,"age-adjusted deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,drug_overdose,Drug overdose,25,"deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,suicide,Suicide,30,"deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,firearm,Firearm deaths,27,"deaths per 100,000",CDC WONDER 2022
+56,Wyoming,WY,motor_vehicle,Motor vehicle deaths,23,"deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,heart_disease,Heart disease,231,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,cancer,All cancers,165,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,stroke,Stroke,49,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,alzheimers,Alzheimer's disease,45,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,diabetes,Diabetes,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,copd,COPD / CLRD,44,"age-adjusted deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,drug_overdose,Drug overdose,34,"deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,suicide,Suicide,18,"deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,firearm,Firearm deaths,26,"deaths per 100,000",CDC WONDER 2022
+01,Alabama,AL,motor_vehicle,Motor vehicle deaths,24,"deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,heart_disease,Heart disease,158,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,cancer,All cancers,164,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,stroke,Stroke,37,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,alzheimers,Alzheimer's disease,15,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,diabetes,Diabetes,26,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,copd,COPD / CLRD,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,drug_overdose,Drug overdose,39,"deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,suicide,Suicide,31,"deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,firearm,Firearm deaths,25,"deaths per 100,000",CDC WONDER 2022
+02,Alaska,AK,motor_vehicle,Motor vehicle deaths,14,"deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,heart_disease,Heart disease,139,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,cancer,All cancers,124,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,stroke,Stroke,31,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,alzheimers,Alzheimer's disease,34,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,diabetes,Diabetes,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,copd,COPD / CLRD,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,drug_overdose,Drug overdose,42,"deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,suicide,Suicide,20,"deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,firearm,Firearm deaths,21,"deaths per 100,000",CDC WONDER 2022
+04,Arizona,AZ,motor_vehicle,Motor vehicle deaths,16,"deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,heart_disease,Heart disease,225,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,cancer,All cancers,177,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,stroke,Stroke,49,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,alzheimers,Alzheimer's disease,40,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,diabetes,Diabetes,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,copd,COPD / CLRD,52,"age-adjusted deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,drug_overdose,Drug overdose,26,"deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,suicide,Suicide,21,"deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,firearm,Firearm deaths,23,"deaths per 100,000",CDC WONDER 2022
+05,Arkansas,AR,motor_vehicle,Motor vehicle deaths,22,"deaths per 100,000",CDC WONDER 2022
+06,California,CA,heart_disease,Heart disease,147,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,cancer,All cancers,128,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,stroke,Stroke,35,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,alzheimers,Alzheimer's disease,33,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,diabetes,Diabetes,22,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,copd,COPD / CLRD,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+06,California,CA,drug_overdose,Drug overdose,28,"deaths per 100,000",CDC WONDER 2022
+06,California,CA,suicide,Suicide,11,"deaths per 100,000",CDC WONDER 2022
+06,California,CA,firearm,Firearm deaths,9,"deaths per 100,000",CDC WONDER 2022
+06,California,CA,motor_vehicle,Motor vehicle deaths,11,"deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,heart_disease,Heart disease,129,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,cancer,All cancers,125,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,stroke,Stroke,36,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,alzheimers,Alzheimer's disease,32,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,diabetes,Diabetes,20,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,copd,COPD / CLRD,28,"age-adjusted deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,drug_overdose,Drug overdose,31,"deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,suicide,Suicide,22,"deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,firearm,Firearm deaths,17,"deaths per 100,000",CDC WONDER 2022
+08,Colorado,CO,motor_vehicle,Motor vehicle deaths,13,"deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,heart_disease,Heart disease,139,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,cancer,All cancers,139,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,stroke,Stroke,30,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,alzheimers,Alzheimer's disease,25,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,diabetes,Diabetes,19,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,copd,COPD / CLRD,29,"age-adjusted deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,drug_overdose,Drug overdose,44,"deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,suicide,Suicide,11,"deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,firearm,Firearm deaths,6,"deaths per 100,000",CDC WONDER 2022
+09,Connecticut,CT,motor_vehicle,Motor vehicle deaths,9,"deaths per 100,000",CDC WONDER 2022

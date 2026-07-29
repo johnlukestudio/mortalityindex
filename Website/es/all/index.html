@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
 <title>Todas las páginas — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
+<link rel="stylesheet" href="/styles.css?v=6" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -38,13 +38,13 @@
   .all-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 22px; }
   .all-section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
   .all-section h2 { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
-  .all-section .all-section-tag { color: #8C8478; font-size: 12px; margin-bottom: 12px; }
+  .all-section .all-section-tag { color: #6F6759; font-size: 12px; margin-bottom: 12px; }
   .all-section ul { list-style: none; padding: 0; margin: 0; }
   .all-section li { padding: 6px 0; border-bottom: 1px dashed #22252d; }
   .all-section li:last-child { border-bottom: none; }
   .all-section li a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
   .all-section li a:hover { color: var(--accent); }
-  .all-section li .all-desc { display: block; color: #8C8478; font-size: 11px; font-weight: 400; margin-top: 2px; line-height: 1.4; }
+  .all-section li .all-desc { display: block; color: #6F6759; font-size: 11px; font-weight: 400; margin-top: 2px; line-height: 1.4; }
   .all-count { color: var(--muted); font-weight: 400; margin-left: 6px; font-size: 11px; }
   .all-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
   .all-jump a { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 6px 14px; font-size: 12px; color: var(--ink); text-decoration: none; }
@@ -120,6 +120,11 @@
       agrupada por sección. O usa el buscador en la barra superior, atajo de teclado Cmd K en Mac o Ctrl K en Windows.
     </p>
     <div class="all-jump" id="allJump"></div>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-04-22">22 de abril de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
   </header>
 
   <div class="all-sections" id="allSections"></div>
@@ -132,7 +137,7 @@
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=5"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("all");
 renderFooter();

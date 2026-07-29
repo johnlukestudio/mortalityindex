@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
 <title>Heart disease subtypes — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -105,6 +105,11 @@
       I50 (heart failure), I42 (cardiomyopathy), I44-I49 (arrhythmia and conduction), I60-I69 (cerebrovascular / stroke). AHA
       Heart Disease and Stroke Statistics 2024 Update.
     </p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-04-22">22 April 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
+    </p>
   </header>
 
   <div class="dx-stats" id="hdStats"></div>
@@ -174,7 +179,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("deep-dives:heart-subtypes");
 renderFooter();

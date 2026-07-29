@@ -25,9 +25,9 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-county.png?v=1" />
 <title>Death vs County — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
+<script src="/vendor/topojson.v3.min.js"></script>
 <style>
   .county-map-wrap { position: relative; margin-top: 8px; }
   #countyMap { width: 100%; height: auto; display: block; }
@@ -123,6 +123,11 @@
       & Roadmaps (RWJF / University of Wisconsin Population Health Institute). County life expectancy values below are IHME 2014-2019
       estimates rounded to one decimal.
     </p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-04-22">22 April 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
+    </p>
   </header>
 
   <div class="chart-card">
@@ -207,7 +212,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("death-vs:county");
 renderFooter();
@@ -251,7 +256,7 @@ function renderCountyMap() {
     .range(["#C0392B", "#E7DECF", "#2E7D5B"]).clamp(true);
   const tip = document.getElementById("tooltip");
 
-  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+  d3.json("/vendor/states-10m.json").then(us => {
     const states = topojson.feature(us, us.objects.states);
     const proj = d3.geoAlbersUsa().fitSize([W, H - 10], states);
     const path = d3.geoPath(proj);

@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
 <title>Death vs Flu: 15 seasons of quiet US flu deaths — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
@@ -42,7 +42,7 @@
     margin-top: 10px;
   }
   .flu-chart-wrap svg { display: block; width: 100%; height: auto; }
-  .flu-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .flu-chart-wrap .axis text { fill: #6F6759; font-size: 11px; }
   .flu-chart-wrap .axis path,
   .flu-chart-wrap .axis line { stroke: #E4DED2; }
   .flu-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
@@ -54,9 +54,9 @@
   .flu-bar.suppressed { fill: #E4DED2; stroke: #3a3e47; stroke-dasharray: 3,2; }
   .flu-bar:hover { fill: #1E1B18; }
   .flu-value-label { fill: #3A342D; font-size: 11px; font-weight: 600; text-anchor: middle; pointer-events: none; }
-  .flu-season-label { fill: #8C8478; font-size: 10px; }
-  .flu-avg-line { stroke: #C33A34; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
-  .flu-avg-label { fill: #C33A34; font-size: 11px; font-weight: 700; }
+  .flu-season-label { fill: #6F6759; font-size: 10px; }
+  .flu-avg-line { stroke: #B83530; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; }
+  .flu-avg-label { fill: #B83530; font-size: 11px; font-weight: 700; }
   .flu-callout {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
     margin-top: 14px;
@@ -68,7 +68,7 @@
   .flu-callout .card.peak { border-left: 3px solid #F59E0B; }
   .flu-callout .card.trough { border-left: 3px solid #34D399; }
   .flu-callout .card.prelim { border-left: 3px solid #A78BFA; }
-  .flu-callout .card .label { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-callout .card .label { color: #6F6759; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
   .flu-callout .card .value { color: #1E1B18; font-weight: 800; font-size: 22px; margin: 4px 0; font-variant-numeric: tabular-nums; }
   .flu-callout .card .season { color: #3A342D; font-size: 13px; font-weight: 600; }
   .flu-callout .card .body { color: #3A342D; font-size: 12px; line-height: 1.5; margin-top: 6px; }
@@ -113,9 +113,9 @@
     border-radius: 10px; padding: 16px;
     position: relative;
   }
-  .flu-history-grid .h-year { color: #8C8478; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .flu-history-grid .h-year { color: #6F6759; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
   .flu-history-grid .h-event { color: #1E1B18; font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
-  .flu-history-grid .h-deaths { color: #C33A34; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .flu-history-grid .h-deaths { color: #B83530; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
   .flu-history-grid .h-body { color: #3A342D; font-size: 12.5px; line-height: 1.55; }
 
   @media (max-width: 740px) {
@@ -192,6 +192,11 @@
     <p class="lede">CDC estimates the flu kills between 12,000 and 52,000 Americans in any given season.</p>
     <p class="lede small">
       Data: CDC Estimated Flu Disease Burden, 2010-11 through 2024-25 seasons (2024-25 preliminary, subject to revision in 2027). No estimate was published for 2020-21 because pandemic mitigations drove hospitalization below the threshold CDC uses to model seasonal burden. Historical figures: CDC 1918 commemoration page, CDC 2009 H1N1 Pandemic summary.
+    </p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-04-22">22 April 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
     </p>
   </header>
 
@@ -329,7 +334,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("death-vs:flu");
 renderFooter();
@@ -414,7 +419,7 @@ function drawFluYearChart() {
     .attr("height", d => d.deaths == null ? (ih - y(2000)) : (ih - y(d.deaths)))
     .on("mousemove", (event, d) => {
       const t = d.deaths == null
-        ? `<b>${d.season}</b><br>No CDC estimate published<br><span style="color:#8C8478">hospitalization below model threshold</span>`
+        ? `<b>${d.season}</b><br>No CDC estimate published<br><span style="color:#6F6759">hospitalization below model threshold</span>`
         : `<b>${d.season}</b><br>${d3.format(",")(d.deaths)} US flu deaths${d.kind === "preliminary" ? "<br><span style='color:#A78BFA'>preliminary</span>" : ""}`;
       tooltip.innerHTML = t;
       tooltip.style.display = "block";
@@ -437,7 +442,7 @@ function drawFluYearChart() {
     .attr("class", "flu-value-label")
     .attr("x", x("2020-21") + x.bandwidth() / 2)
     .attr("y", y(2000) - 6)
-    .style("fill", "#8C8478")
+    .style("fill", "#6F6759")
     .text("n/a");
 
   // X axis
@@ -460,7 +465,7 @@ function drawFluYearChart() {
     .attr("x", -(H / 2)).attr("y", 14)
     .attr("transform", "rotate(-90)")
     .attr("text-anchor", "middle")
-    .style("fill", "#8C8478")
+    .style("fill", "#6F6759")
     .style("font-size", "11px")
     .text("US deaths (CDC burden estimate)");
 }

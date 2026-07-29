@@ -26,9 +26,9 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-leading-causes-es.png?v=1" />
 <title>La principal causa de muerte en cada estado de EE. UU. — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
+<script src="/vendor/topojson.v3.min.js"></script>
 <style>
   .lc-map-wrap { position: relative; margin-top: 8px; }
   #lcMap { width: 100%; height: auto; display: block; }
@@ -125,6 +125,11 @@
       «Principal causa» significa la causa con más muertes, tal como la clasifica el CDC, por número y no por tasa.
       Fuente: CDC / NCHS, principales causas de muerte por estado, 2023&ndash;2024.
     </p>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-07-14">14 de julio de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
   </header>
 
   <div class="chart-card">
@@ -137,7 +142,7 @@
            aria-label="Mapa de EE. UU. que muestra la principal causa de muerte en cada estado"></svg>
     </div>
     <div class="lc-legend">
-      <span class="lc-key"><span class="sw" style="background:#C33A34"></span><b>Enfermedad del corazón</b> &middot; 41 jurisdicciones</span>
+      <span class="lc-key"><span class="sw" style="background:#B83530"></span><b>Enfermedad del corazón</b> &middot; 41 jurisdicciones</span>
       <span class="lc-key"><span class="sw" style="background:#4C5D6E"></span><b>Cáncer</b> &middot; 10 estados</span>
     </div>
     <p class="lc-src">
@@ -204,7 +209,7 @@
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=5"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("deep-dives:leading-causes");
 renderFooter();
@@ -216,7 +221,7 @@ const CANCER_STATES = new Set([
   "New Hampshire","North Carolina","Oregon","South Dakota","Washington"
 ]);
 const CAUSE = {
-  heart:  { label: "Enfermedad del corazón", color: "#C33A34" },
+  heart:  { label: "Enfermedad del corazón", color: "#B83530" },
   cancer: { label: "Cáncer",                 color: "#4C5D6E" }
 };
 const leadingOf = name => CANCER_STATES.has(name) ? "cancer" : "heart";
@@ -226,7 +231,7 @@ function renderLeadingMap() {
   const svg = d3.select("#lcMap");
   const W = 960, H = 600;
   const tip = document.getElementById("tooltip");
-  d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(us => {
+  d3.json("/vendor/states-10m.json").then(us => {
     const states = topojson.feature(us, us.objects.states).features
       .filter(d => STATE_ABBR[d.properties.name]); // 50 states + DC only
     const proj = d3.geoAlbersUsa().fitSize([W, H - 10], { type: "FeatureCollection", features: states });

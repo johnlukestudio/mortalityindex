@@ -1,0 +1,9 @@
+id,cause,male_deaths,female_deaths,male_to_female_ratio
+heart,Heart disease,376000,305000,1.233
+cancer,Cancer,321000,292000,1.099
+stroke,Stroke,71000,92000,0.772
+copd,COPD / lower resp.,68000,78000,0.872
+alz,Alzheimer's,41000,75000,0.547
+diabetes,Diabetes,55000,40000,1.375
+suicide,Suicide,39600,9900,4.000
+homicide,Homicide,18300,4500,4.067

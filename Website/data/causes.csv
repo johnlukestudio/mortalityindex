@@ -1,0 +1,19 @@
+id,cause,us_deaths_2023,research_funding_musd_per_year,news_coverage_share_pct,death_share_pct,funding_per_death_usd,annual_treatment_cost_usd,funding_to_treatment_ratio,funding_notes
+heart,Heart disease,683491,2500,2.5,30.051,3658,20000,0.183,NIH $1.6B + AHA research ~$900M
+cancer,Cancer,619876,9000,14,27.254,14519,150000,0.097,NIH NCI $7.6B + ACS & cancer charities ~$1.4B
+stroke,Stroke,166852,470,1,7.336,2817,40000,0.070,NIH $372M + AHA stroke ~$100M
+copd,COPD / lower resp.,145357,120,0.5,6.391,826,6000,0.138,COPD Foundation adds ~$20M
+alz,Alzheimer's,116022,4250,1.5,5.101,36631,50000,0.733,NIH $3.7B + Alzheimer's Assoc/private ~$550M
+overdose,Drug overdose,105007,915,3,4.617,8714,20000,0.436,NIH substance abuse ~$860M + charities
+diabetes,Diabetes,94445,1600,1,4.152,16941,9000,1.882,NIH $1.2B + ADA + JDRF ~$400M
+covid,COVID-19,76446,1300,6,3.361,17005,3000,5.668,2023 deaths; post-pandemic funding
+kidney,Kidney disease,57937,770,0.2,2.547,13290,90000,0.148,NIH $697M + NKF ~$70M
+suicide,Suicide,49476,240,10.8,2.175,4851,15000,0.323,NIH $211M + AFSP ~$30M
+firearm,Firearm deaths,46728,70,9,2.055,1498,150000,0.010,total; includes suicide+homicide by firearm
+pneu,Pneumonia / flu,42000,435,3,1.847,10357,10000,1.036,NIH $385M + $50M charities
+mvc,Motor vehicle,40901,1000,2.5,1.798,24449,85000,0.288,NHTSA research ~$1B; no NIH
+homicide,Homicide,24849,130,22.8,1.093,5232,60000,0.087,NIH $30M + NIJ research ~$100M
+hiv,HIV/AIDS,5000,3500,2.4,0.220,700000,30000,23.333,NIH $3B + AmFAR + Gates ~$500M
+terror,Terrorism (US),16,500,35.6,0.001,31250000,100000,312.500,2023 US-only; $500M research subset of ~$50B counterterrorism ops
+plane,Plane crashes (US),10,200,0.8,0.000,20000000,200000,100.000,FAA safety research ~$200M
+shark,Shark attacks (US),2,1,0.6,0.000,500000,75000,6.667,marine biology research adjacent ~$1M

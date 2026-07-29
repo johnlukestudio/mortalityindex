@@ -1,0 +1,19 @@
+id,subtype,us_deaths,research_funding_musd_per_year,news_coverage_share_pct
+lung,Lung & bronchus,127070,620,8
+colorectal,Colorectal,52550,330,6
+pancreatic,Pancreatic,50550,245,4
+breast,Breast,43170,1250,32
+prostate,Prostate,34700,330,3
+liver,Liver,29380,200,1
+leukemia,Leukemia,23710,546,6
+lymphoma,Non-Hodgkin lymph.,20180,265,2
+brain,Brain/nervous,18990,300,2
+bladder,Bladder,16710,115,1
+esophageal,Esophageal,16120,30,0.5
+kidney,Kidney/renal,14890,180,1
+ovarian,Ovarian,13270,110,3
+uterine,Uterine (endom.),13030,45,1
+stomach,Stomach,11130,30,0.3
+melanoma,Melanoma (skin),7990,130,4
+thyroid,Thyroid,2120,25,0.5
+pediatric,Childhood cancers,1800,570,14

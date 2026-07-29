@@ -1,0 +1,10 @@
+therapeutic_area,revenue_busd_per_year,related_cause_ids
+Oncology,103,cancer
+Diabetes,85,diabetes
+Autoimmune,56,
+Cardiovascular,42,heart stroke
+Mental health,35,suicide
+Respiratory,31,copd pneu
+HIV antivirals,26,hiv
+Neurology (Alz etc),24,alz
+Opioid / addiction,8,overdose

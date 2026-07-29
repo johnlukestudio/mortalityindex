@@ -25,8 +25,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
 <title>Muerte vs Vacunación: el calendario infantil de EE. UU. pasó de 4 vacunas a 19 — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -41,20 +41,20 @@
     margin-top: 8px;
   }
   .v-chart-wrap svg { display: block; width: 100%; }
-  .v-chart-wrap .axis text { fill: #8C8478; font-size: 11px; }
+  .v-chart-wrap .axis text { fill: #6F6759; font-size: 11px; }
   .v-chart-wrap .axis path,
   .v-chart-wrap .axis line { stroke: #E4DED2; }
   .v-chart-wrap .grid line { stroke: #F4EFE6; stroke-dasharray: 2,3; }
   .v-chart-wrap .grid path { stroke: transparent; }
-  .v-chart-wrap .event-line { stroke: #C33A34; stroke-width: 1.5; stroke-dasharray: 4,3; }
-  .v-chart-wrap .event-label { fill: #C33A34; font-size: 12px; font-weight: 600; }
+  .v-chart-wrap .event-line { stroke: #B83530; stroke-width: 1.5; stroke-dasharray: 4,3; }
+  .v-chart-wrap .event-label { fill: #B83530; font-size: 12px; font-weight: 600; }
   .v-chart-wrap .measles-line { fill: none; stroke: #F59E0B; stroke-width: 2; }
   .v-chart-wrap .country-dot { stroke: #E4DED2; stroke-width: 1; cursor: pointer; }
   .v-chart-wrap .country-dot.outlier { stroke: #1E1B18; stroke-width: 2; }
   .v-chart-wrap .trend-line { fill: none; stroke: #3B82F6; stroke-width: 2; stroke-dasharray: 4,4; opacity: 0.6; }
   .v-chart-wrap .outlier-label { fill: #3A342D; font-size: 11px; font-weight: 600; pointer-events: none; }
   .v-caption {
-    color: #8C8478; font-size: 12px;
+    color: #6F6759; font-size: 12px;
     margin: 6px 6px 0; line-height: 1.5;
   }
   .v-region-legend {
@@ -184,7 +184,7 @@
     line-height: 1.55;
   }
   .skeptic-claim .sc-label {
-    color: #8C8478;
+    color: #6F6759;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -223,7 +223,7 @@
     margin-bottom: 4px;
   }
   .vax-stats .vs-lbl {
-    color: #8C8478;
+    color: #6F6759;
     font-size: 12px;
     line-height: 1.4;
   }
@@ -237,7 +237,7 @@
   .vax-sources { margin-top: 8px; }
   .vax-sources summary {
     cursor: pointer;
-    color: #8C8478;
+    color: #6F6759;
     font-size: 13px;
     font-weight: 600;
     padding: 4px 0;
@@ -322,7 +322,7 @@
       <div class="vs-cell"><div class="vs-num" style="color:#3B82F6">4 → 19</div><div class="vs-lbl">Vacunas en el calendario infantil de rutina de EE. UU., 1950 → 2024</div></div>
       <div class="vs-cell"><div class="vs-num" style="color:#10B981">−99.96%</div><div class="vs-lbl">Casos de sarampión en EE. UU., 1958 → 2023 (CDC MMWR)</div></div>
       <div class="vs-cell"><div class="vs-num" style="color:#F59E0B">$5.4B</div><div class="vs-lbl">Pagado por el VICP de EE. UU. por lesiones adjudicadas desde 1988</div></div>
-      <div class="vs-cell"><div class="vs-num" style="color:#C33A34">6 eventos</div><div class="vs-lbl">Vacunas retiradas o restringidas por reguladores desde 1976</div></div>
+      <div class="vs-cell"><div class="vs-num" style="color:#B83530">6 eventos</div><div class="vs-lbl">Vacunas retiradas o restringidas por reguladores desde 1976</div></div>
     </div>
 
     <details class="vax-sources">
@@ -335,6 +335,11 @@
         investigación de Wakefield del BMJ 2011; Hviid et al. 2019 (Annals of Internal Medicine).
       </p>
     </details>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-04-21">21 de abril de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
   </header>
 
   <!-- Chart 1: Measles before and after the vaccine -->
@@ -363,7 +368,7 @@
     </div>
     <div class="v-region-legend" id="scheduleLegend">
       <span><i style="background:#3B82F6"></i>Vacunas en el calendario de rutina (cantidad)</span>
-      <span><i style="background:#C33A34"></i>Mortalidad de menores de 5 años (por 1000)</span>
+      <span><i style="background:#B83530"></i>Mortalidad de menores de 5 años (por 1000)</span>
     </div>
     <div class="v-chart-wrap">
       <svg id="scheduleChart" aria-label="Crecimiento del calendario de vacunas infantil de EE. UU. frente a la mortalidad de menores de 5 años"></svg>
@@ -418,7 +423,7 @@
     </div>
     <div class="v-region-legend">
       <span><i style="background:#3B82F6"></i>Vacunas en el calendario infantil de rutina de EE. UU. (cantidad, 0–18 años)</span>
-      <span><i style="background:#C33A34"></i>Prevalencia de autismo, CDC ADDM (por 1000 niños de 8 años)</span>
+      <span><i style="background:#B83530"></i>Prevalencia de autismo, CDC ADDM (por 1000 niños de 8 años)</span>
     </div>
     <div class="v-chart-wrap">
       <svg id="skepticCorrelationChart" aria-label="Tamaño del calendario de vacunas de EE. UU. frente a la prevalencia de autismo, 1980-2024"></svg>
@@ -534,7 +539,7 @@
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=5"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("death-vs:vaccination");
 renderFooter();
@@ -701,7 +706,7 @@ const vaccineEvents = [
   g.append("text").attr("fill", "#3B82F6").attr("font-size", 12).attr("font-weight", 600)
     .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", -42).attr("text-anchor", "middle")
     .text("Vacunas en el calendario de rutina (cantidad)");
-  g.append("text").attr("fill", "#C33A34").attr("font-size", 12).attr("font-weight", 600)
+  g.append("text").attr("fill", "#B83530").attr("font-size", 12).attr("font-weight", 600)
     .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", innerW + 52).attr("text-anchor", "middle")
     .text("Mortalidad de menores de 5 años (por 1000)");
 
@@ -712,7 +717,7 @@ const vaccineEvents = [
 
   // Under-5 mortality, smooth line (right axis)
   const mortLine = d3.line().x(d => x(d.year)).y(d => yR(d.u5m)).curve(d3.curveMonotoneX);
-  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2.4)
+  g.append("path").attr("fill", "none").attr("stroke", "#B83530").attr("stroke-width", 2.4)
     .attr("d", mortLine(scheduleData));
 
   // Event marker lines
@@ -751,7 +756,7 @@ const vaccineEvents = [
   g.selectAll("circle.mort").data(scheduleData).join("circle")
     .attr("class", "mort")
     .attr("cx", d => x(d.year)).attr("cy", d => yR(d.u5m))
-    .attr("r", 3.5).attr("fill", "#C33A34").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .attr("r", 3.5).attr("fill", "#B83530").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
     .on("mouseenter", (ev, d) => {
       const tip = document.getElementById("tooltip");
       tip.innerHTML = `<h4 style="color:#1E1B18">${d.year}</h4>
@@ -775,14 +780,14 @@ const safetyEvents = [
     signal: "Síndrome de Guillain-Barré",
     rate: "~1 por cada 100 000 dosis",
     outcome: "Programa detenido en diciembre de 1976 tras ~450 casos de Guillain-Barré / ~25 muertes",
-    color: "#C33A34"
+    color: "#B83530"
   },
   {
     year: 1999, vaccine: "RotaShield (rotavirus, 1.ª generación)",
     signal: "Invaginación intestinal",
     rate: "~1 por cada 10 000 vacunados",
     outcome: "Retirada en octubre de 1999. Las vacunas de rotavirus posteriores fueron aprobadas y hoy son rutinarias.",
-    color: "#C33A34"
+    color: "#B83530"
   },
   {
     year: 2010, vaccine: "Pandemrix (H1N1, Europa 2009–10)",
@@ -803,7 +808,7 @@ const safetyEvents = [
     signal: "Trombocitopenia trombótica inducida por la vacuna (TTIV)",
     rate: "~3 por cada 1 000 000 de dosis",
     outcome: "Pausa del CDC en abril de 2021; uso restringido; el suministro en EE. UU. se descontinuó en mayo de 2023.",
-    color: "#C33A34"
+    color: "#B83530"
   },
   {
     year: 2021, vaccine: "COVID de ARNm (Pfizer/Moderna)",
@@ -962,7 +967,7 @@ const skepticAutism = [
   g.append("text").attr("fill", "#3B82F6").attr("font-size", 12).attr("font-weight", 600)
     .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", -42).attr("text-anchor", "middle")
     .text("Vacunas en el calendario de rutina (cantidad)");
-  g.append("text").attr("fill", "#C33A34").attr("font-size", 12).attr("font-weight", 600)
+  g.append("text").attr("fill", "#B83530").attr("font-size", 12).attr("font-weight", 600)
     .attr("transform", "rotate(-90)").attr("x", -innerH / 2).attr("y", innerW + 52).attr("text-anchor", "middle")
     .text("Prevalencia de autismo (por 1000)");
 
@@ -975,10 +980,10 @@ const skepticAutism = [
   const autPre = skepticAutism.filter(d => d.year <= 2000);
   const autADDM = skepticAutism.filter(d => d.year >= 2000);
   const aLine = d3.line().x(d => x(d.year)).y(d => yR(d.rate)).curve(d3.curveMonotoneX);
-  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2)
+  g.append("path").attr("fill", "none").attr("stroke", "#B83530").attr("stroke-width", 2)
     .attr("stroke-dasharray", "5,4").attr("opacity", 0.8)
     .attr("d", aLine(autPre));
-  g.append("path").attr("fill", "none").attr("stroke", "#C33A34").attr("stroke-width", 2.6)
+  g.append("path").attr("fill", "none").attr("stroke", "#B83530").attr("stroke-width", 2.6)
     .attr("d", aLine(autADDM));
 
   // DSM boundary markers
@@ -990,7 +995,7 @@ const skepticAutism = [
     g.append("line").attr("class", "event-line")
       .attr("x1", x(ev.year)).attr("x2", x(ev.year))
       .attr("y1", 0).attr("y2", innerH)
-      .attr("stroke", "#8C8478").attr("stroke-dasharray", "3,3").attr("opacity", 0.5);
+      .attr("stroke", "#6F6759").attr("stroke-dasharray", "3,3").attr("opacity", 0.5);
     g.append("text").attr("class", "event-label")
       .attr("fill", "#a8acb8").attr("font-size", 10).attr("font-weight", 600)
       .attr("x", x(ev.year) + 4).attr("y", 14 + (i % 2) * 14)
@@ -1015,7 +1020,7 @@ const skepticAutism = [
   g.selectAll("circle.sa").data(skepticAutism).join("circle")
     .attr("class", "sa")
     .attr("cx", d => x(d.year)).attr("cy", d => yR(d.rate))
-    .attr("r", 3.5).attr("fill", "#C33A34").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
+    .attr("r", 3.5).attr("fill", "#B83530").attr("stroke", "#E4DED2").attr("stroke-width", 1.2)
     .on("mouseenter", (ev, d) => {
       const tip = document.getElementById("tooltip");
       const oneIn = d.rate > 0 ? Math.round(1000 / d.rate) : "n/a";
@@ -1098,7 +1103,7 @@ const skepticClaims = [
   wrap.className = "skeptic-claims";
   skepticClaims.forEach(c => {
     const palette = {
-      disproven: { bg: "#F7ECE9", border: "#E3C4BE", accent: "#C33A34" },
+      disproven: { bg: "#F7ECE9", border: "#E3C4BE", accent: "#B83530" },
       partial:   { bg: "#F8F1E2", border: "#E6D4A8", accent: "#B9822A" },
       supported: { bg: "#EAF1EA", border: "#C4D8C4", accent: "#2E7D5B" }
     }[c.status];
@@ -1173,7 +1178,7 @@ const vaxTimelineData = [
   wrap.className = "vax-timeline";
   vaxTimelineData.forEach(ev => {
     const kindColor = {
-      claim:      "#C33A34",
+      claim:      "#B83530",
       policy:     "#F59E0B",
       study:      "#3B82F6",
       retraction: "#10B981"

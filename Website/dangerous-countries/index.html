@@ -26,8 +26,8 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-dangerous-countries.png?v=1" />
 <title>The most dangerous countries, two ways — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=6" />
+<script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -172,6 +172,11 @@
     <div class="kicker">The world · Danger</div>
     <h1>The most dangerous <span class="mark">places</span> to be alive.</h1>
     <p class="lede">Ask which country is deadliest and the honest answer is: it depends on what you are afraid of.</p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-07-14">14 July 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
+    </p>
   </header>
 
   <div class="chart-card">
@@ -243,7 +248,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=13"></script>
+<script src="/viz.js?v=14"></script>
 <script>
 renderNav("deep-dives:dangerous-countries");
 renderFooter();
@@ -313,7 +318,7 @@ const ROAD = [
 const ROAD_AVG = 15.0; // WHO global average, 2021
 
 const REGION_COLOR = {
-  "Caribbean":     "#C33A34",
+  "Caribbean":     "#B83530",
   "Latin America": "#C08A2E",
   "Africa":        "#A84B32",
   "Asia":          "#4C5D6E",
@@ -389,7 +394,7 @@ function renderScatter() {
   // quadrant shading (very light) split at the averages
   svg.append("rect").attr("x", x(HOM_AVG)).attr("y", m.t)
     .attr("width", x(52) - x(HOM_AVG)).attr("height", y(ROAD_AVG) - m.t)
-    .attr("fill", "#C33A34").attr("opacity", 0.05);
+    .attr("fill", "#B83530").attr("opacity", 0.05);
 
   // average lines
   svg.append("line").attr("x1", x(HOM_AVG)).attr("x2", x(HOM_AVG)).attr("y1", m.t).attr("y2", H - m.b)

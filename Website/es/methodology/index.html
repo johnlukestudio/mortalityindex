@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Cómo se hace MortalityIndex: de dónde vienen los datos, cómo se procesan, las advertencias y cuándo se actualizó por última vez. Fuentes: CDC WONDER, NIH, IHME, WHO, UN, UNODC, BJS y el FBI." />
+<link rel="canonical" href="https://mortalityindex.com/es/methodology/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/methodology/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/methodology/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/methodology/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Metodología — MortalityIndex" />
+<meta property="og:description" content="De dónde vienen los datos, cómo se procesan y las advertencias." />
+<meta property="og:url" content="https://mortalityindex.com/es/methodology/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Metodología — MortalityIndex" />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Metodología — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=7" />
+<style>
+  .m-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-family: var(--grotesque); font-size: 14px; }
+  .m-table th { text-align: left; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+                 font-weight: 700; padding: 0 14px 10px 0; border-bottom: 1px solid var(--line); }
+  .m-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink-soft); vertical-align: top; line-height: 1.5; }
+  .m-table .m-org { color: var(--ink); font-weight: 600; }
+  .m-table .m-lnk { white-space: nowrap; }
+  .m-table .m-lnk a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  @media (max-width: 640px) { .m-table, .m-table tbody, .m-table tr, .m-table td { display: block; width: 100%; }
+    .m-table thead { display: none; } .m-table td { padding: 2px 0; border: none; }
+    .m-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); } }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{ "@context":"https://schema.org","@graph":[
+  { "@type":"Article","@id":"https://mortalityindex.com/es/methodology/#article","headline":"Metodología",
+     "description":"De dónde vienen los datos de MortalityIndex, cómo se procesan y las advertencias.",
+     "image":"https://mortalityindex.com/og/og-default-es.png","inLanguage":"es","datePublished":"2026-07-29","dateModified":"2026-07-29",
+     "isAccessibleForFree":true,"mainEntityOfPage":{"@type":"WebPage","@id":"https://mortalityindex.com/es/methodology/"},
+     "author":{"@type":"Person","name":"John Luke","affiliation":{"@type":"Organization","name":"John Luke Studio"}},
+     "publisher":{"@type":"Organization","name":"MortalityIndex","logo":{"@type":"ImageObject","url":"https://mortalityindex.com/mi-logo.svg"}} },
+  { "@type":"BreadcrumbList","@id":"https://mortalityindex.com/es/methodology/#breadcrumb","itemListElement":[
+     {"@type":"ListItem","position":1,"name":"Inicio","item":"https://mortalityindex.com/es/"},
+     {"@type":"ListItem","position":2,"name":"Metodología","item":"https://mortalityindex.com/es/methodology/"}]} ]}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Metodología · Fuentes y procesamiento</div>
+    <h1>Cómo se <span class="mark">hace</span> esto.</h1>
+    <p class="lede">
+      Cada cifra de MortalityIndex proviene de una fuente pública, se procesa igual cada vez y viaja con su
+      procedencia. Esta página es el relato completo: de dónde vienen los números, qué se les hace y dónde están
+      los límites.
+    </p>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-07-29">29 de julio de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>De dónde vienen los datos</h2>
+      <div class="sub">Fuentes primarias, y para qué se usa cada una</div>
+    </div>
+    <table class="m-table">
+      <thead><tr><th>Fuente</th><th>Se usa para</th><th>Enlace</th></tr></thead>
+      <tbody><tr><td class="m-org">CDC WONDER</td><td>Muertes por causa en EE. UU. y tasas ajustadas por edad, por estado</td><td class="m-lnk"><a href="https://wonder.cdc.gov/ucd-icd10.html" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">CDC / NCHS</td><td>Principales causas de muerte y estadísticas vitales nacionales</td><td class="m-lnk"><a href="https://www.cdc.gov/nchs/deaths.htm" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">NIH (RCDC / RePORT)</td><td>Financiamiento de investigación por categoría de enfermedad</td><td class="m-lnk"><a href="https://report.nih.gov/funding/categorical-spending" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">IHME Global Burden of Disease</td><td>Tasas de muerte estandarizadas por edad, por país</td><td class="m-lnk"><a href="https://vizhub.healthdata.org/gbd-results/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">WHO Mortality Database</td><td>Mortalidad global y cifras de seguridad vial</td><td class="m-lnk"><a href="https://platform.who.int/mortality" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">UN World Population Prospects 2024</td><td>Muertes y nacimientos anuales globales, y el contador en vivo</td><td class="m-lnk"><a href="https://population.un.org/wpp/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">World Bank (WDI)</td><td>Indicadores económicos y demográficos de contexto</td><td class="m-lnk"><a href="https://data.worldbank.org/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">UNODC</td><td>Tasas de homicidio intencional por país</td><td class="m-lnk"><a href="https://dataunodc.un.org/dp-intentional-homicide-victims" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">World Prison Brief (ICPR)</td><td>Tasas de encarcelamiento por país</td><td class="m-lnk"><a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">US Bureau of Justice Statistics</td><td>Series de homicidios y prisioneros de EE. UU.</td><td class="m-lnk"><a href="https://bjs.ojp.gov/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">FBI UCR / NIBRS</td><td>Tasas de criminalidad por estado de EE. UU.</td><td class="m-lnk"><a href="https://cde.ucr.cjis.gov/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">NHTSA FARS</td><td>Muertes de tránsito</td><td class="m-lnk"><a href="https://www-fars.nhtsa.dot.gov/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">NCI SEER</td><td>Estadísticas de cáncer y detalle por subtipo</td><td class="m-lnk"><a href="https://seer.cancer.gov/statfacts/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">Owen Shen (2018)</td><td>Proporción de cobertura mediática por causa de muerte</td><td class="m-lnk"><a href="https://owenshen24.github.io/charting-death/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr><tr><td class="m-org">American Heart Association / American Cancer Society</td><td>Cifras de financiamiento de organizaciones benéficas</td><td class="m-lnk"><a href="https://www.heart.org/" target="_blank" rel="noopener">conjunto &nearr;</a></td></tr></tbody>
+    </table>
+    <p class="lede small" style="margin-top:18px">
+      Cada página también nombra el conjunto, la publicación o el rango de códigos CIE del que parte, justo debajo
+      de la figura. Esas notas de fuente enlazan al conjunto mismo.
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Cómo se procesa</h2>
+      <div class="sub">De la fuente primaria al número en la página</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">Una sola fuente de verdad</div><div class="ratio">gráficos y descargas coinciden</div></div>
+        <div class="body">Las cifras se compilan a mano desde las fuentes primarias en archivos de datos estructurados,
+          cada valor con la fuente de la que salió. Los gráficos y los CSV y JSON descargables se generan desde esos
+          mismos archivos, así que una descarga nunca puede contradecir al gráfico del que salió.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Tasas para comparar</div><div class="ratio">ajustadas por edad, por 100 000</div></div>
+        <div class="body">Cada vez que se comparan dos lugares, la cifra es una tasa ajustada o estandarizada por edad
+          por 100 000, no un conteo bruto. Los conteos brutos solo seguirían el tamaño y la edad de un lugar. Dentro de
+          un mismo lugar se usan conteos brutos, y así se etiquetan.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Las medidas derivadas son transparentes</div><div class="ratio">se incluyen los insumos</div></div>
+        <div class="body">Donde el sitio calcula algo, los insumos viajan con el resultado. El financiamiento por muerte
+          es financiamiento dividido por muertes. El desajuste de cobertura es una razón logarítmica entre la proporción
+          de cobertura de una causa y su proporción de muertes. Ambos insumos están en el mismo archivo.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">El contador en vivo es una proyección</div><div class="ratio">no un feed en tiempo real</div></div>
+        <div class="body">El contador global de la página de inicio reparte el total anual de UN World Population
+          Prospects de forma pareja entre los segundos de un año. Muestra el ritmo esperado, no un reporte en vivo de
+          muertes individuales.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Advertencias</h2>
+      <div class="sub">Lo que los números no son</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">El financiamiento es una estimación</div><div class="ratio">orden de magnitud</div></div>
+        <div class="body">El financiamiento de investigación no se publica en una sola tabla limpia. Las cifras combinan
+          categorías del NIH con reportes anuales de las principales organizaciones benéficas. Son precisas en orden de
+          magnitud, no de nivel contable. La columna <code>funding_notes</code> registra qué entró en cada una.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">La cobertura es direccional</div><div class="ratio">Shen 2018 + estimaciones</div></div>
+        <div class="body">La proporción de cobertura mediática parte del análisis de Owen Shen de 2018 sobre grandes
+          diarios de EE. UU. más estimaciones. Capta la forma de la brecha de atención, no un censo de cada artículo.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Los años no siempre coinciden</div><div class="ratio">cada cifra indica su año</div></div>
+        <div class="body">Las muertes de EE. UU. son de 2023. Algunas cifras mundiales van de 2019 a 2023, según lo
+          último que publicó la fuente. Cada cifra nombra su año, y las comparaciones se quedan dentro de una fuente
+          siempre que se puede.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Los números pequeños son ruidosos</div><div class="ratio">y a veces se suprimen</div></div>
+        <div class="body">El CDC suprime conteos muy pequeños para proteger la privacidad, y los números pequeños varían
+          año a año. Las cifras ilustrativas usadas para mostrar la brecha entre el miedo y la realidad, como ataques de
+          tiburón o muertes por terrorismo, son valores ampliamente reportados que se muestran a escala.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Correcciones y reutilización</h2>
+      <div class="sub">Encontraste un error, o quieres usar los datos</div>
+    </div>
+    <p class="lede small">
+      Si un número parece incorrecto, puede serlo. Para un relato más amplio de la línea entre agregación honesta y
+      cifras sintetizadas, mira la <a href="/es/coverage/">cobertura de datos</a>. Para descargar las tablas, mira la
+      <a href="/es/data/">página de datos</a>. Para citar una página, mira <a href="/es/cite/">cómo citar</a>.
+    </p>
+    <p class="lede small">
+      El análisis, los gráficos y los textos de MortalityIndex se publican bajo
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Los datos
+      primarios pertenecen a las agencias de arriba. Reutiliza cualquiera libremente, con atribución y un enlace de vuelta.
+    </p>
+  </div>
+
+  <div id="sitefooter"></div>
+</div>
+
+<script src="/i18n-es.js?v=6"></script>
+<script src="/lang-switch.js?v=5"></script>
+<script src="/viz.js?v=16"></script>
+<script>
+renderNav("");
+renderFooter();
+</script>
+
+</body>
+</html>

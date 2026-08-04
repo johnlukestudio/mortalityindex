@@ -301,7 +301,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=15"></script>
+<script src="/viz.js?v=16"></script>
 <script src="/embed.js?v=1"></script>
 <script>
 renderNav("death-vs:money-vs-media");
@@ -326,6 +326,8 @@ renderMain();
 window.addEventListener("resize", renderMain);
 
 try{miEmbedButton(document.querySelector(".chart-card"), "funding-deaths-news");}catch(e){}
+
+try{renderFigureMeta(document.querySelector(".chart-card"),{source:'CDC WONDER · NIH RePORT · coverage share (Shen 2018)',csv:"/data/causes.csv",json:"/data/causes.json",anchor:'chart'});}catch(e){}
 </script>
 
 </body>

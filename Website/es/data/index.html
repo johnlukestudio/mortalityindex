@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Descarga cada conjunto de datos detrás de MortalityIndex en CSV o JSON. 10 archivos, 3,395 filas. Libre para reutilizar con atribución." />
+<link rel="canonical" href="https://mortalityindex.com/es/data/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/data/" />
+<link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/data/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/data/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:title" content="Descarga los datos — MortalityIndex" />
+<meta property="og:description" content="Cada conjunto de datos del sitio, en CSV o JSON. Libre para reutilizar con atribución." />
+<meta property="og:url" content="https://mortalityindex.com/es/data/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Descarga los datos — MortalityIndex" />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default-es.png?v=1" />
+<title>Descarga los datos — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=7" />
+<script src="/vendor/d3.v7.min.js"></script>
+<style>
+  .ds { border: 1px solid var(--line); background: var(--paper-warm); padding: 20px 22px; margin-bottom: 14px; }
+  .ds-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .ds-name { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: -0.015em; color: var(--ink); }
+  .ds-meta { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .ds-dls { display: flex; gap: 8px; flex-shrink: 0; }
+  .ds-dl { font-family: var(--grotesque); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent);
+            border: 1px solid var(--accent); padding: 9px 16px; text-decoration: none; }
+  .ds-dl:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .ds-dl-alt { color: var(--accent); background: transparent; }
+  .ds-dl-alt:hover { color: #fff; }
+  .ds-cols { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .ds-cols code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft);
+                   background: var(--paper); border: 1px solid var(--line-soft); padding: 3px 7px; }
+  .ds-src { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+  .ds-combined { border: 1px solid var(--accent); background: var(--paper-warm); padding: 22px 24px; margin-bottom: 20px;
+                  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .ds-combined .cn { font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--ink); }
+  .ds-combined .cs { font-family: var(--grotesque); font-size: 13px; color: var(--ink-soft); margin-top: 4px; max-width: 62ch; line-height: 1.5; }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DataCatalog",
+      "@id": "https://mortalityindex.com/es/data/#catalog",
+      "name": "Datos abiertos de MortalityIndex",
+      "description": "Todos los conjuntos de datos detrás de MortalityIndex, en CSV y JSON.",
+      "url": "https://mortalityindex.com/es/data/",
+      "inLanguage": "es",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dataset": [
+        {
+          "@id": "https://mortalityindex.com/es/data/#causes"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#cancer-subtypes"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#mortality-by-state"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#crime-by-state"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#mortality-by-country"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#crime-by-country"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#trends"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#deaths-by-gender"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#pharma-revenue"
+        },
+        {
+          "@id": "https://mortalityindex.com/es/data/#federal-spending"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#causes",
+      "name": "Muertes, financiamiento de investigación y cobertura mediática por causa",
+      "description": "Muertes, financiamiento de investigación y cobertura mediática por causa. 18 filas. Fuente: CDC WONDER 2023 · NIH RePORT and charity annual reports · coverage share (Shen 2018 + estimates).",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/causes.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/causes.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#cancer-subtypes",
+      "name": "Muertes y financiamiento de cáncer en EE. UU. por subtipo",
+      "description": "Muertes y financiamiento de cáncer en EE. UU. por subtipo. 18 filas. Fuente: CDC WONDER · NIH NCI · American Cancer Society.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/cancer-subtypes.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/cancer-subtypes.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#mortality-by-state",
+      "name": "Mortalidad ajustada por edad, por estado de EE. UU. y causa",
+      "description": "Mortalidad ajustada por edad, por estado de EE. UU. y causa. 510 filas. Fuente: CDC WONDER, age-adjusted deaths per 100,000.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-state.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-state.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#crime-by-state",
+      "name": "Tasas de criminalidad por estado de EE. UU.",
+      "description": "Tasas de criminalidad por estado de EE. UU.. 251 filas. Fuente: BJS, FBI UCR/NIBRS, Vera Institute.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-state.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-state.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#mortality-by-country",
+      "name": "Mortalidad estandarizada por edad, por país y causa",
+      "description": "Mortalidad estandarizada por edad, por país y causa. 2040 filas. Fuente: IHME Global Burden of Disease 2023 via Our World in Data.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-country.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-country.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#crime-by-country",
+      "name": "Tasas de homicidio y encarcelamiento por país",
+      "description": "Tasas de homicidio y encarcelamiento por país. 360 filas. Fuente: UNODC 2025 via Our World in Data · World Prison Brief.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-country.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-country.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#trends",
+      "name": "Series históricas por causa",
+      "description": "Series históricas por causa. 166 filas. Fuente: CDC WONDER, NCHS, and named sources per series.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/trends.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/trends.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#deaths-by-gender",
+      "name": "Muertes en EE. UU. por causa y sexo",
+      "description": "Muertes en EE. UU. por causa y sexo. 8 filas. Fuente: CDC WONDER.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/deaths-by-gender.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/deaths-by-gender.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#pharma-revenue",
+      "name": "Ingresos farmacéuticos por área terapéutica",
+      "description": "Ingresos farmacéuticos por área terapéutica. 9 filas. Fuente: Company annual reports and industry estimates.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/pharma-revenue.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/pharma-revenue.json"
+        }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://mortalityindex.com/es/data/#federal-spending",
+      "name": "Líneas de gasto federal de EE. UU. para comparación",
+      "description": "Líneas de gasto federal de EE. UU. para comparación. 15 filas. Fuente: FY2023 enacted budget figures.",
+      "url": "https://mortalityindex.com/es/data/",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "creator": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "MortalityIndex",
+        "url": "https://mortalityindex.com"
+      },
+      "dateModified": "2026-07-29",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/csv",
+          "contentUrl": "https://mortalityindex.com/data/federal-spending.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/federal-spending.json"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mortalityindex.com/es/data/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://mortalityindex.com/es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Datos",
+          "item": "https://mortalityindex.com/es/data/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Datos abiertos · 10 conjuntos</div>
+    <h1>Toma los <span class="mark">datos</span>.</h1>
+    <p class="lede">
+      Cada número de este sitio proviene de uno de los archivos de abajo. Son libres para descargar, reutilizar y
+      republicar, en investigación, en periodismo, o en un gráfico propio. CSV o JSON, como prefieras.
+    </p>
+    <p class="lede small">
+      3,395 filas en 10 conjuntos. Cada archivo nombra su fuente en una columna, así que una fila
+      nunca viaja sin su procedencia. Con licencia CC BY 4.0: úsalo comercialmente si quieres, solo acredita a
+      MortalityIndex y enlaza de vuelta. Para saber cómo se construyeron los números, mira la
+      <a href="/es/methodology/">metodología</a>.
+    </p>
+    <p class="page-byline">
+      <span>Por <a href="/es/about/">John Luke</a></span>
+      <span>Actualizado el <time datetime="2026-07-29">29 de julio de 2026</time></span>
+      <span><a href="/es/cite/">Cómo citar esta página</a></span>
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Todo, en un archivo</h2>
+      <div class="sub">Los 10 conjuntos en un solo documento JSON</div>
+    </div>
+    <div class="ds-combined">
+      <div>
+        <div class="cn">mortalityindex-data.json</div>
+        <div class="cs">Cada conjunto de esta página, combinado en un solo archivo JSON con su título, columnas y
+          fuente junto a las filas. 685 KB.</div>
+      </div>
+      <a class="ds-dl" href="/data/mortalityindex-data.json" download>Descargar JSON combinado</a>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Los archivos</h2>
+      <div class="sub">CSV o JSON. Los nombres de columna se listan para que sepas qué obtienes.</div>
+    </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Muertes, financiamiento de investigación y cobertura mediática por causa</div>
+            <div class="ds-meta">18 filas · 1.8 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/causes.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/causes.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>id</code><code>cause</code><code>us_deaths_2023</code><code>research_funding_musd_per_year</code><code>news_coverage_share_pct</code><code>death_share_pct</code><code>funding_per_death_usd</code><code>annual_treatment_cost_usd</code><code>funding_to_treatment_ratio</code><code>funding_notes</code></div>
+        <div class="ds-src">Fuente: CDC WONDER 2023 · NIH RePORT and charity annual reports · coverage share (Shen 2018 + estimates)</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Muertes y financiamiento de cáncer en EE. UU. por subtipo</div>
+            <div class="ds-meta">18 filas · 0.6 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/cancer-subtypes.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/cancer-subtypes.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>id</code><code>subtype</code><code>us_deaths</code><code>research_funding_musd_per_year</code><code>news_coverage_share_pct</code></div>
+        <div class="ds-src">Fuente: CDC WONDER · NIH NCI · American Cancer Society</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Mortalidad ajustada por edad, por estado de EE. UU. y causa</div>
+            <div class="ds-meta">510 filas · 43.0 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/mortality-by-state.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/mortality-by-state.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>fips</code><code>state</code><code>state_abbr</code><code>cause_key</code><code>cause</code><code>value</code><code>unit</code><code>source</code></div>
+        <div class="ds-src">Fuente: CDC WONDER, age-adjusted deaths per 100,000</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Tasas de criminalidad por estado de EE. UU.</div>
+            <div class="ds-meta">251 filas · 18.6 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/crime-by-state.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/crime-by-state.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>fips</code><code>state</code><code>state_abbr</code><code>offence_key</code><code>offence</code><code>value</code><code>unit</code><code>source</code></div>
+        <div class="ds-src">Fuente: BJS, FBI UCR/NIBRS, Vera Institute</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Mortalidad estandarizada por edad, por país y causa</div>
+            <div class="ds-meta">2,040 filas · 290.9 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/mortality-by-country.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/mortality-by-country.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>iso_numeric</code><code>country</code><code>cause_key</code><code>measure</code><code>value</code><code>year</code><code>source</code></div>
+        <div class="ds-src">Fuente: IHME Global Burden of Disease 2023 via Our World in Data</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Tasas de homicidio y encarcelamiento por país</div>
+            <div class="ds-meta">360 filas · 44.9 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/crime-by-country.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/crime-by-country.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>iso_numeric</code><code>country</code><code>metric_key</code><code>measure</code><code>value</code><code>year</code><code>source</code></div>
+        <div class="ds-src">Fuente: UNODC 2025 via Our World in Data · World Prison Brief</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Series históricas por causa</div>
+            <div class="ds-meta">166 filas · 10.0 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/trends.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/trends.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>series</code><code>year</code><code>value</code><code>unit</code><code>source</code></div>
+        <div class="ds-src">Fuente: CDC WONDER, NCHS, and named sources per series</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Muertes en EE. UU. por causa y sexo</div>
+            <div class="ds-meta">8 filas · 0.3 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/deaths-by-gender.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/deaths-by-gender.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>id</code><code>cause</code><code>male_deaths</code><code>female_deaths</code><code>male_to_female_ratio</code></div>
+        <div class="ds-src">Fuente: CDC WONDER</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Ingresos farmacéuticos por área terapéutica</div>
+            <div class="ds-meta">9 filas · 0.3 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/pharma-revenue.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/pharma-revenue.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>therapeutic_area</code><code>revenue_busd_per_year</code><code>related_cause_ids</code></div>
+        <div class="ds-src">Fuente: Company annual reports and industry estimates</div>
+      </div>
+      <div class="ds">
+        <div class="ds-top">
+          <div>
+            <div class="ds-name">Líneas de gasto federal de EE. UU. para comparación</div>
+            <div class="ds-meta">15 filas · 0.7 KB</div>
+          </div>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/federal-spending.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/federal-spending.json" download>JSON</a>
+          </div>
+        </div>
+        <div class="ds-cols"><code>line_item</code><code>amount_busd</code><code>note</code></div>
+        <div class="ds-src">Fuente: FY2023 enacted budget figures</div>
+      </div>
+  </div>
+
+  <div id="sitefooter"></div>
+</div>
+
+<script src="/data.js?v=3"></script>
+<script src="/i18n-es.js?v=6"></script>
+<script src="/lang-switch.js?v=5"></script>
+<script src="/viz.js?v=16"></script>
+<script>
+renderNav("");
+renderFooter();
+</script>
+
+</body>
+</html>

@@ -175,7 +175,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=15"></script>
+<script src="/viz.js?v=16"></script>
 <script>
 renderNav("deep-dives:cancer");
 renderFooter();
@@ -200,6 +200,8 @@ document.querySelectorAll("#sortControls .btn[data-sort]").forEach(btn => {
 });
 renderCancer();
 window.addEventListener("resize", renderCancer);
+
+try{renderFigureMeta(document.querySelector(".chart-card"),{source:'CDC WONDER · NIH NCI · American Cancer Society',csv:"/data/cancer-subtypes.csv",json:"/data/cancer-subtypes.json",anchor:'chart'});}catch(e){}
 </script>
 
 </body>

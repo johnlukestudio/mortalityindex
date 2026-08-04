@@ -1580,6 +1580,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/data/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/data/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/data/"/>
   </url>
   <url>
@@ -1588,6 +1589,25 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/methodology/"/>
+  </url>
+  <url>
+    <loc>https://mortalityindex.com/es/data/</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/data/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/data/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/data/"/>
+  </url>
+  <url>
+    <loc>https://mortalityindex.com/es/methodology/</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mortalityindex.com/es/methodology/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/methodology/"/>
   </url>
 </urlset>

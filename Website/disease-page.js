@@ -68,6 +68,12 @@ function renderDiseasePage(config) {
   // (e.g. narrative-only pages where state-level data isn't sourceable).
   if (!config.skipUS && document.getElementById("usMap")) {
     renderUSMap({ slug, colorLo, colorHi, cfg: config });
+    if (typeof renderFigureMeta === "function") {
+      var _crimeUS = (typeof CRIME_STATES !== "undefined" && config.stateSource === CRIME_STATES);
+      var _usBase = _crimeUS ? "crime-by-state" : "mortality-by-state";
+      renderFigureMeta(document.getElementById("usMap").closest(".chart-card"),
+        { csv: "/data/" + _usBase + ".csv", json: "/data/" + _usBase + ".json", anchor: "us-map" });
+    }
   }
 
   // ---------- WORLD MAP ----------
@@ -76,6 +82,12 @@ function renderDiseasePage(config) {
   // page shows an editorial note instead).
   if (!config.skipWorld && document.getElementById("worldMap")) {
     renderWorldMap({ slug, colorLo, colorHi, cfg: config });
+    if (typeof renderFigureMeta === "function") {
+      var _crimeW = (typeof CRIME_WORLD !== "undefined" && config.worldSource === CRIME_WORLD);
+      var _wBase = _crimeW ? "crime-by-country" : "mortality-by-country";
+      renderFigureMeta(document.getElementById("worldMap").closest(".chart-card"),
+        { csv: "/data/" + _wBase + ".csv", json: "/data/" + _wBase + ".json", anchor: "world-map" });
+    }
   }
 
   // ---------- TREND CHART ----------

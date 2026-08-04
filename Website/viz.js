@@ -963,7 +963,7 @@ function renderFooter(opts = {}) {
       <div class="sf-bottom-left">
         <span class="sf-copyright">&copy; ${new Date().getFullYear()} MortalityIndex</span>
         <span class="sf-sep">·</span>
-        <span>${t("Built by")} <a class="sf-signature" href="https://johnluke.com" target="_blank" rel="noopener">JOHNLUKE</a></span>
+        <span>${t("Built by")} <a class="sf-signature" href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener">JOHNLUKE</a></span>
         <span class="sf-sep">·</span>
         <span>${t("Data-journalism project, not medical advice")}</span>
       </div>
@@ -987,7 +987,7 @@ function renderFooter(opts = {}) {
 
   const madeBy = `
     <div class="sf-madeby">
-      <a href="https://johnluke.com" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
+      <a href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
         <svg class="sf-madeby-logo" xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none" aria-hidden="true">
           <path d="M29.0752 7.51074H34.3993V44.4133H29.0752V7.51074Z" fill="currentColor"/>
           <path d="M18.2969 7.51074H23.621V44.4133H18.2969V7.51074Z" fill="currentColor"/>
@@ -1015,7 +1015,7 @@ function renderFooter(opts = {}) {
       </div>
       <div class="sf-min-bottom">
         <span class="sf-min-note">&copy; ${year} MortalityIndex &middot; ${t("Primary data: CDC, WHO, UN, NIH, IHME · A data-journalism project, not medical advice.")}</span>
-        <a class="sf-min-studio" href="https://johnluke.com" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
+        <a class="sf-min-studio" href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
           ${t("Built by")}
           <svg viewBox="0 0 53 53" fill="none" aria-hidden="true">
             <path d="M29.0752 7.51074H34.3993V44.4133H29.0752V7.51074Z" fill="currentColor"/>
@@ -1054,7 +1054,7 @@ function renderStructuredData(opts = {}) {
     "url": SITE + "/",
     "logo": { "@type": "ImageObject", "url": SITE + "/og.png" },
     "description": "A research project on the gap between what the news, research funding, and public attention focus on, and what actually ends human lives.",
-    "sameAs": ["https://johnluke.com"]
+    "sameAs": ["https://johnluke.com/work/mortality-index"]
   };
 
   const website = {
@@ -1094,7 +1094,7 @@ function renderStructuredData(opts = {}) {
       "author": {
         "@type": "Person",
         "name": "JOHNLUKE",
-        "url": "https://johnluke.com"
+        "url": "https://johnluke.com/work/mortality-index"
       },
       "publisher": { "@id": SITE + "/#organization" },
       "datePublished": "2026-01-01",

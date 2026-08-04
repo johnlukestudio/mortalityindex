@@ -370,9 +370,9 @@
 <script src="/disease-state-data.js"></script>
 <script src="/disease-world-data.js"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=15"></script>
+<script src="/viz.js?v=16"></script>
 <script src="/trend-data.js"></script>
-<script src="/disease-page.js?v=3"></script>
+<script src="/disease-page.js?v=4"></script>
 <script>
 renderNav("");
 renderFooter();
@@ -580,6 +580,8 @@ renderCauseTrend("heart", ["#220a0f", "#B83530"]);
   }
   function hideTip() { document.getElementById("tooltip").style.opacity = 0; }
 })();
+
+try{if(typeof renderFigureMeta==="function"){var _u=document.getElementById("usMap");if(_u)renderFigureMeta(_u.closest(".chart-card"),{csv:"/data/mortality-by-state.csv",json:"/data/mortality-by-state.json",anchor:"us-map"});var _w=document.getElementById("worldMap");if(_w)renderFigureMeta(_w.closest(".chart-card"),{csv:"/data/mortality-by-country.csv",json:"/data/mortality-by-country.json",anchor:"world-map"});}}catch(e){}
 </script>
 
 </body>

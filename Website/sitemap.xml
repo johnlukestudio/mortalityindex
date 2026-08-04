@@ -1582,4 +1582,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/data/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/data/"/>
   </url>
+  <url>
+    <loc>https://mortalityindex.com/methodology/</loc>
+    <lastmod>2026-07-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mortalityindex.com/methodology/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/methodology/"/>
+  </url>
 </urlset>

@@ -2,6 +2,11 @@
 // string. Loaded before viz.js on /es/ pages; viz.js's t() looks strings up here
 // and falls back to English for anything not yet translated.
 window.MI_ES = {
+  "Download:": "Descargar:",
+  "Cite this": "Citar",
+  "Citation": "Cita",
+  "Permalink": "Enlace permanente",
+  "Copy citation": "Copiar cita",
   // --- top navigation ---
   "Home": "Inicio",
   "Death vs": "Muerte vs",

@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-country.png?v=1" />
 <title>Death vs Country — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=6" />
+<link rel="stylesheet" href="/styles.css?v=7" />
 <script src="/vendor/d3.v7.min.js"></script>
 <script src="/vendor/topojson.v3.min.js"></script>
 <style>
@@ -217,7 +217,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=14"></script>
+<script src="/viz.js?v=15"></script>
 <script>
 renderNav("death-vs:country");
 renderFooter();
@@ -484,6 +484,8 @@ function renderRanked() {
 
 renderWorldMap();
 renderRanked();
+
+try{renderFigureMeta(document.querySelector(".chart-card"),{source:'IHME Global Burden of Disease 2023 · Our World in Data',csv:"/data/mortality-by-country.csv",json:"/data/mortality-by-country.json",anchor:'map'});}catch(e){}
 </script>
 
 </body>

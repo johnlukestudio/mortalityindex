@@ -1635,3 +1635,137 @@ function renderMismatch(containerId, dataset) {
     container.appendChild(row);
   });
 }
+
+
+/* ============================================================
+   Source citation layer
+   One registry of primary datasets, an auto-linker that turns the plain
+   "Source: ..." notes already on the page into links to the dataset itself,
+   and renderFigureMeta() for figures that also want download + cite controls.
+   Self-runs on load, so every figure that names a source gets linked.
+   ============================================================ */
+var MI_SOURCES = [
+  { kw: ["CDC WONDER"], name: "CDC WONDER, Underlying Cause of Death", url: "https://wonder.cdc.gov/ucd-icd10.html" },
+  { kw: ["NCHS"], name: "CDC / National Center for Health Statistics", url: "https://www.cdc.gov/nchs/deaths.htm" },
+  { kw: ["WHO Road Safety", "Road Safety"], name: "WHO Global Status Report on Road Safety 2023", url: "https://www.who.int/teams/social-determinants-of-health/safety-and-mobility/global-status-report-on-road-safety-2023" },
+  { kw: ["WHO GHO", "WHO Mortality", "WHO"], name: "WHO Mortality Database / Global Health Observatory", url: "https://platform.who.int/mortality" },
+  { kw: ["IHME", "Global Burden of Disease", "GBD"], name: "IHME Global Burden of Disease", url: "https://vizhub.healthdata.org/gbd-results/" },
+  { kw: ["Our World in Data", "OWID"], name: "Our World in Data", url: "https://ourworldindata.org/causes-of-death" },
+  { kw: ["NHTSA", "FARS"], name: "NHTSA Fatality Analysis Reporting System", url: "https://www-fars.nhtsa.dot.gov/" },
+  { kw: ["NIH"], name: "NIH Estimates of Funding for Research Categories (RCDC)", url: "https://report.nih.gov/funding/categorical-spending" },
+  { kw: ["SEER"], name: "NCI SEER Cancer Statistics", url: "https://seer.cancer.gov/statfacts/" },
+  { kw: ["UNODC"], name: "UNODC Intentional Homicide statistics", url: "https://dataunodc.un.org/dp-intentional-homicide-victims" },
+  { kw: ["UN WPP", "World Population Prospects", "WPP"], name: "UN World Population Prospects 2024", url: "https://population.un.org/wpp/" },
+  { kw: ["World Bank", "WDI"], name: "World Bank World Development Indicators", url: "https://data.worldbank.org/" },
+  { kw: ["World Prison Brief"], name: "World Prison Brief (ICPR, Birkbeck)", url: "https://www.prisonstudies.org/" },
+  { kw: ["BJS"], name: "US Bureau of Justice Statistics", url: "https://bjs.ojp.gov/" },
+  { kw: ["FBI UCR", "NIBRS", "UCR"], name: "FBI Uniform Crime Reporting / Crime Data Explorer", url: "https://cde.ucr.cjis.gov/" },
+  { kw: ["Vera Institute", "Vera"], name: "Vera Institute of Justice", url: "https://www.vera.org/publications" },
+  { kw: ["Shen 2018", "Shen"], name: "Owen Shen, causes of death vs. media coverage (2018)", url: "https://owenshen24.github.io/charting-death/" },
+  { kw: ["American Heart Association", "AHA"], name: "American Heart Association", url: "https://www.heart.org/" },
+  { kw: ["American Cancer Society", "ACS"], name: "American Cancer Society", url: "https://www.cancer.org/research.html" },
+  { kw: ["CDC"], name: "US Centers for Disease Control and Prevention", url: "https://www.cdc.gov/" }
+];
+
+function miEscape(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* Turn a source string into HTML with each recognised dataset name linked once. */
+function miLinkSources(str) {
+  if (!str) return "";
+  var text = str;
+  var slots = [];
+  MI_SOURCES.forEach(function (s) {
+    for (var i = 0; i < s.kw.length; i++) {
+      var kw = s.kw[i].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var re = new RegExp("(^|[^A-Za-z0-9])(" + kw + ")(?![A-Za-z0-9])");
+      var m = re.exec(text);
+      if (m) {
+        var tok = " " + slots.length + "";
+        slots.push('<a href="' + s.url + '" target="_blank" rel="noopener" title="' + miEscape(s.name) + '">' + miEscape(m[2]) + "</a>");
+        text = text.slice(0, m.index + m[1].length) + tok + text.slice(m.index + m[1].length + m[2].length);
+        break;
+      }
+    }
+  });
+  text = miEscape(text);
+  slots.forEach(function (a, i) { text = text.replace(" " + i + "", a); });
+  return text;
+}
+
+/* Linkify the plain source notes already sitting on the page. Only touches
+   pure-text, not-yet-linked elements, so it can never clobber real markup. */
+function miAutolinkSources(root) {
+  root = root || document;
+  var nodes = Array.prototype.slice.call(
+    root.querySelectorAll(".lc-src, .peer-source, .chart-src, .dx-stat .src, .embed-credit .src, [data-mi-source]"));
+  Array.prototype.forEach.call(root.querySelectorAll(".sub, .lede.small, figcaption"), function (el) {
+    var tx = (el.textContent || "").trim();
+    if (/^(Source|Fuente)\b/i.test(tx)) nodes.push(el);
+  });
+  nodes.forEach(function (el) {
+    if (!el || el.__miLinked) return;
+    if (el.querySelector && el.querySelector("a")) { el.__miLinked = true; return; }
+    for (var i = 0; i < el.childNodes.length; i++) { if (el.childNodes[i].nodeType === 1) return; }
+    var linked = miLinkSources(el.textContent);
+    if (linked && linked.indexOf("<a ") !== -1) { el.innerHTML = linked; el.__miLinked = true; }
+  });
+}
+
+/* ---- per-figure meta: linked source + downloads + cite-this ---- */
+function miPermalink(anchor) {
+  var base = (location.origin && location.origin !== "null")
+    ? location.origin + location.pathname
+    : "https://mortalityindex.com" + location.pathname;
+  return base + (anchor ? "#" + anchor : "");
+}
+function miPageTitle() {
+  return (document.title || "").replace(/\s*[—-]\s*MortalityIndex\s*$/, "").trim();
+}
+function miCitation(anchor) {
+  return 'John Luke, "' + miPageTitle() + '," MortalityIndex, ' + miPermalink(anchor) + '.';
+}
+
+function renderFigureMeta(target, opts) {
+  opts = opts || {};
+  var el = typeof target === "string" ? document.getElementById(target) : target;
+  if (!el) return;
+  var T = function (s) { return typeof t === "function" ? t(s) : s; };
+  var parts = [];
+  if (opts.source) parts.push('<span class="fm-src">' + T("Source:") + " " + miLinkSources(opts.source) + "</span>");
+  var dl = [];
+  if (opts.csv) dl.push('<a href="' + opts.csv + '" download>CSV</a>');
+  if (opts.json) dl.push('<a href="' + opts.json + '" download>JSON</a>');
+  if (dl.length) parts.push('<span class="fm-dl">' + T("Download:") + " " + dl.join(" &middot; ") + "</span>");
+  parts.push('<button type="button" class="fm-cite-btn">' + T("Cite this") + "</button>");
+
+  var wrap = document.createElement("div");
+  wrap.className = "fig-meta";
+  wrap.innerHTML = parts.join('<span class="fm-dot">&middot;</span>') +
+    '<div class="fig-cite" hidden>' +
+      '<div class="fig-cite-row"><span class="fig-cite-label">' + T("Citation") + '</span><code class="fig-cite-text"></code></div>' +
+      '<div class="fig-cite-row"><span class="fig-cite-label">' + T("Permalink") + '</span><code class="fig-cite-perma"></code></div>' +
+      '<button type="button" class="fig-cite-copy">' + T("Copy citation") + "</button>" +
+    "</div>";
+  el.appendChild(wrap);
+
+  wrap.querySelector(".fig-cite-text").textContent = miCitation(opts.anchor);
+  wrap.querySelector(".fig-cite-perma").textContent = miPermalink(opts.anchor);
+  wrap.querySelector(".fm-cite-btn").addEventListener("click", function () {
+    var p = wrap.querySelector(".fig-cite"); p.hidden = !p.hidden;
+  });
+  wrap.querySelector(".fig-cite-copy").addEventListener("click", async function () {
+    var txt = wrap.querySelector(".fig-cite-text").textContent + "\n" + wrap.querySelector(".fig-cite-perma").textContent;
+    try { await navigator.clipboard.writeText(txt); } catch (e) { try { document.execCommand("copy"); } catch (e2) {} }
+    var b = this, o = b.textContent; b.textContent = T("Copied"); setTimeout(function () { b.textContent = o; }, 1500);
+  });
+}
+
+/* run the auto-linker now and again after late-rendering charts inject notes */
+if (typeof document !== "undefined") {
+  var miRunAutolink = function () { try { miAutolinkSources(); } catch (e) {} };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", miRunAutolink);
+  else miRunAutolink();
+  window.addEventListener("load", function () { setTimeout(miRunAutolink, 900); });
+}

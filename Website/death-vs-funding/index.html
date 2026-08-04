@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-death-vs-funding.png?v=1" />
 <title>Death vs Funding: Research dollars per American life lost — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=6" />
+<link rel="stylesheet" href="/styles.css?v=7" />
 <script src="/vendor/d3.v7.min.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
@@ -186,7 +186,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js"></script>
-<script src="/viz.js?v=14"></script>
+<script src="/viz.js?v=15"></script>
 <script src="/embed.js?v=1"></script>
 <script>
 renderNav("death-vs:funding");
@@ -244,6 +244,8 @@ renderFundingPerDeath();
 
 try{miEmbedButton(document.querySelector("#fpdBubbles")?.closest(".chart-card")||document.body, "funding-deaths");}catch(e){}
 try{miEmbedButton(document.querySelector("#fpd")?.closest(".chart-card")||document.body, "funding-per-death");}catch(e){}
+
+try{renderFigureMeta(document.querySelector(".chart-card"),{source:'CDC WONDER 2023 · NIH RePORT and charity annual reports',csv:"/data/causes.csv",json:"/data/causes.json",anchor:'funding'});}catch(e){}
 </script>
 
 </body>

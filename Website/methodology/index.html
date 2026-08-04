@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="How MortalityIndex is made: where the data comes from, how it is processed, the caveats, and when it was last updated. Sources include CDC WONDER, NIH, IHME, WHO, UN, UNODC, BJS, and the FBI." />
+<link rel="canonical" href="https://mortalityindex.com/methodology/" />
+<link rel="alternate" hreflang="en" href="https://mortalityindex.com/methodology/" />
+<link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/methodology/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#EDE8DE" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="MortalityIndex" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Methodology — MortalityIndex" />
+<meta property="og:description" content="Where the data comes from, how it is processed, the caveats, and when it was last updated." />
+<meta property="og:url" content="https://mortalityindex.com/methodology/" />
+<meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Methodology — MortalityIndex" />
+<meta name="twitter:description" content="Where the data comes from, how it is processed, and the caveats." />
+<meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
+<title>Methodology — MortalityIndex</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<link rel="stylesheet" href="/styles.css?v=7" />
+<style>
+  .m-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-family: var(--grotesque); font-size: 14px; }
+  .m-table th { text-align: left; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+                 font-weight: 700; padding: 0 14px 10px 0; border-bottom: 1px solid var(--line); }
+  .m-table td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line-soft); color: var(--ink-soft); vertical-align: top; line-height: 1.5; }
+  .m-table .m-org { color: var(--ink); font-weight: 600; white-space: normal; }
+  .m-table .m-lnk { white-space: nowrap; }
+  .m-table .m-lnk a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .m-table .m-lnk a:hover { text-decoration: underline; }
+  @media (max-width: 640px) { .m-table, .m-table tbody, .m-table tr, .m-table td { display: block; width: 100%; }
+    .m-table thead { display: none; } .m-table td { padding: 2px 0; border: none; }
+    .m-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); } }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HH5VB96PVZ');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "@id": "https://mortalityindex.com/methodology/#article",
+       "headline": "Methodology",
+       "description": "Where MortalityIndex data comes from, how it is processed, the caveats, and when it was last updated.",
+       "image": "https://mortalityindex.com/og/og-default.png", "inLanguage": "en",
+       "datePublished": "2026-07-29", "dateModified": "2026-07-29", "isAccessibleForFree": true,
+       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://mortalityindex.com/methodology/" },
+       "author": { "@type": "Person", "name": "John Luke", "affiliation": { "@type": "Organization", "name": "John Luke Studio" } },
+       "publisher": { "@type": "Organization", "name": "MortalityIndex", "logo": { "@type": "ImageObject", "url": "https://mortalityindex.com/mi-logo.svg" } } },
+    { "@type": "BreadcrumbList", "@id": "https://mortalityindex.com/methodology/#breadcrumb", "itemListElement": [
+       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mortalityindex.com/" },
+       { "@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://mortalityindex.com/methodology/" } ] }
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="sitenav" id="sitenav"></nav>
+
+<div class="wrap">
+  <header class="page">
+    <div class="kicker">Methodology · Sourcing and processing</div>
+    <h1>How this is <span class="mark">made</span>.</h1>
+    <p class="lede">
+      Every figure on MortalityIndex comes from a public source, is processed the same way each time, and
+      ships with its provenance attached. This page is the full account: where the numbers come from, what
+      is done to them, and where the limits are.
+    </p>
+    <p class="page-byline">
+      <span>By <a href="/about/">John Luke</a></span>
+      <span>Updated <time datetime="2026-07-29">29 July 2026</time></span>
+      <span><a href="/cite/">How to cite this page</a></span>
+    </p>
+  </header>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Where the data comes from</h2>
+      <div class="sub">Primary sources, and what each one is used for</div>
+    </div>
+    <table class="m-table">
+      <thead><tr><th>Source</th><th>Used for</th><th>Link</th></tr></thead>
+      <tbody><tr><td class="m-org">CDC WONDER</td><td>US deaths by cause and age-adjusted death rates by state</td><td class="m-lnk"><a href="https://wonder.cdc.gov/ucd-icd10.html" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">CDC / NCHS</td><td>Leading causes of death and national vital statistics</td><td class="m-lnk"><a href="https://www.cdc.gov/nchs/deaths.htm" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">NIH (RCDC / RePORT)</td><td>US research funding by disease category</td><td class="m-lnk"><a href="https://report.nih.gov/funding/categorical-spending" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">IHME Global Burden of Disease</td><td>Age-standardised death rates by cause, by country</td><td class="m-lnk"><a href="https://vizhub.healthdata.org/gbd-results/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">WHO Mortality Database</td><td>Global mortality and road-safety figures</td><td class="m-lnk"><a href="https://platform.who.int/mortality" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">UN World Population Prospects 2024</td><td>Global annual deaths and births, and the live counter</td><td class="m-lnk"><a href="https://population.un.org/wpp/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">World Bank (WDI)</td><td>Economic and demographic context indicators</td><td class="m-lnk"><a href="https://data.worldbank.org/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">UNODC</td><td>Intentional-homicide rates by country</td><td class="m-lnk"><a href="https://dataunodc.un.org/dp-intentional-homicide-victims" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">World Prison Brief (ICPR)</td><td>Incarceration rates by country</td><td class="m-lnk"><a href="https://www.prisonstudies.org/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">US Bureau of Justice Statistics</td><td>US homicide and prisoner series</td><td class="m-lnk"><a href="https://bjs.ojp.gov/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">FBI UCR / NIBRS</td><td>US crime rates by state</td><td class="m-lnk"><a href="https://cde.ucr.cjis.gov/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">NHTSA FARS</td><td>Motor-vehicle deaths</td><td class="m-lnk"><a href="https://www-fars.nhtsa.dot.gov/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">NCI SEER</td><td>Cancer statistics and subtype detail</td><td class="m-lnk"><a href="https://seer.cancer.gov/statfacts/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">Owen Shen (2018)</td><td>Share of news coverage by cause of death</td><td class="m-lnk"><a href="https://owenshen24.github.io/charting-death/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr><tr><td class="m-org">American Heart Association / American Cancer Society</td><td>Charity research-funding figures</td><td class="m-lnk"><a href="https://www.heart.org/" target="_blank" rel="noopener">dataset &nearr;</a></td></tr></tbody>
+    </table>
+    <p class="lede small" style="margin-top:18px">
+      Every page also names the exact dataset, release, or ICD code range it draws from, right under the figure.
+      Those source notes link to the dataset itself.
+    </p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>How it is processed</h2>
+      <div class="sub">From primary source to the number on the page</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly under">
+        <div class="top"><div class="name">One source of truth</div><div class="ratio">charts and downloads agree</div></div>
+        <div class="body">Figures are compiled by hand from the primary sources into structured data files, each
+          value carrying the source it came from. The charts and the downloadable CSV and JSON are generated from
+          those same files, so a download can never disagree with the chart it came from.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Rates for comparison</div><div class="ratio">age-adjusted per 100,000</div></div>
+        <div class="body">Any time two places are compared, the figure is an age-adjusted or age-standardised rate
+          per 100,000, not a raw count. Raw counts would just track how big and how old a place is. Within a single
+          place, raw counts are used and labelled as such.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">Derived measures are transparent</div><div class="ratio">inputs included</div></div>
+        <div class="body">Where the site computes something, the inputs travel with it. Funding per death is funding
+          divided by deaths. The coverage mismatch is a log ratio of a cause's share of news to its share of deaths.
+          Both inputs are in the same file, so you can recompute the result yourself.</div>
+      </div>
+      <div class="anomaly under">
+        <div class="top"><div class="name">The live counter is a projection</div><div class="ratio">not a real-time feed</div></div>
+        <div class="body">The global death counter on the home page distributes the UN World Population Prospects
+          annual total evenly across the seconds of a year. It shows the expected pace, not a live report of
+          individual deaths.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Caveats</h2>
+      <div class="sub">What the numbers are not</div>
+    </div>
+    <div class="anomaly-grid">
+      <div class="anomaly over">
+        <div class="top"><div class="name">Funding is an estimate</div><div class="ratio">order of magnitude</div></div>
+        <div class="body">Research funding is not published in one clean table. The figures blend NIH RCDC categories
+          with major charity annual reports. They are accurate to an order of magnitude and good enough to show the
+          gaps, but they are not accounting-grade. The <code>funding_notes</code> column records what went into each.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Coverage share is directional</div><div class="ratio">Shen 2018 + estimates</div></div>
+        <div class="body">Share of news coverage builds on Owen Shen's 2018 analysis of major US newspapers plus
+          estimates. It captures the shape of the attention gap, not a census of every article ever written.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Years do not always line up</div><div class="ratio">each figure states its year</div></div>
+        <div class="body">US deaths are 2023. Some world figures are 2019 to 2023, whatever the source last published.
+          Every figure names its year, and comparisons stay within a source wherever possible.</div>
+      </div>
+      <div class="anomaly over">
+        <div class="top"><div class="name">Small numbers are noisy</div><div class="ratio">and sometimes suppressed</div></div>
+        <div class="body">The CDC suppresses very small counts to protect privacy, and small numbers swing year to
+          year. Illustrative figures used to show the fear-versus-reality gap, such as shark attacks or terrorism
+          deaths, are widely reported values shown for scale, not precise annual series.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
+      <h2>Corrections and reuse</h2>
+      <div class="sub">Found an error, or want to use the data</div>
+    </div>
+    <p class="lede small">
+      If a number looks wrong, it might be. Sourcing at this breadth has edges, and the whole point is that you can
+      check. For a fuller account of the line between honest aggregation and synthesised figures, see
+      <a href="/coverage/">data coverage</a>. To download the underlying tables, see the <a href="/data/">data page</a>.
+      To cite a page, see <a href="/cite/">how to cite</a>.
+    </p>
+    <p class="lede small">
+      The analysis, charts, and writing on MortalityIndex are released under
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. The
+      primary data belongs to the agencies above. Reuse either freely, with attribution and a link back.
+    </p>
+  </div>
+
+  <div id="sitefooter"></div>
+</div>
+
+<script src="/lang-switch.js?v=4"></script>
+<script src="/viz.js?v=15"></script>
+<script>
+renderNav("");
+renderFooter();
+</script>
+
+</body>
+</html>

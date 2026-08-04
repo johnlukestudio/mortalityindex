@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Download every dataset behind MortalityIndex as CSV. 10 files, 3,395 rows: deaths, research funding, news coverage, mortality by US state and by country. Free to reuse with attribution." />
+<meta name="description" content="Download every dataset behind MortalityIndex as CSV or JSON. 10 files, 3,395 rows: deaths, research funding, news coverage, mortality by US state and by country. Free to reuse with attribution." />
 <link rel="canonical" href="https://mortalityindex.com/data/" />
 <link rel="alternate" hreflang="en" href="https://mortalityindex.com/data/" />
 <link rel="alternate" hreflang="x-default" href="https://mortalityindex.com/data/" />
@@ -13,30 +13,38 @@
 <meta property="og:site_name" content="MortalityIndex" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:title" content="Download the data — MortalityIndex" />
-<meta property="og:description" content="Every dataset behind the site, as CSV. 3,395 rows, cited, free to reuse with attribution." />
+<meta property="og:description" content="Every dataset behind the site, as CSV or JSON. 3,395 rows, cited, free to reuse with attribution." />
 <meta property="og:url" content="https://mortalityindex.com/data/" />
 <meta property="og:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Download the data — MortalityIndex" />
-<meta name="twitter:description" content="Every dataset behind the site, as CSV. Free to reuse with attribution." />
+<meta name="twitter:description" content="Every dataset behind the site, as CSV or JSON. Free to reuse with attribution." />
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-default.png?v=1" />
 <title>Download the data — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=6" />
+<link rel="stylesheet" href="/styles.css?v=7" />
+<script src="/vendor/d3.v7.min.js"></script>
 <style>
   .ds { border: 1px solid var(--line); background: var(--paper-warm); padding: 20px 22px; margin-bottom: 14px; }
   .ds-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   .ds-name { font-family: var(--display); font-weight: 500; font-size: 21px; letter-spacing: -0.015em; color: var(--ink); }
   .ds-meta { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .ds-dls { display: flex; gap: 8px; flex-shrink: 0; }
   .ds-dl { font-family: var(--grotesque); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent);
-            border: 1px solid var(--accent); padding: 9px 18px; text-decoration: none; white-space: nowrap; }
+            border: 1px solid var(--accent); padding: 9px 16px; text-decoration: none; }
   .ds-dl:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .ds-dl-alt { color: var(--accent); background: transparent; }
+  .ds-dl-alt:hover { color: #fff; }
   .ds-cols { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
   .ds-cols code { font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft);
                    background: var(--paper); border: 1px solid var(--line-soft); padding: 3px 7px; }
   .ds-src { font-family: var(--grotesque); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+  .ds-combined { border: 1px solid var(--accent); background: var(--paper-warm); padding: 22px 24px; margin-bottom: 20px;
+                  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .ds-combined .cn { font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--ink); }
+  .ds-combined .cs { font-family: var(--grotesque); font-size: 13px; color: var(--ink-soft); margin-top: 4px; max-width: 62ch; line-height: 1.5; }
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
@@ -53,7 +61,7 @@
       "@type": "DataCatalog",
       "@id": "https://mortalityindex.com/data/#catalog",
       "name": "MortalityIndex open data",
-      "description": "Every dataset behind MortalityIndex, as CSV. Deaths, research funding, news coverage, and mortality by US state and by country.",
+      "description": "Every dataset behind MortalityIndex, as CSV and JSON. Deaths, research funding, news coverage, and mortality by US state and by country.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -64,42 +72,42 @@
       },
       "dataset": [
         {
-          "@id": "https://mortalityindex.com/data/#causes.csv"
+          "@id": "https://mortalityindex.com/data/#causes"
         },
         {
-          "@id": "https://mortalityindex.com/data/#cancer-subtypes.csv"
+          "@id": "https://mortalityindex.com/data/#cancer-subtypes"
         },
         {
-          "@id": "https://mortalityindex.com/data/#mortality-by-state.csv"
+          "@id": "https://mortalityindex.com/data/#mortality-by-state"
         },
         {
-          "@id": "https://mortalityindex.com/data/#crime-by-state.csv"
+          "@id": "https://mortalityindex.com/data/#crime-by-state"
         },
         {
-          "@id": "https://mortalityindex.com/data/#mortality-by-country.csv"
+          "@id": "https://mortalityindex.com/data/#mortality-by-country"
         },
         {
-          "@id": "https://mortalityindex.com/data/#crime-by-country.csv"
+          "@id": "https://mortalityindex.com/data/#crime-by-country"
         },
         {
-          "@id": "https://mortalityindex.com/data/#trends.csv"
+          "@id": "https://mortalityindex.com/data/#trends"
         },
         {
-          "@id": "https://mortalityindex.com/data/#deaths-by-gender.csv"
+          "@id": "https://mortalityindex.com/data/#deaths-by-gender"
         },
         {
-          "@id": "https://mortalityindex.com/data/#pharma-revenue.csv"
+          "@id": "https://mortalityindex.com/data/#pharma-revenue"
         },
         {
-          "@id": "https://mortalityindex.com/data/#federal-spending.csv"
+          "@id": "https://mortalityindex.com/data/#federal-spending"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#causes.csv",
+      "@id": "https://mortalityindex.com/data/#causes",
       "name": "Deaths, research funding, and news coverage by cause",
-      "description": "Deaths, research funding, and news coverage by cause. 18 rows, CSV. Columns: id, cause, us_deaths_2023, research_funding_musd_per_year, news_coverage_share_pct, death_share_pct, funding_per_death_usd, annual_treatment_cost_usd, funding_to_treatment_ratio, funding_notes. Source: CDC WONDER 2023 · NIH RePORT and charity annual reports · coverage share (Shen 2018 + estimates).",
+      "description": "Deaths, research funding, and news coverage by cause. 18 rows. Columns: id, cause, us_deaths_2023, research_funding_musd_per_year, news_coverage_share_pct, death_share_pct, funding_per_death_usd, annual_treatment_cost_usd, funding_to_treatment_ratio, funding_notes. Source: CDC WONDER 2023 · NIH RePORT and charity annual reports · coverage share (Shen 2018 + estimates).",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -127,14 +135,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/causes.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/causes.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#cancer-subtypes.csv",
+      "@id": "https://mortalityindex.com/data/#cancer-subtypes",
       "name": "US cancer deaths and funding by subtype",
-      "description": "US cancer deaths and funding by subtype. 18 rows, CSV. Columns: id, subtype, us_deaths, research_funding_musd_per_year, news_coverage_share_pct. Source: CDC WONDER · NIH NCI · American Cancer Society.",
+      "description": "US cancer deaths and funding by subtype. 18 rows. Columns: id, subtype, us_deaths, research_funding_musd_per_year, news_coverage_share_pct. Source: CDC WONDER · NIH NCI · American Cancer Society.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -162,14 +175,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/cancer-subtypes.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/cancer-subtypes.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#mortality-by-state.csv",
+      "@id": "https://mortalityindex.com/data/#mortality-by-state",
       "name": "Age-adjusted mortality by US state and cause",
-      "description": "Age-adjusted mortality by US state and cause. 510 rows, CSV. Columns: fips, state, state_abbr, cause_key, cause, value, unit, source. Source: CDC WONDER, age-adjusted deaths per 100,000.",
+      "description": "Age-adjusted mortality by US state and cause. 510 rows. Columns: fips, state, state_abbr, cause_key, cause, value, unit, source. Source: CDC WONDER, age-adjusted deaths per 100,000.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -197,14 +215,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/mortality-by-state.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-state.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#crime-by-state.csv",
+      "@id": "https://mortalityindex.com/data/#crime-by-state",
       "name": "Crime rates by US state",
-      "description": "Crime rates by US state. 251 rows, CSV. Columns: fips, state, state_abbr, offence_key, offence, value, unit, source. Source: BJS, FBI UCR/NIBRS, Vera Institute.",
+      "description": "Crime rates by US state. 251 rows. Columns: fips, state, state_abbr, offence_key, offence, value, unit, source. Source: BJS, FBI UCR/NIBRS, Vera Institute.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -232,14 +255,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/crime-by-state.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-state.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#mortality-by-country.csv",
+      "@id": "https://mortalityindex.com/data/#mortality-by-country",
       "name": "Age-standardised mortality by country and cause",
-      "description": "Age-standardised mortality by country and cause. 2040 rows, CSV. Columns: iso_numeric, country, cause_key, measure, value, year, source. Source: IHME Global Burden of Disease 2023 via Our World in Data.",
+      "description": "Age-standardised mortality by country and cause. 2040 rows. Columns: iso_numeric, country, cause_key, measure, value, year, source. Source: IHME Global Burden of Disease 2023 via Our World in Data.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -267,14 +295,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/mortality-by-country.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/mortality-by-country.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#crime-by-country.csv",
+      "@id": "https://mortalityindex.com/data/#crime-by-country",
       "name": "Homicide and incarceration rates by country",
-      "description": "Homicide and incarceration rates by country. 360 rows, CSV. Columns: iso_numeric, country, metric_key, measure, value, year, source. Source: UNODC 2025 via Our World in Data · World Prison Brief.",
+      "description": "Homicide and incarceration rates by country. 360 rows. Columns: iso_numeric, country, metric_key, measure, value, year, source. Source: UNODC 2025 via Our World in Data · World Prison Brief.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -302,14 +335,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/crime-by-country.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/crime-by-country.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#trends.csv",
+      "@id": "https://mortalityindex.com/data/#trends",
       "name": "Historical time series by cause",
-      "description": "Historical time series by cause. 166 rows, CSV. Columns: series, year, value, unit, source. Source: CDC WONDER, NCHS, and named sources per series.",
+      "description": "Historical time series by cause. 166 rows. Columns: series, year, value, unit, source. Source: CDC WONDER, NCHS, and named sources per series.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -337,14 +375,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/trends.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/trends.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#deaths-by-gender.csv",
+      "@id": "https://mortalityindex.com/data/#deaths-by-gender",
       "name": "US deaths by cause and sex",
-      "description": "US deaths by cause and sex. 8 rows, CSV. Columns: id, cause, male_deaths, female_deaths, male_to_female_ratio. Source: CDC WONDER.",
+      "description": "US deaths by cause and sex. 8 rows. Columns: id, cause, male_deaths, female_deaths, male_to_female_ratio. Source: CDC WONDER.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -372,14 +415,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/deaths-by-gender.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/deaths-by-gender.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#pharma-revenue.csv",
+      "@id": "https://mortalityindex.com/data/#pharma-revenue",
       "name": "Pharmaceutical revenue by therapeutic area",
-      "description": "Pharmaceutical revenue by therapeutic area. 9 rows, CSV. Columns: therapeutic_area, revenue_busd_per_year, related_cause_ids. Source: Company annual reports and industry estimates.",
+      "description": "Pharmaceutical revenue by therapeutic area. 9 rows. Columns: therapeutic_area, revenue_busd_per_year, related_cause_ids. Source: Company annual reports and industry estimates.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -407,14 +455,19 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/pharma-revenue.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/pharma-revenue.json"
         }
       ]
     },
     {
       "@type": "Dataset",
-      "@id": "https://mortalityindex.com/data/#federal-spending.csv",
+      "@id": "https://mortalityindex.com/data/#federal-spending",
       "name": "US federal spending lines for comparison",
-      "description": "US federal spending lines for comparison. 15 rows, CSV. Columns: line_item, amount_busd, note. Source: FY2023 enacted budget figures.",
+      "description": "US federal spending lines for comparison. 15 rows. Columns: line_item, amount_busd, note. Source: FY2023 enacted budget figures.",
       "url": "https://mortalityindex.com/data/",
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "isAccessibleForFree": true,
@@ -442,6 +495,11 @@
           "@type": "DataDownload",
           "encodingFormat": "text/csv",
           "contentUrl": "https://mortalityindex.com/data/federal-spending.csv"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://mortalityindex.com/data/federal-spending.json"
         }
       ]
     },
@@ -477,12 +535,12 @@
     <h1>Take the <span class="mark">data</span>.</h1>
     <p class="lede">
       Every number on this site comes from one of the files below. They are free to download, reuse, and
-      republish, in research, in journalism, or in a chart of your own.
+      republish, in research, in journalism, or in a chart of your own. CSV or JSON, your choice.
     </p>
     <p class="lede small">
-      3,395 rows across 10 CSV files. Each file names its own source in a column, so a row
+      3,395 rows across 10 datasets. Each file names its own source in a column, so a row
       never travels without its provenance. Licensed CC BY 4.0: use it commercially if you like, just credit
-      MortalityIndex and link back.
+      MortalityIndex and link back. For how the numbers were built, see the <a href="/methodology/">methodology</a>.
     </p>
     <p class="page-byline">
       <span>By <a href="/about/">John Luke</a></span>
@@ -493,16 +551,34 @@
 
   <div class="chart-card">
     <div class="chart-title">
+      <h2>Everything, in one file</h2>
+      <div class="sub">All 10 tables in a single JSON document</div>
+    </div>
+    <div class="ds-combined">
+      <div>
+        <div class="cn">mortalityindex-data.json</div>
+        <div class="cs">Every dataset on this page, combined into one JSON file with its title, columns, and
+          source alongside the rows. 685 KB.</div>
+      </div>
+      <a class="ds-dl" href="/data/mortalityindex-data.json" download>Download combined JSON</a>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">
       <h2>The files</h2>
-      <div class="sub">Click to download. Column names are listed so you know what you are getting.</div>
+      <div class="sub">CSV or JSON. Column names are listed so you know what you are getting.</div>
     </div>
       <div class="ds">
         <div class="ds-top">
           <div>
             <div class="ds-name">Deaths, research funding, and news coverage by cause</div>
-            <div class="ds-meta">18 rows · 1.8 KB · CSV</div>
+            <div class="ds-meta">18 rows · 1.8 KB</div>
           </div>
-          <a class="ds-dl" href="/data/causes.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/causes.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/causes.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>id</code><code>cause</code><code>us_deaths_2023</code><code>research_funding_musd_per_year</code><code>news_coverage_share_pct</code><code>death_share_pct</code><code>funding_per_death_usd</code><code>annual_treatment_cost_usd</code><code>funding_to_treatment_ratio</code><code>funding_notes</code></div>
         <div class="ds-src">Source: CDC WONDER 2023 · NIH RePORT and charity annual reports · coverage share (Shen 2018 + estimates)</div>
@@ -511,9 +587,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">US cancer deaths and funding by subtype</div>
-            <div class="ds-meta">18 rows · 0.6 KB · CSV</div>
+            <div class="ds-meta">18 rows · 0.6 KB</div>
           </div>
-          <a class="ds-dl" href="/data/cancer-subtypes.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/cancer-subtypes.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/cancer-subtypes.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>id</code><code>subtype</code><code>us_deaths</code><code>research_funding_musd_per_year</code><code>news_coverage_share_pct</code></div>
         <div class="ds-src">Source: CDC WONDER · NIH NCI · American Cancer Society</div>
@@ -522,9 +601,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Age-adjusted mortality by US state and cause</div>
-            <div class="ds-meta">510 rows · 43.0 KB · CSV</div>
+            <div class="ds-meta">510 rows · 43.0 KB</div>
           </div>
-          <a class="ds-dl" href="/data/mortality-by-state.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/mortality-by-state.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/mortality-by-state.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>fips</code><code>state</code><code>state_abbr</code><code>cause_key</code><code>cause</code><code>value</code><code>unit</code><code>source</code></div>
         <div class="ds-src">Source: CDC WONDER, age-adjusted deaths per 100,000</div>
@@ -533,9 +615,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Crime rates by US state</div>
-            <div class="ds-meta">251 rows · 18.6 KB · CSV</div>
+            <div class="ds-meta">251 rows · 18.6 KB</div>
           </div>
-          <a class="ds-dl" href="/data/crime-by-state.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/crime-by-state.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/crime-by-state.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>fips</code><code>state</code><code>state_abbr</code><code>offence_key</code><code>offence</code><code>value</code><code>unit</code><code>source</code></div>
         <div class="ds-src">Source: BJS, FBI UCR/NIBRS, Vera Institute</div>
@@ -544,9 +629,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Age-standardised mortality by country and cause</div>
-            <div class="ds-meta">2,040 rows · 290.9 KB · CSV</div>
+            <div class="ds-meta">2,040 rows · 290.9 KB</div>
           </div>
-          <a class="ds-dl" href="/data/mortality-by-country.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/mortality-by-country.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/mortality-by-country.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>iso_numeric</code><code>country</code><code>cause_key</code><code>measure</code><code>value</code><code>year</code><code>source</code></div>
         <div class="ds-src">Source: IHME Global Burden of Disease 2023 via Our World in Data</div>
@@ -555,9 +643,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Homicide and incarceration rates by country</div>
-            <div class="ds-meta">360 rows · 44.9 KB · CSV</div>
+            <div class="ds-meta">360 rows · 44.9 KB</div>
           </div>
-          <a class="ds-dl" href="/data/crime-by-country.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/crime-by-country.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/crime-by-country.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>iso_numeric</code><code>country</code><code>metric_key</code><code>measure</code><code>value</code><code>year</code><code>source</code></div>
         <div class="ds-src">Source: UNODC 2025 via Our World in Data · World Prison Brief</div>
@@ -566,9 +657,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Historical time series by cause</div>
-            <div class="ds-meta">166 rows · 10.0 KB · CSV</div>
+            <div class="ds-meta">166 rows · 10.0 KB</div>
           </div>
-          <a class="ds-dl" href="/data/trends.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/trends.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/trends.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>series</code><code>year</code><code>value</code><code>unit</code><code>source</code></div>
         <div class="ds-src">Source: CDC WONDER, NCHS, and named sources per series</div>
@@ -577,9 +671,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">US deaths by cause and sex</div>
-            <div class="ds-meta">8 rows · 0.3 KB · CSV</div>
+            <div class="ds-meta">8 rows · 0.3 KB</div>
           </div>
-          <a class="ds-dl" href="/data/deaths-by-gender.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/deaths-by-gender.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/deaths-by-gender.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>id</code><code>cause</code><code>male_deaths</code><code>female_deaths</code><code>male_to_female_ratio</code></div>
         <div class="ds-src">Source: CDC WONDER</div>
@@ -588,9 +685,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">Pharmaceutical revenue by therapeutic area</div>
-            <div class="ds-meta">9 rows · 0.3 KB · CSV</div>
+            <div class="ds-meta">9 rows · 0.3 KB</div>
           </div>
-          <a class="ds-dl" href="/data/pharma-revenue.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/pharma-revenue.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/pharma-revenue.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>therapeutic_area</code><code>revenue_busd_per_year</code><code>related_cause_ids</code></div>
         <div class="ds-src">Source: Company annual reports and industry estimates</div>
@@ -599,9 +699,12 @@
         <div class="ds-top">
           <div>
             <div class="ds-name">US federal spending lines for comparison</div>
-            <div class="ds-meta">15 rows · 0.7 KB · CSV</div>
+            <div class="ds-meta">15 rows · 0.7 KB</div>
           </div>
-          <a class="ds-dl" href="/data/federal-spending.csv" download>Download</a>
+          <div class="ds-dls">
+            <a class="ds-dl" href="/data/federal-spending.csv" download>CSV</a>
+            <a class="ds-dl ds-dl-alt" href="/data/federal-spending.json" download>JSON</a>
+          </div>
         </div>
         <div class="ds-cols"><code>line_item</code><code>amount_busd</code><code>note</code></div>
         <div class="ds-src">Source: FY2023 enacted budget figures</div>
@@ -616,33 +719,25 @@
     <div class="anomaly-grid">
       <div class="anomaly under">
         <div class="top"><div class="name">Nothing is synthesised</div><div class="ratio">real data only</div></div>
-        <div class="body">
-          Every value is drawn from a public source: CDC WONDER, NCHS, NIH, IHME, WHO, UNODC, UN WPP, BJS,
-          the FBI, and the World Bank. Where MortalityIndex computes something, such as funding per death or
-          the coverage mismatch, the inputs are in the same file so you can recompute it yourself.
-        </div>
+        <div class="body">Every value comes from a public source: CDC WONDER, NCHS, NIH, IHME, WHO, UNODC, UN WPP,
+          BJS, the FBI, and the World Bank. Where MortalityIndex computes something, such as funding per death or
+          the coverage mismatch, the inputs are in the same file so you can recompute it yourself.</div>
       </div>
       <div class="anomaly under">
         <div class="top"><div class="name">Funding figures are estimates</div><div class="ratio">read the notes column</div></div>
-        <div class="body">
-          Research funding is not published in one clean table. These figures combine NIH RePORT categories
-          with major charity annual reports, and the <code>funding_notes</code> column says what went into
-          each one. They are order-of-magnitude accurate, not accounting-grade.
-        </div>
+        <div class="body">Research funding is not published in one clean table. These figures combine NIH RePORT
+          categories with major charity annual reports, and the <code>funding_notes</code> column says what went
+          into each one. They are order-of-magnitude accurate, not accounting-grade.</div>
       </div>
       <div class="anomaly under">
         <div class="top"><div class="name">Rates, not counts, across places</div><div class="ratio">per 100,000</div></div>
-        <div class="body">
-          State and country files use age-adjusted or age-standardised rates per 100,000 so places with
-          different age profiles are actually comparable. Raw counts would just track population size.
-        </div>
+        <div class="body">State and country files use age-adjusted or age-standardised rates per 100,000 so places
+          with different age profiles are actually comparable. Raw counts would just track population size.</div>
       </div>
       <div class="anomaly under">
         <div class="top"><div class="name">Country codes</div><div class="ratio">ISO 3166-1 numeric</div></div>
-        <div class="body">
-          The <code>iso_numeric</code> column matches the ids used by world-atlas topojson, so the files join
-          straight onto a standard world map without a lookup table.
-        </div>
+        <div class="body">The <code>iso_numeric</code> column matches the ids used by world-atlas topojson, so the
+          files join straight onto a standard world map without a lookup table.</div>
       </div>
     </div>
   </div>
@@ -652,7 +747,7 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/lang-switch.js?v=4"></script>
-<script src="/viz.js?v=14"></script>
+<script src="/viz.js?v=15"></script>
 <script>
 renderNav("");
 renderFooter();

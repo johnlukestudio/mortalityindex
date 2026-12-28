@@ -133,6 +133,7 @@ window.MI_ES = {
   // --- shared chart strings (viz.js bubbles / dual / tooltip) ---
   "Deaths": "Muertes",
   "News coverage": "Cobertura mediática",
+  "News": "Noticias",
   "News share": "% de cobertura",
   "Other": "Otros",
   "US funding, approx $M/yr (NIH + charities)": "Financiamiento en EE. UU., aprox. $M/año (NIH + org. benéficas)",

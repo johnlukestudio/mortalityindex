@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-atlas-es.png?v=1" />
 <title>El Atlas: cómo la tasa de mortalidad se mueve con los factores que la moldean — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=8" />
+<link rel="stylesheet" href="/styles.css?v=9" />
 <script src="/vendor/d3.v7.min.js"></script>
 <script src="/vendor/topojson.v3.min.js"></script>
 <!-- Google tag (gtag.js) -->
@@ -52,7 +52,7 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .atlas-tabs button:hover { color: #1E1B18; }
-  .atlas-tabs button.active { background: #B83530; color: #1E1B18; }
+  .atlas-tabs button.active { background: #B83530; color: #F4EFE6; }
   .atlas-tabs button .ic { font-size: 14px; }
 
   /* Scope switch (Global / US) */
@@ -69,7 +69,7 @@
     font-family: var(--font-sans);
   }
   .atlas-scope button:hover { color: #1E1B18; }
-  .atlas-scope button.active { background: #B83530; color: #1E1B18; }
+  .atlas-scope button.active { background: #B83530; color: #F4EFE6; }
   /* (icon rule removed, labels stand alone) */
 
   /* Checkbox legend */
@@ -104,7 +104,7 @@
     font-family: var(--font-sans);
   }
   .atlas-chip:hover { border-color: #4a515f; color: #1E1B18; }
-  .atlas-chip.active { background: #B83530; color: #1E1B18; border-color: #B83530; }
+  .atlas-chip.active { background: #B83530; color: #F4EFE6; border-color: #B83530; }
   .atlas-chip small { opacity: 0.7; font-weight: 400; margin-left: 4px; }
 
   /* Chart surface */
@@ -402,12 +402,12 @@
 
 <div class="tooltip" id="tooltip"></div>
 
-<script src="/data.js?v=3"></script>
+<script src="/data.js?v=4"></script>
 <script src="/atlas-data.js"></script>
 <script src="/country-metrics.js"></script>
-<script src="/i18n-es.js?v=6"></script>
+<script src="/i18n-es.js?v=7"></script>
 <script src="/lang-switch.js?v=6"></script>
-<script src="/viz.js?v=17"></script>
+<script src="/viz.js?v=18"></script>
 <script>
 const esCountry = window.esCountry || ((n,f)=>f);
 const esCountryName = window.esCountryName || ((n,f)=>f!=null?f:n);

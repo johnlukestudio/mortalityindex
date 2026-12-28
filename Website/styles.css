@@ -1075,3 +1075,101 @@ body.embed-page { background: var(--paper); margin: 0; padding: 0; }
 /* auto-linked source notes keep their muted look but gain a hover */
 .lc-src a, .peer-source a, .dx-stat .src a, .embed-credit .src a { color: inherit; border-bottom: 1px solid var(--line-soft); text-decoration: none; }
 .lc-src a:hover, .peer-source a:hover, .embed-credit .src a:hover { color: var(--accent); border-color: var(--accent); }
+
+
+/* ============================================================
+   CALM LAYER
+   Rules and space instead of boxes; ink bars, with red kept for
+   what matters; motion that eases between states and pages.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.28s; }
+  .sitenav { view-transition-name: sitenav; }
+}
+h1, .chart-title h2 { text-wrap: balance; }
+
+/* The language switch lives in the header once there is room for it */
+@media (min-width: 1024px) {
+  #miLangSwitch { display: none; }
+  .sitenav .nav-lang { display: block; margin-left: 12px; white-space: nowrap; }
+}
+
+/* Sections: one rule on top, no frame */
+.chart-card { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; padding: 28px 0 0; margin-top: 64px; }
+.chart-card .chart-title { margin-bottom: 24px; }
+.chart-card .chart-title h2 { font-size: 24px; letter-spacing: -0.02em; }
+
+/* Key figures and notes */
+.dx-stat, .anomaly, .anomaly-grid.ribbon-story .anomaly { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line) !important; padding: 18px 0 0 !important; }
+.dx-stats { gap: 32px; margin-top: 40px; }
+.dx-stat-val { font-size: 36px; }
+.anomaly-grid { gap: 40px 48px; margin-top: 28px; }
+.anomaly.over, .anomaly-grid.ribbon-story .anomaly.over { border-top: 2px solid var(--accent) !important; }
+.anomaly.under, .anomaly-grid.ribbon-story .anomaly.under { border-top: 2px solid var(--ink) !important; }
+.anomaly .ratio { color: var(--ink) !important; }
+.anomaly.over .ratio { color: var(--accent) !important; }
+.anomaly .body { font-size: 14px; line-height: 1.6; }
+
+/* Maps and the flagship chart lose their frames too */
+.dx-map-wrap { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.dx-map-wrap svg { height: auto !important; }
+.chart-card.fdn-flagship-card { padding: 28px 0 0 !important; }
+.chart-card.fdn-flagship-card::before { display: none; }
+.col-header.small { font-size: 10px; font-weight: 600; letter-spacing: 0.05em; }
+.chart-title .sub a { color: var(--accent) !important; }
+
+/* Comparison cards: one paper, one red */
+.dv-card { background: transparent !important; transition: background 0.25s, border-color 0.25s; }
+.dv-card::before { display: none; }
+.dv-card:hover { background: var(--paper-warm) !important; border-color: var(--muted) !important; transform: none; }
+.dv-card .dv-title strong { color: var(--accent) !important; }
+.dv-card .dv-arrow { transition: transform 0.25s, color 0.25s; }
+.dv-card:hover .dv-arrow { transform: translateX(4px); }
+.atlas-chip.active * { color: inherit !important; }
+
+/* Bars. Paired bars in one track keep their own colours: there the colour is the key. */
+.mismatch-bar-container, .fpd-bar-container, .dual-bar-wrap { background: transparent !important; box-shadow: inset 0 -1px 0 var(--line-soft); }
+.mismatch-bar, .fpd-bar, .dual-bar { border-radius: 0 !important; }
+.fpd-bar-container > .fpd-bar:only-child, .dual-bar { background: var(--ink-soft) !important; transition: background 0.2s, width 0.5s cubic-bezier(.4,0,.1,1); }
+.fpd-row:hover .fpd-bar:only-child, .dual-row:hover .dual-bar { background: var(--accent) !important; }
+.fpd-bar > span { flex: 0 0 auto; }
+.fpd-bar.spill { overflow: visible; }
+.fpd-bar.spill > span { margin-left: calc(100% + 8px); padding-left: 8px; color: var(--ink-medium); }
+.fpd-bar.spill { padding: 0; }
+.fpd-bar.spill > span.no-room { display: none; }
+/* Values get their own gutter, so they never sit on a bar or vanish on paper */
+.dual-bar-wrap.left { padding-left: 64px; }
+.dual-bar-wrap.right { padding-right: 64px; }
+.dual-value { color: var(--ink) !important; padding: 0; }
+.dual-bar-wrap.left .dual-value { left: 0; }
+.dual-bar-wrap.right .dual-value { right: 0; }
+.label-text.inside { fill: #fff !important; }
+.label-text.inside.dark { fill: var(--ink) !important; }
+
+@keyframes miGrowR { from { clip-path: inset(0 100% 0 0); } }
+@keyframes miGrowL { from { clip-path: inset(0 0 0 100%); } }
+.grow .fpd-bar, .grow .dual-bar-wrap.right .dual-bar, .grow .mismatch-bar { animation: miGrowR 0.9s cubic-bezier(.3,0,.1,1); }
+.grow .dual-bar-wrap.left .dual-bar, .grow .mismatch-bar[style*="right:"] { animation-name: miGrowL; animation-duration: 0.9s; animation-timing-function: cubic-bezier(.3,0,.1,1); }
+
+@media (max-width: 720px) {
+  .chart-card { margin-top: 48px; padding-top: 22px; }
+  .dx-stats { gap: 24px 20px; }
+  .dx-stat { padding: 14px 0 0; min-height: 0; }
+  .dx-stat-val { font-size: 28px; }
+  .anomaly-grid { gap: 32px; }
+  .dow-row, .s-row, .tod-row { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  .dow-bars, .dow-labels { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; }
+  .s-bars, .s-labels { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
+  .tod-bars, .tod-hour { grid-template-columns: repeat(24, minmax(0, 1fr)) !important; }
+  .tod-hour span, .s-labels span { font-size: 9px; }
+  #obitTable .fpd-row { grid-template-columns: 1fr 1fr !important; margin: 18px 0; }
+  #obitTable .fpd-row > :not(.score) { grid-column: 1 / -1; min-width: 0; }
+  #obitTable .fpd-row > .score { text-align: left !important; }
+  #obitTable > :first-child { display: none; }
+  .mismatch-row { grid-template-columns: 104px 1fr 82px; }
+  .mismatch-row .score { white-space: nowrap; font-size: 12px; }
+  .chart-card .controls .btn { margin-left: 0 !important; }
+  .dual-bar-wrap.left { padding-left: 46px; }
+  .dual-bar-wrap.right { padding-right: 46px; }
+}

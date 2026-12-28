@@ -131,9 +131,9 @@ const disparityStats = [
 // Shared computations
 // ------------------------------------------------------------------
 function computeShares(arr) {
-  const sumD = d3.sum(arr, d => d.deaths);
-  const sumF = d3.sum(arr, d => d.funding);
-  const sumN = d3.sum(arr, d => d.newsShare);
+  const sumD = arr.reduce((s, d) => s + (d.deaths || 0), 0);
+  const sumF = arr.reduce((s, d) => s + (d.funding || 0), 0);
+  const sumN = arr.reduce((s, d) => s + (d.newsShare || 0), 0);
   arr.forEach(d => {
     d.deathShare = d.deaths / sumD;
     d.fundingShare = d.funding / sumF;

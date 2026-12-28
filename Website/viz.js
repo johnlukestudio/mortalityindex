@@ -1150,7 +1150,10 @@ function renderStructuredData(opts = {}) {
 function renderBubbles(svgEl, dataset, opts = {}) {
   const svg = d3.select(svgEl);
   const containerWidth = svgEl.clientWidth;
-  const W = Math.max(680, containerWidth);
+  // Phones get their own drawing at true size: one labelled row per cause,
+  // names on the left, the last column's values on the right.
+  const small = containerWidth > 0 && containerWidth < 560;
+  const W = small ? containerWidth : Math.max(680, containerWidth);
   const mobile = W < 760;
 
   const ALL_COLUMNS = [
@@ -1169,13 +1172,16 @@ function renderBubbles(svgEl, dataset, opts = {}) {
   svg.selectAll("*").remove();
 
   // Column x-positions. Pull 2-col positions slightly in from the edges so outside labels fit.
-  const cx = (N === 2)
+  const cx = small && N > 1
+    ? columns.map((_, i) => N === 2 ? [W * 0.42, W - 82][i] : [W * 0.36, (W * 0.36 + W - 66) / 2, W - 66][i])
+    : (N === 2)
     ? [W * 0.30, W * 0.70]
     : (N === 1)
       ? [W * 0.50]
       : [W * 0.18, W * 0.5, W * 0.82];
 
-  const maxR = mobile ? 48 : 72;
+  const maxR = small ? (N === 3 ? 26 : 38) : mobile ? 48 : 72;
+  const pitch = r => small ? Math.max(2 * r, 25) : 2 * r;
   const minR = 3;
   const scales = columns.map(col => {
     const maxV = d3.max(dataset, col.valueOf);
@@ -1192,13 +1198,13 @@ function renderBubbles(svgEl, dataset, opts = {}) {
   const positions = {};
   ordered.forEach(d => { positions[d.id] = {}; });
 
-  const headerY = 46;
-  const startY = headerY + 70;
+  const headerY = small ? 20 : 46;
+  const startY = headerY + (small ? 28 : 70);
 
   // Pre-compute radii so H can match the actual stack height (no mobile dead space).
   const columnRadii = columns.map((col, ci) => ordered.map(d => scales[ci](col.valueOf(d))));
   const naturalTotalH = Math.max(
-    ...columnRadii.map(radii => d3.sum(radii) * 2 + (radii.length - 1) * 4)
+    ...columnRadii.map(radii => d3.sum(radii, pitch) + (radii.length - 1) * 4)
   );
 
   // 2-col layouts are shorter because bubbles stack denser and there's no middle col pressure.
@@ -1210,22 +1216,25 @@ function renderBubbles(svgEl, dataset, opts = {}) {
 
   columns.forEach((col, ci) => {
     const radii = columnRadii[ci];
-    const totalH = d3.sum(radii) * 2 + (radii.length - 1) * 4;
+    const totalH = d3.sum(radii, pitch) + (radii.length - 1) * 4;
     const available = endY - startY;
     const scale = Math.min(1, available / totalH);
     let y = startY;
     ordered.forEach((d, i) => {
-      const r = radii[i] * scale;
-      y += r;
+      const r = radii[i] * scale, half = pitch(radii[i]) * scale / 2;
+      y += half;
       positions[d.id][ci] = { y, r };
-      y += r + 4 * scale;
+      y += half + 4 * scale;
     });
   });
 
   const g = svg.append("g");
   columns.forEach((col, ci) => {
-    g.append("text").attr("class", "col-header").attr("x", cx[ci]).attr("y", headerY).attr("text-anchor", "middle").text(col.label);
-    g.append("text").attr("class", "col-unit").attr("x", cx[ci]).attr("y", headerY + 16).attr("text-anchor", "middle").text(col.unit);
+    g.append("text").attr("class", "col-header").classed("small", small)
+      .attr("x", small && ci === 0 ? cx[ci] + 24 : cx[ci]).attr("y", headerY)
+      .attr("text-anchor", small && ci === 0 ? "end" : "middle")
+      .text(small && col.key === "news" ? t("News") : col.label);
+    if (!small) g.append("text").attr("class", "col-unit").attr("x", cx[ci]).attr("y", headerY + 16).attr("text-anchor", "middle").text(col.unit);
   });
 
   // Connecting lines: one cubic Bezier per adjacent column pair, concatenated.
@@ -1268,6 +1277,25 @@ function renderBubbles(svgEl, dataset, opts = {}) {
         .attr("stroke-width", isDrillable ? 2 : 1)
         .attr("stroke-dasharray", isDrillable ? "3 3" : null);
 
+      if (small) {
+        if (isFirst) {
+          const name = nameOf(d), words = name.split(" ");
+          let lines = [name];
+          if (name.length > 15 && words.length > 1) {
+            let best = Infinity;
+            for (let i = 1; i < words.length; i++) {
+              const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+              const len = Math.max(pair[0].length, pair[1].length);
+              if (len < best) { best = len; lines = pair; }
+            }
+          }
+          const text = bubble.append("text").attr("class", "label-text").attr("text-anchor", "end");
+          lines.forEach((ln, i) => text.append("tspan").attr("x", -(maxR + 6)).attr("dy", i ? "1.05em" : (0.35 - (lines.length - 1) * 0.52) + "em").text(ln));
+        } else if (isLast) {
+          bubble.append("text").attr("class", "label-text").attr("x", p.r + 6).attr("dy", "0.35em").text(col.fmt(d));
+        }
+        return;
+      }
       if (p.r > 14) {
         // Label placement:
         //   first column  → outside-left, right-anchored
@@ -1288,8 +1316,11 @@ function renderBubbles(svgEl, dataset, opts = {}) {
           nameFill = "#c9cdd6"; valueFill = undefined;
           nameY = -1; valueY = 12;
         }
-        bubble.append("text").attr("class", "label-text").attr("x", labelX).attr("y", nameY).attr("text-anchor", anchor).attr("fill", nameFill).text(nameOf(d));
-        bubble.append("text").attr("class", "label-text value").attr("x", labelX).attr("y", valueY).attr("text-anchor", anchor).attr("fill", valueFill).text(col.fmt(d));
+        // Inside a bubble, only write what fits; the outer columns and the tooltip carry the rest.
+        const chord = 2 * p.r - 10, inside = !isMiddle ? "" : isLightColor(d.color) ? " inside dark" : " inside";
+        if (isMiddle && Math.max(nameOf(d).length * 5.8, String(col.fmt(d)).length * 5.6) > chord) return;
+        bubble.append("text").attr("class", "label-text" + inside).attr("x", labelX).attr("y", nameY).attr("text-anchor", anchor).attr("fill", nameFill).text(nameOf(d));
+        bubble.append("text").attr("class", "label-text value" + inside).attr("x", labelX).attr("y", valueY).attr("text-anchor", anchor).attr("fill", valueFill).text(col.fmt(d));
       }
     });
   });
@@ -1668,17 +1699,19 @@ function renderMismatch(containerId, dataset) {
     const width = pct * 48;
     const positive = d.mismatch >= 0;
     const ratio = Math.pow(10, d.mismatch);
-    const scoreLabel = ratio >= 1 ? `${ratio.toFixed(1)}× ${t("over (coverage)")}` : `${(1/ratio).toFixed(1)}× ${t("under (coverage)")}`;
+    const times = x => x >= 100 ? d3.format(",")(Math.round(x)) : x.toFixed(1);
+    const side = s => t(s).replace(" (coverage)", "");
+    const scoreLabel = ratio >= 1 ? `${times(ratio)}× ${side("over (coverage)")}` : `${times(1 / ratio)}× ${side("under (coverage)")}`;
     const row = document.createElement("div");
     row.className = "mismatch-row";
     row.innerHTML = `
       <div class="name" style="color:${d.color}">${locName(d)}</div>
       <div class="mismatch-bar-container" style="position:relative;">
-        <div style="position:absolute; left:50%; top:0; width:1px; height:100%; background:#3c4150;"></div>
+        <div style="position:absolute; left:50%; top:0; width:1px; height:100%; background:var(--line);"></div>
         <div class="mismatch-bar" style="
           position:absolute;
           ${positive ? `left:50%; width:${width}%;` : `right:50%; width:${width}%;`}
-          background: ${positive ? '#c62828' : '#2e7d32'};
+          background: ${positive ? 'var(--accent)' : 'var(--ink)'};
           justify-content: ${positive ? 'flex-start' : 'flex-end'};
           padding: 0 6px;
         "></div>
@@ -1843,3 +1876,43 @@ if (typeof document !== "undefined") {
   else miRunAutolink();
   window.addEventListener("load", function () { setTimeout(miRunAutolink, 900); });
 }
+
+
+/* ============================================================
+   Bars: labels that do not fit move just past their bar, and bars
+   grow in the first time their card scrolls into view.
+   ============================================================ */
+(function miBars() {
+  if (typeof document === "undefined" || typeof MutationObserver === "undefined") return;
+  function fit() {
+    const bars = [...document.querySelectorAll(".fpd-bar-container > .fpd-bar:only-child")];
+    bars.forEach(b => { b.classList.remove("spill"); b.querySelectorAll(".no-room").forEach(s => s.classList.remove("no-room")); });
+    bars.map(b => {
+      const s = b.querySelector("span");
+      return [b, s && s.textContent.trim() && s.offsetWidth + 16 > b.clientWidth, s, s ? s.offsetWidth : 0];
+    }).forEach(([b, over, s, w]) => {
+      if (!over) return;
+      const room = b.parentNode.clientWidth - b.offsetWidth;
+      b.classList.add("spill");
+      s.classList.toggle("no-room", w + 16 > room);
+    });
+  }
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; fit(); }); } };
+  function start() {
+    queue();
+    window.addEventListener("resize", queue);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    new MutationObserver(ms => {
+      if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches(".fpd-row") || n.querySelector(".fpd-row"))))) queue();
+    }).observe(document.body, { childList: true, subtree: true });
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("grow"); io.unobserve(e.target);
+      setTimeout(() => e.target.classList.remove("grow"), 1200);
+    }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".chart-card").forEach(c => io.observe(c));
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

@@ -575,6 +575,9 @@
   }
   /* Centred only while the hero is at rest, so it never rides over body text.
      Past the fold it returns in the right margin as "back to top". */
+  /* The hero fills the corners a floating switch would use, so here it sits in the header. */
+  @media (min-width: 901px) { #miLangSwitch { display: none; } }
+  @media (min-width: 1024px) { .sitenav .nav-lang { display: block; margin-left: 12px; white-space: nowrap; } }
   .p-scroll-cue.away { opacity: 0; visibility: hidden; }
   .p-scroll-cue:hover { color: var(--ink); }
   .p-scroll-cue svg { width: 20px; height: 20px; display: block; transition: transform 0.3s ease; }
@@ -911,8 +914,8 @@
     </div>
 
     <p class="p-globe-caption">
-      La causa número uno de muerte en cada país es una de estas tres.
-      <strong>No el terrorismo. No el homicidio. Ninguna de las cosas que nos enseñaron a temer.</strong>
+      La principal causa de muerte de cada país es una de estas tres.
+      <strong>Las que tememos no están aquí.</strong>
     </p>
     <div class="p-globe-source">Principal causa de muerte por país · IHME Global Burden of Disease 2019 · Categorías agrupadas</div>
   </section>
@@ -922,9 +925,7 @@
 <!-- BRIDGE STRIP — flagship teaser -->
 <div class="p-methodology">
   <p class="body">
-    MortalityIndex dibuja cada causa tres veces: por el <strong>financiamiento de investigación</strong>, por las <strong>muertes reales</strong>
-    y por la <strong>cobertura mediática</strong>. Las líneas conectan la misma causa en las tres.
-    Donde corren paralelas, la historia es honesta. Donde corren en diagonal, no lo es.
+    Cada causa, de tres formas: <strong>financiamiento</strong>, <strong>muertes</strong>, <strong>noticias</strong>.
   </p>
   <a class="sources" href="/es/funding-deaths-news/">
     <span class="arrow-icon">
@@ -940,10 +941,7 @@
     <div class="p-gap-kicker">La brecha</div>
     <h2>Lo que financiamos, y lo que tememos, tiene poco que ver con lo que nos mata.</h2>
     <p>
-      Cada causa de muerte, dibujada tres veces. Por los <strong>dólares de investigación</strong> que recibe.
-      Por las <strong>vidas</strong> que se cobra. Por su <strong>tajada en las noticias</strong>.
-      Si el mundo fuera honesto, cada línea correría plana a lo largo de las tres columnas.
-      Mira lo que pasa en cambio.
+      Si el mundo fuera honesto, cada línea sería plana.
     </p>
   </div>
 
@@ -968,8 +966,8 @@
 
   <div class="p-gap-foot">
     <div class="p-gap-legend">
-      <span><span class="sw over"></span>Sobrecubierto — lo que tememos</span>
-      <span><span class="sw under"></span>Los asesinos silenciosos — lo que de verdad nos mata</span>
+      <span><span class="sw over"></span>Lo que tememos</span>
+      <span><span class="sw under"></span>Lo que nos mata</span>
       <span><span class="sw rest"></span>Todo lo demás</span>
       <span><span class="sw" style="width:11px;height:11px;border-radius:50%;background:rgba(30,27,24,0.3)"></span>El tamaño del círculo = el valor en esa columna</span>
     </div>
@@ -994,8 +992,7 @@
     <div class="p-case-kicker">Caso de estudio · Una causa, de cerca</div>
     <h2>El homicidio es la historia que <span class="mark">no podemos dejar de contar</span>.</h2>
     <p class="p-case-lede">
-      Es vívido, local y barato de filmar. Por eso llena las noticias muy por encima de lo que en
-      realidad acaba con una vida. Aquí está la brecha, para una sola causa.
+      Vívido, local y barato de filmar.
     </p>
   </div>
 
@@ -1011,28 +1008,13 @@
       </div>
       <div class="cs-multiplier">
         <div class="x">25&times;</div>
-        <div class="t">Más cobertura de la que justificaría su proporción de muertes. <strong>El caso canónico de la heurística de disponibilidad.</strong></div>
+        <div class="t">Más cobertura que su proporción de muertes.</div>
       </div>
     </div>
 
     <div class="p-case-prose">
-      <p>
-        En 2023, el homicidio se cobró unas <strong>24 800</strong> vidas estadounidenses, cerca de una
-        muerte por cada 125. Las enfermedades del corazón se cobraron <strong>683 000</strong>, casi una
-        de cada tres. Y aun así el homicidio acapara casi una cuarta parte de toda la cobertura sobre
-        causas de muerte, y las enfermedades del corazón reciben dos y medio por ciento.
-      </p>
-      <p>
-        La razón no es una conspiración. Es un reflejo. Un asesinato es una escena: un lugar, un
-        rostro, un equipo de cámaras que puede llegar antes de las seis. Un infarto es una lenta
-        acumulación de martes. Uno está hecho para las noticias. El otro es lo que de verdad nos mata.
-      </p>
-      <p>
-        El homicidio es el ejemplo más ruidoso, no el único. El terrorismo, los accidentes de avión y
-        los ataques de tiburón repiten la misma jugada con proporciones aún más extremas, mientras que
-        los asesinos silenciosos, la sobredosis, la enfermedad hepática, los peatones, nunca son
-        tendencia.
-      </p>
+      <p>En 2023, el homicidio se cobró <strong>24 800</strong> vidas estadounidenses. Las enfermedades del corazón, <strong>683 000</strong>.</p>
+      <p>Un asesinato es una escena. Un infarto es una lenta acumulación de martes.</p>
       <a class="cs-link" href="/es/anomalies/">Ver cada causa, clasificada por el desajuste &rarr;</a>
     </div>
   </div>

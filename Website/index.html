@@ -575,6 +575,9 @@
   }
   /* Centred only while the hero is at rest, so it never rides over body text.
      Past the fold it returns in the right margin as "back to top". */
+  /* The hero fills the corners a floating switch would use, so here it sits in the header. */
+  @media (min-width: 901px) { #miLangSwitch { display: none; } }
+  @media (min-width: 1024px) { .sitenav .nav-lang { display: block; margin-left: 12px; white-space: nowrap; } }
   .p-scroll-cue.away { opacity: 0; visibility: hidden; }
   .p-scroll-cue:hover { color: var(--ink); }
   .p-scroll-cue svg { width: 20px; height: 20px; display: block; transition: transform 0.3s ease; }
@@ -911,8 +914,8 @@
     </div>
 
     <p class="p-globe-caption">
-      Every country's number-one cause of death is one of these three.
-      <strong>Not terrorism. Not homicide. Not any of the things we are taught to fear.</strong>
+      Every country's top cause of death is one of these three.
+      <strong>The ones we fear aren't here.</strong>
     </p>
     <div class="p-globe-source">Leading cause of death by country · IHME Global Burden of Disease 2019 · Grouped categories</div>
   </section>
@@ -922,9 +925,7 @@
 <!-- BRIDGE STRIP — flagship teaser -->
 <div class="p-methodology">
   <p class="body">
-    The Index draws every cause three times — by <strong>research funding</strong>, by <strong>actual deaths</strong>,
-    and by <strong>news coverage</strong>. The lines connect the same cause across all three.
-    Where they run parallel, the story is honest. Where they run diagonal, it is not.
+    Every cause, three ways: <strong>funding</strong>, <strong>deaths</strong>, <strong>news</strong>.
   </p>
   <a class="sources" href="/funding-deaths-news/">
     <span class="arrow-icon">
@@ -940,10 +941,7 @@
     <div class="p-gap-kicker">The gap</div>
     <h2>What we fund, and what we fear, has almost nothing to do with what kills us.</h2>
     <p>
-      Every cause of death, drawn three times. By the <strong>research dollars</strong> it receives.
-      By the <strong>lives</strong> it takes. By its <strong>share of the news</strong>.
-      If the world were honest, each line would run flat across the three columns.
-      Watch what happens instead.
+      If the world were honest, every line would run flat.
     </p>
   </div>
 
@@ -968,8 +966,8 @@
 
   <div class="p-gap-foot">
     <div class="p-gap-legend">
-      <span><span class="sw over"></span>Over-covered — what we fear</span>
-      <span><span class="sw under"></span>The quiet killers — what actually kills us</span>
+      <span><span class="sw over"></span>What we fear</span>
+      <span><span class="sw under"></span>What kills us</span>
       <span><span class="sw rest"></span>Everything else</span>
       <span><span class="sw" style="width:11px;height:11px;border-radius:50%;background:rgba(30,27,24,0.3)"></span>Circle size = value in that column</span>
     </div>
@@ -994,8 +992,7 @@
     <div class="p-case-kicker">Case study · One cause, up close</div>
     <h2>Homicide is the story we <span class="mark">can't stop telling</span>.</h2>
     <p class="p-case-lede">
-      It is vivid, local, and cheap to film. So it fills the news far out of proportion to how
-      often it actually ends a life. Here is the gap, for a single cause.
+      Vivid, local, and cheap to film.
     </p>
   </div>
 
@@ -1011,27 +1008,13 @@
       </div>
       <div class="cs-multiplier">
         <div class="x">25&times;</div>
-        <div class="t">More coverage than its share of the dead would warrant. <strong>The canonical case of the availability heuristic.</strong></div>
+        <div class="t">More coverage than its share of deaths.</div>
       </div>
     </div>
 
     <div class="p-case-prose">
-      <p>
-        In 2023, homicide took about <strong>24,800</strong> American lives, roughly one death in
-        every 125. Heart disease took <strong>683,000</strong>, nearly one in three. Yet homicide
-        commands almost a quarter of all cause-of-death coverage, and heart disease gets two and a
-        half percent.
-      </p>
-      <p>
-        The reason is not a conspiracy. It is a reflex. A killing is a scene: a place, a face, a
-        camera crew that can be there by six. A heart attack is a slow accumulation of Tuesdays.
-        One is built for the news. The other is what actually kills us.
-      </p>
-      <p>
-        Homicide is the loudest example, not the only one. Terrorism, plane crashes, and shark
-        attacks run the same play at even steeper ratios, while the quiet killers, overdose,
-        liver disease, the pedestrians, never trend at all.
-      </p>
+      <p>In 2023, homicide took <strong>24,800</strong> American lives. Heart disease took <strong>683,000</strong>.</p>
+      <p>A killing is a scene. A heart attack is a slow accumulation of Tuesdays.</p>
       <a class="cs-link" href="/anomalies/">See every cause, ranked by the mismatch &rarr;</a>
     </div>
   </div>

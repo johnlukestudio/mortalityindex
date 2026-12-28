@@ -90,6 +90,15 @@
   ]
 }
 </script>
+<style>
+  .fpd-row.before-after { grid-template-columns: 260px 1fr 1fr 90px; }
+  @media (max-width: 720px) {
+    .fpd-row.before-after { grid-template-columns: 1fr auto; row-gap: 4px; margin: 14px 0; }
+    .fpd-row.before-after .fpd-bar-container { grid-column: 1 / -1; }
+    .fpd-row.before-after .u { display: none; }
+    .fpd-row.before-after .score { grid-area: 1 / 2; }
+  }
+</style>
 </head>
 <body>
 
@@ -122,13 +131,7 @@
     <div id="prBars"></div>
   </div>
 
-  <p class="lede small">But a short list of causes has responded visibly to a single piece of legislation or a
-      single regulatory act. The 1970 Clean Air Act and the 1986 phase-out of leaded gasoline cut population blood lead roughly
-      90% by 2000. The 1984 National Minimum Drinking Age Act is associated with about 900 fewer US annual traffic deaths among
-      drivers 18-20. The 1996 introduction of combination antiretroviral therapy cut US AIDS mortality 47% in two years. The
-      1998 Tobacco Master Settlement Agreement and subsequent FDA regulation helped drive US adult smoking from 24% to 11%
-      over 25 years. The 2014 Naloxone Access Act wave and FDA rescheduling of fentanyl precursors drove layered but measurable
-      overdose reversals in specific states.</p>
+  <p class="lede small">A few causes turned on a single law or rule. Phasing out leaded gasoline cut blood lead about 90%. Raising the drinking age is linked to about 900 fewer young-driver deaths a year. HIV combination therapy cut AIDS deaths 47% in two years.</p>
 
   <div class="chart-card">
     <div class="chart-title">
@@ -167,8 +170,7 @@
         <div class="top"><div class="name">Seat belts and MLDA 21: steady annualized savings</div><div class="ratio">NHTSA attribution</div></div>
         <div class="body">
           NHTSA attributes about 14,955 US lives saved in 2017 to seat belts and about 528 to child restraints that year, and
-          estimates the MLDA-21 law has saved roughly 32,500 US lives since 1975. These are not one-time shocks but steady
-          annualized benefits. They are the clearest US examples of behavioral-regulation interventions whose mortality effects
+          estimates the MLDA-21 law has saved roughly 32,500 US lives since 1975. These are steady annualized benefits, and the clearest US examples of behavioral-regulation interventions whose mortality effects
           persist over decades.
         </div>
       </div>
@@ -235,19 +237,18 @@ function renderBeforeAfter(containerId, rows) {
     const wPost = 5 + (r.post / maxVal) * 80;
     const pct = Math.round(((r.post - r.pre) / r.pre) * 100);
     const row = document.createElement("div");
-    row.className = "fpd-row";
-    row.style.gridTemplateColumns = "260px 1fr 1fr 90px";
+    row.className = "fpd-row before-after";
     const fmtUnit = r.unit || "deaths";
     row.innerHTML = `
       <div class="name" style="color:${r.color}">${r.name}</div>
       <div class="fpd-bar-container">
         <div class="fpd-bar" style="width:${wPre}%; background:${r.color}; opacity:0.55;">
-          <span>${d3.format(",")(r.pre)} ${fmtUnit} before</span>
+          <span>${d3.format(",")(r.pre)}<span class="u"> ${fmtUnit}</span> before</span>
         </div>
       </div>
       <div class="fpd-bar-container">
         <div class="fpd-bar" style="width:${wPost}%; background:${r.color};">
-          <span>${d3.format(",")(r.post)} ${fmtUnit} after</span>
+          <span>${d3.format(",")(r.post)}<span class="u"> ${fmtUnit}</span> after</span>
         </div>
       </div>
       <div class="score" style="color:#10B981">${pct}%</div>

@@ -159,7 +159,7 @@
         <div class="body">
           El homicidio representa menos del uno por ciento de las muertes en EE. UU., pero más del 22 % de la cobertura sobre mortalidad. La economía
           de las noticias locales explica la mayor parte: el homicidio es barato de cubrir, algorítmicamente pegajoso y retiene la atención sin falta.
-          «Si sangra, encabeza» no es un cliché, sino una distorsión medible de la percepción pública.
+          «Si sangra, encabeza» describe una distorsión medible de la percepción pública.
         </div>
       </div>
       <div class="anomaly under">
@@ -237,7 +237,7 @@ function renderDual() {
     right: c.newsShareNorm * 100
   }));
   renderDualBars("dualBars", items, {
-    units: { left: "Porcentaje de muertes en EE. UU. (%)", right: "Porcentaje de cobertura mediática (%)" },
+    units: { left: "Muertes (%)", right: "Noticias (%)" },
     fmt: {
       left: v => v.toFixed(2) + "%",
       right: v => v.toFixed(2) + "%"

@@ -90,6 +90,15 @@
   ]
 }
 </script>
+<style>
+  .fpd-row.before-after { grid-template-columns: 260px 1fr 1fr 90px; }
+  @media (max-width: 720px) {
+    .fpd-row.before-after { grid-template-columns: 1fr auto; row-gap: 4px; margin: 14px 0; }
+    .fpd-row.before-after .fpd-bar-container { grid-column: 1 / -1; }
+    .fpd-row.before-after .u { display: none; }
+    .fpd-row.before-after .score { grid-area: 1 / 2; }
+  }
+</style>
 </head>
 <body>
 
@@ -122,15 +131,7 @@
     <div id="prBars"></div>
   </div>
 
-  <p class="lede small">Pero una lista corta de causas ha respondido de forma visible a una sola ley o a un solo acto
-      regulatorio. La Ley de Aire Limpio de 1970 y la eliminación gradual de la gasolina con plomo, completada en 1986, redujeron
-      el plomo en sangre de la población en cerca de un 90 % hacia el año 2000. La Ley Nacional de Edad Mínima para Beber de 1984
-      se asocia con unas 900 muertes menos al año en accidentes de tránsito entre conductores de 18 a 20 años en EE. UU. La
-      introducción de la terapia antirretroviral combinada en 1996 redujo la mortalidad por sida en EE. UU. en un 47 % en dos años.
-      El Acuerdo Marco del Tabaco (Tobacco Master Settlement Agreement) de 1998 y la regulación posterior de la FDA ayudaron a
-      bajar el tabaquismo en adultos de EE. UU. del 24 % al 11 % en 25 años. La ola de leyes de acceso a la naloxona de 2014 y el
-      recontrol de precursores del fentanilo por parte de la FDA impulsaron reversiones de sobredosis medibles, aunque desiguales,
-      en estados específicos.</p>
+  <p class="lede small">Algunas causas cambiaron con una sola ley o norma. Eliminar la gasolina con plomo redujo el plomo en sangre cerca de un 90 %. Subir la edad para beber se asocia con unas 900 muertes menos de conductores jóvenes al año. La terapia combinada contra el VIH redujo las muertes por sida un 47 % en dos años.</p>
 
   <div class="chart-card">
     <div class="chart-title">
@@ -173,7 +174,7 @@
         <div class="body">
           La NHTSA atribuye a los cinturones de seguridad el haber salvado unas 14 955 vidas en EE. UU. en 2017, y a los sistemas
           de retención infantil unas 528 ese mismo año, y calcula que la ley MLDA-21 ha salvado cerca de 32 500 vidas en EE. UU.
-          desde 1975. No son choques puntuales, sino beneficios anuales constantes. Son los ejemplos más claros en EE. UU. de
+          desde 1975. Son beneficios anuales constantes y los ejemplos más claros en EE. UU. de
           intervenciones de regulación conductual cuyos efectos en la mortalidad persisten durante décadas.
         </div>
       </div>
@@ -241,19 +242,18 @@ function renderBeforeAfter(containerId, rows) {
     const wPost = 5 + (r.post / maxVal) * 80;
     const pct = Math.round(((r.post - r.pre) / r.pre) * 100);
     const row = document.createElement("div");
-    row.className = "fpd-row";
-    row.style.gridTemplateColumns = "260px 1fr 1fr 90px";
+    row.className = "fpd-row before-after";
     const fmtUnit = r.unit || "muertes";
     row.innerHTML = `
       <div class="name" style="color:${r.color}">${r.name}</div>
       <div class="fpd-bar-container">
         <div class="fpd-bar" style="width:${wPre}%; background:${r.color}; opacity:0.55;">
-          <span>${d3.format(",")(r.pre)} ${fmtUnit} antes</span>
+          <span>${d3.format(",")(r.pre)}<span class="u"> ${fmtUnit}</span> antes</span>
         </div>
       </div>
       <div class="fpd-bar-container">
         <div class="fpd-bar" style="width:${wPost}%; background:${r.color};">
-          <span>${d3.format(",")(r.post)} ${fmtUnit} después</span>
+          <span>${d3.format(",")(r.post)}<span class="u"> ${fmtUnit}</span> después</span>
         </div>
       </div>
       <div class="score" style="color:#10B981">${pct}%</div>

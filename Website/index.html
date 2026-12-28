@@ -46,10 +46,12 @@
   gtag('config', 'G-HH5VB96PVZ');
 </script>
 
+<link rel="stylesheet" href="/styles.css?v=8" />
 <style>
   /* ============================================================
      MortalityIndex — Paper edition (home only)
-     Other pages remain on the dark editorial system in styles.css.
+     The header, search and tokens come from the shared styles.css;
+     everything below is homepage-specific.
      ============================================================ */
   :root {
     --paper: #EDE8DE;
@@ -91,143 +93,13 @@
   a { color: inherit; text-decoration: none; }
   button { font-family: inherit; }
 
-  /* ---------- NAV BAR ------------------------------------------- */
-  .p-nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 22px 40px;
-    background: rgba(237, 232, 222, 0.86);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(198, 190, 175, 0.5);
-  }
-  .p-brand { display: inline-flex; align-items: center; color: var(--ink); line-height: 0; }
-  .p-brand-logo { height: 36px; width: auto; display: block; }
-
-  .p-nav-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 6px;
-    background: var(--paper-warm);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
-  }
-  .p-nav-link {
-    position: relative;
-    padding: 8px 16px;
-    font-size: 13px; font-weight: 500;
-    color: var(--ink-soft);
-    background: transparent; border: none; cursor: pointer;
-    border-radius: 999px;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: color 0.15s, background 0.15s;
-    font-family: inherit;
-  }
-  .p-nav-link:hover { color: var(--ink); }
-  .p-nav-link.is-active {
-    background: var(--paper);
-    color: var(--ink);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 0 0 1px rgba(198,190,175,0.4);
-  }
-  .p-nav-link .caret { width: 10px; height: 10px; opacity: 0.55; }
-  .p-nav-search {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 6px 12px;
-    background: transparent; border: none; cursor: pointer;
-    border-radius: 999px;
-    color: var(--muted);
-    font-size: 12px; font-weight: 500;
-    margin-left: 4px;
-    font-family: inherit;
-  }
-  .p-nav-search:hover { color: var(--ink); }
-  .p-nav-search svg { width: 14px; height: 14px; }
-  .p-nav-search .kbd {
-    font-family: var(--grotesque);
-    font-size: 10px;
-    padding: 2px 6px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 0;
-    color: var(--ink-medium);
-  }
-  .p-nav-link.is-open { color: var(--ink); background: var(--paper); box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 0 0 1px rgba(198,190,175,0.4); }
-  .p-nav-link.is-open .caret { transform: rotate(180deg); }
-  .p-nav-link .caret { transition: transform 0.2s; }
-
-  /* ---------- MEGA DROPDOWN ------------------------------------- */
-  .p-mega-root {
-    position: fixed; top: 79px; left: 0; right: 0;
-    z-index: 95;
-    pointer-events: none;
-  }
-  .p-mega {
-    position: absolute; top: 0; left: 0; right: 0;
-    background: var(--paper-warm);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 48px rgba(30,27,24,0.10);
-    padding: 44px 56px 52px;
-    opacity: 0; transform: translateY(-10px);
-    transition: opacity 0.22s, transform 0.22s;
-    pointer-events: none;
-    visibility: hidden;
-  }
-  .p-mega.is-open { opacity: 1; transform: translateY(0); pointer-events: auto; visibility: visible; }
-  .p-mega-grid {
-    max-width: 1500px; margin: 0 auto;
-    display: grid; grid-template-columns: 1.15fr repeat(var(--cols, 4), 1fr);
-    gap: 48px;
-  }
-  .p-mega-feature { border-right: 1px solid var(--line); padding-right: 40px; }
-  .p-mega-feature .k {
-    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 600;
-    color: var(--ink-medium);
-  }
-  .p-mega-feature .k::before {
-    content: ""; display: inline-block; width: 22px; height: 1px; background: var(--accent);
-    margin-right: 10px; vertical-align: middle;
-  }
-  .p-mega-feature h3 {
-    font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
-    font-size: 30px; line-height: 1.06; color: var(--ink);
-    margin: 16px 0 12px;
-  }
-  .p-mega-feature p { font-size: 13.5px; line-height: 1.55; color: var(--ink-medium); margin: 0 0 20px; }
-  .p-mega-feature .cta {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--accent); font-size: 12px; font-weight: 700;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    border-bottom: 1px solid var(--accent); padding-bottom: 4px;
-    transition: gap 0.15s;
-  }
-  .p-mega-feature .cta:hover { gap: 12px; }
-  .p-mega-col h4 {
-    font-family: var(--grotesque);
-    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 700;
-    color: var(--ink-medium);
-    margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
-  }
-  .p-mega-col ul { list-style: none; margin: 0; padding: 0; }
-  .p-mega-col li { margin: 0 0 12px; }
-  .p-mega-col li a { display: block; line-height: 1.22; }
-  .p-mega-col .il {
-    display: block;
-    font-family: var(--display); font-size: 15px; font-weight: 600;
-    letter-spacing: -0.01em; color: var(--ink);
-    transition: color 0.15s;
-  }
-  .p-mega-col .id { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
-  .p-mega-col li a:hover .il { color: var(--accent); }
-  @media (max-width: 1100px) {
-    .p-mega-grid { grid-template-columns: repeat(3, 1fr); }
-    .p-mega-feature { grid-column: 1 / -1; border-right: none; padding-right: 0; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-  }
+  /* styles.css defaults that do not apply on the homepage */
+  body::before { content: none; }
 
   /* ---------- HERO STAGE ---------------------------------------- */
   .p-stage {
-    min-height: 100vh;
-    padding: 104px 56px 32px;
+    min-height: calc(100vh - var(--header-h));
+    padding: 24px 56px 64px;
     display: grid;
     grid-template-columns: minmax(400px, 40%) 1fr;
     gap: 56px;
@@ -264,8 +136,15 @@
     text-transform: uppercase;
     font-weight: 600;
     color: var(--ink-medium);
-    margin-bottom: 40px;
   }
+  .p-hero-link {
+    display: inline-block; margin-top: 18px;
+    font-size: 13px; font-weight: 600; line-height: 1.8; text-wrap: balance;
+    color: var(--accent);
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px;
+    transition: color 0.15s;
+  }
+  .p-hero-link:hover { color: var(--accent-hover); }
 
   /* Global counter card */
   .p-counter {
@@ -273,7 +152,7 @@
     border: 1px solid var(--card-border);
     border-radius: 0;
     padding: 24px 28px 26px;
-    max-width: 460px;
+    max-width: 364px;
     position: relative;
   }
   .p-counter-mark {
@@ -292,11 +171,6 @@
     font-weight: 700; letter-spacing: -0.04em; line-height: 0.92;
     color: var(--ink); font-feature-settings: "tnum" 1, "lnum" 1;
     margin: 2px 0 14px;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-  }
-  .p-counter-num::after {
-    content: ""; display: inline-block; width: 60px; height: 1px;
-    background: var(--line); margin-bottom: 12px; flex: 0 0 auto;
   }
   .p-counter-rate {
     font-family: var(--grotesque);
@@ -344,8 +218,8 @@
   /* Spin hint */
   .p-globe-hint {
     position: absolute; bottom: 2%; left: 50%; transform: translateX(-50%);
-    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
-    color: var(--muted); opacity: 0.7;
+    font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium); white-space: nowrap;
     display: inline-flex; align-items: center; gap: 8px;
     pointer-events: none;
     transition: opacity 0.4s;
@@ -388,10 +262,10 @@
     line-height: 1.4; letter-spacing: -0.005em;
     color: var(--ink-soft);
   }
-  .p-globe-caption strong { color: var(--accent); font-weight: 700; }
+  .p-globe-caption strong { color: #A32E2A; font-weight: 700; }
   .p-globe-source {
-    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
-    color: var(--muted); text-align: center;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+    color: var(--ink-medium); text-align: center; line-height: 1.5; text-wrap: balance;
   }
 
   /* Country tooltip */
@@ -492,7 +366,7 @@
   .gap-colsub {
     font-family: var(--grotesque);
     font-size: 10.5px; font-weight: 500;
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
     fill: var(--muted);
   }
   .gap-line {
@@ -501,6 +375,7 @@
     stroke-width: 1.5;
     transition: stroke 0.25s, stroke-width 0.2s, opacity 0.2s;
   }
+  .gap-line:not(.hi-over):not(.hi-under) { opacity: 0.6; }
   .gap-line.hi-over  { stroke: var(--accent); stroke-width: 2.6; }
   .gap-line.hi-under { stroke: var(--ink); stroke-width: 2.6; }
   /* invisible wide hover target riding each line */
@@ -533,7 +408,7 @@
   .gap-dot.hi-under { fill: var(--ink); }
   .gap-label {
     font-family: var(--grotesque);
-    font-size: 12px; font-weight: 500;
+    font-size: 13px; font-weight: 500;
     fill: var(--ink-medium);
   }
   .gap-label.hi-over  { fill: var(--accent); font-weight: 700; }
@@ -666,20 +541,44 @@
 
   @media (max-width: 720px) {
     .p-gap { padding: 64px 20px 72px; }
-    .p-gap-chart svg { min-width: 560px; }
-    .p-gap-chart { overflow-x: auto; }
+  }
+  /* Compact chart: drawn 1:1 at the container width, so these are real pixels */
+  @media (max-width: 900px) {
+    .gap-colhead { letter-spacing: 0.06em; }
+    .gap-colsub, .gap-label { font-size: 11px; }
+    .gap-callout { font-size: 12px; }
+  }
+  /* Figures table: stacked, labelled rows on phones */
+  @media (max-width: 600px) {
+    .p-gap-data table { min-width: 0; display: block; }
+    .p-gap-data tbody { display: block; }
+    .p-gap-data thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .p-gap-data tbody tr {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px;
+      padding: 14px 0; border-bottom: 1px solid rgba(198,190,175,0.6);
+    }
+    .p-gap-data td { padding: 0; border: 0; text-align: left; }
+    .p-gap-data td:first-child { grid-column: 1 / -1; padding: 0; font-size: 16px; }
+    .p-gap-data td[data-label]::before {
+      content: attr(data-label); display: block; margin-bottom: 2px;
+      font-family: var(--grotesque); font-size: 11px; font-weight: 500; color: var(--ink-medium);
+    }
   }
 
   /* ---------- BOTTOM ACCENTS ------------------------------------ */
   .p-scroll-cue {
-    position: fixed; bottom: 56px; left: 40px; z-index: 90;
+    position: fixed; bottom: 24px; left: calc(50% - 16px); z-index: 90;
     color: var(--ink-medium);
     background: transparent; border: none; cursor: pointer; padding: 6px;
     animation: bob 2.2s ease-in-out infinite;
+    transition: opacity 0.25s, visibility 0.25s;
   }
+  /* Centred only while the hero is at rest, so it never rides over body text.
+     Past the fold it returns in the right margin as "back to top". */
+  .p-scroll-cue.away { opacity: 0; visibility: hidden; }
   .p-scroll-cue:hover { color: var(--ink); }
   .p-scroll-cue svg { width: 20px; height: 20px; display: block; transition: transform 0.3s ease; }
-  .p-scroll-cue.up { animation: none; }
+  .p-scroll-cue.up { animation: none; left: auto; right: 37px; bottom: 66px; }
   .p-scroll-cue.up svg { transform: rotate(180deg); }
   @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
   .p-studio {
@@ -690,11 +589,12 @@
   .p-studio:hover { color: var(--accent); }
   .p-studio-logo { height: 26px; width: auto; display: block; }
   /* hide the floating studio mark once the footer is in view (no overlap) */
-  body.foot-visible .p-studio { opacity: 0; pointer-events: none; }
+  body.foot-visible .p-studio, body.foot-visible .p-scroll-cue { opacity: 0; pointer-events: none; }
   .p-studio { transition: color 0.18s, opacity 0.3s; }
 
   /* ---------- MINIMAL FOOTER ---------- */
   .p-foot {
+    margin-top: 0;
     position: relative; z-index: 2;
     border-top: 1px solid var(--line);
     padding: 28px 56px;
@@ -711,15 +611,15 @@
     display: flex; gap: 24px; flex-wrap: wrap;
     font-family: var(--grotesque); font-size: 13px; font-weight: 500;
   }
-  .p-foot-links a { color: var(--ink-medium); transition: color 0.15s; }
+  .p-foot-links a { color: var(--foot-ink); text-decoration: none; transition: color 0.15s; }
   .p-foot-links a:hover { color: var(--accent); }
   .p-foot-meta {
     display: inline-flex; align-items: center; gap: 18px;
-    font-size: 12px; color: var(--muted); letter-spacing: 0.02em;
+    font-size: 12px; color: var(--foot-ink); letter-spacing: 0.02em; flex-wrap: wrap;
   }
   .p-foot-studio {
     display: inline-flex; align-items: center; gap: 7px;
-    color: var(--ink-medium); transition: color 0.18s;
+    color: var(--foot-ink); text-decoration: none; transition: color 0.18s;
   }
   .p-foot-studio:hover { color: var(--accent); }
   .p-foot-studio svg { height: 18px; width: auto; }
@@ -818,25 +718,19 @@
 
   /* ---------- RESPONSIVE ---------------------------------------- */
   @media (max-width: 1200px) {
-    .p-stage { grid-template-columns: 1fr; gap: 48px; padding: 100px 40px 84px; }
+    .p-stage { grid-template-columns: 1fr; gap: 48px; padding: 48px 40px 64px; }
     .p-left { min-height: 0; }
     .p-right { min-height: 0; }
     .p-globe { width: min(480px, 88%); }
   }
   @media (max-width: 720px) {
-    .p-nav { padding: 16px 20px; flex-wrap: wrap; gap: 12px; }
-    .p-nav-pill { padding: 4px; overflow-x: auto; max-width: 100%; }
-    .p-nav-link { padding: 6px 10px; font-size: 12px; }
-    .p-nav-search span:not(.kbd) { display: none; }
-    .p-nav-search .kbd { display: none; }
-    .p-stage { padding: 96px 20px 84px; }
+    .p-stage { padding: 32px 20px 56px; }
     .p-headline { font-size: 34px; }
     .p-counter-num { font-size: 68px; }
-    .p-counter-num::after { display: none; }
-    .p-scroll-cue, .p-studio { display: none; }
     .p-methodology { grid-template-columns: 1fr; }
     .p-legend-item { font-size: 11px; padding: 7px 11px; }
   }
+  @media (max-width: 1200px) { .p-scroll-cue, .p-studio { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .p-scroll-cue { animation: none; }
   }
@@ -855,6 +749,7 @@
   }
   html.intro .p-kicker-bars,
   html.intro .p-kicker,
+  html.intro .p-hero-link,
   html.intro .p-counter,
   html.intro .p-globe-hint,
   html.intro .p-legend,
@@ -868,6 +763,7 @@
   }
   html.intro.go .p-kicker-bars,
   html.intro.go .p-kicker,
+  html.intro.go .p-hero-link,
   html.intro.go .p-counter,
   html.intro.go .p-globe-hint,
   html.intro.go .p-legend,
@@ -957,39 +853,7 @@
 <a href="#main" class="skip-link" style="position:absolute;left:-9999px;">Skip to main content</a>
 
 <!-- =========== NAV =========== -->
-<nav class="p-nav" role="navigation" aria-label="Primary">
-  <a class="p-brand" href="/" aria-label="MortalityIndex home">
-    <img class="p-brand-logo" src="/mi-logo.svg" alt="MortalityIndex" width="172" height="36" />
-  </a>
-
-  <div class="p-nav-pill" role="menubar">
-    <a class="p-nav-link is-active" href="/" role="menuitem" aria-current="page">Home</a>
-    <button class="p-nav-link" data-mega="death-vs" aria-haspopup="true" aria-expanded="false">
-      <span>Death vs</span>
-      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="p-nav-link" data-mega="diseases" aria-haspopup="true" aria-expanded="false">
-      <span>Diseases</span>
-      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="p-nav-link" data-mega="crime" aria-haspopup="true" aria-expanded="false">
-      <span>Crime</span>
-      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="p-nav-link" data-mega="deep-dives" aria-haspopup="true" aria-expanded="false">
-      <span>Deep Dives</span>
-      <svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6l5 4 5-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button class="p-nav-search" aria-label="Search the site">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <span>Search</span>
-      <span class="kbd">Ctrl K</span>
-    </button>
-  </div>
-</nav>
-
-<!-- Mega dropdown panels (rendered by JS from MEGA data) -->
-<div class="p-mega-root" id="megaRoot"></div>
+<nav class="sitenav" id="sitenav" aria-label="Primary"></nav>
 
 <!-- =========== HERO STAGE =========== -->
 <main id="main" class="p-stage">
@@ -999,6 +863,7 @@
     <div>
       <h1 class="p-headline">What actually ends human lives looks almost nothing like what we talk about.</h1>
       <div class="p-kicker">Global · Real death, real data</div>
+      <a class="p-hero-link" href="#theGap">See The Gap: funding vs. deaths vs. news&nbsp;<span aria-hidden="true">&darr;</span></a>
     </div>
 
     <div class="p-counter" aria-live="polite">
@@ -1008,7 +873,7 @@
       <div class="p-counter-rate">
         ≈ <strong>2 every second</strong> <span class="sep">·</span>
         <strong>170,000</strong> a day <span class="sep">·</span>
-        <strong>62 million</strong> a year.
+        <span style="white-space:nowrap"><strong>62 million</strong> a year.</span>
       </div>
       <span class="p-counter-coda">You will never see their names.</span>
     </div>
@@ -1106,7 +971,7 @@
       <span><span class="sw over"></span>Over-covered — what we fear</span>
       <span><span class="sw under"></span>The quiet killers — what actually kills us</span>
       <span><span class="sw rest"></span>Everything else</span>
-      <span style="opacity:0.8"><span class="sw" style="width:11px;height:11px;border-radius:50%;background:rgba(30,27,24,0.3)"></span>Circle size = value in that column</span>
+      <span><span class="sw" style="width:11px;height:11px;border-radius:50%;background:rgba(30,27,24,0.3)"></span>Circle size = value in that column</span>
     </div>
     <div style="display:flex; gap:14px; align-items:center;">
       <button class="p-gap-replay" id="gapReplay" aria-label="Replay animation">
@@ -1187,6 +1052,7 @@
       <a href="/cite/">Sources</a>
     </nav>
     <div class="p-foot-meta">
+      <span data-lang-slot></span>
       <span>&copy; 2026 MortalityIndex</span>
       <a class="p-foot-studio" href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
         Built by
@@ -1245,6 +1111,7 @@
     function update() {
       const past = window.scrollY > window.innerHeight * 0.6;
       cue.classList.toggle("up", past);
+      cue.classList.toggle("away", !past && window.scrollY > 40);
       cue.setAttribute("aria-label", past ? "Back to top" : "Scroll down");
     }
     cue.addEventListener("click", () => {
@@ -1479,12 +1346,28 @@
       { id:"plane",    name:"Plane crashes",   deaths:10,     funding:200,  news:0.8,  tag:"" },
     ];
 
-    const W = 1120, H = 640;
+    // Desktop: a fixed 1120-unit canvas scaled to fit. Phones and tablets: a compact layout
+    // drawn 1:1 at the container width, so all three columns fit and type
+    // renders at its true size. geometry() is re-read whenever that changes.
     const N = DATA.length;
-    const colX = { funding: 250, deaths: 560, news: 870 };
-    const topY = 118, botY = 596;
-    const rowH = (botY - topY) / (N - 1);
-    const yFor = rank => topY + rank * rowH;
+    const hostEl = document.getElementById("gapChart");
+    const phone = matchMedia("(max-width: 900px)");
+    let compact, W, H, colX, topY, botY, maxR;
+    function geometry() {
+      compact = phone.matches;
+      if (compact) {
+        W = Math.max(280, Math.round(hostEl.clientWidth)); H = 540;
+        const left = W > 500 ? 130 : 106;
+        colX = { funding: left, deaths: Math.round((left + W - 50) / 2), news: W - 50 };
+        topY = 76; botY = 518; maxR = W > 500 ? 15 : 10;
+      } else {
+        W = 1120; H = 640;
+        colX = { funding: 250, deaths: 560, news: 870 };
+        topY = 118; botY = 596; maxR = 17;
+      }
+      svg.attr("viewBox", `0 0 ${W} ${H}`);
+    }
+    const yFor = rank => topY + rank * (botY - topY) / (N - 1);
 
     // rank each metric (0 = highest value = top)
     function rankBy(key) {
@@ -1494,17 +1377,11 @@
       return map;
     }
     const rF = rankBy("funding"), rD = rankBy("deaths"), rN = rankBy("news");
-    DATA.forEach(d => {
-      d.yF = yFor(rF[d.id]); d.yD = yFor(rD[d.id]); d.yN = yFor(rN[d.id]);
-    });
-
     // Circle size encodes VALUE within each column (area ∝ magnitude).
     // Each column scaled to its own max, so you read the mismatch twice:
     // by the line's slope, and by how the circle grows or vanishes.
-    const MIN_R = 3, MAX_R = 17;
-    const sizeF = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.funding)]).range([MIN_R, MAX_R]);
-    const sizeD = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.deaths)]).range([MIN_R, MAX_R]);
-    const sizeN = d3.scaleSqrt().domain([0, d3.max(DATA, d => d.news)]).range([MIN_R, MAX_R]);
+    const MIN_R = 3;
+    const sizer = key => d3.scaleSqrt().domain([0, d3.max(DATA, d => d[key])]).range([MIN_R, maxR]);
     const fmt = n => n >= 1000 ? d3.format(",")(Math.round(n)) : n;
 
     // ---- Full data table (all figures, sorted by deaths) ----
@@ -1513,22 +1390,45 @@
       if (!wrap) return;
       const rows = [...DATA].sort((a, b) => b.deaths - a.deaths);
       wrap.innerHTML = `
-        <table>
-          <thead><tr>
-            <th>Cause</th>
-            <th>Research funding</th>
-            <th>US deaths, 2023</th>
-            <th>News coverage</th>
+        <table role="table">
+          <thead role="rowgroup"><tr role="row">
+            <th role="columnheader">Cause</th>
+            <th role="columnheader">Research funding</th>
+            <th role="columnheader">US deaths, 2023</th>
+            <th role="columnheader">News coverage</th>
           </tr></thead>
-          <tbody>${rows.map(d => `
-            <tr class="${d.tag}">
-              <td>${d.name}</td>
-              <td>$${fmt(d.funding)}M <span class="u">/ yr</span></td>
-              <td>${fmt(d.deaths)}</td>
-              <td>${d.news}<span class="u">%</span></td>
+          <tbody role="rowgroup">${rows.map(d => `
+            <tr role="row" class="${d.tag}">
+              <td role="cell">${d.name}</td>
+              <td role="cell" data-label="Funding">$${fmt(d.funding)}M <span class="u">/ yr</span></td>
+              <td role="cell" data-label="US deaths">${fmt(d.deaths)}</td>
+              <td role="cell" data-label="News coverage">${d.news}<span class="u">%</span></td>
             </tr>`).join("")}</tbody>
         </table>`;
     })();
+
+    // Break a long cause name over two lines for the narrow phone label column.
+    function wrapName(name) {
+      if (!compact || name.length <= 15) return [name];
+      const words = name.split(" ");
+      let best = [name], bestLen = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+        const len = Math.max(pair[0].length, pair[1].length);
+        if (len < bestLen) { best = pair; bestLen = len; }
+      }
+      return best;
+    }
+
+    let nodes = [];
+    const line = d3.line().curve(d3.curveMonotoneX);
+    function build() {
+    geometry();
+    svg.selectAll("*").remove();
+    const sizeF = sizer("funding"), sizeD = sizer("deaths"), sizeN = sizer("news");
+    DATA.forEach(d => {
+      d.yF = yFor(rF[d.id]); d.yD = yFor(rD[d.id]); d.yN = yFor(rN[d.id]);
+    });
 
     // ---- Static scaffold: column headers + baselines ----
     const heads = [
@@ -1539,16 +1439,19 @@
     heads.forEach(h => {
       svg.append("line").attr("x1", h.x).attr("x2", h.x).attr("y1", topY - 22).attr("y2", botY + 22)
         .attr("stroke", "var(--line)").attr("stroke-width", 1);
-      svg.append("text").attr("class", "gap-colhead").attr("x", h.x).attr("y", 58).attr("text-anchor", "middle").text(h.t.toUpperCase());
-      svg.append("text").attr("class", "gap-colsub").attr("x", h.x).attr("y", 76).attr("text-anchor", "middle").text(h.s);
+      // On phones the first header hangs left over the label column, which
+      // keeps long headings clear of the next column.
+      const first = compact && h.x === colX.funding;
+      const hx = first ? h.x + 30 : h.x, anchor = first ? "end" : "middle";
+      svg.append("text").attr("class", "gap-colhead").attr("x", hx).attr("y", compact ? 18 : 58).attr("text-anchor", anchor).text(h.t.toUpperCase());
+      svg.append("text").attr("class", "gap-colsub").attr("x", hx).attr("y", compact ? 34 : 76).attr("text-anchor", anchor).text(h.s);
     });
 
     // ---- Lines + dots + labels ----
-    const line = d3.line().curve(d3.curveMonotoneX);
     // Draw muted first, highlighted last (on top)
     const ordered = [...DATA].sort((a, b) => (a.tag ? 1 : 0) - (b.tag ? 1 : 0));
 
-    const nodes = ordered.map(d => {
+    nodes = ordered.map(d => {
       const cls = d.tag === "over" ? "hi-over" : d.tag === "under" ? "hi-under" : "";
       const path = svg.append("path").attr("class", "gap-line " + cls);
       const dotF = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeF(d.funding)).attr("cx", colX.funding);
@@ -1559,19 +1462,24 @@
       dotN.append("title").text(`${d.name} · ${d.news}% of mortality news coverage`);
       // left label (name) rides the funding dot; callout rides the news dot
       const label = svg.append("text").attr("class", "gap-label " + cls)
-        .attr("x", colX.funding - 26).attr("text-anchor", "end").attr("dy", "0.32em").text(d.name);
+        .attr("text-anchor", "end");
+      const lines = wrapName(d.name);
+      lines.forEach((ln, i) => label.append("tspan")
+        .attr("x", colX.funding - (compact ? maxR + 4 : 26))
+        .attr("dy", i ? "1.1em" : (0.32 - (lines.length - 1) * 0.55) + "em").text(ln));
       let callout = null;
       if (d.tag === "over" || d.tag === "under") {
         callout = svg.append("text").attr("class", "gap-callout " + cls)
-          .attr("x", colX.news + 26).attr("text-anchor", "start").attr("dy", "0.32em")
-          .text(`${d.news}% of coverage`);
+          .attr("x", colX.news + (compact ? maxR + 3 : 26)).attr("text-anchor", "start").attr("dy", "0.32em")
+          .text(compact ? `${d.news}%` : `${d.news}% of coverage`);
       }
       return { d, path, dotF, dotD, dotN, label, callout };
     });
 
     // Wide, invisible hover targets — appended on top so every line
     // (including the faint grey ones) is easy to grab.
-    nodes.forEach(n => { n.hit = svg.append("path").attr("class", "gap-hit"); });
+    nodes.forEach(n => { n.hit = svg.append("path").attr("class", "gap-hit"); bindHover(n); });
+    }
 
     function render(fFrac, nFrac) {
       // fFrac/nFrac: 0 = flat (at deaths-y), 1 = real rank-y
@@ -1588,8 +1496,6 @@
       });
     }
 
-    // start flat
-    render(0, 0);
 
     // ---- Hover: reveal any line's details + quantities ----
     const totalDeaths = d3.sum(DATA, x => x.deaths);
@@ -1651,7 +1557,7 @@
       n.label.classed("is-hover", false);
       if (n.callout) n.callout.classed("is-hover", false);
     }
-    nodes.forEach(n => {
+    function bindHover(n) {
       n.hit
         .on("mouseenter", function () {
           setDim(true);            // dim everything…
@@ -1671,7 +1577,11 @@
           clearHover(n);
           tip.classList.remove("show");
         });
-    });
+    }
+
+    // start flat
+    build();
+    render(0, 0);
 
     const easeInOut = t => t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2;
     let animId = null;
@@ -1700,190 +1610,21 @@
         if (e.isIntersecting && !played) { played = true; play(); }
       });
     }, { threshold: 0.4 });
-    io.observe(document.getElementById("theGap"));
+    io.observe(hostEl); // the chart, not the section: on phones the section is too tall to ever be 40% visible
+
+    // Re-lay the chart when it crosses the phone breakpoint, or when the
+    // phone layout changes width (rotation).
+    window.addEventListener("resize", () => {
+      if (phone.matches === compact && (!compact || Math.abs(hostEl.clientWidth - W) < 2)) return;
+      if (animId) cancelAnimationFrame(animId);
+      tip.classList.remove("show");
+      build();
+      render(played ? 1 : 0, played ? 1 : 0);
+    });
 
     // Replay button
     const replay = document.getElementById("gapReplay");
     if (replay) replay.addEventListener("click", play);
-  })();
-
-  // -----------------------------------------------------------------
-  // MEGA DROPDOWN — data-driven, paper-styled, sharp corners
-  // -----------------------------------------------------------------
-  (function mega() {
-    const I = (label, href, desc) => ({ label, href, desc });
-    const MEGA = {
-      "death-vs": {
-        feature: { k: "Begin here", h: "The narrative gap, every way it bends.",
-          p: "Twenty-plus pages comparing how America dies to how America funds, covers, mourns, and counts those deaths.",
-          cta: { label: "All comparisons", href: "/death-vs/" } },
-        cols: [
-          { head: "The narrative gap", items: [
-            I("Funding", "/death-vs-funding/", "what we fund vs what kills us"),
-            I("News Coverage", "/death-vs-news/", "media share vs death share"),
-            I("Money vs Media", "/death-vs-money-vs-media/", "3-way: deaths, $, coverage"),
-            I("The Anomalies", "/anomalies/", "every cause ranked by mismatch"),
-          ]},
-          { head: "Quiet killers", items: [
-            I("Air Pollution", "/death-vs-air-pollution/", "~107k US PM2.5 deaths/yr"),
-            I("Alcohol", "/death-vs-alcohol/", "178k US deaths, CDC ARDI"),
-            I("Obesity", "/death-vs-obesity/", "42.4% adults, ~300k excess"),
-            I("Tobacco", "/death-vs-tobacco/", "480k deaths, still #1"),
-            I("Loneliness", "/death-vs-loneliness/", "29% mortality risk"),
-          ]},
-          { head: "Economic footprint", items: [
-            I("Value of a Life", "/death-vs-value-of-life/", "the economic cost of each cause"),
-            I("Lost Earnings", "/death-vs-earnings/", "working years forgone"),
-            I("End-of-Life Care", "/death-vs-end-of-life/", "Medicare's final 12 months"),
-            I("Pharma Revenue", "/death-vs-pharma/", "who profits from each cause"),
-            I("Federal Spending", "/death-vs-federal-spending/", "research $ vs the budget"),
-          ]},
-          { head: "Demographics", items: [
-            I("New Births", "/death-vs-births/", "lives starting vs ending"),
-            I("Abortion", "/death-vs-abortion/", "1.03M vs 3.6M (US 2023)"),
-            I("Gender", "/death-vs-gender/", "men and women die differently"),
-            I("Infant Mortality", "/death-vs-infant/", "2× the wealthy-country rate"),
-            I("The Replacement Map", "/replacement/", "fertility above and below 2.1"),
-          ]},
-          { head: "Geography & time", items: [
-            I("By State", "/death-vs-state/", "50-state spread"),
-            I("By County", "/death-vs-county/", "3,000 counties, one map"),
-            I("Rural vs Urban", "/death-vs-rural/", "the geography gap"),
-            I("1900 vs Today", "/death-vs-1900/", "infections then, chronic now"),
-            I("The Atlas", "/atlas/", "seven forces, 34 years"),
-          ]},
-        ],
-      },
-      "diseases": {
-        feature: { k: "By cause", h: "The diseases that actually do the killing.",
-          p: "Per-cause deep dives, ranked by US deaths. The slow, chronic, ordinary killers that never trend.",
-          cta: { label: "All diseases", href: "/diseases/" } },
-        cols: [
-          { head: "Chronic", items: [
-            I("Heart disease", "/heart-disease/", "702k/yr, #1 in America"),
-            I("Cancer", "/cancer/", "609k/yr"),
-            I("Stroke", "/stroke/", "167k/yr"),
-            I("Alzheimer's", "/alzheimers/", "116k/yr"),
-            I("Diabetes", "/diabetes/", "94k/yr"),
-            I("COPD", "/copd/", "145k/yr"),
-          ]},
-          { head: "Injury & violence", items: [
-            I("Drug overdose", "/drug-overdose/", "105k/yr"),
-            I("Suicide", "/suicide/", "49k/yr"),
-            I("Firearm deaths", "/firearm-deaths/", "47k/yr, all intents"),
-            I("Motor vehicle", "/motor-vehicle/", "41k/yr"),
-          ]},
-          { head: "Break it down", items: [
-            I("Cancer Subtypes", "/cancer-subtypes/", "the same gap, one level down"),
-            I("Heart Disease Subtypes", "/heart-disease-subtypes/", "what 'heart disease' hides"),
-            I("Overdose Subtypes", "/overdose-subtypes/", "fentanyl and the rest"),
-            I("Firearm, Dissected", "/firearm-dissected/", "suicide vs homicide"),
-          ]},
-        ],
-      },
-      "crime": {
-        feature: { k: "The fear index", h: "What we're afraid of, next to what happens.",
-          p: "Every crime page, ranked. The categories the news runs on, measured against the death toll they actually carry.",
-          cta: { label: "All crime", href: "/crime/" } },
-        cols: [
-          { head: "Violent", items: [
-            I("Homicide", "/homicide/", "25× over-covered"),
-            I("Aggravated assault", "/aggravated-assault/", ""),
-            I("Rape", "/rape/", ""),
-            I("Robbery", "/robbery/", ""),
-          ]},
-          { head: "Property", items: [
-            I("Burglary", "/burglary/", ""),
-            I("Motor-vehicle theft", "/motor-vehicle-theft/", ""),
-            I("Drug offenses", "/drug-offenses/", ""),
-          ]},
-          { head: "System", items: [
-            I("Incarceration", "/incarceration/", "5.2× the peer-democracy rate"),
-            I("Firearm deaths", "/firearm-deaths/", "11.7× the peer median"),
-          ]},
-        ],
-      },
-      "deep-dives": {
-        feature: { k: "The long reads", h: "The pieces that don't fit in a chart.",
-          p: "Anomalies, obituaries, and the maps that reframe the whole question.",
-          cta: { label: "The Anomalies", href: "/anomalies/" } },
-        cols: [
-          { head: "Essays", items: [
-            I("The Anomalies", "/anomalies/", "every cause ranked by mismatch"),
-            I("The 20-Year Obituary", "/twenty-year-obituary/", "who we lost, and how we told it"),
-            I("Policy Reversibility", "/policy-reversibility/", "the laws that moved the curve"),
-          ]},
-          { head: "Maps", items: [
-            I("The Atlas", "/atlas/", "seven forces, 34 years"),
-            I("The Replacement Map", "/replacement/", "who shrinks, who grows"),
-            I("Data Coverage", "/coverage/", "every source, every gap"),
-          ]},
-          { head: "Reference", items: [
-            I("Funding · Deaths · News", "/funding-deaths-news/", "the flagship chart"),
-            I("Sources & Methodology", "/cite/", "every number, cited"),
-            I("All pages", "/all/", "the full index"),
-          ]},
-        ],
-      },
-    };
-
-    const root = document.getElementById("megaRoot");
-    if (!root) return;
-
-    // Render every panel
-    Object.entries(MEGA).forEach(([key, m]) => {
-      const panel = document.createElement("div");
-      panel.className = "p-mega";
-      panel.dataset.mega = key;
-      panel.style.setProperty("--cols", m.cols.length);
-      panel.innerHTML = `
-        <div class="p-mega-grid">
-          <div class="p-mega-feature">
-            <div class="k">${m.feature.k}</div>
-            <h3>${m.feature.h}</h3>
-            <p>${m.feature.p}</p>
-            <a class="cta" href="${m.feature.cta.href}">${m.feature.cta.label} &rarr;</a>
-          </div>
-          ${m.cols.map(c => `
-            <div class="p-mega-col">
-              <h4>${c.head}</h4>
-              <ul>${c.items.map(it => `
-                <li><a href="${it.href}"><span class="il">${it.label}</span>${it.desc ? `<span class="id">${it.desc}</span>` : ""}</a></li>
-              `).join("")}</ul>
-            </div>`).join("")}
-        </div>`;
-      root.appendChild(panel);
-    });
-
-    const triggers = [...document.querySelectorAll(".p-nav-link[data-mega]")];
-    const panels = [...root.querySelectorAll(".p-mega")];
-    let openKey = null, closeTimer = null;
-
-    function open(key) {
-      clearTimeout(closeTimer);
-      openKey = key;
-      triggers.forEach(t => { const on = t.dataset.mega === key; t.classList.toggle("is-open", on); t.setAttribute("aria-expanded", on); });
-      panels.forEach(p => p.classList.toggle("is-open", p.dataset.mega === key));
-    }
-    function close() {
-      openKey = null;
-      triggers.forEach(t => { t.classList.remove("is-open"); t.setAttribute("aria-expanded", "false"); });
-      panels.forEach(p => p.classList.remove("is-open"));
-    }
-    function scheduleClose() { clearTimeout(closeTimer); closeTimer = setTimeout(close, 180); }
-
-    triggers.forEach(t => {
-      const key = t.dataset.mega;
-      t.addEventListener("click", (e) => { e.stopPropagation(); openKey === key ? close() : open(key); });
-      t.addEventListener("mouseenter", () => open(key));
-      t.addEventListener("mouseleave", scheduleClose);
-    });
-    panels.forEach(p => {
-      p.addEventListener("mouseenter", () => clearTimeout(closeTimer));
-      p.addEventListener("mouseleave", scheduleClose);
-    });
-    document.addEventListener("click", (e) => { if (!e.target.closest(".p-mega") && !e.target.closest(".p-nav-link[data-mega]")) close(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
   })();
 
   // -----------------------------------------------------------------
@@ -1912,6 +1653,7 @@
     const stagger = [
       [".p-kicker-bars", 0.15],
       [".p-kicker", 0.9],
+      [".p-hero-link", 0.97],
       [".p-counter", 1.05],
       [".p-legend", 1.25],
       [".p-globe-caption", 1.4],
@@ -1978,6 +1720,8 @@
   })();
 </script>
 
-<script src="/lang-switch.js"></script>
+<script src="/lang-switch.js?v=6"></script>
+<script src="/viz.js?v=17"></script>
+<script>renderNav("home");</script>
 </body>
 </html>

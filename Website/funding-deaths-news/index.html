@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-funding-deaths-news.png?v=1" />
 <title>Funding · Deaths · News coverage — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=7" />
+<link rel="stylesheet" href="/styles.css?v=8" />
 <script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
@@ -99,7 +99,7 @@
     margin-top: 80px;
     padding: 40px 44px;
     border: 1px solid var(--line); border-radius: 18px;
-    background: linear-gradient(180deg, #121620 0%, #EDE8DE 100%);
+    background: var(--paper-warm);
   }
   .fdn-method h3 {
     font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
@@ -224,7 +224,7 @@
       <p>Each row is one cause of death. The same cause is plotted three times: how much money it gets, how many people it kills, and how often it makes the news. The line through the three columns is what tells you the story.</p>
       <p>A horizontal line means the three are in proportion. The cause is funded as much as it kills, and covered as much as it kills. <strong>This is rare.</strong></p>
       <p>A line that drops sharply from "deaths" to "news" means a cause is being ignored. A line that rises sharply means a cause is being amplified. The largest disparities tend to be the most policy-relevant ones.</p>
-      <p>Click any cause to pin it. Hover to trace it. Use the sort controls to re-rank by funding or news; the lines re-fan, and the asymmetries re-organize.</p>
+      <p>Click any cause to pin it. <span class="hover-only">Hover to trace it.</span><span class="touch-only">Tap to trace it.</span> Use the sort controls to re-rank by funding or news; the lines re-fan, and the asymmetries re-organize.</p>
     </div>
   </section>
 
@@ -261,7 +261,7 @@
     <h2>Read deeper.</h2>
     <div class="sub">The same gap, from three angles.</div>
   </div>
-  <div class="dv-grid">
+  <div class="dv-grid dv-grid-five">
     <a class="dv-card" href="/death-vs-funding/" style="--dv-accent:#E63946">
       <div class="dv-kicker">Funding</div>
       <div class="dv-title">Five orders of magnitude in <strong>research dollars per death.</strong></div>
@@ -300,8 +300,8 @@
 <div class="tooltip" id="tooltip"></div>
 
 <script src="/data.js?v=3"></script>
-<script src="/lang-switch.js"></script>
-<script src="/viz.js?v=16"></script>
+<script src="/lang-switch.js?v=6"></script>
+<script src="/viz.js?v=17"></script>
 <script src="/embed.js?v=1"></script>
 <script>
 renderNav("death-vs:money-vs-media");

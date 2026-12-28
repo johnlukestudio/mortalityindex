@@ -340,7 +340,8 @@ function renderNav(activeKey) {
 
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || "");
   const kbdLabel = isMac ? "\u2318K" : "Ctrl K";
-  // (Language switcher lives in lang-switch.js as a fixed bottom-left widget.)
+  // (Language switcher: lang-switch.js fills every [data-lang-slot], and adds a
+  // floating bottom-left widget on desktop.)
   el.innerHTML = `
     <a class="brand" href="${locHref("/")}" aria-label="MortalityIndex home"><img class="brand-logo" src="/mi-logo.svg" alt="MortalityIndex" width="172" height="36" /></a>
     <div class="navlinks">
@@ -349,6 +350,7 @@ function renderNav(activeKey) {
       ${dropdown("diseases", t("Diseases"), "/diseases/", NAV_DISEASES, 2)}
       ${dropdown("crime", t("Crime"), "/crime/", NAV_CRIMES, 3)}
       ${dropdown("deep-dives", t("Deep Dives"), null, NAV_DEEP_DIVES, 3)}
+      <div class="nav-lang" data-lang-slot></div>
     </div>
     <button class="nav-search-btn" aria-label="Search the site" data-nav-search>
       <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1015,6 +1017,7 @@ function renderFooter(opts = {}) {
       </div>
       <div class="sf-min-bottom">
         <span class="sf-min-note">&copy; ${year} MortalityIndex &middot; ${t("Primary data: CDC, WHO, UN, NIH, IHME · A data-journalism project, not medical advice.")}</span>
+        <span data-lang-slot></span>
         <a class="sf-min-studio" href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
           ${t("Built by")}
           <svg viewBox="0 0 53 53" fill="none" aria-hidden="true">
@@ -1229,19 +1232,8 @@ function renderBubbles(svgEl, dataset, opts = {}) {
   if (N >= 2) {
     const linesG = g.append("g").attr("class", "links");
     dataset.forEach(d => {
-      const pts = [];
-      for (let ci = 0; ci < N; ci++) {
-        const p = positions[d.id][ci];
-        if (!p) return;
-        pts.push(p);
-      }
-      let pathData = "";
-      for (let i = 0; i < N - 1; i++) {
-        const pA = pts[i], pB = pts[i + 1];
-        const midX = (cx[i] + cx[i + 1]) / 2;
-        pathData += `M ${cx[i] + pA.r},${pA.y} C ${midX},${pA.y} ${midX},${pB.y} ${cx[i + 1] - pB.r},${pB.y} `;
-      }
-      linesG.append("path").attr("class", "link-line").attr("data-id", d.id).attr("d", pathData.trim()).attr("stroke", d.color);
+      const pts = columns.map((_, ci) => positions[d.id][ci]);
+      linesG.append("path").attr("class", "link-line").attr("data-id", d.id).attr("d", bubbleLinkPath(cx, pts)).attr("stroke", d.color);
     });
   }
 
@@ -1301,6 +1293,67 @@ function renderBubbles(svgEl, dataset, opts = {}) {
       }
     });
   });
+
+  moveBubbles(svgEl, { cx, positions, order: ordered.map(d => d.id), layout: [W, H, columnKeys.join()].join("|") });
+}
+
+function bubbleLinkPath(cx, pts) {
+  let d = "";
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], midX = (cx[i] + cx[i + 1]) / 2;
+    d += `M ${cx[i] + a.r},${a.y} C ${midX},${a.y} ${midX},${b.y} ${cx[i + 1] - b.r},${b.y} `;
+  }
+  return d.trim();
+}
+
+// When a chart is re-sorted, each cause travels from its old rank to its new one.
+// First draws, resizes and reduced-motion visitors get the final state directly.
+function moveBubbles(svgEl, next) {
+  const prev = svgEl.__bubbles;
+  if (prev && prev.raf) cancelAnimationFrame(prev.raf);
+  const state = svgEl.__bubbles = { layout: next.layout, y: {}, raf: 0 };
+  next.order.forEach(id => { state.y[id] = next.cx.map((_, ci) => next.positions[id][ci].y); });
+
+  if (!prev || prev.layout !== next.layout) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (next.order.every(id => prev.y[id] && prev.y[id].every((y, ci) => Math.abs(y - state.y[id][ci]) < 0.5))) return;
+
+  const DURATION = 1100, STAGGER = 28;
+  const total = DURATION + STAGGER * (next.order.length - 1);
+  const links = new Map();
+  svgEl.querySelectorAll(".link-line").forEach(el => links.set(el.dataset.id, el));
+  const groups = new Map();
+  svgEl.querySelectorAll(".bubble").forEach(el => {
+    if (!groups.has(el.dataset.id)) groups.set(el.dataset.id, []);
+    groups.get(el.dataset.id).push(el);
+  });
+  const items = next.order.map((id, i) => ({
+    id, delay: i * STAGGER, from: prev.y[id] || state.y[id], to: state.y[id],
+    r: next.cx.map((_, ci) => next.positions[id][ci].r), els: groups.get(id) || [], link: links.get(id)
+  }));
+
+  function draw(elapsed) {
+    items.forEach(it => {
+      const k = d3.easeCubicInOut(Math.min(1, Math.max(0, (elapsed - it.delay) / DURATION)));
+      const pts = it.to.map((y, ci) => ({ y: it.from[ci] + (y - it.from[ci]) * k, r: it.r[ci] }));
+      state.y[it.id] = pts.map(p => p.y);
+      it.els.forEach((el, ci) => {
+        el.setAttribute("transform", `translate(${next.cx[ci]}, ${pts[ci].y})`);
+        // Labels step back while their bubble is passing others, then return.
+        const far = Math.min(1, Math.abs(it.to[ci] - it.from[ci]) / 60);
+        const fade = k < 1 ? String(1 - far * Math.min(1, 1.6 * Math.sin(Math.PI * k))) : "";
+        el.querySelectorAll("text").forEach(label => { label.style.opacity = fade; });
+      });
+      if (it.link) it.link.setAttribute("d", bubbleLinkPath(next.cx, pts));
+    });
+  }
+  const t0 = performance.now();
+  draw(0);
+  (function step() {
+    const elapsed = performance.now() - t0;
+    draw(elapsed);
+    state.raf = elapsed < total ? requestAnimationFrame(step) : 0;
+  })();
 }
 
 function isLightColor(hex) {
@@ -1628,12 +1681,33 @@ function renderMismatch(containerId, dataset) {
           background: ${positive ? '#c62828' : '#2e7d32'};
           justify-content: ${positive ? 'flex-start' : 'flex-end'};
           padding: 0 6px;
-        ">${locName(d)}</div>
+        "></div>
+        <span class="mismatch-label" aria-hidden="true">${locName(d)}</span>
       </div>
       <div class="score">${scoreLabel}</div>
     `;
     container.appendChild(row);
   });
+
+  // The in-bar name sits inside its bar when it fits and just past the end of
+  // the bar, in ink, when it does not. (Phones hide it: the name is already in
+  // the left column.)
+  const placeLabels = () => container.querySelectorAll(".mismatch-bar-container").forEach(track => {
+    const bar = track.querySelector(".mismatch-bar");
+    const label = track.querySelector(".mismatch-label");
+    const positive = bar.style.left !== "";
+    const fits = label.offsetWidth + 12 <= bar.offsetWidth;
+    const offset = `calc(50% + ${fits ? 6 : bar.offsetWidth + 6}px)`;
+    label.classList.toggle("is-outside", !fits);
+    label.style[positive ? "left" : "right"] = offset;
+  });
+  placeLabels();
+  if (container.__labelObserver) container.__labelObserver.disconnect();
+  if (typeof ResizeObserver !== "undefined") {
+    container.__labelObserver = new ResizeObserver(placeLabels);
+    container.__labelObserver.observe(container);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLabels);
 }
 
 

@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-atlas.png?v=1" />
 <title>The Atlas: how death rate tracks with the factors that shape it — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=7" />
+<link rel="stylesheet" href="/styles.css?v=8" />
 <script src="/vendor/d3.v7.min.js"></script>
 <script src="/vendor/topojson.v3.min.js"></script>
 <!-- Google tag (gtag.js) -->
@@ -406,8 +406,8 @@
 <script src="/data.js?v=3"></script>
 <script src="/atlas-data.js"></script>
 <script src="/country-metrics.js"></script>
-<script src="/lang-switch.js"></script>
-<script src="/viz.js?v=16"></script>
+<script src="/lang-switch.js?v=6"></script>
+<script src="/viz.js?v=17"></script>
 <script>
 renderNav("deep-dives:atlas");
 renderFooter();
@@ -626,7 +626,7 @@ function drawChart() {
         </div>
       `).join("");
     tooltip.innerHTML = `
-      <h4 style="color:#1E1B18">${ATLAS_SCOPES[scopeKey].label} · ${clamped}</h4>
+      <h4>${ATLAS_SCOPES[scopeKey].label} · ${clamped}</h4>
       ${rows || '<div class="muted" style="font-size:11px">Pick one or more series to see values.</div>'}
       <div class="muted" style="margin-top:6px; font-size:11px;">Second number is indexed value (1990 = 100).</div>
     `;
@@ -635,8 +635,8 @@ function drawChart() {
     const rect = tooltip.getBoundingClientRect();
     if (tx + rect.width > window.innerWidth) tx = ev.clientX - rect.width - pad;
     if (ty + rect.height > window.innerHeight) ty = ev.clientY - rect.height - pad;
-    tooltip.style.left = (tx + window.scrollX) + "px";
-    tooltip.style.top = (ty + window.scrollY) + "px";
+    tooltip.style.left = tx + "px";
+    tooltip.style.top = ty + "px";
   });
 }
 
@@ -790,7 +790,7 @@ function drawScatter() {
   const tooltip = document.getElementById("tooltip");
 
   const dotG = g.append("g");
-  dotG.selectAll("circle.country-dot")
+  const dots = dotG.selectAll("circle.country-dot")
     .data(data, d => d.iso)
     .join("circle")
     .attr("class", d => "country-dot" + (activeRegions.has(d.region) ? "" : " dim"))
@@ -802,12 +802,12 @@ function drawScatter() {
       const rows = ATLAS_METRICS.map(m => {
         const v = d[m.key];
         const active = m.key === "deathRate" || m.key === scatterYKey;
-        return `<div class="row" style="${active ? "color:#1E1B18;font-weight:600;" : ""}">
+        return `<div class="row" style="${active ? "font-weight:600;" : ""}">
           <span>${m.label}</span><span>${v == null ? ", " : m.format(v)}</span>
         </div>`;
       }).join("");
       tooltip.innerHTML = `
-        <h4 style="color:#1E1B18">${d.name}</h4>
+        <h4>${d.name}</h4>
         ${rows}
         <div class="muted" style="margin-top:6px; font-size:11px;">${d.region}</div>
       `;
@@ -816,6 +816,40 @@ function drawScatter() {
     })
     .on("mousemove", (ev) => moveTip(ev))
     .on("mouseleave", () => hideTip());
+
+  moveDots(dots, W, d => [x(d.deathRate), y(d[ym.key])]);
+}
+
+// Countries glide to their new position when the factor changes. First draws,
+// resizes and reduced-motion visitors get the final state directly.
+let dotState = { width: 0, at: new Map(), raf: 0 };
+function moveDots(dots, width, target) {
+  cancelAnimationFrame(dotState.raf);
+  const prev = dotState;
+  const state = dotState = { width, at: new Map(), raf: 0 };
+  dots.each(d => state.at.set(d.iso, target(d)));
+  if (prev.width !== width || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const DURATION = 1100, SPREAD = 350;
+  const items = [];
+  dots.each(function (d) {
+    const to = target(d), from = prev.at.get(d.iso);
+    items.push({ el: this, iso: d.iso, to, from: from || to, isNew: !from, delay: SPREAD * to[0] / width });
+  });
+  if (items.every(i => !i.isNew && Math.hypot(i.to[0] - i.from[0], i.to[1] - i.from[1]) < 0.5)) return;
+  const t0 = performance.now();
+  (function step() {
+    const elapsed = performance.now() - t0;
+    items.forEach(i => {
+      const k = d3.easeCubicInOut(Math.min(1, Math.max(0, (elapsed - i.delay) / DURATION)));
+      const cx = i.from[0] + (i.to[0] - i.from[0]) * k, cy = i.from[1] + (i.to[1] - i.from[1]) * k;
+      state.at.set(i.iso, [cx, cy]);
+      i.el.setAttribute("cx", cx);
+      i.el.setAttribute("cy", cy);
+      if (i.isNew) i.el.style.opacity = k < 1 ? k : "";
+    });
+    state.raf = elapsed < DURATION + SPREAD ? requestAnimationFrame(step) : 0;
+  })();
 }
 
 // =================================================================
@@ -945,12 +979,12 @@ function showCountryTip(ev, c, fallbackName) {
     const rows = ATLAS_METRICS.map(m => {
       const v = c[m.key];
       const active = m.key === currentMetric.key;
-      return `<div class="row" style="${active ? "color:#1E1B18;font-weight:600;" : ""}">
+      return `<div class="row" style="${active ? "font-weight:600;" : ""}">
         <span>${m.label}</span><span>${m.format(v)}</span>
       </div>`;
     }).join("");
     tooltip.innerHTML = `
-      <h4 style="color:#1E1B18">${c.name}</h4>
+      <h4>${c.name}</h4>
       ${rows}
       <div class="muted" style="margin-top:6px; font-size:11px;">${c.region}</div>
     `;
@@ -1010,8 +1044,8 @@ function moveTip(ev) {
   const rect = tip.getBoundingClientRect();
   if (x + rect.width > window.innerWidth) x = ev.clientX - rect.width - pad;
   if (y + rect.height > window.innerHeight) y = ev.clientY - rect.height - pad;
-  tip.style.left = (x + window.scrollX) + "px";
-  tip.style.top  = (y + window.scrollY) + "px";
+  tip.style.left = x + "px";
+  tip.style.top  = y + "px";
 }
 function hideTip() {
   const t = document.getElementById("tooltip");

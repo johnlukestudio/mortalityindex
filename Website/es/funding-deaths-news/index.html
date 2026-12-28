@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-funding-deaths-news-es.png?v=1" />
 <title>Financiamiento · Muertes · Cobertura mediática — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=7" />
+<link rel="stylesheet" href="/styles.css?v=8" />
 <script src="/vendor/d3.v7.min.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
 <script>
@@ -99,7 +99,7 @@
     margin-top: 80px;
     padding: 40px 44px;
     border: 1px solid var(--line); border-radius: 18px;
-    background: linear-gradient(180deg, #121620 0%, #EDE8DE 100%);
+    background: var(--paper-warm);
   }
   .fdn-method h3 {
     font-family: var(--display); font-weight: 600; letter-spacing: -0.02em;
@@ -224,7 +224,7 @@
       <p>Cada fila es una causa de muerte. La misma causa está trazada tres veces: cuánto dinero recibe, a cuánta gente mata y con qué frecuencia sale en las noticias. La línea que atraviesa las tres columnas es lo que te cuenta la historia.</p>
       <p>Una línea horizontal significa que las tres están en proporción. La causa se financia tanto como mata, y se cubre tanto como mata. <strong>Esto es raro.</strong></p>
       <p>Una línea que cae bruscamente de «muertes» a «noticias» significa que una causa está siendo ignorada. Una línea que sube bruscamente significa que una causa está siendo amplificada. Las mayores disparidades suelen ser las más relevantes para la política pública.</p>
-      <p>Haz clic en cualquier causa para fijarla. Pasa el cursor para seguirla. Usa los controles de orden para reordenar por financiamiento o noticias; las líneas se vuelven a abrir en abanico y las asimetrías se reorganizan.</p>
+      <p>Haz clic en cualquier causa para fijarla. <span class="hover-only">Pasa el cursor para seguirla.</span><span class="touch-only">Toca para seguirla.</span> Usa los controles de orden para reordenar por financiamiento o noticias; las líneas se vuelven a abrir en abanico y las asimetrías se reorganizan.</p>
     </div>
   </section>
 
@@ -261,7 +261,7 @@
     <h2>Lee más a fondo.</h2>
     <div class="sub">La misma brecha, desde tres ángulos.</div>
   </div>
-  <div class="dv-grid">
+  <div class="dv-grid dv-grid-five">
     <a class="dv-card" href="/es/death-vs-funding/" style="--dv-accent:#E63946">
       <div class="dv-kicker">Financiamiento</div>
       <div class="dv-title">Cinco órdenes de magnitud en <strong>dólares de investigación por muerte.</strong></div>
@@ -301,8 +301,8 @@
 
 <script src="/data.js?v=3"></script>
 <script src="/i18n-es.js?v=6"></script>
-<script src="/lang-switch.js"></script>
-<script src="/viz.js?v=16"></script>
+<script src="/lang-switch.js?v=6"></script>
+<script src="/viz.js?v=17"></script>
 <script>
 renderNav("death-vs:money-vs-media");
 renderFooter();

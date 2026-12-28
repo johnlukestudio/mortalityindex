@@ -1,5 +1,7 @@
-// Persistent bottom-left EN | ES language switcher, injected on every page
-// (including the custom home page, which doesn't load viz.js).
+// EN | ES language switcher, on every page. Two forms:
+//   - inline, inside every [data-lang-slot] (the mobile menu and the footer)
+//   - floating bottom-left, desktop only, hidden while the footer is on screen
+// Styles for both live in styles.css.
 // Also the single source of truth for MI_ES_PAGES — the English paths that
 // have a built /es/ translation. viz.js reads window.MI_ES_PAGES from here.
 // Add each new /es/ slug to this list.
@@ -17,32 +19,39 @@ window.MI_ES_PAGES = [
   var esHref = isES ? path : (has(path) ? "/es" + path : "/es/");
 
   function opt(label, href, on, lang, title) {
-    return '<a href="' + href + '" lang="' + lang + '" title="' + title + '"' +
-      (on ? ' aria-current="true"' : '') +
-      ' style="display:inline-flex;align-items:center;font-family:var(--grotesque,sans-serif);' +
-      'font-size:12px;letter-spacing:0.05em;text-decoration:none;padding:5px 10px;border-radius:999px;' +
-      'font-weight:' + (on ? "700" : "600") + ';' +
-      'color:' + (on ? "var(--accent,#B83530)" : "var(--ink-medium,#5a544c)") + ';' +
-      (on ? "background:rgba(195,58,52,0.10);" : "") + '">' + label + "</a>";
+    return '<a href="' + href + '" lang="' + lang + '" hreflang="' + lang + '" title="' + title + '"' +
+      (on ? ' aria-current="true"' : '') + '>' + label + "</a>";
+  }
+
+  function fill(el) {
+    el.classList.add("lang-switch");
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", "Language / Idioma");
+    el.innerHTML = opt("EN", enHref, !isES, "en", "English") +
+      '<span class="lang-sep" aria-hidden="true">/</span>' +
+      opt("ES", esHref, isES, "es", "Español");
   }
 
   function inject() {
     if (document.getElementById("miLangSwitch")) return;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang-slot]"), fill);
+
     var box = document.createElement("div");
     box.id = "miLangSwitch";
-    box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "Language / Idioma");
-    box.style.cssText =
-      "position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:2px;" +
-      "background:var(--paper-warm,#F4EFE6);border:1px solid var(--line,#C6BEAF);border-radius:999px;" +
-      "padding:4px 5px;box-shadow:0 6px 18px rgba(30,27,24,0.12);";
-    box.innerHTML =
-      opt("EN", enHref, !isES, "en", "English") +
-      '<span aria-hidden="true" style="color:var(--line,#C6BEAF);font-size:11px;">/</span>' +
-      opt("ES", esHref, isES, "es", "Español");
+    fill(box);
     document.body.appendChild(box);
+
+    // The footer has its own switch, so the floating one steps aside for it.
+    var foot = document.querySelector("#sitefooter, .p-foot");
+    if (foot && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        box.classList.toggle("is-hidden", entries[entries.length - 1].isIntersecting);
+      }).observe(foot);
+    }
   }
 
-  if (document.body) inject();
-  else document.addEventListener("DOMContentLoaded", inject);
+  // Wait for the full document: the nav and footer slots are rendered by viz.js,
+  // which loads after this file.
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inject);
+  else inject();
 })();

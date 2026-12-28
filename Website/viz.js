@@ -340,7 +340,8 @@ function renderNav(activeKey) {
 
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || "");
   const kbdLabel = isMac ? "\u2318K" : "Ctrl K";
-  // (Language switcher lives in lang-switch.js as a fixed bottom-left widget.)
+  // (Language switcher: lang-switch.js fills every [data-lang-slot], and adds a
+  // floating bottom-left widget on desktop.)
   el.innerHTML = `
     <a class="brand" href="${locHref("/")}" aria-label="MortalityIndex home"><img class="brand-logo" src="/mi-logo.svg" alt="MortalityIndex" width="172" height="36" /></a>
     <div class="navlinks">
@@ -349,6 +350,7 @@ function renderNav(activeKey) {
       ${dropdown("diseases", t("Diseases"), "/diseases/", NAV_DISEASES, 2)}
       ${dropdown("crime", t("Crime"), "/crime/", NAV_CRIMES, 3)}
       ${dropdown("deep-dives", t("Deep Dives"), null, NAV_DEEP_DIVES, 3)}
+      <div class="nav-lang" data-lang-slot></div>
     </div>
     <button class="nav-search-btn" aria-label="Search the site" data-nav-search>
       <svg class="nav-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1015,6 +1017,7 @@ function renderFooter(opts = {}) {
       </div>
       <div class="sf-min-bottom">
         <span class="sf-min-note">&copy; ${year} MortalityIndex &middot; ${t("Primary data: CDC, WHO, UN, NIH, IHME · A data-journalism project, not medical advice.")}</span>
+        <span data-lang-slot></span>
         <a class="sf-min-studio" href="https://johnluke.com/work/mortality-index" target="_blank" rel="noopener" aria-label="Built by John Luke Studio">
           ${t("Built by")}
           <svg viewBox="0 0 53 53" fill="none" aria-hidden="true">
@@ -1628,12 +1631,33 @@ function renderMismatch(containerId, dataset) {
           background: ${positive ? '#c62828' : '#2e7d32'};
           justify-content: ${positive ? 'flex-start' : 'flex-end'};
           padding: 0 6px;
-        ">${locName(d)}</div>
+        "></div>
+        <span class="mismatch-label" aria-hidden="true">${locName(d)}</span>
       </div>
       <div class="score">${scoreLabel}</div>
     `;
     container.appendChild(row);
   });
+
+  // The in-bar name sits inside its bar when it fits and just past the end of
+  // the bar, in ink, when it does not. (Phones hide it: the name is already in
+  // the left column.)
+  const placeLabels = () => container.querySelectorAll(".mismatch-bar-container").forEach(track => {
+    const bar = track.querySelector(".mismatch-bar");
+    const label = track.querySelector(".mismatch-label");
+    const positive = bar.style.left !== "";
+    const fits = label.offsetWidth + 12 <= bar.offsetWidth;
+    const offset = `calc(50% + ${fits ? 6 : bar.offsetWidth + 6}px)`;
+    label.classList.toggle("is-outside", !fits);
+    label.style[positive ? "left" : "right"] = offset;
+  });
+  placeLabels();
+  if (container.__labelObserver) container.__labelObserver.disconnect();
+  if (typeof ResizeObserver !== "undefined") {
+    container.__labelObserver = new ResizeObserver(placeLabels);
+    container.__labelObserver.observe(container);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLabels);
 }
 
 

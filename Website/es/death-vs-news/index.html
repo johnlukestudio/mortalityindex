@@ -237,7 +237,7 @@ function renderDual() {
     right: c.newsShareNorm * 100
   }));
   renderDualBars("dualBars", items, {
-    units: { left: "Porcentaje de muertes en EE. UU. (%)", right: "Porcentaje de cobertura mediática (%)" },
+    units: { left: "Muertes (%)", right: "Noticias (%)" },
     fmt: {
       left: v => v.toFixed(2) + "%",
       right: v => v.toFixed(2) + "%"

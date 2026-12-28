@@ -46,7 +46,7 @@
   gtag('config', 'G-HH5VB96PVZ');
 </script>
 
-<link rel="stylesheet" href="/styles.css?v=8" />
+<link rel="stylesheet" href="/styles.css?v=9" />
 <style>
   /* ============================================================
      MortalityIndex — Paper edition (home only)
@@ -196,7 +196,7 @@
     aspect-ratio: 1 / 1;
     cursor: grab;
     user-select: none;
-    touch-action: none;
+    touch-action: pan-y;
     flex: 0 0 auto;
   }
   .p-globe:active { cursor: grabbing; }
@@ -209,7 +209,7 @@
     stroke-width: 0.35;
     stroke-opacity: 0.5;
     fill-opacity: 0.9;
-    transition: fill-opacity 0.25s, fill 0.4s;
+    transition: fill-opacity 0.5s, fill 0.5s;
     cursor: pointer;
   }
   .p-globe .g-country.is-dim { fill: var(--cause-none) !important; fill-opacity: 0.4; }
@@ -286,39 +286,6 @@
   .p-tip .tl { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--paper-shade); }
   .p-tip .tl .sw { width: 9px; height: 9px; border-radius: 0; flex: 0 0 auto; }
 
-  /* ---------- BOTTOM STRIP — flagship teaser -------------------- */
-  .p-methodology {
-    margin: 0 56px;
-    padding: 32px 0 40px;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 32px;
-    align-items: center;
-  }
-  .p-methodology .body {
-    font-family: var(--grotesque);
-    font-size: 14px; line-height: 1.6; color: var(--ink-medium);
-    max-width: 900px;
-  }
-  .p-methodology .body strong { color: var(--ink); font-weight: 700; }
-  .p-methodology .sources {
-    display: inline-flex; align-items: center; gap: 8px;
-    color: var(--accent);
-    font-family: var(--grotesque);
-    font-size: 13px; font-weight: 600;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--accent);
-    transition: gap 0.15s, color 0.15s;
-    white-space: nowrap;
-  }
-  .p-methodology .sources:hover { gap: 12px; color: var(--accent-hover); border-color: var(--accent-hover); }
-  .p-methodology .sources .arrow-icon {
-    width: 14px; height: 14px;
-    border: 1px solid currentColor; border-radius: 999px;
-    display: inline-flex; align-items: center; justify-content: center; padding: 3px;
-  }
-
   /* ---------- SECOND ACT — THE GAP (bump chart) ---------------- */
   .p-gap {
     max-width: 1240px;
@@ -335,6 +302,7 @@
     background: var(--accent); margin-right: 12px;
   }
   .p-gap-head h2 {
+    text-wrap: balance;
     font-family: var(--display);
     font-weight: 600; letter-spacing: -0.025em;
     font-size: clamp(30px, 3.6vw, 54px);
@@ -354,7 +322,7 @@
 
   .p-gap-chart {
     position: relative;
-    margin: 40px 0 0;
+    margin: 24px 0 0;
   }
   .p-gap-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
   .gap-colhead {
@@ -380,7 +348,21 @@
   .gap-line.hi-under { stroke: var(--ink); stroke-width: 2.6; }
   /* invisible wide hover target riding each line */
   .gap-line, .gap-dot, .gap-label, .gap-callout { pointer-events: none; }
-  .gap-hit { fill: none; stroke: transparent; stroke-width: 20; cursor: pointer; pointer-events: stroke; }
+  .gap-hit { outline: none; cursor: pointer; }
+  .gap-hit path { fill: none; stroke: transparent; stroke-width: 20; pointer-events: stroke; }
+  .gap-hit rect { fill: transparent; pointer-events: all; }
+  .gap-hit:focus-visible rect { stroke: var(--accent); stroke-width: 1.5; }
+  /* the line that draws itself across when a cause is picked */
+  .gap-trace { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+  .gap-trace.hi-over { stroke: var(--accent); }
+  .gap-val {
+    font-family: var(--display); font-size: 15px; font-weight: 600; fill: var(--ink);
+    stroke: var(--paper); stroke-width: 5px; paint-order: stroke; stroke-linejoin: round;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .gap-val.hi-over { fill: var(--accent); }
+  .gap-val.show { opacity: 1; }
+  .gap-callout.is-off { opacity: 0 !important; }
   /* while hovering any line, dim the rest (direct class) and
      emphasise the one under the cursor */
   .gap-line.is-dim    { opacity: 0.14 !important; }
@@ -394,6 +376,7 @@
   }
   .gap-line.is-hover.hi-over  { stroke: var(--accent); }
   .gap-dot.is-hover  { opacity: 1 !important; }
+  .gap-dot.is-hover:not(.hi-over) { fill: var(--ink); }
   .gap-label.is-hover {
     opacity: 1 !important;
     fill: var(--ink); font-weight: 700;
@@ -402,7 +385,7 @@
   .gap-dot {
     fill: rgba(30,27,24,0.3);
     stroke: var(--paper); stroke-width: 1.25;
-    transition: fill 0.3s;
+    transition: fill 0.3s, opacity 0.25s;
   }
   .gap-dot.hi-over  { fill: var(--accent); }
   .gap-dot.hi-under { fill: var(--ink); }
@@ -410,6 +393,7 @@
     font-family: var(--grotesque);
     font-size: 13px; font-weight: 500;
     fill: var(--ink-medium);
+    transition: opacity 0.25s;
   }
   .gap-label.hi-over  { fill: var(--accent); font-weight: 700; }
   .gap-label.hi-under { fill: var(--ink); font-weight: 700; }
@@ -417,6 +401,7 @@
     font-family: var(--display);
     font-size: 13px; font-weight: 600;
     letter-spacing: -0.005em;
+    transition: opacity 0.25s;
   }
   .gap-callout.hi-over  { fill: var(--accent); }
   .gap-callout.hi-under { fill: var(--ink); }
@@ -510,43 +495,26 @@
   .p-gap-data tr.under td:first-child { color: var(--ink); }
   .p-gap-data tbody tr:hover td { background: rgba(30,27,24,0.03); }
 
-  /* Line hover tooltip */
-  .gap-tip {
-    position: fixed; z-index: 300; pointer-events: none;
-    background: var(--ink); color: var(--paper);
-    padding: 13px 15px 12px;
-    box-shadow: 0 10px 30px rgba(30,27,24,0.30);
-    min-width: 208px;
-    opacity: 0; transform: translateY(5px);
-    transition: opacity 0.12s, transform 0.12s;
+  /* One line that says what the traced cause means */
+  .p-gap-read {
+    margin: 28px 0 0; min-height: 28px;
+    font-family: var(--display); font-size: 19px; line-height: 1.45; color: var(--ink-medium);
   }
-  .gap-tip.show { opacity: 1; transform: none; }
-  .gap-tip .tc {
-    font-family: var(--display); font-weight: 600; font-size: 16px;
-    letter-spacing: -0.01em; margin-bottom: 9px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .gap-tip .tc .cdot { width: 9px; height: 9px; flex: 0 0 auto; }
-  .gap-tip .tr {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 22px;
-    padding: 3px 0; font-size: 12px;
-  }
-  .gap-tip .tr .k { color: var(--paper-shade); letter-spacing: 0.08em; text-transform: uppercase; font-size: 10px; font-weight: 600; }
-  .gap-tip .tr .v { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .gap-tip .tm {
-    margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(244,239,230,0.18);
-    font-size: 11.5px; line-height: 1.4; color: var(--paper-shade);
-  }
-  .gap-tip .tm strong { color: var(--paper); font-weight: 700; }
+  .p-gap-read b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+  .p-gap-read strong { color: var(--accent); font-weight: 600; }
+  .p-gap-read.swap { animation: gapRead 0.35s ease; }
+  @keyframes gapRead { from { opacity: 0; transform: translateY(4px); } }
 
   @media (max-width: 720px) {
     .p-gap { padding: 64px 20px 72px; }
+    .p-gap-read { font-size: 17px; min-height: 50px; }
   }
   /* Compact chart: drawn 1:1 at the container width, so these are real pixels */
   @media (max-width: 900px) {
     .gap-colhead { letter-spacing: 0.06em; }
     .gap-colsub, .gap-label { font-size: 11px; }
     .gap-callout { font-size: 12px; }
+    .gap-val { font-size: 13px; }
   }
   /* Figures table: stacked, labelled rows on phones */
   @media (max-width: 600px) {
@@ -730,7 +698,6 @@
     .p-stage { padding: 32px 20px 56px; }
     .p-headline { font-size: 34px; }
     .p-counter-num { font-size: 68px; }
-    .p-methodology { grid-template-columns: 1fr; }
     .p-legend-item { font-size: 11px; padding: 7px 11px; }
   }
   @media (max-width: 1200px) { .p-scroll-cue, .p-studio { display: none; } }
@@ -922,19 +889,6 @@
 
 </main>
 
-<!-- BRIDGE STRIP — flagship teaser -->
-<div class="p-methodology">
-  <p class="body">
-    Every cause, three ways: <strong>funding</strong>, <strong>deaths</strong>, <strong>news</strong>.
-  </p>
-  <a class="sources" href="/funding-deaths-news/">
-    <span class="arrow-icon">
-      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l4 3-4 3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
-    Open the flagship view
-  </a>
-</div>
-
 <!-- =========== SECOND ACT — THE GAP =========== -->
 <section class="p-gap" id="theGap">
   <div class="p-gap-head">
@@ -945,16 +899,11 @@
     </p>
   </div>
 
+  <p class="p-gap-read" id="gapRead" aria-live="polite">Tap a cause to trace it.</p>
+
   <div class="p-gap-chart" id="gapChart">
-    <svg id="gapSvg" viewBox="0 0 1120 640" role="img"
+    <svg id="gapSvg" viewBox="0 0 1120 640" role="group"
          aria-label="Bump chart connecting each cause of death across research funding, actual deaths, and news coverage. The lines fan into diagonal chaos, showing funding and coverage rarely match mortality."></svg>
-    <div class="gap-tip" id="gapTip" aria-hidden="true">
-      <div class="tc"><span class="cdot" id="gapTipDot"></span><span id="gapTipName"></span></div>
-      <div class="tr"><span class="k">Funding</span><span class="v" id="gapTipFund"></span></div>
-      <div class="tr"><span class="k">Deaths</span><span class="v" id="gapTipDeath"></span></div>
-      <div class="tr"><span class="k">News</span><span class="v" id="gapTipNews"></span></div>
-      <div class="tm" id="gapTipNote"></div>
-    </div>
   </div>
 
   <p class="p-gap-cite">
@@ -980,7 +929,7 @@
     </div>
   </div>
 
-  <details class="p-gap-data" id="gapData" open>
+  <details class="p-gap-data" id="gapData">
     <summary>All figures &middot; every cause, every column</summary>
     <div class="p-gap-data-wrap"></div>
   </details>
@@ -1116,11 +1065,24 @@
       }, { threshold: 0.05 }).observe(foot);
     }
 
-    // Case-study proportion bars fill when scrolled into view.
+    // Case-study proportion bars fill, and their numbers count, when scrolled into view.
+    function countUp() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      document.querySelectorAll("#theCase .cs-num, #theCase .cs-multiplier .x").forEach(el => {
+        const m = el.textContent.match(/^([\d.]+)(.*)$/);
+        if (!m) return;
+        const end = +m[1], dp = (m[1].split(".")[1] || "").length, t0 = performance.now();
+        (function step(t) {
+          const k = Math.min(1, Math.max(0, (t - t0) / 1300)), e = 1 - Math.pow(1 - k, 4);
+          el.textContent = (end * e).toFixed(dp) + m[2];
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }
     const caseEl = document.getElementById("theCase");
     if (caseEl && "IntersectionObserver" in window) {
       const co = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) { caseEl.classList.add("in"); co.unobserve(caseEl); } });
+        entries.forEach(e => { if (e.isIntersecting) { caseEl.classList.add("in"); countUp(); co.unobserve(caseEl); } });
       }, { threshold: 0.3 });
       co.observe(caseEl);
     } else if (caseEl) {
@@ -1218,14 +1180,22 @@
     // draggable, so the content is unchanged, it just does not spin on its own.
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let lastT = performance.now();
-    let paused = false, resumeAt = 0;
+    const SPIN = 0.011;            // degrees per ms
+    let paused = false, resumeAt = 0, activeFilter = null, turn = null;
+    let vel = reduceMotion.matches ? 0 : SPIN;
     function tick(t) {
-      const dt = t - lastT; lastT = t;
-      if (paused && t >= resumeAt) paused = false;
-      if (!paused && !reduceMotion.matches) {
-        rotation[0] += dt * 0.011;
-        if (rotation[0] >= 360) rotation[0] -= 360;
+      const dt = Math.min(50, t - lastT); lastT = t;
+      if (turn) {
+        const k = Math.min(1, (t - turn.t0) / 1100), e = d3.easeCubicInOut(k);
+        rotation[0] = turn.from[0] + turn.dx * e;
+        rotation[1] = turn.from[1] + (turn.to[1] - turn.from[1]) * e;
         redraw();
+        if (k === 1) { turn = null; vel = 0; }
+      } else if (!dragStart && !reduceMotion.matches) {
+        // Ease toward the resting speed, so a flick coasts and a pause settles.
+        const goal = paused || activeFilter ? 0 : SPIN;
+        vel += (goal - vel) * (1 - Math.exp(-dt / 420));
+        if (Math.abs(vel) > 0.0002) { rotation[0] = (rotation[0] + dt * vel) % 360; redraw(); }
       }
       requestAnimationFrame(tick);
     }
@@ -1237,22 +1207,31 @@
     const xy = e => e.touches && e.touches[0]
       ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
       : { x: e.clientX, y: e.clientY };
-    function down(e){ dragStart = xy(e); rotStart = [...rotation]; paused = true; globeEl.classList.add("dragged"); }
+    let lastX = 0, lastMove = 0;
+    function down(e){ dragStart = xy(e); rotStart = [...rotation]; turn = null; vel = 0; lastX = dragStart.x; lastMove = performance.now(); globeEl.classList.add("dragged"); }
     function move(e){
       if (!dragStart) return;
       const p = xy(e);
       rotation[0] = rotStart[0] + (p.x - dragStart.x) / 3;
-      rotation[1] = Math.max(-90, Math.min(90, rotStart[1] - (p.y - dragStart.y) / 3));
+      // On touch, up and down scroll the page; only sideways turns the globe.
+      if (!e.touches) rotation[1] = Math.max(-90, Math.min(90, rotStart[1] - (p.y - dragStart.y) / 3));
+      const now = performance.now();
+      if (now > lastMove) { vel = vel * 0.6 + 0.4 * (p.x - lastX) / 3 / (now - lastMove); lastX = p.x; lastMove = now; }
       redraw();
       e.preventDefault();
     }
-    function up(){ if (!dragStart) return; dragStart = rotStart = null; resumeAt = performance.now() + 2500; }
+    function up(){
+      if (!dragStart) return;
+      dragStart = rotStart = null;
+      vel = performance.now() - lastMove > 90 ? 0 : Math.max(-0.5, Math.min(0.5, vel));
+    }
     globeEl.addEventListener("mousedown", down);
     window.addEventListener("mousemove", move);
     window.addEventListener("mouseup", up);
     globeEl.addEventListener("touchstart", down, { passive: false });
     window.addEventListener("touchmove", move, { passive: false });
     window.addEventListener("touchend", up);
+    window.addEventListener("touchcancel", up);
 
     // ---- Hover tooltip + pause while inspecting ----
     const tip = document.getElementById("pTip");
@@ -1283,18 +1262,28 @@
       });
 
     // ---- Legend as filter ----
-    let activeFilter = null;
+    // Where each cause is easiest to see: Asia and Europe, the North Atlantic, Africa.
+    const VIEW = { cardio: [-70, -22], cancer: [35, -42], infect: [-18, -2] };
+    function turnTo(to) {
+      const dx = ((to[0] - rotation[0]) % 360 + 540) % 360 - 180;
+      if (reduceMotion.matches) { rotation[0] += dx; rotation[1] = to[1]; redraw(); return; }
+      turn = { t0: performance.now(), from: [...rotation], to, dx };
+    }
     document.querySelectorAll(".p-legend-item").forEach(btn => {
+      btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => {
         const cause = btn.dataset.cause;
+        document.querySelectorAll(".p-legend-item").forEach(b => b.setAttribute("aria-pressed", String(b === btn && activeFilter !== cause)));
         if (activeFilter === cause) {
           activeFilter = null;
           document.querySelectorAll(".p-legend-item").forEach(b => b.classList.remove("is-active"));
           paths.classed("is-dim", false);
+          turnTo([rotation[0], -12]);
         } else {
           activeFilter = cause;
           document.querySelectorAll(".p-legend-item").forEach(b => b.classList.toggle("is-active", b === btn));
           paths.classed("is-dim", d => d.__cause !== cause);
+          turnTo(VIEW[cause]);
         }
       });
     });
@@ -1403,7 +1392,7 @@
       return best;
     }
 
-    let nodes = [];
+    let nodes = [], pinned = null, gTraceEl;
     const line = d3.line().curve(d3.curveMonotoneX);
     function build() {
     geometry();
@@ -1433,18 +1422,17 @@
     // ---- Lines + dots + labels ----
     // Draw muted first, highlighted last (on top)
     const ordered = [...DATA].sort((a, b) => (a.tag ? 1 : 0) - (b.tag ? 1 : 0));
+    const gLine = svg.append("g"), gTrace = svg.append("g"), gDot = svg.append("g"), gText = svg.append("g"), gHit = svg.append("g");
+    gTraceEl = gTrace;
 
     nodes = ordered.map(d => {
       const cls = d.tag === "over" ? "hi-over" : d.tag === "under" ? "hi-under" : "";
-      const path = svg.append("path").attr("class", "gap-line " + cls);
-      const dotF = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeF(d.funding)).attr("cx", colX.funding);
-      const dotD = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeD(d.deaths)).attr("cx", colX.deaths);
-      const dotN = svg.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeN(d.news)).attr("cx", colX.news);
-      dotF.append("title").text(`${d.name} · $${fmt(d.funding)}M research / year`);
-      dotD.append("title").text(`${d.name} · ${fmt(d.deaths)} US deaths (2023)`);
-      dotN.append("title").text(`${d.name} · ${d.news}% of mortality news coverage`);
+      const path = gLine.append("path").attr("class", "gap-line " + cls);
+      const dotF = gDot.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeF(d.funding)).attr("cx", colX.funding);
+      const dotD = gDot.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeD(d.deaths)).attr("cx", colX.deaths);
+      const dotN = gDot.append("circle").attr("class", "gap-dot " + cls).attr("r", sizeN(d.news)).attr("cx", colX.news);
       // left label (name) rides the funding dot; callout rides the news dot
-      const label = svg.append("text").attr("class", "gap-label " + cls)
+      const label = gText.append("text").attr("class", "gap-label " + cls)
         .attr("text-anchor", "end");
       const lines = wrapName(d.name);
       lines.forEach((ln, i) => label.append("tspan")
@@ -1452,16 +1440,31 @@
         .attr("dy", i ? "1.1em" : (0.32 - (lines.length - 1) * 0.55) + "em").text(ln));
       let callout = null;
       if (d.tag === "over" || d.tag === "under") {
-        callout = svg.append("text").attr("class", "gap-callout " + cls)
+        callout = gText.append("text").attr("class", "gap-callout " + cls)
           .attr("x", colX.news + (compact ? maxR + 3 : 26)).attr("text-anchor", "start").attr("dy", "0.32em")
           .text(compact ? `${d.news}%` : `${d.news}% of coverage`);
       }
-      return { d, path, dotF, dotD, dotN, label, callout };
+      const val = (x, txt) => gText.append("text").attr("class", "gap-val " + cls).attr("x", x).attr("text-anchor", "middle").text(txt);
+      const vals = [val(colX.funding, `$${fmt(d.funding)}M`), val(colX.deaths, fmt(d.deaths)), val(colX.news, `${d.news}%`)];
+      const rs = [sizeF(d.funding), sizeD(d.deaths), sizeN(d.news)];
+      return { d, cls, path, dotF, dotD, dotN, label, callout, vals, rs };
     });
 
     // Wide, invisible hover targets — appended on top so every line
     // (including the faint grey ones) is easy to grab.
-    nodes.forEach(n => { n.hit = svg.append("path").attr("class", "gap-hit"); bindHover(n); });
+    // Each is one button: its line, plus its name in the left column.
+    const rowH = (botY - topY) / (N - 1);
+    [...nodes].sort((a, b) => b.d.deaths - a.d.deaths).forEach((n, i) => {
+      n.hit = gHit.append("g").attr("class", "gap-hit").attr("role", "button").attr("aria-pressed", "false")
+        .attr("tabindex", i ? -1 : 0)
+        .attr("aria-label", `${n.d.name}: $${fmt(n.d.funding)}M, ${fmt(n.d.deaths)}, ${n.d.news}%`);
+      n.hitPath = n.hit.append("path");
+      n.hitRect = n.hit.append("rect").attr("x", 0).attr("width", colX.funding + maxR).attr("height", rowH - 2);
+      n.rowH = rowH;
+    });
+    // Lines sit above the names' hit areas only outside the label column.
+    bindTrace();
+    if (pinned) { const id = pinned.d.id; pinned = null; pin(nodes.find(n => n.d.id === id), false); }
     }
 
     function render(fFrac, nFrac) {
@@ -1472,7 +1475,12 @@
         const yD = n.d.yD;
         const dStr = line([[colX.funding, yF], [colX.deaths, yD], [colX.news, yN]]);
         n.path.attr("d", dStr);
-        if (n.hit) n.hit.attr("d", dStr);
+        n.hitPath.attr("d", dStr);
+        n.hitRect.attr("y", yF - n.rowH / 2 + 1);
+        // Each value sits on the side of its dot the line does not leave from.
+        const below = [yD < yF - 4, yF + yN < 2 * yD - 4, yD < yN - 4];
+        [yF, yD, yN].forEach((y, i) => n.vals[i].attr("y", below[i] ? y + n.rs[i] + 18 : y - n.rs[i] - 8));
+        if (n.trace) n.trace.attr("d", dStr);
         n.dotF.attr("cy", yF); n.dotD.attr("cy", yD); n.dotN.attr("cy", yN);
         n.label.attr("y", yF);
         if (n.callout) n.callout.attr("y", yN);
@@ -1482,18 +1490,6 @@
 
     // ---- Hover: reveal any line's details + quantities ----
     const totalDeaths = d3.sum(DATA, x => x.deaths);
-    const chartEl = document.getElementById("gapChart");
-    const tip = document.getElementById("gapTip");
-    const tEl = {
-      name: document.getElementById("gapTipName"),
-      dot: document.getElementById("gapTipDot"),
-      fund: document.getElementById("gapTipFund"),
-      death: document.getElementById("gapTipDeath"),
-      news: document.getElementById("gapTipNews"),
-      note: document.getElementById("gapTipNote"),
-    };
-    const nodeColor = d => d.tag === "over" ? "#B83530"
-      : d.tag === "under" ? "#1E1B18" : "rgba(30,27,24,0.55)";
     const bignum = x =>
       x >= 1000 ? "over 1,000" :
       x >= 100  ? String(Math.round(x / 10) * 10) :
@@ -1506,61 +1502,60 @@
       if (ratio <= 0.6) return `Kills <strong>${bignum(1 / ratio)}×</strong> more than its coverage suggests.`;
       return `Coverage roughly matches its death toll.`;
     }
-    function showTip(n) {
-      tEl.name.textContent = n.d.name;
-      tEl.dot.style.background = nodeColor(n.d);
-      tEl.fund.textContent = `$${fmt(n.d.funding)}M / yr`;
-      tEl.death.textContent = fmt(n.d.deaths);
-      tEl.news.textContent = `${n.d.news}%`;
-      tEl.note.innerHTML = noteFor(n.d);
-      tip.classList.add("show");
+    // ---- Trace: hover previews a cause, a tap or Enter keeps it ----
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const read = document.getElementById("gapRead"), hint = read.textContent;
+    function say(html) {
+      if (read.innerHTML === html) return;
+      read.innerHTML = html;
+      read.classList.remove("swap"); void read.offsetWidth; read.classList.add("swap");
     }
-    function moveTip(event) {
-      const pad = 16, r = tip.getBoundingClientRect();
-      let x = event.clientX + pad, y = event.clientY + pad;
-      if (x + r.width > window.innerWidth) x = event.clientX - r.width - pad;
-      if (y + r.height > window.innerHeight) y = event.clientY - r.height - pad;
-      tip.style.left = x + "px"; tip.style.top = y + "px";
-    }
-    function setDim(state) {
+    function show(n) {
       nodes.forEach(m => {
-        m.path.classed("is-dim", state);
-        m.dotF.classed("is-dim", state);
-        m.dotD.classed("is-dim", state);
-        m.dotN.classed("is-dim", state);
-        m.label.classed("is-dim", state);
-        if (m.callout) m.callout.classed("is-dim", state);
+        const on = m === n;
+        [m.path, m.dotF, m.dotD, m.dotN, m.label].forEach(el => el.classed("is-dim", !!n && !on).classed("is-hover", on));
+        if (m.callout) m.callout.classed("is-dim", !!n && !on).classed("is-off", on);
+        m.vals.forEach(v => v.classed("show", on));
+      });
+      if (n) { n.path.raise(); [n.dotF, n.dotD, n.dotN, n.label].forEach(el => el.raise()); n.vals.forEach(v => v.raise()); say(`<b>${n.d.name}.</b> ${noteFor(n.d)}`); }
+      else say(hint);
+    }
+    function pin(n, draw = true) {
+      if (pinned) { pinned.hit.attr("aria-pressed", "false"); if (pinned.trace) { pinned.trace.remove(); pinned.trace = null; } }
+      pinned = n || null;
+      show(pinned);
+      if (!n) return;
+      n.hit.attr("aria-pressed", "true");
+      n.trace = gTraceEl.append("path").attr("class", "gap-trace " + n.cls).attr("d", n.path.attr("d"));
+      if (!draw || calm.matches) return;
+      const len = n.trace.node().getTotalLength();
+      n.trace.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len)
+        .transition().duration(900).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0)
+        .on("end", function () { d3.select(this).attr("stroke-dasharray", null); });
+      n.vals.forEach((v, i) => { v.style("transition-delay", i * 0.36 + "s"); setTimeout(() => v.style("transition-delay", null), 1200); });
+    }
+    function bindTrace() {
+      const byDeaths = [...nodes].sort((a, b) => b.d.deaths - a.d.deaths);
+      const canHover = matchMedia("(hover: hover)");
+      byDeaths.forEach((n, i) => {
+        n.hit
+          .on("mouseenter", () => { if (canHover.matches && pinned !== n) show(n); })
+          .on("mouseleave", () => { if (canHover.matches) show(pinned); })
+          .on("click", () => pin(pinned === n ? null : n))
+          .on("keydown", e => {
+            const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pin(pinned === n ? null : n); }
+            else if (step) {
+              e.preventDefault();
+              const next = byDeaths[(i + step + N) % N];
+              byDeaths.forEach(m => m.hit.attr("tabindex", m === next ? 0 : -1));
+              next.hit.node().focus(); pin(next);
+            }
+          });
       });
     }
-    function clearHover(n) {
-      n.path.classed("is-hover", false);
-      n.dotF.classed("is-hover", false);
-      n.dotD.classed("is-hover", false);
-      n.dotN.classed("is-hover", false);
-      n.label.classed("is-hover", false);
-      if (n.callout) n.callout.classed("is-hover", false);
-    }
-    function bindHover(n) {
-      n.hit
-        .on("mouseenter", function () {
-          setDim(true);            // dim everything…
-          // …then un-dim + emphasise the hovered line
-          n.path.classed("is-dim", false).classed("is-hover", true).raise();
-          n.hit.raise();
-          n.dotF.classed("is-dim", false).classed("is-hover", true).raise();
-          n.dotD.classed("is-dim", false).classed("is-hover", true).raise();
-          n.dotN.classed("is-dim", false).classed("is-hover", true).raise();
-          n.label.classed("is-dim", false).classed("is-hover", true);
-          if (n.callout) n.callout.classed("is-dim", false).classed("is-hover", true);
-          showTip(n);
-        })
-        .on("mousemove", moveTip)
-        .on("mouseleave", function () {
-          setDim(false);
-          clearHover(n);
-          tip.classList.remove("show");
-        });
-    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) pin(null); });
+    svg.on("click", e => { if (!e.target.closest(".gap-hit") && pinned) pin(null); });
 
     // start flat
     build();
@@ -1600,7 +1595,6 @@
     window.addEventListener("resize", () => {
       if (phone.matches === compact && (!compact || Math.abs(hostEl.clientWidth - W) < 2)) return;
       if (animId) cancelAnimationFrame(animId);
-      tip.classList.remove("show");
       build();
       render(played ? 1 : 0, played ? 1 : 0);
     });
@@ -1704,7 +1698,7 @@
 </script>
 
 <script src="/lang-switch.js?v=6"></script>
-<script src="/viz.js?v=17"></script>
+<script src="/viz.js?v=18"></script>
 <script>renderNav("home");</script>
 </body>
 </html>

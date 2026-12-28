@@ -1232,19 +1232,8 @@ function renderBubbles(svgEl, dataset, opts = {}) {
   if (N >= 2) {
     const linesG = g.append("g").attr("class", "links");
     dataset.forEach(d => {
-      const pts = [];
-      for (let ci = 0; ci < N; ci++) {
-        const p = positions[d.id][ci];
-        if (!p) return;
-        pts.push(p);
-      }
-      let pathData = "";
-      for (let i = 0; i < N - 1; i++) {
-        const pA = pts[i], pB = pts[i + 1];
-        const midX = (cx[i] + cx[i + 1]) / 2;
-        pathData += `M ${cx[i] + pA.r},${pA.y} C ${midX},${pA.y} ${midX},${pB.y} ${cx[i + 1] - pB.r},${pB.y} `;
-      }
-      linesG.append("path").attr("class", "link-line").attr("data-id", d.id).attr("d", pathData.trim()).attr("stroke", d.color);
+      const pts = columns.map((_, ci) => positions[d.id][ci]);
+      linesG.append("path").attr("class", "link-line").attr("data-id", d.id).attr("d", bubbleLinkPath(cx, pts)).attr("stroke", d.color);
     });
   }
 
@@ -1304,6 +1293,67 @@ function renderBubbles(svgEl, dataset, opts = {}) {
       }
     });
   });
+
+  moveBubbles(svgEl, { cx, positions, order: ordered.map(d => d.id), layout: [W, H, columnKeys.join()].join("|") });
+}
+
+function bubbleLinkPath(cx, pts) {
+  let d = "";
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1], midX = (cx[i] + cx[i + 1]) / 2;
+    d += `M ${cx[i] + a.r},${a.y} C ${midX},${a.y} ${midX},${b.y} ${cx[i + 1] - b.r},${b.y} `;
+  }
+  return d.trim();
+}
+
+// When a chart is re-sorted, each cause travels from its old rank to its new one.
+// First draws, resizes and reduced-motion visitors get the final state directly.
+function moveBubbles(svgEl, next) {
+  const prev = svgEl.__bubbles;
+  if (prev && prev.raf) cancelAnimationFrame(prev.raf);
+  const state = svgEl.__bubbles = { layout: next.layout, y: {}, raf: 0 };
+  next.order.forEach(id => { state.y[id] = next.cx.map((_, ci) => next.positions[id][ci].y); });
+
+  if (!prev || prev.layout !== next.layout) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (next.order.every(id => prev.y[id] && prev.y[id].every((y, ci) => Math.abs(y - state.y[id][ci]) < 0.5))) return;
+
+  const DURATION = 1100, STAGGER = 28;
+  const total = DURATION + STAGGER * (next.order.length - 1);
+  const links = new Map();
+  svgEl.querySelectorAll(".link-line").forEach(el => links.set(el.dataset.id, el));
+  const groups = new Map();
+  svgEl.querySelectorAll(".bubble").forEach(el => {
+    if (!groups.has(el.dataset.id)) groups.set(el.dataset.id, []);
+    groups.get(el.dataset.id).push(el);
+  });
+  const items = next.order.map((id, i) => ({
+    id, delay: i * STAGGER, from: prev.y[id] || state.y[id], to: state.y[id],
+    r: next.cx.map((_, ci) => next.positions[id][ci].r), els: groups.get(id) || [], link: links.get(id)
+  }));
+
+  function draw(elapsed) {
+    items.forEach(it => {
+      const k = d3.easeCubicInOut(Math.min(1, Math.max(0, (elapsed - it.delay) / DURATION)));
+      const pts = it.to.map((y, ci) => ({ y: it.from[ci] + (y - it.from[ci]) * k, r: it.r[ci] }));
+      state.y[it.id] = pts.map(p => p.y);
+      it.els.forEach((el, ci) => {
+        el.setAttribute("transform", `translate(${next.cx[ci]}, ${pts[ci].y})`);
+        // Labels step back while their bubble is passing others, then return.
+        const far = Math.min(1, Math.abs(it.to[ci] - it.from[ci]) / 60);
+        const fade = k < 1 ? String(1 - far * Math.min(1, 1.6 * Math.sin(Math.PI * k))) : "";
+        el.querySelectorAll("text").forEach(label => { label.style.opacity = fade; });
+      });
+      if (it.link) it.link.setAttribute("d", bubbleLinkPath(next.cx, pts));
+    });
+  }
+  const t0 = performance.now();
+  draw(0);
+  (function step() {
+    const elapsed = performance.now() - t0;
+    draw(elapsed);
+    state.raf = elapsed < total ? requestAnimationFrame(step) : 0;
+  })();
 }
 
 function isLightColor(hex) {

@@ -1688,59 +1688,32 @@ function renderWaterfall(svgEl, steps) {
 }
 
 // ---------- Mismatch bar chart ----------
+// One centre line. Each cause is named once, on the empty side of the line,
+// and its number sits at the tip of its bar. Bar length is on a log scale.
 function renderMismatch(containerId, dataset) {
   const container = document.getElementById(containerId);
   if (!container) return;
   container.innerHTML = "";
   const sorted = [...dataset].sort((a, b) => b.mismatch - a.mismatch);
   const maxAbs = d3.max(sorted, d => Math.abs(d.mismatch));
-  sorted.forEach(d => {
-    const pct = Math.abs(d.mismatch) / maxAbs;
-    const width = pct * 48;
-    const positive = d.mismatch >= 0;
-    const ratio = Math.pow(10, d.mismatch);
-    const times = x => x >= 100 ? d3.format(",")(Math.round(x)) : x.toFixed(1);
-    const side = s => t(s).replace(" (coverage)", "");
-    const scoreLabel = ratio >= 1 ? `${times(ratio)}× ${side("over (coverage)")}` : `${times(1 / ratio)}× ${side("under (coverage)")}`;
-    const row = document.createElement("div");
-    row.className = "mismatch-row";
-    row.innerHTML = `
-      <div class="name" style="color:${d.color}">${locName(d)}</div>
-      <div class="mismatch-bar-container" style="position:relative;">
-        <div style="position:absolute; left:50%; top:0; width:1px; height:100%; background:var(--line);"></div>
-        <div class="mismatch-bar" style="
-          position:absolute;
-          ${positive ? `left:50%; width:${width}%;` : `right:50%; width:${width}%;`}
-          background: ${positive ? 'var(--accent)' : 'var(--ink)'};
-          justify-content: ${positive ? 'flex-start' : 'flex-end'};
-          padding: 0 6px;
-        "></div>
-        <span class="mismatch-label" aria-hidden="true">${locName(d)}</span>
-      </div>
-      <div class="score">${scoreLabel}</div>
-    `;
-    container.appendChild(row);
-  });
-
-  // The in-bar name sits inside its bar when it fits and just past the end of
-  // the bar, in ink, when it does not. (Phones hide it: the name is already in
-  // the left column.)
-  const placeLabels = () => container.querySelectorAll(".mismatch-bar-container").forEach(track => {
-    const bar = track.querySelector(".mismatch-bar");
-    const label = track.querySelector(".mismatch-label");
-    const positive = bar.style.left !== "";
-    const fits = label.offsetWidth + 12 <= bar.offsetWidth;
-    const offset = `calc(50% + ${fits ? 6 : bar.offsetWidth + 6}px)`;
-    label.classList.toggle("is-outside", !fits);
-    label.style[positive ? "left" : "right"] = offset;
-  });
-  placeLabels();
-  if (container.__labelObserver) container.__labelObserver.disconnect();
-  if (typeof ResizeObserver !== "undefined") {
-    container.__labelObserver = new ResizeObserver(placeLabels);
-    container.__labelObserver.observe(container);
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLabels);
+  const times = x => (x >= 100 ? d3.format(",")(Math.round(x)) : x.toFixed(1)) + "×";
+  const group = (label, over, items) => {
+    if (!items.length) return;
+    const section = document.createElement("section");
+    section.className = `mm-group ${over ? "mm-over" : "mm-under"}`;
+    section.innerHTML = `<h3 class="mm-head">${t(label)}</h3>` + items.map(d => {
+      const size = `calc((100% - var(--mm-axis) - var(--mm-num)) * ${(Math.abs(d.mismatch) / maxAbs).toFixed(4)})`;
+      const from = over ? "left: var(--mm-axis);" : "right: calc(100% - var(--mm-axis));";
+      return `<div class="mm-row" style="--mm-bar: ${size}">
+        <span class="mm-name">${locName(d).replace(/ \((US|EE\. ?UU\.)\)$/, "")}</span>
+        <span class="mismatch-bar" style="${from}"></span>
+        <span class="mm-num">${times(Math.pow(10, Math.abs(d.mismatch)))}</span>
+      </div>`;
+    }).join("");
+    container.appendChild(section);
+  };
+  group("Over-covered", true, sorted.filter(d => d.mismatch >= 0));
+  group("Under-covered", false, sorted.filter(d => d.mismatch < 0));
 }
 
 

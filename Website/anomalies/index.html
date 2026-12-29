@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://mortalityindex.com/og/og-anomalies.png?v=1" />
 <title>The Anomalies: Every cause of death ranked by coverage mismatch — MortalityIndex</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<link rel="stylesheet" href="/styles.css?v=9" />
+<link rel="stylesheet" href="/styles.css?v=10" />
 <script src="/vendor/d3.v7.min.js"></script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH5VB96PVZ"></script>
@@ -101,7 +101,6 @@
     <div class="kicker">MortalityIndex · The Anomalies</div>
     <h1>Where news and <span class="mark">reality</span> pull apart.</h1>
     <p class="lede">The mismatch index divides each cause's share of news coverage by its share of deaths.</p>
-    <p class="lede small">Right of center: over-covered. Left: under-covered. Both on a log scale.</p>
     <p class="page-byline">
       <span>By <a href="/about/">John Luke</a></span>
       <span>Updated <time datetime="2026-04-22">22 April 2026</time></span>
@@ -112,7 +111,7 @@
   <div class="chart-card">
     <div class="chart-title">
       <h2>The mismatch index</h2>
-      <div class="sub">Bars right of center = over-covered. Bars left = under-covered.</div>
+      <div class="sub">Log scale</div>
     </div>
     <div id="mismatch"></div>
   </div>
@@ -207,7 +206,7 @@
 
 <script src="/data.js?v=4"></script>
 <script src="/lang-switch.js?v=6"></script>
-<script src="/viz.js?v=18"></script>
+<script src="/viz.js?v=19"></script>
 <script src="/embed.js?v=1"></script>
 <script>
 renderNav("deep-dives:anomalies");

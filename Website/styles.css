@@ -303,9 +303,6 @@ svg.bubble-chart { display: block; width: 100%; height: auto; }
 
 /* Mismatch bar */
 .mismatch-bar { height: 26px; border-radius: 4px; display: flex; align-items: center; padding: 0 8px; font-size: 12px; color: #fff; font-weight: 600; }
-.mismatch-row { display: grid; grid-template-columns: 180px 1fr 120px; align-items: center; gap: 12px; margin: 8px 0; font-size: 13px; }
-.mismatch-row .name { color: var(--ink); }
-.mismatch-row .score { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
 .mismatch-bar-container { background: #1b1e24; border-radius: 4px; overflow: hidden; height: 26px; }
 
 /* Funding per death bar chart */
@@ -666,7 +663,6 @@ footer a { color: #b0b5c1; text-decoration: underline; }
 }
 @media (max-width: 720px) {
   h1 { font-size: 34px; }
-  .mismatch-row { grid-template-columns: 110px 1fr 70px; gap: 8px; font-size: 12px; }
   .fpd-row { grid-template-columns: 110px 1fr 90px; gap: 8px; font-size: 12px; }
   .carousel-slide { padding: 20px 48px 36px; gap: 14px; grid-template-columns: 1fr; text-align: center; }
   .carousel-slide .stat-num { font-size: 42px; }
@@ -842,7 +838,6 @@ h1 .mark { color: var(--accent); }
 /* Bar tracks / mismatch / fpd / dual */
 .mismatch-bar-container, .fpd-bar-container, .dual-bar-wrap { background: var(--paper-shade) !important; border-radius: 0 !important; }
 .mismatch-row .name, .fpd-row .name, .dual-name { color: var(--ink) !important; }
-.mismatch-row .score { color: var(--muted) !important; }
 .fpd-row .score { color: var(--ink) !important; }
 
 /* Leaderboard table */
@@ -970,14 +965,6 @@ table.lead td.strong { color: var(--ink) !important; }
   .sitenav .navlink.active::after { display: none; }
   .sitenav .navlink.active, .sitenav .nav-dropdown.active .dropbtn { color: var(--accent) !important; }
 }
-
-/* ---------- MISMATCH LABELS ---------- */
-.mismatch-label {
-  position: absolute; top: 0; line-height: 26px; white-space: nowrap; pointer-events: none;
-  font-size: 12px; font-weight: 600; color: #fff;
-}
-.mismatch-label.is-outside { color: var(--ink); }
-@media (max-width: 767px) { .mismatch-label { display: none; } }
 
 /* ---------- FIVE-CARD GRID: 3 + 2 centred ---------- */
 .dv-grid-five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -1167,9 +1154,28 @@ h1, .chart-title h2 { text-wrap: balance; }
   #obitTable .fpd-row > :not(.score) { grid-column: 1 / -1; min-width: 0; }
   #obitTable .fpd-row > .score { text-align: left !important; }
   #obitTable > :first-child { display: none; }
-  .mismatch-row { grid-template-columns: 104px 1fr 82px; }
-  .mismatch-row .score { white-space: nowrap; font-size: 12px; }
   .chart-card .controls .btn { margin-left: 0 !important; }
   .dual-bar-wrap.left { padding-left: 46px; }
   .dual-bar-wrap.right { padding-right: 46px; }
+}
+
+/* Mismatch index: name on the empty side of the line, number at the bar's tip */
+#mismatch, .mm-group { --mm-axis: 38%; --mm-num: 92px; }
+.mm-group + .mm-group { margin-top: 28px; }
+.mm-head { font-family: 'Inter', system-ui, sans-serif !important; margin: 0 0 8px; padding-left: var(--mm-axis); font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.mm-under .mm-head { padding: 0 calc(100% - var(--mm-axis)) 0 0; text-align: right; color: var(--ink); }
+.mm-row { position: relative; display: flex; align-items: center; min-height: 40px; }
+.mm-row::before { content: ""; position: absolute; left: var(--mm-axis); top: 0; bottom: 0; width: 1px; background: var(--line); }
+.mm-name { width: var(--mm-axis); padding-right: 14px; text-align: right; font-size: 17px; line-height: 1.15; color: var(--ink); }
+.mm-under .mm-name { width: auto; margin-left: var(--mm-axis); padding: 0 0 0 14px; text-align: left; }
+.mm-row .mismatch-bar { position: absolute; top: 7px; bottom: 7px; height: auto; width: var(--mm-bar); padding: 0; background: var(--accent); }
+.mm-under .mismatch-bar { background: var(--ink); }
+.mm-row .mm-num { position: absolute; left: calc(var(--mm-axis) + var(--mm-bar) + 10px); font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.mm-under .mm-num { left: auto; right: calc(100% - var(--mm-axis) + var(--mm-bar) + 10px); }
+@media (max-width: 720px) {
+  #mismatch, .mm-group { --mm-axis: 42%; --mm-num: 72px; }
+  .mm-row { min-height: 36px; }
+  .mm-name, .mm-row .mm-num { font-size: 15px; }
+  .mm-name { padding-right: 10px; }
+  .mm-under .mm-name { padding-left: 10px; }
 }

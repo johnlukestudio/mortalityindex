@@ -144,6 +144,7 @@ window.MI_ES = {
   "Rank · News": "Puesto · Noticias",
   "Over-covered by": "Sobrecubierto por",
   "Under-covered": "Subcubierto",
+  "Over-covered": "Sobrecubierto",
   "less coverage than deaths": "menos cobertura que muertes",
   "Roughly proportional": "Aproximadamente proporcional",
   "Click to explore subtypes →": "Haz clic para ver subtipos →",
